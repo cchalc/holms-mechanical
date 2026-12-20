@@ -7,6 +7,9 @@ All notable changes to this project are documented here. The format is based on
 
 ### Added
 
+- Oracle setup: `just oracles` runs the gap check over every owned file, `just lint-oracles` (in
+  `just check`) lints oracle files with `@tanstack/eslint-plugin-oracles`, the oracle agent
+  instructions in AGENTS.md, and skill pointers in `.claude/skills/`.
 - Project plumbing: devenv + direnv, jj (primary worktree) + Worktrunk streams, AGENTS.md and
   behavior specs, deciduous decision graph, justfile gate (`just check`), leak scan.
 - Toolchain: TypeScript, Effect 4 (`effect/ui`), Vite, vitest + `@effect/vitest`, tear, Bombadil,
