@@ -198,7 +198,7 @@ describe("overviewOf", () => {
 
   // Review finding 4: when every prospect is a likely existing account, the calls answer says so, and does
   // not read "research in progress".
-  it.fails("says so, rather than research in progress, when every prospect is a likely existing account", () => {
+  it("says so, rather than research in progress, when every prospect is a likely existing account", () => {
     const prospect = JSON.parse(fixtureTopic().files["prospects.json"] ?? "[]")[0]
     const overview = overviewOf(
       decodeFindings([withFile("prospects.json", JSON.stringify([{ ...prospect, likely_existing_account: true }]))])

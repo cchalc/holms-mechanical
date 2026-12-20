@@ -700,14 +700,20 @@ export const overviewOf = (findings: Findings): Overview => {
     targets: lead !== undefined && playsOf(findings, lead.segment_id) > 0
       ? { state: "ready", text: `${lead.name} (${segmentSize(lead)}): ${lead.summary}` }
       : researching,
-    calls: open === 0
+    // Every prospect a likely existing account is an answer too: there is no open call, and the text says so.
+    calls: open === 0 && existingAccounts === 0
       ? researching
-      : {
-        state: "ready",
-        text: `${counted(open, "prospect", "prospects")} in the fleet universe ${open === 1 ? "is" : "are"} not a likely existing account.` +
-          (existingAccounts === 0
-            ? ""
-            : ` ${counted(existingAccounts, "likely existing account", "likely existing accounts")} ${existingAccounts === 1 ? "is" : "are"} left out of this count.`)
-      }
+      : open === 0
+        ? {
+          state: "ready",
+          text: `Every prospect in the fleet universe is a likely existing account: ${counted(existingAccounts, "prospect", "prospects")}, so there is no open call to make.`
+        }
+        : {
+          state: "ready",
+          text: `${counted(open, "prospect", "prospects")} in the fleet universe ${open === 1 ? "is" : "are"} not a likely existing account.` +
+            (existingAccounts === 0
+              ? ""
+              : ` ${counted(existingAccounts, "likely existing account", "likely existing accounts")} ${existingAccounts === 1 ? "is" : "are"} left out of this count.`)
+        }
   }
 }
