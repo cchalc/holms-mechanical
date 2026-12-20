@@ -140,6 +140,10 @@ class ChoicesTestCase(unittest.TestCase):
         with redirect_stdout(self.out), redirect_stderr(self.err):
             return cf.main(argv)
 
+    def sync_main(self, argv: list[str]) -> int:
+        """A real run: the owner's OK, given as --yes."""
+        return self.run_main(["--yes", *argv])
+
 
 # --- pure helpers ------------------------------------------------------------------
 
@@ -357,10 +361,10 @@ class MapTests(ChoicesTestCase):
             cf.load_map()
 
     def test_map_is_id_only_after_create_and_update(self) -> None:
-        self.run_main([self.sheet_file({PROCEED_ID: {"choice": "proceed", "note": "yes please"}})])
+        self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed", "note": "yes please"}})])
         self.fizzy.seed(7, "Old title", ("choice-discuss",))
         self.write_map({**json.loads(self.map_path.read_text()), DISCUSS_ID: {"card_number": 7, "note_sha": ""}})
-        self.run_main([self.sheet_file({DISCUSS_ID: {"choice": "discuss", "note": "a note"}}, "b.json")])
+        self.sync_main([self.sheet_file({DISCUSS_ID: {"choice": "discuss", "note": "a note"}}, "b.json")])
 
         saved = json.loads(self.map_path.read_text(encoding="utf-8"))
         self.assertEqual(set(saved), {PROCEED_ID, DISCUSS_ID})
@@ -372,7 +376,7 @@ class MapTests(ChoicesTestCase):
 
     def test_map_is_written_after_create_before_tags(self) -> None:
         self.fizzy.fail_on = "/taggings"
-        code = self.run_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}})])
+        code = self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}})])
         self.assertEqual(code, 1)
         saved = json.loads(self.map_path.read_text(encoding="utf-8"))
         self.assertEqual(saved, {PROCEED_ID: {"card_number": 100, "note_sha": ""}})
@@ -383,7 +387,7 @@ class MapTests(ChoicesTestCase):
 
 class SyncTests(ChoicesTestCase):
     def test_create_card_for_proceed(self) -> None:
-        code = self.run_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}})])
+        code = self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}})])
         self.assertEqual(code, 0)
         posts = [c for c in self.fizzy.writes() if c[0] == "POST" and c[1].endswith("/cards")]
         self.assertEqual(len(posts), 1)
@@ -397,7 +401,7 @@ class SyncTests(ChoicesTestCase):
         self.assertTrue(posts[0][3])  # an Idempotency-Key was sent
 
     def test_create_card_for_discuss(self) -> None:
-        self.run_main([self.sheet_file({DISCUSS_ID: {"choice": "discuss", "note": "Ask me first"}})])
+        self.sync_main([self.sheet_file({DISCUSS_ID: {"choice": "discuss", "note": "Ask me first"}})])
         card = self.fizzy.cards[100]
         self.assertIn("Client choice: Discuss", card["description"])
         self.assertIn("Client note: Ask me first", card["description"])
@@ -406,7 +410,7 @@ class SyncTests(ChoicesTestCase):
     def test_update_existing_card_replaces_title_and_description_and_tags(self) -> None:
         self.fizzy.seed(42, "Old title", ("choice-proceed", "project-room", "urgent"))
         self.write_map({DISCUSS_ID: {"card_number": 42, "note_sha": ""}})
-        self.run_main([self.sheet_file({DISCUSS_ID: {"choice": "discuss"}})])
+        self.sync_main([self.sheet_file({DISCUSS_ID: {"choice": "discuss"}})])
         card = self.fizzy.cards[42]
         self.assertEqual(card["title"], cf.load_catalogue()[DISCUSS_ID]["title"])
         self.assertIn("Client choice: Discuss", card["description"])
@@ -416,20 +420,20 @@ class SyncTests(ChoicesTestCase):
     def test_correct_tags_are_not_toggled(self) -> None:
         self.fizzy.seed(42, "x", ("choice-proceed", "project-room"))
         self.write_map({PROCEED_ID: {"card_number": 42, "note_sha": ""}})
-        self.run_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}})])
+        self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}})])
         taggings = [c for c in self.fizzy.writes() if c[1].endswith("/taggings")]
         self.assertEqual(taggings, [])
 
     def test_no_choice_does_nothing(self) -> None:
         self.write_map({PLAIN_ID: {"card_number": 42, "note_sha": ""}})
         self.fizzy.seed(42, "x")
-        self.run_main([self.sheet_file({PLAIN_ID: {"note": "only a note"}, DISCUSS_ID: {}})])
+        self.sync_main([self.sheet_file({PLAIN_ID: {"note": "only a note"}, DISCUSS_ID: {}})])
         self.assertEqual(self.fizzy.calls, [])
 
     def test_note_change_adds_one_comment(self) -> None:
         self.fizzy.seed(42, "x", ("choice-proceed", "project-room"))
         self.write_map({PROCEED_ID: {"card_number": 42, "note_sha": digest("old")}})
-        self.run_main([self.sheet_file({PROCEED_ID: {"choice": "proceed", "note": "new"}})])
+        self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed", "note": "new"}})])
         comments = self.fizzy.cards[42]["comments"]
         self.assertEqual(len(comments), 1)
         self.assertIn("new", comments[0])
@@ -439,11 +443,11 @@ class SyncTests(ChoicesTestCase):
     def test_same_note_again_adds_no_comment(self) -> None:
         self.fizzy.seed(42, "x", ("choice-proceed", "project-room"))
         self.write_map({PROCEED_ID: {"card_number": 42, "note_sha": digest("same")}})
-        self.run_main([self.sheet_file({PROCEED_ID: {"choice": "proceed", "note": "same"}})])
+        self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed", "note": "same"}})])
         self.assertEqual(self.fizzy.cards[42]["comments"], [])
 
     def test_new_card_with_a_note_gets_no_comment(self) -> None:
-        self.run_main([self.sheet_file({PROCEED_ID: {"choice": "proceed", "note": "hello"}})])
+        self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed", "note": "hello"}})])
         self.assertEqual(self.fizzy.cards[100]["comments"], [])
         self.assertIn("hello", self.fizzy.cards[100]["description"])
 
@@ -453,17 +457,17 @@ class NotNowTests(ChoicesTestCase):
         self.fizzy.seed(42, "x", ("choice-proceed", "project-room"))
         self.write_map({NOT_NOW_ID: {"card_number": 42, "note_sha": ""}})
         sheet = self.sheet_file({NOT_NOW_ID: {"choice": "not-now"}})
-        self.assertEqual(self.run_main([sheet]), 0)
+        self.assertEqual(self.sync_main([sheet]), 0)
         card = self.fizzy.cards[42]
         self.assertEqual(card["tags"], {"choice-not-now", "project-room"})
         self.assertEqual(card["comments"], ["<p>Client marked Not now</p>"])
         self.assertEqual(self.fizzy.cards[42]["title"], "x")  # not-now does not rewrite the card
 
-        self.run_main([sheet])  # a second sync adds no second comment
+        self.sync_main([sheet])  # a second sync adds no second comment
         self.assertEqual(len(self.fizzy.cards[42]["comments"]), 1)
 
     def test_not_now_without_card_does_nothing_and_says_so(self) -> None:
-        code = self.run_main([self.sheet_file({NOT_NOW_ID: {"choice": "not-now"}})])
+        code = self.sync_main([self.sheet_file({NOT_NOW_ID: {"choice": "not-now"}})])
         self.assertEqual(code, 0)
         self.assertEqual(self.fizzy.calls, [])
         self.assertIn("no card", self.out.getvalue())
@@ -513,7 +517,7 @@ class DryRunTests(ChoicesTestCase):
 
 class SkipReportTests(ChoicesTestCase):
     def test_unknown_ids_are_reported_and_skipped(self) -> None:
-        code = self.run_main(
+        code = self.sync_main(
             [self.sheet_file({"not-a-real-id": {"choice": "proceed"}, PLAIN_ID: {"choice": "proceed"}})]
         )
         self.assertEqual(code, 0)
@@ -529,7 +533,7 @@ class SkipReportTests(ChoicesTestCase):
         self.assertEqual(self.fizzy.calls, [])
 
     def test_unknown_choice_refuses_the_whole_sheet(self) -> None:
-        code = self.run_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}, PLAIN_ID: {"choice": "maybe"}})])
+        code = self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}, PLAIN_ID: {"choice": "maybe"}})])
         self.assertEqual(code, 1)
         self.assertEqual(self.fizzy.calls, [])
 
@@ -597,7 +601,7 @@ class ApiTests(ChoicesTestCase):
             raise http_error(code, body)
 
         with mock.patch("urllib.request.urlopen", refuse):
-            self.assertEqual(self.run_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}})]), 1)
+            self.assertEqual(self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}})]), 1)
         return self.err.getvalue()
 
     def test_401_says_the_token_was_rejected(self) -> None:
@@ -625,7 +629,7 @@ class ApiTests(ChoicesTestCase):
     def test_network_errors_are_redacted_too(self) -> None:
         err = urllib.error.URLError(f"host for {ACCOUNT} with {TOKEN}")
         with mock.patch("urllib.request.urlopen", side_effect=err):
-            self.assertEqual(self.run_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}})]), 1)
+            self.assertEqual(self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}})]), 1)
         message = self.err.getvalue()
         self.assertNotIn(ACCOUNT, message)
         self.assertNotIn(TOKEN, message)
