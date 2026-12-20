@@ -720,6 +720,16 @@
       "to_change_id": "49af1cae-5ad3-4ccc-abe3-3cea4c90c3b2",
       "weight": 1.0
     },
+    "e6f10908e8d19166cf6e": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:20:33.146520-07:00",
+      "edge_id": "e6f10908e8d19166cf6e",
+      "edge_type": "leads_to",
+      "from_change_id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+      "rationale": "skill",
+      "to_change_id": "595d5fd1-4e69-48e3-afe6-81e785972ab0",
+      "weight": 1.0
+    },
     "ea0fbe738980529999d1": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:23:50.325933-07:00",
@@ -1235,6 +1245,19 @@
       "status": "completed",
       "title": "Added competitive landscape page",
       "updated_at": "2026-12-19T22:14:49.783767-07:00"
+    },
+    "595d5fd1-4e69-48e3-afe6-81e785972ab0": {
+      "author": "Christopher Chalcraft",
+      "change_id": "595d5fd1-4e69-48e3-afe6-81e785972ab0",
+      "created_at": "2026-12-19T23:20:33.038026-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 85
+      },
+      "node_type": "outcome",
+      "status": "completed",
+      "title": "side-project skill v0.1.0 in the public skills repo, draft PR stacked on bootstrap-project",
+      "updated_at": "2026-12-19T23:20:33.038026-07:00"
     },
     "5d376cbf-6c63-413d-81de-15a340d1db2d": {
       "author": "Christopher Chalcraft",
