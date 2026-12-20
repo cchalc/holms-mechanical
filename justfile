@@ -187,3 +187,19 @@ fizzy-sync:
 # Same as fizzy-sync, printing what would happen and writing nothing
 fizzy-dry:
     python3 scripts/fizzy_sync.py sync --no-comment --dry-run
+
+# === PROJECT ROOM CHOICES (client choices to Fizzy; see docs/agents/issue-tracker.md) ===
+
+# Read-only: print what a choice sheet (JSON export, share link or v1. code) would do to the board
+choices-dry file:
+    python3 scripts/choices_to_fizzy.py --dry-run "$1"
+
+# Writes cards to the shared Fizzy board. Runs only with the owner's OK for that sheet
+choices-sync file:
+    python3 scripts/choices_to_fizzy.py --yes "$1"
+
+# === PROJECT ROOM (client tour of the Project room; see docs/deck/project-room.md) ===
+
+# Guided tour of the Project room for a client or the owner: opens each screen and shows how to send choices
+project-tour:
+    bash scripts/project-tour.sh
