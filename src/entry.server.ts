@@ -1,7 +1,8 @@
 /// <reference types="effect/ui/html/HtmlServerViteDocument" />
 import { App } from "#App"
 import * as Content from "#content/Content"
-import { isKnownProspect } from "#content/Findings"
+import { findings } from "#content/Findings"
+import { isKnownProspect } from "#domain/Prospects"
 import { AppRoute } from "#routes"
 import { document } from "virtual:effect/ui/document"
 import { layerHttp } from "effect/ui/html/HtmlServerHttp"
@@ -13,7 +14,7 @@ const status = (route: typeof AppRoute.Type): number =>
     Home: () => 200,
     Findings: () => 200,
     FindingsProspects: () => 200,
-    FindingsProspect: ({ params }) => (isKnownProspect(params.id) ? 200 : 404),
+    FindingsProspect: ({ params }) => (isKnownProspect(findings, params.id) ? 200 : 404),
     Page: ({ params }) => (Content.findEntry(params.slug) === undefined ? 404 : 200),
     NotFound: () => 404
   })

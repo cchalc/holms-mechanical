@@ -189,6 +189,15 @@ describe("ProspectsPage flagged prospect", () => {
     }))
 })
 
+describe("ProspectsPage flagged prospect, title", () => {
+  it.effect("keeps the business name as the drawer's title, since its page answers 200", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(ProspectsPage, { route: drawerOf("echo-existing"), board })
+      s.expect(HtmlLocator.role("dialog", { name: "Example Existing Account" })).toExist()
+        .expect(HtmlLocator.role("heading", { name: "Example Existing Account" })).toExist()
+    }))
+})
+
 describe("ProspectsPage when every prospect is flagged", () => {
   it.effect("says every prospect is a likely existing account, not that none is on record", () =>
     Effect.gen(function*() {

@@ -4,6 +4,7 @@ import { Areas, decodeFindings, overviewOf } from "#domain/Findings"
 import {
   areaOf,
   boardOf,
+  isKnownProspect,
   type FilterEdit,
   isFiltered,
   matches,
@@ -247,5 +248,19 @@ describe("the catalogue's availability", () => {
     const alpha = board.rows.find((row) => row.prospect.prospect_id === "alpha-hauling")
     expect(alpha?.timeline.map((entry) => entry.signal.type)).not.toContain("in_house_mechanic_role")
     expect(board.signalTypes.map((signal) => signal.type)).not.toContain("in_house_mechanic_role")
+  })
+})
+
+describe("isKnownProspect", () => {
+  const findings = decodeFindings([prospectsTopic()])
+
+  it("knows a ranked prospect and a flagged one, since both have a record", () => {
+    expect(isKnownProspect(findings, "alpha-hauling")).toBe(true)
+    expect(isKnownProspect(findings, "echo-existing")).toBe(true)
+  })
+
+  it("does not know an id with no record", () => {
+    expect(isKnownProspect(findings, "no-such-prospect")).toBe(false)
+    expect(isKnownProspect(findings, "Alpha-Hauling")).toBe(false)
   })
 })

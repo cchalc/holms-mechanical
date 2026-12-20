@@ -285,6 +285,11 @@ export const isFiltered = (search: ProspectSearch): boolean =>
   (search.signal !== undefined && search.signal !== "") ||
   search.minScore !== undefined
 
+// Whether an id has a prospect record in the research. A prospect flagged as a likely existing account is known:
+// its page answers with a note that it is not ranked. An id with no record has no page.
+export const isKnownProspect = (findings: Findings, id: string): boolean =>
+  findings.prospects.some((prospect) => prospect.prospect_id === id)
+
 export const findRow = (board: ProspectBoard, id: string): ProspectRow | undefined =>
   board.rows.find((row) => row.prospect.prospect_id === id)
 

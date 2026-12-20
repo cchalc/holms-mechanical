@@ -1617,7 +1617,7 @@ oracleProperty<Target, Expected, string>({
     authority:
       "Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings/prospects/<id>` renders a findings page with status 200 and exactly one canonical link, and an unknown prospect id renders the not-found page with status 404.",
     limits:
-      "A prospect flagged as a likely existing account has a record, so it is answered as known and is not ranked. No record in research/fleet-universe is flagged yet, so no history reaches that case over HTTP; it is checked by the domain tests with a fixture that flags one. The owner has not decided whether such a page may be public; the public count of them is hidden until they do."
+      "A prospect flagged as a likely existing account has a record, so it is answered as known, with status 200, and its page says only that it is not ranked. No record in research/fleet-universe is flagged yet, so no history reaches that case over HTTP. That case is covered by plain tests, not by an oracle history: the predicate in test/domain/Prospects.test.ts, and the page in test/ui/FindingsProspectsPage.scene.test.ts with a fixture that flags one. The owner has not decided what such a page may say publicly; until then it says only that the prospect is not ranked."
   },
   histories: PROSPECT_HISTORIES,
   label: (target) => targetText(target),

@@ -19,8 +19,3 @@ export const findingsOverview: Overview = overviewOf(findings)
 // The ranked prospects on /findings/prospects. No scores are written yet (the scorer is #37), so every row
 // reads "score pending" until they are.
 export const prospectBoard: ProspectBoard = boardOf(findings)
-
-// Whether an id has a prospect record. A prospect flagged as a likely existing account is known, so its page
-// answers with a note saying it is not ranked; an id with no record has no page.
-export const isKnownProspect = (id: string): boolean =>
-  findings.prospects.some((prospect) => prospect.prospect_id === id)
