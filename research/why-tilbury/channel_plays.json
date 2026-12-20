@@ -32,9 +32,9 @@
     "play_id": "p-tilbury-meta-geo",
     "segment_id": "tilbury-workers",
     "channel": "Meta ads (Facebook and Instagram), radius around Tilbury",
-    "play": "A radius ad around Vantage Pl with a drop-off message. Cost range derived: 10,000 impressions at C$15 to C$30 per 1,000 is C$150 to C$300 for one test. Paid: for when the owner is ready. Competitor ads were not visible in the Ad Library this run.",
+    "play": "A radius ad around Vantage Pl with a drop-off message. Cost range derived: 10,000 impressions at C$15 to C$26 per 1,000 is C$150 to C$260 for one test. Paid: for when the owner is ready. Competitor ads were not visible in the Ad Library this run.",
     "cost_tier": "paid",
-    "cost_range": {"min": 150, "max": 300, "currency": "CAD", "period": "one-off"},
+    "cost_range": {"min": 150, "max": 260, "currency": "CAD", "period": "one-off"},
     "evidence_strength": "weak",
     "claim_ids": ["clm-meta-radius-targeting", "clm-meta-cpm-service", "clm-adlib-not-retrieved"]
   },
@@ -130,9 +130,9 @@
     "play_id": "p-corridor-meta",
     "segment_id": "corridor-commuters",
     "channel": "Meta ads, radius around Ladner and Tsawwassen",
-    "play": "Meta targets by place, not by road, so the corridor is reached through the towns the commuters live in. Cost range derived as for the Tilbury test (10,000 impressions at C$15 to C$30 per 1,000). Paid: for when the owner is ready.",
+    "play": "Meta targets by place, not by road, so the corridor is reached through the towns the commuters live in. Cost range derived as for the Tilbury test (10,000 impressions at C$15 to C$26 per 1,000 is C$150 to C$260). Paid: for when the owner is ready.",
     "cost_tier": "paid",
-    "cost_range": {"min": 150, "max": 300, "currency": "CAD", "period": "one-off"},
+    "cost_range": {"min": 150, "max": 260, "currency": "CAD", "period": "one-off"},
     "evidence_strength": "weak",
     "claim_ids": ["clm-meta-radius-targeting", "clm-meta-cpm-service"]
   },

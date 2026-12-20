@@ -26,7 +26,7 @@ commute.
 already controls: the Google listing, review asks, and a drop-off offer aimed at Tilbury workers.
 Google's Local Services Ads do not cover auto repair in Canada, so the first paid test is a
 search ad on "near me" terms, and it is for when the owner is ready. Radius ads on Meta can reach
-Tilbury and the towns on the highway for about C$150 to C$300 a test (derived from sourced CPM
+Tilbury and the towns on the highway for about C$150 to C$260 a test (derived from sourced CPM
 rates). Radio and postal drops reach Metro Vancouver or a whole area, which is too wide for a shop
 that serves Delta.
 
@@ -153,18 +153,18 @@ postage, spots), the basis is in the notes.
 
 | Play | Segment | Channel | Cost (CAD) | Evidence | Kickstart |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Radius ad around Vantage Place with a drop-off message | Tilbury workers | Meta (Facebook and Instagram) | 150 to 300 a test | Weak | none |
+| Radius ad around Vantage Place with a drop-off message | Tilbury workers | Meta (Facebook and Instagram) | 150 to 260 a test | Weak | none |
 | Search ads on "car repair near me" and Tilbury or Delta terms | Tilbury workers | Google Search ads | 100 to 300 a month | Weak | none |
 | Nextdoor test ad in Ladner and Tsawwassen | Ladner, Tsawwassen, North Delta | Nextdoor ads | 60 to 160 a test | Weak | none |
 | Postal drop of about 2,000 pieces to South Delta postal walks | Ladner, Tsawwassen, North Delta | Canada Post Neighbourhood Mail | 374 to 414, postage only | Weak | none |
 | 30-second spots on a Lower Mainland station | Ladner, Tsawwassen, North Delta | Local radio | 5,600 to 7,200 a month | Weak | none |
 | Signage at the Vantage Place entrance and from the Tilbury roads | Commuters | Signage | No sourced range; get two quotes | Weak | none |
-| Radius ad around Ladner and Tsawwassen for commuters | Commuters | Meta | 150 to 300 a test | Weak | none |
+| Radius ad around Ladner and Tsawwassen for commuters | Commuters | Meta | 150 to 260 a test | Weak | none |
 | Search ads on motorhome and diesel repair terms | RV, diesel and hard-to-serve | Google Search ads | 100 to 300 a month | Weak | none |
 | Search ads on "BC out of province vehicle inspection" | Newcomers | Google Search ads | 100 to 300 a month | Weak | none |
 
 **Notes on the derived ranges.** Meta and Nextdoor: 10,000 impressions at the stated CPM
-(C$15 to C$30 for Meta, $6 to $16 for Nextdoor, which is a generic benchmark and not Nextdoor's
+(C$15 to C$26 for Meta, $6 to $16 for Nextdoor, which is a generic benchmark and not Nextdoor's
 own rate). Search: about 50 clicks a month at C$2 to C$6. Postage: 2,000 pieces at 18.7 to 20.7
 cents, before print. Radio: 20 spots a week for four weeks at C$70 to C$90. Canada Post's
 September 2025 Neighbourhood Mail delivery ban was announced in the news, and its current status
