@@ -141,9 +141,8 @@ its basis.
   came from a job aggregator, not Job Bank, so it is not counted. A Nijjar Trucking posting from
   "August 2026" and an Acme assistant transportation manager posting from "November 2026" have
   month-only dates, so they are not placed. Blue Land and Trican postings have no dates.
-- **Registry.** Transworld Xpress appears in two aggregators as suspended (2026-07-10) or revoked
-  (2026-12-12). FMCSA's own snapshot, with data as of 2026-12-18, shows its authority active. No
-  registry change is counted.
+- **Registry.** FMCSA's snapshot for Transworld Xpress, with data as of 2026-12-18, shows its
+  authority active. No registry change is counted.
 
 ## Leads for a future universe refresh
 
