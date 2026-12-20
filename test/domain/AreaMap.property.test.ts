@@ -6,7 +6,7 @@ import {
   type LatLon,
   type MapLabel,
   MAP_VIEWPORT,
-  areaLabelsOf,
+  areaRequestsOf,
   destinationOf,
   haversineKm,
   labelBoxOf,
@@ -108,13 +108,17 @@ describe("area map geometry (properties)", () => {
     )
   })
 
-  it("every area label sits inside the viewBox", () => {
+  it("every placed area label sits inside the viewBox", () => {
     verified(
       checkProperty(gen.array(areaPointGen, { minLength: 1, maxLength: 6 }), (points) => {
-        const projection = projectionOf(points.map((point) => point.location))
-        for (const label of areaLabelsOf(points, projection)) {
-          expect(label.x >= 0 && label.x <= MAP_VIEWPORT.width, "label-x-in-viewbox").toBe(true)
-          expect(label.y >= 0 && label.y <= MAP_VIEWPORT.height, "label-y-in-viewbox").toBe(true)
+        const locations = points.map((point) => point.location)
+        const projection = projectionOf(locations)
+        const { placed } = placeLabels(areaRequestsOf(points), locations, projection)
+        for (const label of placed) {
+          if (label === undefined) continue
+          const box = labelBoxOf(label)
+          expect(box.x0 >= 0 && box.x1 <= MAP_VIEWPORT.width, "label-x-in-viewbox").toBe(true)
+          expect(box.y0 >= 0 && box.y1 <= MAP_VIEWPORT.height, "label-y-in-viewbox").toBe(true)
         }
       })
     )

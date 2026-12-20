@@ -1,11 +1,14 @@
 import {
+  type LabelRequest,
+  type MapLabel,
   type Point,
   MAP_VIEWPORT,
   RING_KM,
   SHOP,
-  areaLabelsOf,
-  projectionOf,
-  ringPoints
+  areaRequestsOf,
+  mapLayoutOf,
+  placeLabels,
+  projectionOf
 } from "#domain/AreaMap"
 import type { MapCompetitor, ProspectBoard, ProspectRow, ProspectSearch } from "#domain/Prospects"
 import { AppRoute } from "#routes"
@@ -13,10 +16,13 @@ import type { Html } from "effect/ui/html"
 
 // The area map on the prospects page (#36): the shop, its straight-line rings, the prospects the filters keep, and
 // every fleet competitor. It is one SVG drawn on one projection fitted to the whole board, so the map does not move
-// when a filter changes. A prospect's point is a link to the same route as its table row, so selecting it opens the
-// drawer. Shape carries each kind (circle, diamond, square), so no point depends on its colour.
+// when a filter changes. Shape carries each kind (circle, diamond, square), so no point depends on its colour.
+//
+// The table is the keyboard path: it links each prospect to the same drawer. The map's points are therefore out of
+// the tab order and hidden from assistive technology, and the SVG's text alternative describes the clusters (#93).
 
 // The map's styles, appended to the prospects theme. No animation: nothing moves, so reduced motion needs no rule.
+// Below 30rem the SVG text is too small to read at the viewBox's scale, so its labels give way to the key.
 export const areaMapCss = `
 .findings-prospects .area-map { margin: 1rem 0 0; background: var(--white); border-left: 0.375rem solid var(--navy); padding: 1rem; }
 .findings-prospects .area-map-frame { position: relative; width: 100%; max-width: 40rem; margin: 0 auto; aspect-ratio: 4 / 3; }
@@ -25,7 +31,7 @@ export const areaMapCss = `
 .findings-prospects .area-map-ring-label, .findings-prospects .area-map-area, .findings-prospects .area-map-badge,
 .findings-prospects .area-map-shop-label { fill: var(--ink); stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; paint-order: stroke; font-family: inherit; }
 .findings-prospects .area-map-ring-label, .findings-prospects .area-map-badge, .findings-prospects .area-map-shop-label { font-size: 12px; font-weight: 600; }
-.findings-prospects .area-map-area { font-size: 13px; font-weight: 700; text-transform: none; }
+.findings-prospects .area-map-area { font-size: 13px; font-weight: 700; }
 .findings-prospects .area-map-competitor { fill: #ffffff; stroke: #52525b; stroke-width: 2; }
 .findings-prospects .area-map-prospect { fill: var(--navy); stroke: #ffffff; stroke-width: 1.5; }
 .findings-prospects .area-map-shop { fill: var(--ink); stroke: #ffffff; stroke-width: 1.5; }
@@ -36,14 +42,15 @@ export const areaMapCss = `
 .findings-prospects .area-map-point { pointer-events: auto; }
 .findings-prospects .area-map-point:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .findings-prospects .area-map-caption { margin: 0.75rem 0 0; font-size: 0.875rem; color: #52525b; }
+.findings-prospects .area-map-legend { display: block; margin: 0.75rem 0 0; padding-left: 1.25rem; font-size: 0.9375rem; }
+@media (max-width: 30rem) {
+  .findings-prospects .area-map-ring-label, .findings-prospects .area-map-area, .findings-prospects .area-map-badge,
+  .findings-prospects .area-map-shop-label { display: none; }
+}
 `
 
 const fixed = (value: number): string => value.toFixed(2)
 const percent = (fraction: number): string => (fraction * 100).toFixed(3)
-
-// A ring as one closed path, its first vertex due north.
-const ringPath = (points: ReadonlyArray<Point>): string =>
-  `${points.map((point, index) => `${index === 0 ? "M" : "L"}${fixed(point.x)} ${fixed(point.y)}`).join(" ")} Z`
 
 // A diamond of half-width 6 px centred on a point: the fleet competitors' shape.
 const diamond = (point: Point): string => {
@@ -64,7 +71,7 @@ const badgeOf = (competitor: MapCompetitor): string | undefined => {
   return competitor.status === "open" ? undefined : competitor.status.charAt(0).toUpperCase() + competitor.status.slice(1)
 }
 
-// A competitor's name for a screen reader: its name, area, and the status and listing the badge shows.
+// A competitor's name for a screen reader and the key: its name, area, and the status and listing the badge shows.
 export const competitorText = (competitor: MapCompetitor): string =>
   [`${competitor.name}, ${competitor.area}`, badgeOf(competitor)]
     .filter((part): part is string => part !== undefined)
@@ -76,63 +83,84 @@ const prospectText = (row: ProspectRow): string =>
     .filter((part): part is string => part !== undefined)
     .join(", ")
 
-// The map: a figure with the SVG, the points as links and labelled shapes laid over it, and the caption.
+// The two areas that hold most of a set of points, most first, ties by name: "Tilbury and Annacis Island".
+const clustersOf = (areas: ReadonlyArray<string>): string => {
+  const counts = new Map<string, number>()
+  for (const area of areas) counts.set(area, (counts.get(area) ?? 0) + 1)
+  const top = [...counts.entries()]
+    .sort(([a, x], [b, y]) => y - x || (a < b ? -1 : a > b ? 1 : 0))
+    .slice(0, 2)
+    .map(([area]) => area)
+  return top.length === 0 ? "no area" : top.join(" and ")
+}
+
+// The map: a figure with the SVG, the points as links laid over it, the key, and the caption.
 export const AreaMap = <M>(
   h: Html.H<M>,
   props: { readonly board: ProspectBoard; readonly rows: ReadonlyArray<ProspectRow>; readonly search: ProspectSearch }
 ) => {
-  const projection = projectionOf([
-    ...props.board.rows.map((row) => row.prospect.location),
-    ...props.board.competitors.map((competitor) => competitor.location)
-  ])
+  const { board } = props
+  // The frame: every point on the board, filtered or not, so the positions and the rings never move.
+  const frame = [...board.rows.map((row) => row.prospect.location), ...board.competitors.map((c) => c.location)]
+  const projection = projectionOf(frame)
+  const layout = mapLayoutOf(frame, props.rows.map((row) => ({ id: row.prospect.prospect_id, location: row.prospect.location })))
   const { width, height } = projection.viewport
   const place = (point: Point): string => `left: ${percent(point.x / width)}%; top: ${percent(point.y / height)}%`
-  const rings = RING_KM.map((km) => ({ km, points: ringPoints(projection, km) }))
-  const labels = areaLabelsOf(
-    [
-      ...props.board.rows.map((row) => ({ area: row.prospect.area, location: row.prospect.location })),
-      ...props.board.competitors.map((competitor) => ({ area: competitor.area, location: competitor.location }))
-    ],
-    projection
-  )
   const shop = projection.project(SHOP)
+
+  // The labels: the shop's first, then each listed competitor's badge, then each area's, each clear of the rest.
+  const badged = board.competitors.filter((competitor) => badgeOf(competitor) !== undefined)
+  const requests: ReadonlyArray<LabelRequest> = [
+    { text: "Holm's Mechanical", at: SHOP },
+    ...badged.map((competitor) => ({ text: badgeOf(competitor) ?? "", at: competitor.location })),
+    ...areaRequestsOf([
+      ...board.rows.map((row) => ({ area: row.prospect.area, location: row.prospect.location })),
+      ...board.competitors.map((competitor) => ({ area: competitor.area, location: competitor.location }))
+    ])
+  ]
+  const { rings: ringLabels, placed } = placeLabels(requests, frame.concat([SHOP]), projection)
+  const shopLabel = placed[0]
+  const badgeLabels = placed.slice(1, 1 + badged.length)
+  const areaLabels = placed.slice(1 + badged.length)
+  const shownAreas = props.rows.map((row) => row.prospect.area)
+  const competitorAreas = board.competitors.map((competitor) => competitor.area)
+  const listed = board.competitors.filter((competitor) => competitor.listing !== undefined)
+
+  const labelAttrs = (label: MapLabel, className: string) => ({
+    class: className,
+    x: fixed(label.x),
+    y: fixed(label.y),
+    "text-anchor": label.anchor
+  })
 
   return h.figure.class("area-map").children(
     h.div.class("area-map-frame").children(
       h.svg.class("area-map-svg").attrs({
         viewBox: `0 0 ${MAP_VIEWPORT.width} ${MAP_VIEWPORT.height}`,
         role: "img",
-        "aria-label": `Area map around the shop: rings at ${RING_KM.join(", ")} km, the areas, ${props.rows.length} prospects shown and ${props.board.competitors.length} fleet competitors.`
+        "aria-label": `Area map around the shop, a visual summary of the list. ${props.rows.length} prospects shown, clustered in ${clustersOf(shownAreas)}; ${board.competitors.length} fleet competitors, clustered in ${clustersOf(competitorAreas)}. Rings are at ${RING_KM.join(", ")} km, straight-line. The prospects are in the table.`
       }).children(
         h.rect.attrs({ x: "0", y: "0", width: String(width), height: String(height), fill: "#ffffff" }),
-        rings.map(({ km, points }) => h.path.key(`ring-${km}`).attrs({ class: "area-map-ring", d: ringPath(points) })),
-        rings.map(({ km, points }) =>
-          h.svgText.key(`ring-label-${km}`).attrs({
-            class: "area-map-ring-label",
-            x: fixed(points[0]?.x ?? 0),
-            y: fixed((points[0]?.y ?? 0) - 5),
-            "text-anchor": "middle"
-          }).children(`${km} km`)
+        layout.rings.map(({ km, path }) => h.path.key(`ring-${km}`).attrs({ class: "area-map-ring", d: path })),
+        ringLabels.map((label) => h.svgText.key(`ring-label-${label.text}`).attrs(labelAttrs(label, "area-map-ring-label")).children(label.text)),
+        areaLabels.flatMap((label, index) =>
+          label === undefined ? [] : [h.svgText.key(`area-${index}`).attrs(labelAttrs(label, "area-map-area")).children(requests[1 + badged.length + index]?.text ?? "")]
         ),
-        labels.map((label) =>
-          h.svgText.key(`area-${label.area}`).attrs({
-            class: "area-map-area",
-            x: fixed(label.x),
-            y: fixed(label.y),
-            "text-anchor": "middle"
-          }).children(label.area)
-        ),
-        props.board.competitors.map((competitor) => {
+        badged.map((competitor, index) => {
           const at = projection.project(competitor.location)
-          const badge = badgeOf(competitor)
+          const label = badgeLabels[index]
           return h.g.key(`competitor-${competitor.competitor_id}`).children(
             h.polygon.attrs({ class: "area-map-competitor", points: diamond(at), "aria-hidden": "true" }),
-            badge === undefined
-              ? undefined
-              : h.svgText.attrs({ class: "area-map-badge", x: fixed(at.x), y: fixed(at.y + 18), "text-anchor": "middle" })
-                .children(badge)
+            label === undefined ? undefined : h.svgText.attrs(labelAttrs(label, "area-map-badge")).children(label.text)
           )
         }),
+        board.competitors.filter((competitor) => badgeOf(competitor) === undefined).map((competitor) =>
+          h.polygon.key(competitor.competitor_id).attrs({
+            class: "area-map-competitor",
+            points: diamond(projection.project(competitor.location)),
+            "aria-hidden": "true"
+          })
+        ),
         h.rect.attrs({
           class: "area-map-shop",
           x: fixed(shop.x - 6),
@@ -141,43 +169,50 @@ export const AreaMap = <M>(
           height: "12",
           "aria-hidden": "true"
         }),
-        h.svgText.attrs({ class: "area-map-shop-label", x: fixed(shop.x + 10), y: fixed(shop.y + 4) })
-          .children("Holm's Mechanical"),
-        props.rows.map((row) => {
-          const at = projection.project(row.prospect.location)
-          return h.circle.key(row.prospect.prospect_id).attrs({
+        shopLabel === undefined ? undefined : h.svgText.attrs(labelAttrs(shopLabel, "area-map-shop-label")).children("Holm's Mechanical"),
+        layout.points.map((point) =>
+          h.circle.key(point.id).attrs({
             class: "area-map-prospect",
-            cx: fixed(at.x),
-            cy: fixed(at.y),
+            cx: fixed(point.at.x),
+            cy: fixed(point.at.y),
             r: "5",
             "aria-hidden": "true"
           })
-        })
+        )
       ),
-      // The points an assistive technology or a keyboard reaches: a prospect is a link to its drawer, the way a table
-      // row is, and a competitor and the shop are labelled images.
-      h.ul.class("area-map-points").attr("aria-label", "Points on the map").children(
+      // The points are not in the tab order: the table links the same drawers. A point is hidden from assistive
+      // technology, and the SVG's text alternative above stands for the map.
+      h.ul.class("area-map-points").attrs({ "aria-hidden": "true" }).children(
         props.rows.map((row) =>
           h.li.key(`point-${row.prospect.prospect_id}`).attr("style", place(projection.project(row.prospect.location))).children(
             h.a.class("area-map-point")
               .attr("href", AppRoute.FindingsProspect.href({ params: { id: row.prospect.prospect_id }, search: props.search }))
               .attr("data-prospect", row.prospect.prospect_id)
+              .attr("tabindex", "-1")
+              .attr("aria-hidden", "true")
               .attr("aria-label", prospectText(row))
           )
         ),
-        props.board.competitors.map((competitor) =>
+        board.competitors.map((competitor) =>
           h.li.key(`competitor-point-${competitor.competitor_id}`)
             .attr("style", place(projection.project(competitor.location)))
-            .children(h.span.class("area-map-competitor-point").attrs({ role: "img", "aria-label": competitorText(competitor) }))
+            .children(h.span.class("area-map-competitor-point").attr("aria-label", competitorText(competitor)))
         ),
         h.li.key("shop-point").attr("style", place(shop)).children(
-          h.span.class("area-map-shop-point").attrs({ role: "img", "aria-label": "Holm's Mechanical, the shop" })
+          h.span.class("area-map-shop-point").attr("aria-label", "Holm's Mechanical, the shop")
         )
       )
     ),
+    h.ul.class("area-map-legend").attr("aria-label", "Map key").children(
+      h.li.key("key-areas").children(`Areas: ${[...new Set([...shownAreas, ...competitorAreas])].sort().join(", ")}.`),
+      h.li.key("key-rings").children(`Rings: ${RING_KM.join(", ")} km, straight-line from the shop.`),
+      h.li.key("key-shape").children("Circles are prospects, diamonds are fleet competitors, and the square is the shop."),
+      listed.length === 0
+        ? undefined
+        : h.li.key("key-listed").children(`Fleet competitors with a listing: ${listed.map(competitorText).join("; ")}.`)
+    ),
     h.figcaption.class("area-map-caption").children(
-      "Positions are approximate (geocoded addresses; some are street centroids). Rings are straight-line distance.",
-      " Circles are prospects, diamonds are fleet competitors, and the square is the shop."
+      "Positions are approximate (geocoded addresses; some are street centroids). Rings are straight-line distance."
     )
   )
 }

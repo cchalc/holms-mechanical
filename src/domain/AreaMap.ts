@@ -35,12 +35,6 @@ export interface AreaPoint {
   readonly location: LatLon
 }
 
-export interface AreaLabel {
-  readonly area: string
-  readonly x: number
-  readonly y: number
-}
-
 export interface Box {
   readonly x0: number
   readonly y0: number
@@ -86,8 +80,7 @@ const EARTH_RADIUS_KM = 6371.0088
 const RING_STEPS = 72
 // The ring labels sit on the ring at 200 degrees (south-south-west), the vertex at index 40.
 const RING_LABEL_STEP = 40
-// The label's lift above its centroid, and an estimate of its width per character, in pixels (a 13px label).
-const LABEL_LIFT = 12
+// An estimate of a label's width per character, in pixels (a 13px label).
 const LABEL_CHAR_PX = 7.5
 // A label's box: its height above and below the baseline, in pixels.
 const LABEL_ASCENT_PX = 11
@@ -97,7 +90,6 @@ const MARKER_HALF_PX = 6
 
 const radians = (degrees: number): number => (degrees * Math.PI) / 180
 const degrees = (value: number): number => (value * 180) / Math.PI
-const clamp = (value: number, low: number, high: number): number => Math.min(high, Math.max(low, value))
 
 // The great-circle distance between two points, in kilometres, by the haversine formula on radians.
 export const haversineKm = (from: LatLon, to: LatLon): number => {
@@ -169,26 +161,16 @@ export const projectionOf = (points: ReadonlyArray<LatLon>, viewport: Viewport =
 export const ringPoints = (projection: Projection, km: number): ReadonlyArray<Point> =>
   ringVertices(km).map((vertex) => projection.project(vertex))
 
-// One label per area, at the centroid of the area's points (the mean of their positions), lifted so the label clears
-// its points and kept inside the viewport. Areas are in name order.
-export const areaLabelsOf = (points: ReadonlyArray<AreaPoint>, projection: Projection): ReadonlyArray<AreaLabel> => {
+// One label request per area, at the centroid of the area's points (the mean of their positions), in name order.
+export const areaRequestsOf = (points: ReadonlyArray<AreaPoint>): ReadonlyArray<LabelRequest> => {
   const sums = new Map<string, { lat: number; lon: number; count: number }>()
   for (const { area, location } of points) {
     const sum = sums.get(area) ?? { lat: 0, lon: 0, count: 0 }
     sums.set(area, { lat: sum.lat + location.lat, lon: sum.lon + location.lon, count: sum.count + 1 })
   }
-  const { width, height, margin } = projection.viewport
   return [...sums.entries()]
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
-    .map(([area, sum]) => {
-      const at = projection.project({ lat: sum.lat / sum.count, lon: sum.lon / sum.count })
-      const half = (area.length * LABEL_CHAR_PX) / 2
-      return {
-        area,
-        x: clamp(at.x, margin + half, width - margin - half),
-        y: clamp(at.y - LABEL_LIFT, margin, height - margin)
-      }
-    })
+    .map(([text, sum]) => ({ text, at: { lat: sum.lat / sum.count, lon: sum.lon / sum.count } }))
 }
 
 // ---------------------------------------------------------------------------------------------------
