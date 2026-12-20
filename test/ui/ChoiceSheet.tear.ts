@@ -6,7 +6,7 @@
 //   - the value the component last stored in key-value storage.
 //
 // Run under Bun by `just test-tear`. The component imports no content, so no Vite loader is needed.
-import { ChoiceMessage, ChoiceSheet, LoadChoices, SaveChoices } from "#components/project/ChoiceSheetView"
+import { ChoiceMessage, ChoiceSheet, SaveChoices } from "#components/project/ChoiceSheetView"
 import * as Sheet from "#domain/ChoiceSheet"
 import type { Initiative } from "#domain/Project"
 import { choice, expect, host, test, type Choice } from "@anomaly/tear/mbt"
@@ -30,7 +30,7 @@ type Step =
 
 // The plain model: each initiative's answer and note. Its rules are written out here, not taken from
 // the domain module, so the check is independent of the code it tests.
-type Answer = { choice?: Choice; note?: string }
+type Answer = { choice?: "proceed" | "not-now" | "discuss"; note?: string }
 type Oracle = Record<string, Answer>
 
 const capped = (text: string): string => {
@@ -91,9 +91,10 @@ const settleSave = (cell: Cell): void => {
   cell.story.expectExact(SaveChoices).resolve(SaveChoices, undefined as never)
 }
 
+// A mount: the screen starts, and its load (a Subscription the Story does not run) reports what it read.
 const startFrom = (cell: Cell, link: string | null): void => {
   cell.story = Story.start(ChoiceSheet, { initiatives })
-  cell.story.expectExact(LoadChoices).resolve(LoadChoices, ChoiceMessage.Loaded({ link, saved: cell.stored === "" ? null : cell.stored }))
+  cell.story.send(ChoiceMessage.Loaded({ link, saved: cell.stored === "" ? null : cell.stored }))
   if (cell.story.pending.length > 0) settleSave(cell)
   // A differing link asks first: the model's ask is answered by keeping the link, as a reader who wants
   // what the URL holds would, so the check sees the replaced sheet.
@@ -134,27 +135,27 @@ const applyToCell = (cell: Cell, step: Step): void => {
 
 const newCell = (): Cell => {
   const cell: Cell = { story: Story.start(ChoiceSheet, { initiatives }), code: "", stored: "" }
-  cell.story.expectExact(LoadChoices).resolve(LoadChoices, ChoiceMessage.Loaded({ link: null, saved: null }))
+  cell.story.send(ChoiceMessage.Loaded({ link: null, saved: null }))
   return cell
 }
 
 interface World {
-  readonly oracle: Oracle
+  oracle: Oracle
 }
 
-export default test<Step, World, { screen: { open: () => Cell; act: (cell: Cell, step: Step) => null; observe: (cell: Cell) => { sheet: string; code: string; stored: string } } }>({
+const screen = host({
+  open: () => newCell(),
+  act: (cell: Cell, step: Step) => {
+    applyToCell(cell, step)
+    return null
+  },
+  observe: (cell: Cell) => ({ sheet: Sheet.encode(cell.story.model.sheet), code: cell.code, stored: cell.stored })
+})
+
+export default test<Step, World, { screen: typeof screen }>({
   id: "choose-screen",
   maxSteps: 12,
-  hosts: {
-    screen: host({
-      open: () => newCell(),
-      act: (cell, step) => {
-        applyToCell(cell, step)
-        return null
-      },
-      observe: (cell) => ({ sheet: Sheet.encode(cell.story.model.sheet), code: cell.code, stored: cell.stored })
-    })
-  },
+  hosts: { screen },
   state: () => ({ oracle: {} }),
   choices: (): Choice<Step>[] => [
     choice<Step>({ kind: "set", id: "mkt-reels", choice: "proceed" }),

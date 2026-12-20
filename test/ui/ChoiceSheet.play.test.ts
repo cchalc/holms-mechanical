@@ -1,4 +1,4 @@
-import { ChoiceSheetLive, CopyLink, STORE_KEY } from "#components/project/ChoiceSheetView"
+import { ChoiceSheetLive, CopyLink, ShareMessage, STORE_KEY } from "#components/project/ChoiceSheetView"
 import * as Sheet from "#domain/ChoiceSheet"
 import type { Initiative } from "#domain/Project"
 import { AppRoute } from "#routes"
@@ -64,20 +64,19 @@ const fakeClipboard = (ok: boolean) => {
   const layer = CopyLink.toLayer(
     Effect.succeed(({ path, code }: { readonly path: string; readonly code: string }) => {
       copied.push({ path, code })
-      return ok ? Effect.void : Effect.fail(new Error("refused"))
+      return Effect.succeed(ok ? ShareMessage.CopiedLink() : ShareMessage.FailedCopy())
     })
   )
   return { copied, layer }
 }
 
-interface Ctx {
-  // What the page would find in local storage.
-  readonly map: Map<string, string>
-  // The copies the clipboard was asked for.
-  readonly copied: Array<{ path: string; code: string }>
-  // Mounts a choose screen over the same store and clipboard. A remount is a second call.
-  readonly mount: () => ReturnType<typeof HtmlPlay.make<any, any, any, any>>
-}
+// What a test sees of the screen it mounts: the store, the copies, and a way to mount the screen over both.
+const contextOf = (store: ReturnType<typeof memoryStore>, clipboard: ReturnType<typeof fakeClipboard>) => ({
+  map: store.map,
+  copied: clipboard.copied,
+  mount: () => HtmlPlay.make(ChoiceSheetLive(store.layer, clipboard.layer), { initiatives })
+})
+type Ctx = ReturnType<typeof contextOf>
 
 // Runs `body` on the choose screen at `url`, from the store the test seeds.
 const onChoose = <A, E>(
@@ -88,11 +87,7 @@ const onChoose = <A, E>(
 ) => {
   const store = memoryStore(seed)
   const clipboard = fakeClipboard(clipboardOk)
-  const ctx: Ctx = {
-    map: store.map,
-    copied: clipboard.copied,
-    mount: () => HtmlPlay.make(ChoiceSheetLive(store.layer, clipboard.layer), { initiatives })
-  }
+  const ctx = contextOf(store, clipboard)
   const host = Router.memory({ routes: AppRoute, url }).pipe(
     Layer.merge(TestFiles.layer),
     Layer.provideMerge(TestHost.layer()),
@@ -165,7 +160,10 @@ describe("choose screen", () => {
         const play = yield* ctx.mount()
         yield* play.click(button("Download JSON"))
         yield* play.click(button("Download Markdown"))
-        const [json, markdown] = yield* TestFiles.downloads
+        const files = yield* TestFiles.downloads
+        const json = files[0]
+        const markdown = files[1]
+        if (json === undefined || markdown === undefined) throw new Error("expected a JSON and a Markdown download")
         assert.strictEqual(json.name, "project-room-choices.json")
         assert.deepStrictEqual(JSON.parse(yield* HtmlFiles.readAsText(json)), reels)
         assert.strictEqual(markdown.name, "project-room-choices.md")
