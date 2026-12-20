@@ -179,9 +179,9 @@ const STATUS_ICON: Readonly<Record<CardStatus, ReadonlyArray<string>>> = {
 const PLAY_ICON: ReadonlyArray<string> = ["M8 5v14l11-7z"]
 const PAUSE_ICON: ReadonlyArray<string> = ["M9 5v14", "M15 5v14"]
 
-const percent = (value: number, total: number): string => `${((value / total) * 100).toFixed(3)}%`
 
-const CardItem = <Msg>(h: Html.H<Msg>, view: CardView, duration: number) => {
+// A card sits in its lane's row, at its slot: rows are the concurrency lanes, columns the order of start.
+const CardItem = <Msg>(h: Html.H<Msg>, view: CardView) => {
   const { card, status } = view
   const tone = replayTones[status]
   const text = statusText(view)
@@ -189,9 +189,8 @@ const CardItem = <Msg>(h: Html.H<Msg>, view: CardView, duration: number) => {
     .class(`replay-card is-${status}`)
     .attr("aria-label", `${card.label}: ${text}`)
     .style({
-      "--lane": String(card.lane),
-      "--left": percent(card.startMs, duration),
-      "--width": percent(card.endMs - card.startMs, duration),
+      "--row": String(card.lane + 1),
+      "--col": String(card.slot + 1),
       "--bg": tone.background,
       "--fg": tone.text,
       "--edge": tone.border,
@@ -200,7 +199,7 @@ const CardItem = <Msg>(h: Html.H<Msg>, view: CardView, duration: number) => {
     .children(
       Icon(h, KIND_ICON[card.kind]).class("replay-kind"),
       h.p.class("replay-card-label").children(card.label),
-      h.p.class("replay-card-host").children(card.host ?? "No source"),
+      card.host !== undefined && h.p.class("replay-card-host").children(card.host),
       h.p.class("replay-card-status").children(Icon(h, STATUS_ICON[status]), h.span.children(text)),
       h.div.class("replay-card-progress").attr("aria-hidden", "true")
     )
@@ -228,7 +227,7 @@ const statusLine = (model: Model, timeline: Timeline): string => {
   return model.elapsed >= timeline.durationMs ? "Finished" : `Paused at ${where}`
 }
 
-// The replay: its tallies, its controls, and the cards in their lanes on one time axis, with a playhead.
+// The replay: its tallies, its controls, and the cards in rows by lane, each row in order of start.
 export const MethodReplay = Html.component({
   name: "MethodReplay",
   props: ReplayInput,
@@ -306,12 +305,10 @@ export const MethodReplay = Html.component({
       h.p.class("replay-status").children(statusLine(model, timeline)),
       empty
         ? h.p.class("replay-empty").children("No research runs yet.")
-        : h.div.class("replay-track").style({ "--rows": String(Math.max(1, timeline.lanes)) }).children(
-          h.ol.class("replay-cards").attr("aria-label", "Steps of the research run").children(
-            views.map((view) => CardItem(h, view, timeline.durationMs))
-          ),
-          h.div.class("replay-playhead").attr("aria-hidden", "true")
-            .style({ "--playhead": percent(model.elapsed, timeline.durationMs) })
+        : h.div.class("replay-track").children(
+          h.ol.class("replay-cards").attr("aria-label", "Steps of the research run")
+            .style({ "--lanes": String(Math.max(1, timeline.lanes)) })
+            .children(views.map((view) => CardItem(h, view)))
         )
     )
   }
@@ -334,9 +331,9 @@ export const replayCss = `
 .findings .replay-controls button:disabled { opacity: 0.5; cursor: default; }
 .findings .replay-controls [role="group"] { display: inline-flex; gap: 0.25rem; }
 .findings .replay-controls button:focus-visible, .findings .replay-card:focus-visible { outline: 0.25rem solid var(--yellow); outline-offset: 2px; }
-.findings .replay-track { position: relative; overflow-x: auto; background: var(--white); border: 3px solid var(--ink); }
-.findings .replay-cards { position: relative; list-style: none; margin: 0; padding: 0.5rem 0; min-width: 40rem; height: calc(var(--rows) * 5.5rem + 0.5rem); }
-.findings .replay-card { position: absolute; top: calc(var(--lane) * 5.5rem + 0.5rem); left: var(--left); width: var(--width); min-width: 9.5rem; height: 5rem; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0.375rem 0.5rem; background: var(--bg); color: var(--fg); border: 3px solid var(--edge); transition: background-color 200ms ease, color 200ms ease; }
+.findings .replay-track { overflow-x: auto; background: var(--white); border: 3px solid var(--ink); padding: 0.75rem; }
+.findings .replay-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(var(--lanes), auto); grid-auto-columns: 11.5rem; gap: 0.5rem; }
+.findings .replay-card { grid-row: var(--row); grid-column: var(--col); position: relative; min-height: 5.5rem; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0.4375rem 0.5rem 0.625rem; background: var(--bg); color: var(--fg); border: 3px solid var(--edge); transition: background-color 200ms ease, color 200ms ease; }
 .findings .replay-card.is-queued { border-style: dashed; }
 .findings .replay-card p { margin: 0; line-height: 1.2; }
 .findings .replay-card-label { font-size: 0.8125rem; font-weight: 700; }
@@ -345,7 +342,6 @@ export const replayCss = `
 .findings .replay-card-progress { position: absolute; left: 0; bottom: 0; height: 0.375rem; width: var(--progress); background: currentColor; opacity: 0.6; }
 .findings .replay-icon { width: 1rem; height: 1rem; flex: none; }
 .findings .replay-kind { position: absolute; top: 0.375rem; right: 0.5rem; width: 1rem; height: 1rem; }
-.findings .replay-playhead { position: absolute; top: 0; bottom: 0; left: var(--playhead); width: 3px; background: var(--ink); pointer-events: none; transition: left 200ms linear; }
 .findings .replay-card.is-retrying { animation: replay-pulse 900ms ease-in-out infinite; }
 .findings .replay-card.is-running { box-shadow: 0 0 0 3px var(--yellow); }
 .findings .replay-link { margin: 0 0 1rem; font-weight: 600; }
@@ -354,7 +350,7 @@ export const replayCss = `
   50% { box-shadow: 0 0 0 0.6rem rgba(255, 200, 54, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .findings .replay-card, .findings .replay-playhead { transition: none; }
+  .findings .replay-card { transition: none; }
   .findings .replay-card.is-retrying { animation: none; }
 }
 `

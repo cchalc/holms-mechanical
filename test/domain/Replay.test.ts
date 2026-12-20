@@ -76,10 +76,9 @@ describe("timelineOf", () => {
 // property the layout needs without widening Card for every caller.
 const slotOf = (card: Card) => (card as Card & { readonly slot?: number }).slot
 
-// Expected-failure markers: each test below states what the layout and the run notes must do. Each fails
-// today, and the implementing commit removes the marker.
+// The lane-row layout and the run-note rule.
 describe("replay layout", () => {
-  it.fails("gives each card a slot in its lane, in order of start", () => {
+  it("gives each card a slot in its lane, in order of start", () => {
     const timeline = timelineOf(methodInput(), "fixture")
     const lane = (index: number) => timeline.cards.filter((card) => card.lane === index)
     expect(lane(0).map((card) => [card.label, slotOf(card)])).toEqual([
@@ -91,13 +90,13 @@ describe("replay layout", () => {
     expect(lane(1).map((card) => slotOf(card))).toEqual([0])
   })
 
-  it.fails("runs a reconstructed run one step after another, in a single lane", () => {
+  it("runs a reconstructed run one step after another, in a single lane", () => {
     const timeline = timelineOf(methodInput(), "fleet-competitors")
     expect(timeline.lanes).toBe(1)
     expect(timeline.cards.map((card) => card.endMs)).toEqual([900, 1800, 2700])
   })
 
-  it.fails("flags a run whose own note says its times were reconstructed", () => {
+  it("flags a run whose own note says its times were reconstructed", () => {
     const input = methodInput()
     const noted = { ...input, manifests: [{ ...richRun(), note: "Timings reconstructed after the run" }] }
     expect(timelineOf(noted, "fixture").reconstructed).toBe(true)

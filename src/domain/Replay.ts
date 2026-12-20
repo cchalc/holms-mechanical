@@ -18,12 +18,15 @@ export const MIN_STEP_MS = 700
 export const END_MS = 600
 // The clock ticks this often, and each tick moves the replay by this much at 1x.
 export const TICK_MS = 100
-// A run whose times are reconstructed has its steps staggered by order: each starts this much after the last.
+// A run whose times are reconstructed is staggered by order, one step after another, each STAGGER_MS long
+// (less when the run has many steps, so the whole run still fits the replay).
 export const STAGGER_MS = 900
-export const RECONSTRUCTED_STEP_MS = 1500
 
-// A run is reconstructed when a step's note says its times were rebuilt rather than recorded.
+// A run is reconstructed when its own note, or any step's note, says its times were rebuilt rather than
+// recorded. Real runs say so in both places.
 const RECONSTRUCTED = /reconstruct/i
+const isReconstructed = (run: RunManifest): boolean =>
+  RECONSTRUCTED.test(run.note ?? "") || run.steps.some((step) => RECONSTRUCTED.test(step.note ?? ""))
 
 // The ledger the counts read: the sources (with the host of each locator only), the evidence and claims that
 // cite them, and the records, each as the ids of the claims it states. Built by `replayInputOf`.
@@ -56,6 +59,8 @@ export interface Card {
   readonly attempts: number
   readonly outcome: RunStep["outcome"]
   readonly lane: number
+  // The card's place in its lane, counted from the left in order of start.
+  readonly slot: number
   readonly startMs: number
   readonly endMs: number
   readonly reconstructed: boolean
@@ -131,7 +136,7 @@ const millis = (iso: string): number => Date.parse(iso)
 // The scale from real time to replay time: the longest real run that is not reconstructed fits TARGET_MS.
 const scaleOf = (runs: ReadonlyArray<RunManifest>): number => {
   const spans = runs
-    .filter((run) => !run.steps.some((step) => RECONSTRUCTED.test(step.note ?? "")))
+    .filter((run) => !isReconstructed(run))
     .map((run) => millis(run.finished_at) - millis(run.started_at))
     .filter((span) => span > 0)
   return spans.length === 0 ? 1 : TARGET_MS / Math.max(...spans)
@@ -139,16 +144,21 @@ const scaleOf = (runs: ReadonlyArray<RunManifest>): number => {
 
 // Greedy lanes: cards sorted by start take the first lane that is free by their start. That is the fewest
 // lanes any layout can use, and no two cards in one lane overlap.
-const laneCards = (cards: ReadonlyArray<Omit<Card, "lane">>): { cards: Array<Card>; lanes: number } => {
+const laneCards = (cards: ReadonlyArray<Omit<Card, "lane" | "slot">>): { cards: Array<Card>; lanes: number } => {
   const laneEnds: Array<number> = []
+  const laneSize: Array<number> = []
   const placed = cards.map((card): Card => {
-    const free = laneEnds.findIndex((end) => end <= card.startMs)
-    if (free === -1) {
+    let lane = laneEnds.findIndex((end) => end <= card.startMs)
+    if (lane === -1) {
+      lane = laneEnds.length
       laneEnds.push(card.endMs)
-      return { ...card, lane: laneEnds.length - 1 }
+      laneSize.push(0)
+    } else {
+      laneEnds[lane] = card.endMs
     }
-    laneEnds[free] = card.endMs
-    return { ...card, lane: free }
+    const slot = laneSize[lane] ?? 0
+    laneSize[lane] = slot + 1
+    return { ...card, lane, slot }
   })
   return { cards: placed, lanes: laneEnds.length }
 }
@@ -166,15 +176,16 @@ export const timelineOf = (input: ReplayInput, topic: string): Timeline => {
   const hosts = new Map(input.sources.map((source) => [source.source_id, source.host]))
   const scale = scaleOf(runs)
 
-  const plain: Array<Omit<Card, "lane">> = runs.flatMap((run) => {
-    const reconstructed = run.steps.some((step) => RECONSTRUCTED.test(step.note ?? ""))
+  const plain: Array<Omit<Card, "lane" | "slot">> = runs.flatMap((run) => {
+    const reconstructed = isReconstructed(run)
     const origin = millis(run.started_at)
-    return run.steps.map((step, index): Omit<Card, "lane"> => {
+    const stagger = Math.max(1, Math.round(Math.min(STAGGER_MS, TARGET_MS / run.steps.length)))
+    return run.steps.map((step, index): Omit<Card, "lane" | "slot"> => {
       const startMs = reconstructed
-        ? index * STAGGER_MS
+        ? index * stagger
         : Math.max(0, Math.round((millis(step.started_at) - origin) * scale))
       const spanMs = reconstructed
-        ? RECONSTRUCTED_STEP_MS
+        ? stagger
         : Math.max(MIN_STEP_MS, Math.round((millis(step.finished_at) - millis(step.started_at)) * scale))
       const sourceId = step.source_id
       return {
