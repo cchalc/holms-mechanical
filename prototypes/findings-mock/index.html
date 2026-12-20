@@ -155,7 +155,7 @@
   .dot circle { fill: var(--white); stroke: var(--ink); stroke-width: 2; }
   .dot.hot circle { fill: var(--navy); }
   .dot:focus { outline: none; }
-  .dot:focus circle { stroke: var(--yellow); stroke-width: 4; }
+  .dot:focus circle { stroke: var(--ink); stroke-width: 4; fill: var(--yellow); }
   .dot.dim { opacity: .22; }
   .map-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .85rem; }
 
@@ -343,16 +343,16 @@
 
     <h2>Area map</h2>
     <div class="map-wrap">
-      <svg class="map" viewBox="0 0 640 400" role="img" aria-labelledby="map-title map-desc" id="map">
+      <svg class="map" viewBox="0 0 640 400" role="group" aria-labelledby="map-title map-desc" id="map">
         <title id="map-title">Schematic area map of Tilbury</title>
-        <desc id="map-desc">Schematic, not to scale. The shop sits in the middle with 5 km and 10 km rings. Prospects are dots, fleet competitors are diamonds.</desc>
+        <desc id="map-desc">Schematic, not to scale. The shop sits in the middle, with nearer and farther rings. Prospects are dots, fleet competitors are diamonds.</desc>
         <rect x="0" y="0" width="640" height="400" fill="#ffffff"/>
         <path d="M0 250 C150 230 250 150 400 130 S600 70 640 50" fill="none" stroke="#d6e4ec" stroke-width="34" stroke-linecap="round"/>
         <text class="maplabel small" x="8" y="392">Fraser River (schematic)</text>
         <circle class="ring" cx="330" cy="200" r="60"/>
         <circle class="ring" cx="330" cy="200" r="120"/>
-        <text class="maplabel small" x="330" y="137" text-anchor="middle">5 km</text>
-        <text class="maplabel small" x="330" y="77" text-anchor="middle">10 km</text>
+        <text class="maplabel small" x="330" y="137" text-anchor="middle">Nearer</text>
+        <text class="maplabel small" x="330" y="77" text-anchor="middle">Farther</text>
         <text class="maplabel" x="410" y="150">Tilbury</text>
         <text class="maplabel" x="150" y="122" text-anchor="end">Annacis Island</text>
         <text class="maplabel" x="24" y="282">Deltaport</text>
@@ -367,6 +367,7 @@
         <text class="maplabel bold" x="330" y="228" text-anchor="middle">Shop</text>
         <g id="dots"></g>
       </svg>
+      <p class="note">Schematic, not to scale. Km in the table is driving distance.</p>
       <div class="map-legend">
         <span><span class="swatch strong" style="border-radius:50%"></span>Hot prospect (65+)</span>
         <span><span class="swatch none" style="border-radius:50%"></span>Other prospect</span>
