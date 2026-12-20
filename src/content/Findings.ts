@@ -1,0 +1,16 @@
+import { decodeFindings, type Findings, overviewOf, type Overview, topicInputs } from "#domain/Findings"
+
+// Every file under research/, as text, at any depth. Read at build time, like the Markdown in content/, so
+// the server and the browser decode the same records. topicInputs refuses a file the data contract does not
+// name and leaves out only topics unrelated to the contract. vite.config.ts decodes the same files when the
+// build starts, so a broken record fails the build; this module decodes them again for the running site.
+const research: Record<string, string> = import.meta.glob("/research/**/*", {
+  eager: true,
+  query: "?raw",
+  import: "default"
+})
+
+export const findings: Findings = decodeFindings(topicInputs(research))
+
+// The numbers and answers on /findings, computed once.
+export const findingsOverview: Overview = overviewOf(findings)

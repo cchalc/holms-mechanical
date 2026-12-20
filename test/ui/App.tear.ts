@@ -22,22 +22,30 @@ const { AppRoute } = (await vite.ssrLoadModule("/src/routes.ts")) as typeof Rout
 
 // A navigation the test can make. The slugs are the seeded content: one routable page, one that has no
 // page, and the home route.
-type Nav = { readonly to: "page"; readonly slug: string } | { readonly to: "home" }
+type Nav = { readonly to: "page"; readonly slug: string } | { readonly to: "home" } | { readonly to: "findings" }
 
 // What the test sent, in the shape the app's route takes. Only the test knows this: the app does not
 // keep a log of the messages it was sent.
 interface Expected {
-  readonly tag: "Home" | "Page"
+  readonly tag: "Home" | "Page" | "Findings"
   readonly slug: string | null
 }
 
 const expectedFor = (nav: Nav): Expected =>
-  nav.to === "home" ? { tag: "Home", slug: null } : { tag: "Page", slug: nav.slug }
+  nav.to === "home"
+    ? { tag: "Home", slug: null }
+    : nav.to === "findings"
+    ? { tag: "Findings", slug: null }
+    : { tag: "Page", slug: nav.slug }
 
 const navigation = host({
   open: () => Story.start(App, { route: AppRoute.Home() }),
   act: (story, nav: Nav) => {
-    const route = nav.to === "home" ? AppRoute.Home() : AppRoute.Page({ params: { slug: nav.slug } })
+    const route = nav.to === "home"
+      ? AppRoute.Home()
+      : nav.to === "findings"
+      ? AppRoute.Findings()
+      : AppRoute.Page({ params: { slug: nav.slug } })
     story.send(AppMessage.ChangedRoute({ route }))
     return null
   },
@@ -56,7 +64,8 @@ export default test<Nav, { expected: Expected }, { navigation: typeof navigation
   choices: (): Choice<Nav>[] => [
     choice<Nav>({ to: "page", slug: "example" }),
     choice<Nav>({ to: "page", slug: "no-such-page" }),
-    choice<Nav>({ to: "home" })
+    choice<Nav>({ to: "home" }),
+    choice<Nav>({ to: "findings" })
   ],
   act(w, nav) {
     w.state.expected = expectedFor(nav)

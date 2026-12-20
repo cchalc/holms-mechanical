@@ -88,7 +88,7 @@ browsers:
 
 # Every production file an oracle owns (src/content/Content.ts is left out: the gap check's
 # instrumenter breaks import.meta.glob; reported upstream in the feedback log).
-oracle_sources := "src/domain/Page.ts,src/routes.ts,src/entry.server.ts,src/App.ts,src/pages/ContentPage.ts,src/pages/HomePage.ts,src/pages/NotFoundPage.ts,scripts/request-target.mjs"
+oracle_sources := "src/domain/Page.ts,src/routes.ts,src/entry.server.ts,src/App.ts,src/components/Layout.ts,src/pages/ContentPage.ts,src/pages/HomePage.ts,src/pages/NotFoundPage.ts,src/pages/FindingsPage.ts,scripts/request-target.mjs"
 
 # TanStack Oracles gap check: run the oracles, mutate the owned code, report each change no law notices.
 # With no arguments it checks every owned file; pass files to narrow it, extra flags after `--`.
@@ -116,6 +116,23 @@ check-lock:
 
 # The gate: run before every commit and merge (the wt pre-merge hook runs it too)
 check: typecheck lint-oracles test test-scripts test-tear leak-scan check-lock
+
+# === DECISIONS PAGE (content/decisions.md from the decision graph) ===
+# The primary worktree holds the freshest graph export, so every worktree reads that one.
+
+# Regenerate content/decisions.md from .deciduous/graph.json (titles, statuses, reasons only)
+decisions:
+    python3 scripts/decisions_page.py --graph "$(git worktree list --porcelain | sed -n '1s/^worktree //p')/.deciduous/graph.json"
+
+# Print the decisions page without writing it
+decisions-dry:
+    python3 scripts/decisions_page.py --dry-run --graph "$(git worktree list --porcelain | sed -n '1s/^worktree //p')/.deciduous/graph.json"
+
+# === PROJECT ROOM DATA (src/project/snapshot.json, committed; CI only reads it) ===
+
+# Regenerate src/project/snapshot.json from the primary checkout's decision graph and GitHub (gh)
+project-data:
+    python3 scripts/project_snapshot.py --graph "$(git worktree list --porcelain | sed -n '1s/^worktree //p')/.deciduous/graph.json" --out src/project/snapshot.json
 
 # === FIZZY MIRROR (needs FIZZY_* in .env.local; see docs/agents/issue-tracker.md) ===
 

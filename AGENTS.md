@@ -1,7 +1,8 @@
 # Agent guide
 
 Holms Mechanical: an [Effect UI](https://ui.effect.website/) site that renders this project's
-Markdown content and research as HTML.
+Markdown pages in `content/` as HTML. Raw research evidence in `research/` is kept for audit and is
+not rendered. `README.md` is the technical guide; `GUIDE.md` is for clients.
 
 This file is canonical. `CLAUDE.md` imports it and adds the deciduous decision-graph block.
 
