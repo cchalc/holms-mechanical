@@ -235,17 +235,9 @@ const SourceList = (h: H, sources: ReadonlyArray<{ readonly source_id: string; r
       )
     )
 
-// The drawer for a prospect that the ranking leaves out: it says why, and has no score or signals to show.
-const UnrankedBody = (h: H, prospect: ProspectBoard["unranked"][number]) =>
-  h.div.children(
-    h.p.class("prospects-lede").children(
-      [prospect.area, prospect.sector, prospect.address].join(" · ")
-    ),
-    h.p.class("prospects-note").children("Not ranked: likely an existing account."),
-    h.p.children(
-      "Public fleet reviews of the shop suggest this business is already a customer, so it is left out of the ranking."
-    )
-  )
+// The drawer for a prospect that the ranking leaves out. It says only that it is not ranked: no address, and
+// no reason, which is for the owner to decide what the public page may say.
+const UnrankedBody = (h: H) => h.div.children(h.p.class("prospects-note").children("This prospect is not ranked."))
 
 // The drawer for one prospect: its score, its signal timeline, its ties, and its sources.
 const DrawerBody = (h: H, row: ProspectRow, asOf: string | undefined) =>
@@ -353,7 +345,11 @@ export const ProspectsView = (h: H, props: { readonly route: ProspectsRoute; rea
         "Businesses that run vehicles the shop can service and are not known fleet accounts, ranked for outreach."
       ),
       props.board.rows.length === 0
-        ? h.p.class("prospects-note").children("No prospects are on record yet. The ranked list appears when the research is in.")
+        ? h.p.class("prospects-note").children(
+          props.board.unranked.length === 0
+            ? "No prospects are on record yet. The ranked list appears when the research is in."
+            : "Every prospect on record is a likely existing account, so none is ranked."
+        )
         : h.div.children(
           Controls(h, props.board, search),
           !props.board.scored
@@ -371,7 +367,7 @@ export const ProspectsView = (h: H, props: { readonly route: ProspectsRoute; rea
             drawerRow !== undefined
               ? { name: drawerRow.prospect.name, body: DrawerBody(h, drawerRow, props.board.asOf) }
               : drawerProspect !== undefined
-              ? { name: drawerProspect.name, body: UnrankedBody(h, drawerProspect) }
+              ? { name: drawerProspect.name, body: UnrankedBody(h) }
               : undefined
           )
         ),

@@ -180,7 +180,7 @@ describe("ProspectsPage reading", () => {
 })
 
 describe("ProspectsPage flagged prospect", () => {
-  it.effect.fails("says only that the prospect is not ranked, with no address and no customer claim", () =>
+  it.effect("says only that the prospect is not ranked, with no address and no customer claim", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(ProspectsPage, { route: drawerOf("echo-existing"), board })
       s.expect(Locator.text("This prospect is not ranked.")).toExist()
@@ -190,7 +190,7 @@ describe("ProspectsPage flagged prospect", () => {
 })
 
 describe("ProspectsPage when every prospect is flagged", () => {
-  it.effect.fails("says every prospect is a likely existing account, not that none is on record", () =>
+  it.effect("says every prospect is a likely existing account, not that none is on record", () =>
     Effect.gen(function*() {
       const findings = decodeFindings([prospectsTopic()])
       const allFlagged = boardOf({ ...findings, prospects: findings.prospects.map((prospect) => ({ ...prospect, likely_existing_account: true })) })
