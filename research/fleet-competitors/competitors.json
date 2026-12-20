@@ -788,14 +788,14 @@
       "commercial truck and trailer repair (mechanic shop)"
     ],
     "cvse_facility": "unknown",
-    "status": "changed",
-    "status_date": "2026-07-21",
+    "status": "open",
     "claim_ids": [
       "claim-newton-truck-trailer-listing-address",
       "claim-newton-truck-trailer-listing-services",
       "claim-newton-truck-trailer-listing-location",
       "claim-newton-truck-trailer-listing-cvse",
-      "claim-newton-truck-trailer-listing-status"
+      "claim-newton-truck-trailer-listing-status",
+      "claim-newton-truck-trailer-listing-for-sale"
     ]
   }
 ]
