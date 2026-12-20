@@ -153,8 +153,16 @@ const withOptional = <K extends string, V>(key: K, value: V | undefined): Partia
   value === undefined ? {} : ({ [key]: value } as Record<K, V>)
 
 // The signal types the catalogue marks not_available, from the raw catalogue.json texts. The decoder keeps no
-// availability field, so the page reads it here. Not a stub: pending the RED step.
-export const unavailableTypes = (_catalogueTexts: ReadonlyArray<string>): ReadonlySet<string> => new Set()
+// availability field, so the page reads it here. Such a type is context, not a switch signal (the data
+// contract's amendment 2), so the board leaves its signals out.
+export const unavailableTypes = (catalogueTexts: ReadonlyArray<string>): ReadonlySet<string> =>
+  new Set(
+    catalogueTexts.flatMap((text) =>
+      (JSON.parse(text) as ReadonlyArray<{ readonly type: string; readonly availability?: string }>)
+        .filter((entry) => entry.availability === "not_available")
+        .map((entry) => entry.type)
+    )
+  )
 
 export const boardOf = (findings: Findings, inputs: ProspectInputs = {}): ProspectBoard => {
   const claims = byId(findings.claims, (claim) => claim.claim_id)
@@ -162,6 +170,7 @@ export const boardOf = (findings: Findings, inputs: ProspectInputs = {}): Prospe
   const competitors = byId(findings.competitors, (competitor) => competitor.competitor_id)
   const catalogue = byId(findings.catalogue, (entry) => entry.type)
   const asOf = latest(findings.signals.map((signal) => signal.observed_at))
+  const unavailable = inputs.unavailable ?? new Set<string>()
 
   // A claim's sources, each once, in the order the claims cite them.
   const sourcesOf = (claimIds: ReadonlyArray<string>): ReadonlyArray<Source> => {
@@ -198,6 +207,7 @@ export const boardOf = (findings: Findings, inputs: ProspectInputs = {}): Prospe
     }
     const timeline = findings.signals
       .filter((signal) => signal.subject.kind === "prospect" && signal.subject.id === prospect.prospect_id)
+      .filter((signal) => !unavailable.has(signal.type))
       .map(entryOf)
       .sort(newestFirst)
     const topSignal = timeline.filter((entry) => entry.inWindow).sort(strongestFirst)[0]
@@ -227,7 +237,9 @@ export const boardOf = (findings: Findings, inputs: ProspectInputs = {}): Prospe
     rows,
     areas: Areas.filter((area) => rows.some((row) => row.prospect.area === area)),
     sectors: [...new Set(rows.map((row) => row.prospect.sector))].sort(compareText),
-    signalTypes: findings.catalogue.map((entry) => ({ type: entry.type, label: entry.definition })),
+    signalTypes: findings.catalogue
+      .filter((entry) => !unavailable.has(entry.type))
+      .map((entry) => ({ type: entry.type, label: entry.definition })),
     unranked: findings.prospects
       .filter((prospect) => prospect.likely_existing_account)
       .map((prospect) => prospect),

@@ -1,4 +1,4 @@
-import { boardOf, type ProspectBoard } from "#domain/Prospects"
+import { boardOf, type ProspectBoard, unavailableTypes } from "#domain/Prospects"
 import { decodeFindings, type Findings, overviewOf, type Overview, topicInputs } from "#domain/Findings"
 
 // Every research file under research/<topic>/, as text (JSON and JSONL). Read at build time, like the
@@ -18,7 +18,13 @@ export const findingsOverview: Overview = overviewOf(findings)
 
 // The ranked prospects on /findings/prospects. No scores are written yet (the scorer is #37), so every row
 // reads "score pending" until they are.
-export const prospectBoard: ProspectBoard = boardOf(findings)
+export const prospectBoard: ProspectBoard = boardOf(findings, {
+  unavailable: unavailableTypes(
+    Object.entries(research)
+      .filter(([path]) => path.endsWith("/switch-signals/catalogue.json"))
+      .map(([, text]) => text)
+  )
+})
 
 // Whether an id has a prospect record. A prospect flagged as a likely existing account is known, so its page
 // answers with a note saying it is not ranked; an id with no record has no page.

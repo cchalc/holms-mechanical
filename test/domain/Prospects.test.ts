@@ -97,7 +97,15 @@ describe("the prospects the ranking leaves out", () => {
 })
 
 describe("switch signal types the catalogue marks not_available", () => {
-  it.fails("counts no signal of such a type on the timeline or as the top signal", () => {
+  it("reads the not_available types from the raw catalogue", () => {
+    expect([...unavailableTypes([JSON.stringify([
+      { type: "hiring", availability: "detected" },
+      { type: "in_house_mechanic_role", availability: "not_available" },
+      { type: "complaint" }
+    ])])]).toEqual(["in_house_mechanic_role"])
+  })
+
+  it("counts no signal of such a type on the timeline or as the top signal", () => {
     // The decoder refuses an availability field, so the raw catalogue says it here, as the page's raw read does.
     const raw = JSON.stringify([{ type: "in_house_mechanic_role", availability: "not_available" }])
     const board = boardOf(decodeFindings([prospectsTopic()]), { unavailable: unavailableTypes([raw]) })
