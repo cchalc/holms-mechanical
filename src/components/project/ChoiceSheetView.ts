@@ -341,7 +341,7 @@ export const ChoiceSheet = Html.component({
     return ToastProvider(h, {
       props: { limit: 3 },
       view: (toasts) =>
-        h.div.class("choose-sheet").attr("data-choices", Sheet.encode(model.sheet)).children(
+        h.div.class("choose-sheet").attr("data-choices", codeOf(model.sheet)).children(
           h.p.class("choose-status").attr("role", "status").children(model.status),
           Areas.map((area) => {
             const items = initiatives.filter((item) => item.area === area)
