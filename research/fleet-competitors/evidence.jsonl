@@ -13,7 +13,7 @@
 {"evidence_id": "ev-013", "source_id": "src-freewaytr", "quote": "CVIP Inspection", "locator": "freewaytr.com service menu", "captured_at": "2026-12-20"}
 {"evidence_id": "ev-014", "source_id": "src-nominatim", "quote": "7544, Vantage Place, Tilbury, Delta, Metro Vancouver Regional District, British Columbia, V4G 1A6, Canada", "locator": "Nominatim search for query '7544 Vantage Place, Delta, BC', first result", "captured_at": "2026-12-20"}
 {"evidence_id": "ev-015", "source_id": "src-freewaytr", "quote": "CVIP Inspection", "locator": "freewaytr.com service menu (self-reported CVIP inspection service)", "captured_at": "2026-12-20"}
-{"evidence_id": "ev-016", "source_id": "src-freewaytr", "quote": "• CLOSED", "locator": "freewaytr.com, status badge at top of page on crawl", "captured_at": "2026-12-20"}
+{"evidence_id": "ev-016", "source_id": "src-freewaytr", "quote": "• CLOSED", "locator": "freewaytr.com, status badge at top of page; crawl ran on a Sunday (day-of-week indicator)", "captured_at": "2026-12-20"}
 {"evidence_id": "ev-017", "source_id": "src-rigmaster", "quote": "839 Cliveden Ave, Delta, BC V3M 5R6", "locator": "rigmaster.ca footer", "captured_at": "2026-12-20"}
 {"evidence_id": "ev-018", "source_id": "src-rigmaster", "quote": "CVIP inspections, diesel diagnostics, express lube and fleet maintenance on Annacis Island.", "locator": "rigmaster.ca home page", "captured_at": "2026-12-20"}
 {"evidence_id": "ev-019", "source_id": "src-nominatim", "quote": "Cliveden Avenue, Delta, Metro Vancouver Regional District, British Columbia, V3M 3M1, Canada", "locator": "Nominatim search for query '839 Cliveden Avenue, Delta, BC', first result", "captured_at": "2026-12-20"}
@@ -122,3 +122,4 @@
 {"evidence_id": "ev-125", "source_id": "src-vanaxle", "quote": "Commercial Vehicle Inspection", "locator": "vanaxle.com heavy-duty truck repair page, Inspections menu (self-reported)", "captured_at": "2026-12-20"}
 {"evidence_id": "ev-126", "source_id": "src-vanaxle", "quote": "Provincial Vehicle Safety Inspection", "locator": "vanaxle.com heavy-duty truck repair page, Inspections menu (self-reported)", "captured_at": "2026-12-20"}
 {"evidence_id": "ev-127", "source_id": "src-sammys", "quote": "offers Government Motor Vehicle Inspections service as per the industry standards.", "locator": "sammystrucktrailerrepair.com home page, Government Motor Vehicle Inspections section", "captured_at": "2026-12-20"}
+{"evidence_id": "ev-128", "source_id": "src-freewaytr", "quote": "Here at Freeway Truck Repair, we have great services designed for fleet owners and managers!", "locator": "freewaytr.com home page, Fleet Management section", "captured_at": "2026-12-20"}
