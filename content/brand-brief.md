@@ -81,6 +81,8 @@ ones to start with:
 
 ## Look
 
+- **Colours, font and style:** see the [brand profile](/brand-profile): Poppins, navy `#0a0094`,
+  yellow `#ffc836`, ink `#111827` on light grey `#f2f2f2`, in a heavy-duty, high-contrast style.
 - **Logo:** the site uses a full-colour logo and a white version for dark backgrounds. Get both
   as files from the owner or the website agency before making templates.
 - **Pomelli brand kit:** point Pomelli at the shop's website to pull colours, fonts and images.

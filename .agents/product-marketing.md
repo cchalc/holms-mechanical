@@ -142,6 +142,9 @@ generic AI phrasing ("your one-stop destination for all your automotive needs").
 | 10/400 | NAPA AUTOPRO 10-year / 400,000 km engine and driveline warranty, with conditions |
 
 ## Brand Values
+The brand overview (stated values: transparency, integrity, community, convenience; tone: professional,
+friendly, honest, dependable; Poppins and the navy/yellow palette) is in `content/brand-profile.md`.
+
 Candidate values drawn from what the shop already does. The owner confirms each one and fills in
 the cost line; costs are left blank rather than invented.
 
@@ -214,6 +217,7 @@ requests per week, appointments booked. The booking form already captures UTM fi
 
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
+- v4 (2026-12-20) — Brand Values: pointed at the new brand profile page (stated values, tone, visual style).
 - v3 (2026-12-19) — Learnings: the owner ruled out paid tools and ad spend for now (no Spyglass, Playad or Frase).
 - v2 (2026-12-19) — Differentiation and Objections: dropped the claim that reports are sorted urgent / soon / later; it is a recommended automation, not current practice.
 - v1 (2026-12-19) — Initial context, drafted from the shop's site and the market research pages.
