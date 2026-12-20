@@ -12,11 +12,8 @@
 .devenv.flake.nix
 .direnv/
 
-# Python (scripts/fizzy_*.py and their tests)
+# Python (scripts/fizzy_sync.py and its tests)
 __pycache__/
-
-# Fizzy webhook receiver's local event log (ids and outcomes only)
-/.fizzy-webhook.jsonl
 
 # Node / build
 node_modules/

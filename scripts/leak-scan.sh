@@ -129,7 +129,7 @@ fi
 env_file=$(local_file .env.local)
 if [ -n "$env_file" ]; then
   while IFS='=' read -r key value || [ -n "$key" ]; do
-    case "$key" in ''|\#*|HM_PORT|HM_WEBHOOK_PORT|HM_LEAK_TERMS_REQUIRED) continue ;; esac
+    case "$key" in ''|\#*|HM_PORT|HM_LEAK_TERMS_REQUIRED) continue ;; esac
     value="${value%%#*}"; value="${value//\"/}"; value="${value//\'/}"
     value="$(printf '%s' "$value" | sed -E 's/^[[:space:]]+|[[:space:]]+$//g')"
     [ -n "$value" ] || continue  # empty values: nothing to scan (and bash 3.2 + set -u)

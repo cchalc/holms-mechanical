@@ -44,7 +44,7 @@ typecheck:
 test:
     pnpm exec vitest run --passWithNoTests
 
-# Offline unit tests for scripts/fizzy_*.py and the leak scan (stdlib unittest; no network, no gh)
+# Offline unit tests for scripts/fizzy_sync.py (stdlib unittest; no network, no gh)
 test-scripts:
     python3 -m unittest discover -s scripts -p 'test_*.py'
 
@@ -117,17 +117,3 @@ fizzy-sync:
 # Same as fizzy-sync, printing what would happen and writing nothing
 fizzy-dry:
     python3 scripts/fizzy_sync.py sync --no-comment --dry-run
-
-# === FIZZY WEBHOOK (card events -> GitHub issues; the owner starts it, see human-only-gates) ===
-
-# Receive Fizzy webhooks on 127.0.0.1:${HM_WEBHOOK_PORT:-8787}/fizzy and apply them to GitHub issues
-fizzy-webhook:
-    python3 scripts/fizzy_webhook.py
-
-# Same receiver, verifying and logging deliveries but writing nothing to GitHub
-fizzy-webhook-dry:
-    python3 scripts/fizzy_webhook.py --dry-run
-
-# Public HTTPS URL for the receiver (cloudflared quick tunnel; the URL changes every run)
-fizzy-tunnel:
-    cloudflared tunnel --no-autoupdate --url "http://127.0.0.1:${HM_WEBHOOK_PORT:-8787}"
