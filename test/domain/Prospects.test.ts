@@ -218,13 +218,13 @@ describe("the overview's answers", () => {
     return calls.state === "ready" ? calls.text : undefined
   }
 
-  it.fails("does not count the likely existing accounts in the answer to which fleets to call", () => {
+  it("does not count the likely existing accounts in the answer to which fleets to call", () => {
     expect(callsText(decodeFindings([prospectsTopic()]))).toBe(
       "4 prospects in the fleet universe are not a likely existing account."
     )
   })
 
-  it.fails("does not count the likely existing accounts when every prospect is one", () => {
+  it("does not count the likely existing accounts when every prospect is one", () => {
     const findings = decodeFindings([prospectsTopic()])
     const allFlagged = { ...findings, prospects: findings.prospects.map((prospect) => ({ ...prospect, likely_existing_account: true })) }
     expect(callsText(allFlagged)).toBe(
