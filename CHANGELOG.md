@@ -7,6 +7,15 @@ All notable changes to this project are documented here. The format is based on
 
 ### Added
 
+- Two front doors: `README.md` is now the technical guide (guided and manual setup, every recipe,
+  the render path from `content/` to a hydrated page, the frontmatter contract, the testing ladder
+  and CI, how work flows), and `GUIDE.md` is the client's guide to the content, the issue maps and
+  how decisions are made. The site home page (`content/index.md`) is the client landing page.
+- Generated decisions page: `scripts/decisions_page.py` writes `content/decisions.md` from
+  `.deciduous/graph.json` (`just decisions`, `just decisions-dry`), with titles, statuses and
+  reasons only. Offline tests run in `just test-scripts`.
+- Onboarding wizards: `scripts/onboard.sh` sets up a developer machine end to end, and
+  `scripts/client-tour.sh` walks a client through the guide, decisions and issue maps.
 - Oracle setup: `just oracles` runs the gap check over every owned file, `just lint-oracles` (in
   `just check`) lints oracle files with `@tanstack/eslint-plugin-oracles`, the oracle agent
   instructions in AGENTS.md, and skill pointers in `.claude/skills/`.

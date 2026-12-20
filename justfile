@@ -117,6 +117,17 @@ check-lock:
 # The gate: run before every commit and merge (the wt pre-merge hook runs it too)
 check: typecheck lint-oracles test test-scripts test-tear leak-scan check-lock
 
+# === DECISIONS PAGE (content/decisions.md from the decision graph) ===
+# The primary worktree holds the freshest graph export, so every worktree reads that one.
+
+# Regenerate content/decisions.md from .deciduous/graph.json (titles, statuses, reasons only)
+decisions:
+    python3 scripts/decisions_page.py --graph "$(git worktree list --porcelain | sed -n '1s/^worktree //p')/.deciduous/graph.json"
+
+# Print the decisions page without writing it
+decisions-dry:
+    python3 scripts/decisions_page.py --dry-run --graph "$(git worktree list --porcelain | sed -n '1s/^worktree //p')/.deciduous/graph.json"
+
 # === FIZZY MIRROR (needs FIZZY_* in .env.local; see docs/agents/issue-tracker.md) ===
 
 # Verify the Fizzy token, account and board. Read-only
