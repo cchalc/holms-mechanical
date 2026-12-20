@@ -56,20 +56,33 @@ test-tear runs="200":
     if [ -z "$files" ]; then echo "test-tear: no *.tear.ts files yet"; exit 0; fi
     for f in $files; do pnpm exec tear test "$f" --runs {{runs}}; done
 
-# Bombadil explores the built site in headless Chrome and checks bombadil/specification.ts
+# Bombadil explores the built site in headless Chrome and checks bombadil/specification.ts. Bombadil
+# needs chrome-headless-shell: $CHROME if set, else the newest copy `just browsers` installed.
 test-ui time="1m":
     #!/usr/bin/env bash
     set -euo pipefail
     if [ ! -f bombadil/specification.ts ]; then echo "test-ui: no bombadil/specification.ts yet"; exit 0; fi
+    chrome="${CHROME:-}"
+    if [ -z "$chrome" ]; then
+        chrome=$(find "$HOME/.cache/puppeteer/chrome-headless-shell" -type f -name chrome-headless-shell 2>/dev/null | sort -V | tail -n 1 || true)
+    fi
+    if [ -z "$chrome" ]; then echo "test-ui: no chrome-headless-shell found; run 'just browsers' or set CHROME" >&2; exit 3; fi
+    export CHROME="$chrome"
     pnpm exec vite build
+    mkdir -p bombadil-output
     NODE_ENV=production HM_PORT={{port}} node scripts/serve.mjs >/dev/null 2>&1 &
     server=$!
     trap 'kill $server 2>/dev/null || true' EXIT
     for _ in $(seq 1 50); do curl -fsS "http://localhost:{{port}}/" >/dev/null 2>&1 && break; sleep 0.2; done
-    pnpm exec bombadil browser test --headless --exit-on-violation --time-limit={{time}} \
-      --output-path bombadil-output --output-path-overwrite "http://localhost:{{port}}/" bombadil/specification.ts
+    # CI (ubuntu runners restrict the Chrome sandbox) runs without it; it only ever loads this site.
+    sandbox=""
+    if [ -n "${CI:-}" ]; then sandbox="--no-sandbox"; fi
+    pnpm exec bombadil browser test --headless --chrome-variant headless-shell $sandbox --exit-on-violation \
+      --time-limit={{time}} --output-path bombadil-output/trace.bin --output-path-overwrite \
+      "http://localhost:{{port}}/" bombadil/specification.ts
 
-# Download the headless Chrome that Bombadil drives (once per machine; cached outside the repo)
+# Download chrome-headless-shell (the browser `test-ui` drives) into ~/.cache/puppeteer, outside the repo.
+# Used locally and in CI; the Chrome that ships on ubuntu-latest is not used.
 browsers:
     pnpm dlx @puppeteer/browsers install chrome-headless-shell@stable --path "$HOME/.cache/puppeteer"
 
