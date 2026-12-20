@@ -323,10 +323,10 @@
     <ul class="kpis">
       <li><b>28</b><span>Markdown pages in content/ (26 lane pages, the home page and a test fixture)</span></li>
       <li><b>52</b><span>GitHub issues, 45 of them still open</span></li>
-      <li><b>164</b><span>decision-graph records, linked by 201 connections</span></li>
+      <li><b>120</b><span>decision-graph records, linked by 156 connections</span></li>
       <li><b>188</b><span>research sources behind five research pages</span></li>
     </ul>
-    <p class="note">Counted on 2026-12-20 from content/, the issue list (all states), the decision graph and the research source files. The numbers do not update live.</p>
+    <p class="note">Counted on 2026-12-20 from content/, the issue list (all states), the committed decision graph on origin/main, and the research source files. The numbers do not update live.</p>
 
     <h2>Five lanes</h2>
     <div class="lanes" id="lane-cards"></div>
@@ -376,11 +376,11 @@
     </div>
     <p class="note">Observations can attach to any step. A decision is only recorded once an option is actually chosen. Records are made as the work happens, not written up afterwards.</p>
 
-    <h2>Four goals, traced</h2>
+    <h2>Three goals, traced</h2>
     <div id="goal-acc"></div>
 
     <h2>What the decision graph holds</h2>
-    <p class="note">Records by type. 164 in total. Read it as the shape of the work, not as a score.</p>
+    <p class="note">Records by type, 120 in total, from the committed decision graph. Read it as the shape of the work, not as a score.</p>
     <div class="chart-card">
       <ul class="bars" id="bars" aria-label="Count of decision-graph records by type"></ul>
       <details class="table-view">
@@ -559,44 +559,38 @@
     { n: 55, title: 'fix(findings): accept the merged research data', lane: 'platform' }
   ];
 
+  // Counts from the committed decision graph on origin/main, 2026-12-20.
   var GRAPH = {
-    nodes: 164,
-    edges: 201,
+    nodes: 120,
+    edges: 156,
     types: [
-      { key: 'goal', label: 'Goals', n: 17 },
-      { key: 'option', label: 'Options', n: 36 },
-      { key: 'decision', label: 'Decisions', n: 26 },
-      { key: 'action', label: 'Actions', n: 47 },
-      { key: 'outcome', label: 'Outcomes', n: 23 },
-      { key: 'observation', label: 'Observations', n: 14 },
+      { key: 'goal', label: 'Goals', n: 11 },
+      { key: 'option', label: 'Options', n: 31 },
+      { key: 'decision', label: 'Decisions', n: 22 },
+      { key: 'action', label: 'Actions', n: 26 },
+      { key: 'outcome', label: 'Outcomes', n: 16 },
+      { key: 'observation', label: 'Observations', n: 13 },
       { key: 'revisit', label: 'Revisits', n: 1 }
     ]
   };
 
   var STATUS_LABEL = { completed: 'Completed', pending: 'Pending', active: 'Active', abandoned: 'Abandoned' };
 
-  // Goals traced from the decision graph (titles only)
+  // Goals traced from the committed decision graph. Titles and statuses are exact.
   var GOALS = [
     {
-      id: 'g-front', status: 'completed',
+      id: 'g-front', status: 'active',
       title: 'Front doors: technical README + client GUIDE, generated decisions page, onboarding wizards',
       decision: 'GUIDE.md + site home; generated decisions page; dev wizard + client tour; teach left to the owner',
       chosen: ['Decisions: generated page from graph.json', 'Onboarding: wizard scripts for devs and a client tour'],
       rejected: ['Client guide: site page only']
     },
     {
-      id: 'g-automation', status: 'pending',
+      id: 'g-automation', status: 'completed',
       title: 'Break Holm\'s Mechanical services into prioritised automation use cases (TS prototypes + analytics platform)',
-      decision: 'Prioritise Tier 0 data foundation + Tier 1 (CVSE calendar, due-soon board, declined work, invoice margin check)',
+      decision: 'Prioritise Tier 0 data foundation + Tier 1 (CVSE calendar, due-soon board, declined work, invoice margin check); UC tables + metric views, Ontology layered on top',
       chosen: ['Fleet: CVSE compliance calendar + odometer due-soon board + read-only portal'],
-      rejected: ['Custom service reminders and courtesy-car calendar', 'Model on Unity Ontology as the system of record']
-    },
-    {
-      id: 'g-project', status: 'active',
-      title: 'Project room: client-facing app with story, choices, deck and wizard',
-      decision: 'Serve the client app at /project with an owner-approved routes law',
-      chosen: [],
-      rejected: ['Route group /studio or /story']
+      rejected: ['Custom service reminders and courtesy-car calendar', 'Model on Unity Ontology as the system of record', 'Build ML failure prediction without telematics']
     },
     {
       id: 'g-marketing', status: 'active',
