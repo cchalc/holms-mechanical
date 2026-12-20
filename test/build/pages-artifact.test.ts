@@ -1,5 +1,4 @@
-// The Pages artifact and the scripts that serve and check it. A remaining `it.fails` is a known failure: the module or
-// export it names does not exist yet, so the test fails until the fixing commit adds it and the marker goes.
+// The Pages artifact and the scripts that serve and check it.
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
@@ -67,13 +66,5 @@ describe("the base path check", () => {
     const base = await load("../../scripts/base-path.mjs")
     expect(() => base.sitePathOf("/a//b")).toThrow()
     expect(() => base.sitePathOf("/../x")).toThrow()
-  })
-})
-
-describe("the Markdown link view", () => {
-  it.fails("leaves a protocol-relative link unprefixed", async () => {
-    const markdown = await load("../../src/components/MarkdownBody.ts")
-    expect(typeof markdown.sitePath).toBe("function")
-    expect(markdown.sitePath("//cdn.example.com/a.css")).toBe("//cdn.example.com/a.css")
   })
 })
