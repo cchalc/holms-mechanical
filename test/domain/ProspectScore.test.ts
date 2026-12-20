@@ -96,7 +96,7 @@ describe("signal and proximity", () => {
 })
 
 describe("draft opener", () => {
-  it("leads with the CVSE calendar when CVSE likelihood is high and trailers or trucks are present", () => {
+  it("leads with CVSE inspections when CVSE likelihood is high and trailers or trucks are present", () => {
     const opener = draftOpener(fleet({ vehicle_types: ["trailers"] }))
     expect(opener).toMatch(/CVSE/)
     const courtesy = opener.indexOf("courtesy")
@@ -230,13 +230,13 @@ describe("the listed-competitor bonus is stated as unconfirmed", () => {
 })
 
 describe("the CVSE opener says only what the brand brief supports", () => {
-  it.fails("leads with CVSE inspections for trailers and trucks, with no calendar or renewal promise", () => {
+  it("leads with CVSE inspections for trailers and trucks, with no calendar or renewal promise", () => {
     const opener = draftOpener(fleet({ vehicle_types: ["trailers"] }))
     expect(opener).toMatch(/We do CVSE inspections for trailers and trucks\. /)
     expect(opener).not.toMatch(/calendar|renewal dates|one contact/)
   })
 
-  it.fails("says a courtesy car means nobody is stranded while a unit is in, for van and truck fleets", () => {
+  it("says a courtesy car means nobody is stranded while a unit is in, for van and truck fleets", () => {
     const opener = draftOpener(fleet({ vehicle_types: ["vans"], cvse_likelihood: "low" }))
     expect(opener).toMatch(/We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in\./)
     expect(opener).not.toMatch(/keep working/)

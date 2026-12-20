@@ -280,9 +280,10 @@ export const score = (
 }
 
 // The draft opener. It is a draft for the owner to read and edit. It is never sent. It uses plain
-// words, no dashes and no scare words. It leads with the CVSE calendar where CVSE fits, and
-// otherwise with the van and medium-truck service. A fleet that runs vans or medium trucks is also
-// offered a courtesy car, worded as the brand brief words it: "subject to availability".
+// words, no dashes and no scare words. It leads with CVSE inspections where CVSE fits, and
+// otherwise with the van and medium-truck service. It claims only what the brand brief's proof list
+// supports: a fleet that runs vans or medium trucks is offered a courtesy car, "subject to
+// availability", as the brief words it.
 export const draftOpener = (prospect: ProspectInput): string => {
   const names = new Set(prospect.vehicle_types.map((type) => vehicleCategory(type).name))
   const cvseFits =
@@ -290,12 +291,12 @@ export const draftOpener = (prospect: ProspectInput): string => {
     (names.has("trailers") || names.has("medium trucks") || names.has("tractors"))
   const vansOrMedium = names.has("vans") || names.has("medium trucks")
   const lead = cvseFits
-    ? "We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together."
+    ? "We do CVSE inspections for trailers and trucks."
     : vansOrMedium
       ? "We service vans and medium trucks, Ford Transit and Sprinter vans included."
       : "We service trailers, light trucks and vans, and we do CVSE inspections."
   const courtesy = vansOrMedium
-    ? " We also have courtesy cars, subject to availability, so a driver can keep working while a unit is in."
+    ? " We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in."
     : ""
   return `Hi ${prospect.name} team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. ${lead}${courtesy} Would a short call this week suit you?`
 }

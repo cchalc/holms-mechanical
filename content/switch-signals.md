@@ -131,49 +131,49 @@ has been sent to anyone.
 
 1. **Marpole Transport** (Tilbury, 1.5 km): **58**. Fit 38, signal 0, proximity 20.
    - Why now: No dated signal in its window. Fit 38 of 40 and 1.5 km away.
-   - Draft opener (not sent): "Hi Marpole Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. We also have courtesy cars, subject to availability, so a driver can keep working while a unit is in. Would a short call this week suit you?"
+   - Draft opener (not sent): "Hi Marpole Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in. Would a short call this week suit you?"
 2. **Bobell Express** (Tilbury, 1.5 km): **53**. Fit 33, signal 0, proximity 20.
    - Why now: No dated signal in its window. Fit 33 of 40 and 1.5 km away.
-   - Draft opener (not sent): "Hi Bobell Express team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?"
+   - Draft opener (not sent): "Hi Bobell Express team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
 3. **R S Gill Express** (Tilbury, 0.2 km): **50**. Fit 30, signal 0, proximity 20.
    - Why now: No dated signal in its window. Fit 30 of 40 and 0.2 km away.
-   - Draft opener (not sent): "Hi R S Gill Express team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?"
+   - Draft opener (not sent): "Hi R S Gill Express team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
 4. **Kapa Logistics** (Tilbury, 1.6 km): **50**. Fit 29, signal 1, proximity 20.
    - Why now: Posted a fleet role on 2026-10-28, 53 days before the reference date. Hiring shows growth or restaffing, not a decision to change shop.
-   - Draft opener (not sent): "Hi Kapa Logistics team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?"
+   - Draft opener (not sent): "Hi Kapa Logistics team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
 5. **Thunder Bal Distributors** (Tilbury, 1.6 km): **49**. Fit 29, signal 0, proximity 20.
    - Why now: No dated signal in its window. Fit 29 of 40 and 1.6 km away.
-   - Draft opener (not sent): "Hi Thunder Bal Distributors team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?"
+   - Draft opener (not sent): "Hi Thunder Bal Distributors team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
 6. **Blue Land Transportation** (Tilbury, 2.5 km): **48**. Fit 33, signal 0, proximity 15.
    - Why now: No dated signal in its window. Fit 33 of 40 and 2.5 km away.
-   - Draft opener (not sent): "Hi Blue Land Transportation team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?"
+   - Draft opener (not sent): "Hi Blue Land Transportation team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
 7. **Blue Trans Logistics** (Tilbury, 2.5 km): **48**. Fit 33, signal 0, proximity 15.
    - Why now: No dated signal in its window. Fit 33 of 40 and 2.5 km away.
-   - Draft opener (not sent): "Hi Blue Trans Logistics team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?"
+   - Draft opener (not sent): "Hi Blue Trans Logistics team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
 8. **Stryder Motorfreight Canada** (East Richmond, 3.5 km): **48**. Fit 33, signal 0, proximity 15.
    - Why now: No dated signal in its window. Fit 33 of 40 and 3.5 km away.
-   - Draft opener (not sent): "Hi Stryder Motorfreight Canada team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?"
+   - Draft opener (not sent): "Hi Stryder Motorfreight Canada team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
 9. **Bronco Transportation Systems** (Tilbury, 3.9 km): **48**. Fit 33, signal 0, proximity 15.
    - Why now: No dated signal in its window. Fit 33 of 40 and 3.9 km away.
-   - Draft opener (not sent): "Hi Bronco Transportation Systems team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?"
+   - Draft opener (not sent): "Hi Bronco Transportation Systems team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
 10. **Pacific Blue Cold Storage** (Tilbury, 3.9 km): **48**. Fit 33, signal 0, proximity 15.
    - Why now: No dated signal in its window. Fit 33 of 40 and 3.9 km away.
-   - Draft opener (not sent): "Hi Pacific Blue Cold Storage team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?"
+   - Draft opener (not sent): "Hi Pacific Blue Cold Storage team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
 11. **Gulzar Transport** (Tilbury, 3.1 km): **46**. Fit 31, signal 0, proximity 15.
    - Why now: No dated signal in its window. Fit 31 of 40 and 3.1 km away.
-   - Draft opener (not sent): "Hi Gulzar Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. We also have courtesy cars, subject to availability, so a driver can keep working while a unit is in. Would a short call this week suit you?"
+   - Draft opener (not sent): "Hi Gulzar Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in. Would a short call this week suit you?"
 12. **Triple S Logistics** (Tilbury, 3.1 km): **45**. Fit 30, signal 0, proximity 15.
    - Why now: No dated signal in its window. Fit 30 of 40 and 3.1 km away.
-   - Draft opener (not sent): "Hi Triple S Logistics team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?"
+   - Draft opener (not sent): "Hi Triple S Logistics team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
 13. **Sistema Transport** (Ladner, 4.5 km): **45**. Fit 30, signal 0, proximity 15.
    - Why now: No dated signal in its window. Fit 30 of 40 and 4.5 km away.
-   - Draft opener (not sent): "Hi Sistema Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?"
+   - Draft opener (not sent): "Hi Sistema Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
 14. **Trans Can Movers** (Annacis Island, 7.3 km): **45**. Fit 35, signal 0, proximity 10.
    - Why now: No dated signal in its window. Fit 35 of 40 and 7.3 km away.
-   - Draft opener (not sent): "Hi Trans Can Movers team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. We also have courtesy cars, subject to availability, so a driver can keep working while a unit is in. Would a short call this week suit you?"
+   - Draft opener (not sent): "Hi Trans Can Movers team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in. Would a short call this week suit you?"
 15. **Wagon Transport** (North Delta, 9.5 km): **45**. Fit 33, signal 2, proximity 10.
    - Why now: No dated signal in its window. Fit 33 of 40 and 9.5 km away. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).
-   - Draft opener (not sent): "Hi Wagon Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?"
+   - Draft opener (not sent): "Hi Wagon Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
 
 ### How the score works
 

@@ -6,7 +6,7 @@
     "signal": 0,
     "proximity": 20,
     "why_now": "No dated signal in its window. Fit 38 of 40 and 1.5 km away.",
-    "opener": "Hi Marpole Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. We also have courtesy cars, subject to availability, so a driver can keep working while a unit is in. Would a short call this week suit you?",
+    "opener": "Hi Marpole Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 24 (high confidence): 15 of 15 fleet-size points.",
       "Vehicle types: trailers (12), medium trucks (13). 13 of 15 points, the average of each type's fit.",
@@ -22,7 +22,7 @@
     "signal": 0,
     "proximity": 20,
     "why_now": "No dated signal in its window. Fit 33 of 40 and 1.5 km away.",
-    "opener": "Hi Bobell Express team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Bobell Express team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 22 (high confidence): 15 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -38,7 +38,7 @@
     "signal": 0,
     "proximity": 20,
     "why_now": "No dated signal in its window. Fit 30 of 40 and 0.2 km away.",
-    "opener": "Hi R S Gill Express team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi R S Gill Express team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 31 (high confidence): 12 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -54,7 +54,7 @@
     "signal": 1,
     "proximity": 20,
     "why_now": "Posted a fleet role on 2026-10-28, 53 days before the reference date. Hiring shows growth or restaffing, not a decision to change shop.",
-    "opener": "Hi Kapa Logistics team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Kapa Logistics team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 17 (high confidence): 15 of 15 fleet-size points.",
       "Vehicle types: tractors (4). 4 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -72,7 +72,7 @@
     "signal": 0,
     "proximity": 20,
     "why_now": "No dated signal in its window. Fit 29 of 40 and 1.6 km away.",
-    "opener": "Hi Thunder Bal Distributors team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Thunder Bal Distributors team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 24 (high confidence): 15 of 15 fleet-size points.",
       "Vehicle types: tractors (4). 4 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -88,7 +88,7 @@
     "signal": 0,
     "proximity": 15,
     "why_now": "No dated signal in its window. Fit 33 of 40 and 2.5 km away.",
-    "opener": "Hi Blue Land Transportation team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Blue Land Transportation team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 20 (high confidence): 15 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -104,7 +104,7 @@
     "signal": 0,
     "proximity": 15,
     "why_now": "No dated signal in its window. Fit 33 of 40 and 2.5 km away.",
-    "opener": "Hi Blue Trans Logistics team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Blue Trans Logistics team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 20 (high confidence): 15 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -120,7 +120,7 @@
     "signal": 0,
     "proximity": 15,
     "why_now": "No dated signal in its window. Fit 33 of 40 and 3.5 km away.",
-    "opener": "Hi Stryder Motorfreight Canada team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Stryder Motorfreight Canada team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 20 (high confidence): 15 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -136,7 +136,7 @@
     "signal": 0,
     "proximity": 15,
     "why_now": "No dated signal in its window. Fit 33 of 40 and 3.9 km away.",
-    "opener": "Hi Bronco Transportation Systems team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Bronco Transportation Systems team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 25 (high confidence): 15 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -152,7 +152,7 @@
     "signal": 0,
     "proximity": 15,
     "why_now": "No dated signal in its window. Fit 33 of 40 and 3.9 km away.",
-    "opener": "Hi Pacific Blue Cold Storage team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Pacific Blue Cold Storage team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 20 (high confidence): 15 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -168,7 +168,7 @@
     "signal": 0,
     "proximity": 15,
     "why_now": "No dated signal in its window. Fit 31 of 40 and 3.1 km away.",
-    "opener": "Hi Gulzar Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. We also have courtesy cars, subject to availability, so a driver can keep working while a unit is in. Would a short call this week suit you?",
+    "opener": "Hi Gulzar Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 67 (high confidence): 8 of 15 fleet-size points.",
       "Vehicle types: trailers (12), medium trucks (13). 13 of 15 points, the average of each type's fit.",
@@ -184,7 +184,7 @@
     "signal": 0,
     "proximity": 15,
     "why_now": "No dated signal in its window. Fit 30 of 40 and 3.1 km away.",
-    "opener": "Hi Triple S Logistics team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Triple S Logistics team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 36 (high confidence): 12 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -200,7 +200,7 @@
     "signal": 0,
     "proximity": 15,
     "why_now": "No dated signal in its window. Fit 30 of 40 and 4.5 km away.",
-    "opener": "Hi Sistema Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Sistema Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 34 (high confidence): 12 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -216,7 +216,7 @@
     "signal": 0,
     "proximity": 10,
     "why_now": "No dated signal in its window. Fit 35 of 40 and 7.3 km away.",
-    "opener": "Hi Trans Can Movers team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. We also have courtesy cars, subject to availability, so a driver can keep working while a unit is in. Would a short call this week suit you?",
+    "opener": "Hi Trans Can Movers team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 16 (high confidence): 15 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12), medium trucks (13). 10 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -232,7 +232,7 @@
     "signal": 2,
     "proximity": 10,
     "why_now": "No dated signal in its window. Fit 33 of 40 and 9.5 km away. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).",
-    "opener": "Hi Wagon Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Wagon Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 19 (high confidence): 15 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -248,7 +248,7 @@
     "signal": 1,
     "proximity": 20,
     "why_now": "Posted a fleet role on 2026-11-23, 27 days before the reference date. Hiring shows growth or restaffing, not a decision to change shop.",
-    "opener": "Hi HAP Trucking team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi HAP Trucking team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 95 (high confidence): 8 of 15 fleet-size points.",
       "Vehicle types: tractors (4). 4 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -265,7 +265,7 @@
     "signal": 0,
     "proximity": 10,
     "why_now": "No dated signal in its window. Fit 33 of 40 and 8.2 km away.",
-    "opener": "Hi Freightlink Express (617436 BC) team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Freightlink Express (617436 BC) team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 8 to 16 (medium confidence): 15 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -281,7 +281,7 @@
     "signal": 4,
     "proximity": 6,
     "why_now": "Posted a fleet role on 2026-12-15, 5 days before the reference date. Hiring shows growth or restaffing, not a decision to change shop. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).",
-    "opener": "Hi Supersonic Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. We also have courtesy cars, subject to availability, so a driver can keep working while a unit is in. Would a short call this week suit you?",
+    "opener": "Hi Supersonic Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 97 (high confidence): 8 of 15 fleet-size points.",
       "Vehicle types: trailers (12), medium trucks (13). 13 of 15 points, the average of each type's fit.",
@@ -299,7 +299,7 @@
     "signal": 8,
     "proximity": 10,
     "why_now": "Changed hands on 2026-08-10, 132 days before the reference date. A new owner may consolidate its maintenance.",
-    "opener": "Hi MCL McGill Carriers team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi MCL McGill Carriers team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 214 (high confidence): 4 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -316,7 +316,7 @@
     "signal": 0,
     "proximity": 10,
     "why_now": "No dated signal in its window. Fit 30 of 40 and 9.6 km away.",
-    "opener": "Hi Pillars Transport (2015) team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Pillars Transport (2015) team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 40 (high confidence): 12 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -332,7 +332,7 @@
     "signal": 0,
     "proximity": 10,
     "why_now": "No dated signal in its window. Fit 29 of 40 and 9.5 km away.",
-    "opener": "Hi Culver City Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. We also have courtesy cars, subject to availability, so a driver can keep working while a unit is in. Would a short call this week suit you?",
+    "opener": "Hi Culver City Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 5 to 30 (low confidence): 8 of 15 fleet-size points, capped because the size is a low-confidence estimate.",
       "Vehicle types: vans (15), medium trucks (13), tractors (4), trailers (12). 11 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -348,7 +348,7 @@
     "signal": 0,
     "proximity": 6,
     "why_now": "No dated signal in its window. Fit 33 of 40 and 11.5 km away.",
-    "opener": "Hi Envision Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Envision Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 21 (high confidence): 15 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -364,7 +364,7 @@
     "signal": 3,
     "proximity": 6,
     "why_now": "Posted a fleet role on 2026-11-19, 31 days before the reference date. Hiring shows growth or restaffing, not a decision to change shop. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).",
-    "opener": "Hi Supreme Chain Logistics team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Supreme Chain Logistics team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 56 (high confidence): 12 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -398,7 +398,7 @@
     "signal": 2,
     "proximity": 6,
     "why_now": "No dated signal in its window. Fit 30 of 40 and 10.2 km away. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).",
-    "opener": "Hi Arsh Gill Trucking team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Arsh Gill Trucking team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 30 to 60 (medium confidence): 12 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -414,7 +414,7 @@
     "signal": 2,
     "proximity": 6,
     "why_now": "No dated signal in its window. Fit 30 of 40 and 13.6 km away. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).",
-    "opener": "Hi Trans-Logic Freight Systems team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Trans-Logic Freight Systems team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 56 (high confidence): 12 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -430,7 +430,7 @@
     "signal": 0,
     "proximity": 15,
     "why_now": "No dated signal in its window. Fit 22 of 40 and 3.5 km away.",
-    "opener": "Hi Pillars-Stryder Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Pillars-Stryder Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 177 (high confidence): 4 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -446,7 +446,7 @@
     "signal": 0,
     "proximity": 15,
     "why_now": "No dated signal in its window. Fit 22 of 40 and 4.6 km away.",
-    "opener": "Hi Transource Freightways team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Transource Freightways team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 254 (high confidence): 4 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -462,7 +462,7 @@
     "signal": 0,
     "proximity": 10,
     "why_now": "No dated signal in its window. Fit 27 of 40 and 9.7 km away.",
-    "opener": "Hi NuMode Delivery Solutions team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We service vans and medium trucks, Ford Transit and Sprinter vans included. We also have courtesy cars, subject to availability, so a driver can keep working while a unit is in. Would a short call this week suit you?",
+    "opener": "Hi NuMode Delivery Solutions team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We service vans and medium trucks, Ford Transit and Sprinter vans included. We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 5 to 20 (low confidence): 8 of 15 fleet-size points, capped because the size is a low-confidence estimate.",
       "Vehicle types: vans (15), vans (15), medium trucks (13). 14 of 15 points, the average of each type's fit.",
@@ -478,7 +478,7 @@
     "signal": 0,
     "proximity": 6,
     "why_now": "No dated signal in its window. Fit 30 of 40 and 13.1 km away.",
-    "opener": "Hi Garuda Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Garuda Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 41 (high confidence): 12 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -494,7 +494,7 @@
     "signal": 0,
     "proximity": 6,
     "why_now": "No dated signal in its window. Fit 30 of 40 and 13.6 km away.",
-    "opener": "Hi Trican Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Trican Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 44 (high confidence): 12 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -510,7 +510,7 @@
     "signal": 3,
     "proximity": 3,
     "why_now": "Posted a fleet role on 2026-11-13, 37 days before the reference date. Hiring shows growth or restaffing, not a decision to change shop. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).",
-    "opener": "Hi Lenmark Truckline team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Lenmark Truckline team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 30 to 50 (medium confidence): 12 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -527,7 +527,7 @@
     "signal": 2,
     "proximity": 3,
     "why_now": "No dated signal in its window. Fit 30 of 40 and 15.3 km away. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).",
-    "opener": "Hi Denver Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Denver Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 45 (high confidence): 12 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -543,7 +543,7 @@
     "signal": 2,
     "proximity": 6,
     "why_now": "No dated signal in its window. Fit 26 of 40 and 12.7 km away. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).",
-    "opener": "Hi Ancor Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Ancor Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 70 (high confidence): 8 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -559,7 +559,7 @@
     "signal": 2,
     "proximity": 6,
     "why_now": "No dated signal in its window. Fit 26 of 40 and 13 km away. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).",
-    "opener": "Hi Natt Enterprises team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Natt Enterprises team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 70 (high confidence): 8 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -591,7 +591,7 @@
     "signal": 0,
     "proximity": 3,
     "why_now": "No dated signal in its window. Fit 30 of 40 and 17 km away.",
-    "opener": "Hi Nijjar Trucking team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Nijjar Trucking team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 50 (high confidence): 12 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -607,7 +607,7 @@
     "signal": 0,
     "proximity": 6,
     "why_now": "No dated signal in its window. Fit 26 of 40 and 12.5 km away.",
-    "opener": "Hi Acme Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Acme Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 62 to 124 (medium confidence): 8 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -639,7 +639,7 @@
     "signal": 2,
     "proximity": 6,
     "why_now": "No dated signal in its window. Fit 23 of 40 and 13.2 km away. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).",
-    "opener": "Hi Hustle Delivery team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We service vans and medium trucks, Ford Transit and Sprinter vans included. We also have courtesy cars, subject to availability, so a driver can keep working while a unit is in. Would a short call this week suit you?",
+    "opener": "Hi Hustle Delivery team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We service vans and medium trucks, Ford Transit and Sprinter vans included. We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 1 to 10 (low confidence): 8 of 15 fleet-size points, capped because the size is a low-confidence estimate.",
       "Vehicle types: vans (15). 15 of 15 points, the average of each type's fit.",
@@ -655,7 +655,7 @@
     "signal": 2,
     "proximity": 3,
     "why_now": "No dated signal in its window. Fit 26 of 40 and 19.8 km away. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).",
-    "opener": "Hi Atlantic Truck Lines team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Atlantic Truck Lines team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 97 (high confidence): 8 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -671,7 +671,7 @@
     "signal": 2,
     "proximity": 6,
     "why_now": "No dated signal in its window. Fit 22 of 40 and 14.5 km away. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).",
-    "opener": "Hi Ready to Haul Transportation team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Ready to Haul Transportation team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 149 (high confidence): 4 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -703,7 +703,7 @@
     "signal": 0,
     "proximity": 3,
     "why_now": "No dated signal in its window. Fit 26 of 40 and 19.8 km away.",
-    "opener": "Hi Transworld Xpress team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Transworld Xpress team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 116 (high confidence): 8 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
@@ -719,7 +719,7 @@
     "signal": 0,
     "proximity": 3,
     "why_now": "No dated signal in its window. Fit 26 of 40 and 24.8 km away.",
-    "opener": "Hi Atkinson Landscaping team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We service vans and medium trucks, Ford Transit and Sprinter vans included. We also have courtesy cars, subject to availability, so a driver can keep working while a unit is in. Would a short call this week suit you?",
+    "opener": "Hi Atkinson Landscaping team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We service vans and medium trucks, Ford Transit and Sprinter vans included. We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 5 to 15 (low confidence): 8 of 15 fleet-size points, capped because the size is a low-confidence estimate.",
       "Vehicle types: medium trucks (13). 13 of 15 points, the average of each type's fit.",
@@ -735,7 +735,7 @@
     "signal": 2,
     "proximity": 3,
     "why_now": "No dated signal in its window. Fit 23 of 40 and 15.3 km away. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).",
-    "opener": "Hi Rev Courier Services Ltd team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We service vans and medium trucks, Ford Transit and Sprinter vans included. We also have courtesy cars, subject to availability, so a driver can keep working while a unit is in. Would a short call this week suit you?",
+    "opener": "Hi Rev Courier Services Ltd team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We service vans and medium trucks, Ford Transit and Sprinter vans included. We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 1 to 10 (low confidence): 8 of 15 fleet-size points, capped because the size is a low-confidence estimate.",
       "Vehicle types: vans (15). 15 of 15 points, the average of each type's fit.",
@@ -751,7 +751,7 @@
     "signal": 2,
     "proximity": 3,
     "why_now": "No dated signal in its window. Fit 23 of 40 and 15.3 km away. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).",
-    "opener": "Hi SOP Logistics Ltd team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We service vans and medium trucks, Ford Transit and Sprinter vans included. We also have courtesy cars, subject to availability, so a driver can keep working while a unit is in. Would a short call this week suit you?",
+    "opener": "Hi SOP Logistics Ltd team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We service vans and medium trucks, Ford Transit and Sprinter vans included. We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 1 to 10 (low confidence): 8 of 15 fleet-size points, capped because the size is a low-confidence estimate.",
       "Vehicle types: vans (15). 15 of 15 points, the average of each type's fit.",
@@ -847,7 +847,7 @@
     "signal": 2,
     "proximity": 3,
     "why_now": "No dated signal in its window. Fit 18 of 40 and 15.5 km away. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).",
-    "opener": "Hi Western Pacific Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?",
+    "opener": "Hi Western Pacific Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 148 (high confidence): 4 of 15 fleet-size points.",
       "Vehicle types: tractors (4). 4 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
