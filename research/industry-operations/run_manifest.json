@@ -1,0 +1,27 @@
+{
+  "version": "3.0.0",
+  "query": "How independent auto repair and tire shops in Canada and the BC Lower Mainland operate, and the end-to-end customer journey for typical services (tire changeover, diagnostics, brakes, maintenance, CVSE and out-of-province inspections, fleet)",
+  "mode": "ultradeep",
+  "started_at": "2026-12-20T05:06:57.182715+00:00",
+  "finished_at": "2026-12-20T05:25:56.081901+00:00",
+  "assumptions": [
+    "Vendor statistics treated as directional only",
+    "US data used only where Canadian data is missing, and labelled",
+    "AIA Canada treated as an advocacy source",
+    "Dates anchored to 2026-12-19",
+    "search-cli unavailable; WebSearch/WebFetch/Crane used as fallback"
+  ],
+  "provider_config": {
+    "primary": "WebSearch+WebFetch (search-cli unavailable)",
+    "browser": "Crane headless",
+    "scholarly": null
+  },
+  "report_dir": "research/industry-operations",
+  "artifact_paths": {
+    "sources": "sources.jsonl",
+    "evidence": "evidence.jsonl",
+    "claims": "claims.jsonl",
+    "report": "content/industry-operations.md"
+  },
+  "continuation": null
+}
