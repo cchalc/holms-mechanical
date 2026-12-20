@@ -1466,6 +1466,7 @@ oracleProperty<Target, Expected, string>({
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
     "src/pages/FindingsPage.ts",
+    "src/pages/MethodPage.ts",
     "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
