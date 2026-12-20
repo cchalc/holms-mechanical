@@ -158,8 +158,7 @@ the ranking. The owner's answer goes into the code and this ADR in one commit.
   points and fading to zero within six months. One is the MCL McGill ownership change, worth 8
   points. The Newton listing is a competitor signal, so it adds no points to a prospect. It adds the
   2-point bonus to 20 nearby fleets.
-- Totals run from 23 to 58. 23 prospects score at least one signal point. The rest score zero on
-  signal, so fit and distance set most of the order.
+- Totals run from 23 to 58. 6 of the 53 have a dated in-window signal (the highest is 8, MCL McGill); another 17 score only the 2-point Newton bonus, which is distance, not a signal; the order is set mostly by fit and distance. The other 30 score zero on signal.
 - Four catalogue types are marked not available: competitor ownership change, new business or
   location, in-house mechanic role, and provider complaint. They count nothing, and the data holds no
   signal of those types.

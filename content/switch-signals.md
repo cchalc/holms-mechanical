@@ -127,6 +127,8 @@ reason to call now, and a draft opener. The full list, one row per prospect, is 
 `research/switch-signals/ranking.json`. An opener is a draft for the owner to read and edit. None
 has been sent to anyone.
 
+14 of the 15 below have no dated switch signal. Their place comes from fit and distance. A rank says who to call first, not that a fleet plans to change provider.
+
 ### Top 15
 
 1. **Marpole Transport** (Tilbury, 1.5 km): **58**. Fit 38, signal 0, proximity 20.
@@ -198,8 +200,7 @@ weight is in one module, `src/domain/ProspectScore.ts`, and the reasons are in
 
 - **Hiring shows growth, not a decision to shop around.** A posted driver or fleet manager role
   means a fleet is growing or restaffing. It is a reason to call. It is not evidence of a switch.
-- **The signal part is small today.** 23 of the 53 prospects score at least 1 signal point. The
-  highest is 8, for the MCL McGill ownership change. The order is mostly set by fit and distance.
+- **The signal part is small today.** 6 of the 53 have a dated in-window signal (the highest is 8, MCL McGill); another 17 score only the 2-point Newton bonus, which is distance, not a signal; the order is set mostly by fit and distance.
 - **The Newton listing adds 2 points to 20 nearby fleets.** The listing is not confirmed to be the
   same business as the DealStream listing, and its buyer is unknown. Nearby fleets are not customers.
 - **Tractor-heavy fleets rank lower, and the weighting is the owner's call.** 36 of the 53

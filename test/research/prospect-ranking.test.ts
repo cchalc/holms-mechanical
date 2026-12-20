@@ -124,13 +124,13 @@ const topSentence = (d: ReturnType<typeof derived>): string =>
   `A rank says who to call first, not that a fleet plans to change provider.`
 
 describe("the Switch signals page and ADR 0002 state the ranking's numbers", () => {
-  it.fails("states the signal counts derived from ranking.json on the page and in the ADR", () => {
+  it("states the signal counts derived from ranking.json on the page and in the ADR", () => {
     const sentence = signalCountSentence(derived())
     expect(page).toContain(sentence)
     expect(adr).toContain(sentence)
   })
 
-  it.fails("states how many of the top 15 have no dated switch signal, before the table", () => {
+  it("states how many of the top 15 have no dated switch signal, before the table", () => {
     expect(page).toContain(topSentence(derived()))
   })
 
