@@ -16,7 +16,7 @@ recipes. `just check` must pass before work is reported finished.
 | `src/` | The Effect UI app: components, domain schemas, the SSR server and client entry |
 | `test/` | vitest + `effect/ui/testing` tests, and tear property/model tests (`*.tear.ts`) |
 | `bombadil/` | Bombadil browser specifications (`specification.ts`) |
-| `scripts/` | `leak-scan.sh`, `fizzy_sync.py` |
+| `scripts/` | `serve.mjs` (production SSR host), `leak-scan.sh`, `fizzy_sync.py` |
 | `docs/agents/` | Tracker, triage-label and domain-doc conventions for the agent skills |
 | `.agents/behaviors/` | Project behavior specs (agentbehavior.dev format; see its README) |
 | `.deciduous/` | Decision graph: `config.toml` and `graph.json` are committed, the DB is local |
@@ -65,7 +65,7 @@ Pick the cheapest layer that can catch the bug.
 | Unit / component | vitest + `@effect/vitest`, Effect UI `Story`/`Scene`/`Play` | `just test` |
 | Properties (rule holds for every input) | tear `@anomaly/tear/pbt` | `just test` |
 | Models (history, concurrency, state) | tear `tear test *.tear.ts` | `just test-tear` |
-| Whole site in a real browser | Bombadil against `vite preview` | `just test-ui` |
+| Whole site in a real browser | Bombadil against the production host (`scripts/serve.mjs`) | `just test-ui` |
 | Do the tests catch real bugs? | TanStack Oracles (`oracle-gaps`) | `just oracles` |
 
 Bug fixes start with a failing test at the lowest layer that reproduces the bug.
