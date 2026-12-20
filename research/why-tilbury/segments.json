@@ -93,13 +93,6 @@
     "segment_id": "rv-diesel-hard-to-serve",
     "name": "RV, diesel and hard-to-serve owners",
     "summary": "Owners of motorhomes, diesel pickups and other vehicles that many shops turn away. Few local shops take them, so they travel and wait. No public count of this group in Delta was found, so the size is not estimated.",
-    "size": {
-      "min": 0,
-      "max": 0,
-      "unit": "not sized: no public count of these owners in Delta or Lower Mainland was found",
-      "confidence": "low",
-      "claim_ids": ["clm-national-rv-only"]
-    },
     "drivers": [
       {
         "text": "Few shops can take them. Only 6% of campgrounds in a 2019 national survey had an RV repair shop on site, so owners travel to get work done.",
