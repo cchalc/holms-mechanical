@@ -71,8 +71,11 @@ same board. The sheet comes in as the JSON export, a share link, or a bare `v1.`
 - Proceed and Discuss create a card for each initiative that has none, or update the card that
   exists: title, description, and tags, so it has exactly one of `choice-proceed` / `choice-discuss`
   plus `project-room`. A changed note adds one comment.
-- Not now tags an existing card `choice-not-now` and comments "Client marked Not now" once. With no
-  card, it does nothing and says so.
+- Not now rewrites an existing card's description to say "Client choice: Not now", tags it
+  `choice-not-now`, and comments "Client marked Not now" once. With no card, it does nothing and says so.
+- A write whose answer was lost is never sent again on its own: the run stops and names the card to
+  check on the board. Fizzy does not honour idempotency keys yet, so a 5xx is retried only once the
+  server says it does.
 - Nothing moves a card between columns, closes a card, or writes to GitHub.
 - The defaults stand until the owner decides the semantics in #64.
 
