@@ -1,5 +1,6 @@
 import { boardOf, type ProspectBoard } from "#domain/Prospects"
 import { decodeFindings, type Findings, overviewOf, type Overview, topicInputs } from "#domain/Findings"
+import { replayInputOf, type ReplayInput } from "#domain/Replay"
 
 // Every file under research/, as text, at any depth. Read at build time, like the Markdown in content/, so
 // the server and the browser decode the same records. topicInputs refuses a file the data contract does not
@@ -19,3 +20,6 @@ export const findingsOverview: Overview = overviewOf(findings)
 // The ranked prospects on /findings/prospects. No scores are written yet (the scorer is #37), so every row
 // reads "score pending" until they are.
 export const prospectBoard: ProspectBoard = boardOf(findings)
+
+// The runs and ledger counts the replay on /findings/method reads, computed once.
+export const findingsReplay: ReplayInput = replayInputOf(findings)

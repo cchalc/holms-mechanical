@@ -1,10 +1,11 @@
 import * as Content from "#content/Content"
-import { findings, findingsOverview, prospectBoard } from "#content/Findings"
+import { findings, findingsOverview, findingsReplay, prospectBoard } from "#content/Findings"
 import { isKnownProspect } from "#domain/Prospects"
 import { Layout, siteTitle } from "#components/Layout"
 import { ContentPage } from "#pages/ContentPage"
 import { FindingsPage } from "#pages/FindingsPage"
 import { ProspectsPage } from "#pages/FindingsProspectsPage"
+import { MethodPage } from "#pages/MethodPage"
 import { HomePage } from "#pages/HomePage"
 import { NotFoundPage } from "#pages/NotFoundPage"
 import { AppRoute } from "#routes"
@@ -58,6 +59,7 @@ export const App = Html.component({
             isKnownProspect(findings, prospect.params.id)
               ? ProspectsPage(h, { key: "prospects", props: { route: prospect, board: prospectBoard } })
               : NotFoundPage(h, { key: "not-found" }),
+          Method: () => MethodPage(h, { key: "method", props: { replay: findingsReplay } }),
           Page: (page) =>
             ContentPage(h, { key: AppRoute.printPath(page), props: { slug: page.params.slug } }),
           NotFound: () => NotFoundPage(h, { key: "not-found" })
