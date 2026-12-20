@@ -1,19 +1,28 @@
-import { projectData } from "#content/Project"
 import { Frame } from "#components/project/Frame"
-import { projectCss } from "#components/project/theme"
 import { ChoiceSheetView } from "#components/project/ChoiceSheetView"
 import { DecisionsView } from "#components/project/DecisionsView"
 import { OverviewView } from "#components/project/OverviewView"
+import { projectCss } from "#components/project/theme"
 import { TimelineView } from "#components/project/TimelineView"
 import { WorkstreamsView } from "#components/project/WorkstreamsView"
+import type { ProjectData } from "#content/Project"
 import { ProjectSection } from "#domain/Project"
 import { AppRoute } from "#routes"
 import { Schema } from "effect"
 import { Head } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
 
-// The Project room page at /project and its four sections. It is thin: it sets the document head, the
-// room's theme, and picks the section's view. The frame draws the page's one h1 and the sub-nav.
+// The room's data, passed in by the root as FindingsPage's overview is. The guard names the fields the
+// screens read, so a value of another shape fails at the props boundary, not inside a view.
+const RoomData = Schema.declare(
+  (u: unknown): u is ProjectData =>
+    typeof u === "object" && u !== null &&
+    ["asOf", "source", "initiatives", "timeline", "workstreams", "chains", "kpis", "openIssues", "pages"]
+      .every((key) => key in u)
+)
+
+// The Project room page at /project and its four sections. It is thin: it sets the document head, the room's
+// theme, and picks the section's view. The frame draws the page's one h1 and the sub-nav.
 const titles: Readonly<Record<ProjectSection, string>> = {
   overview: "Project room",
   timeline: "Project room: timeline",
@@ -27,7 +36,7 @@ const pathOf = (section: ProjectSection): string =>
 
 export const ProjectPage = Html.component({
   name: "ProjectPage",
-  props: Schema.Struct({ section: ProjectSection }),
+  props: Schema.Struct({ section: ProjectSection, data: RoomData }),
   model: Schema.Struct({}),
   message: Schema.Never
 }).make({
@@ -39,20 +48,20 @@ export const ProjectPage = Html.component({
     HtmlHead.style(projectCss, { key: "project-theme" })
   ],
   view: (h) => {
-    const section = h.props.section
+    const { section, data } = h.props
     return Frame(h, {
       section,
-      asOf: projectData.asOf,
+      asOf: data.asOf,
       children: [
         section === "overview"
-          ? OverviewView(h, projectData)
+          ? OverviewView(h, data)
           : section === "timeline"
-          ? TimelineView(h, projectData)
+          ? TimelineView(h, data)
           : section === "workstreams"
-          ? WorkstreamsView(h, projectData)
+          ? WorkstreamsView(h, data)
           : section === "decisions"
-          ? DecisionsView(h, projectData)
-          : ChoiceSheetView(h, projectData)
+          ? DecisionsView(h, data)
+          : ChoiceSheetView(h, data)
       ]
     })
   }

@@ -36,9 +36,7 @@ export const OverviewView = <Msg>(h: Html.H<Msg>, data: ProjectData) => {
       part.root(h.div.class("project-card project-meter")).children(
         part.label(h.span.class("label")).children("Goals done"),
         part.value(h.span.class("value")),
-        part.track(h.div.class("track")).children(
-          part.indicator(h.div.class("fill").attr("style", `width: ${Math.round((kpis.goalsCompleted / Math.max(kpis.goals, 1)) * 100)}%`))
-        )
+        part.track(h.div.class("track")).children(part.indicator(h.div.class("fill")))
       )
   })
   const next = data.openIssues.slice(0, 3)
@@ -50,10 +48,10 @@ export const OverviewView = <Msg>(h: Html.H<Msg>, data: ProjectData) => {
       h.div.class("project-grid").children(
         kpiCard(h, "Pages", kpis.pages, "Public pages on this site"),
         meter,
-        kpiCard(h, "Decisions", kpis.decisions, `${kpis.chosen} chosen, ${kpis.rejected} rejected`),
-        kpiCard(h, "Actions done", kpis.actionsCompleted, "Steps finished in the build log"),
+        kpiCard(h, "Decisions", kpis.decisions, `${kpis.chosen} options chosen, ${kpis.rejected} rejected`),
+        kpiCard(h, "Actions done", kpis.actionsCompleted, "Actions completed in the decision graph"),
         kpiCard(h, "Open issues", kpis.issuesOpen, `${kpis.issuesClosed} closed so far`),
-        kpiCard(h, "Pull requests merged", kpis.prsMerged, "Changes that reached main")
+        kpiCard(h, "Pull requests merged", kpis.prsMerged, "Pull requests merged on GitHub")
       )
     ),
     h.section.children(

@@ -31,6 +31,11 @@ export const prerender: ReadonlyArray<string> = [
   "/",
   "/findings",
   "/findings/method",
+  "/project",
+  "/project/timeline",
+  "/project/workstreams",
+  "/project/decisions",
+  "/project/choose",
   ...Content.listed.map((page) => `/${page.slug}`),
   "/_missing"
 ]

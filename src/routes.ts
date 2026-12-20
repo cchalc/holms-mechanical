@@ -1,3 +1,4 @@
+import { RoomSections } from "#domain/Project"
 import { Schema } from "effect"
 import { Route } from "effect/ui"
 
@@ -9,7 +10,7 @@ import { Route } from "effect/ui"
 // The Project room (`/project`) and its four sections. The section is a literal union, so an unknown
 // section (`/project/nope`) matches no route and falls through to the not-found catch-all. `project` is a
 // reserved slug (src/domain/Page.ts), so no content file answers under it.
-const RoomSection = Schema.Literals(["timeline", "workstreams", "decisions", "choose"])
+const RoomSection = Schema.Literals(RoomSections)
 
 export const AppRoute = Route.union({
   Home: Route.make("/"),
