@@ -2,7 +2,7 @@ import { decodeFindings } from "#domain/Findings"
 import { type Card, cardViewsAt, hostOf, replayInputOf, stepTarget, tallyAt, timelineOf, topicsOf } from "#domain/Replay"
 import { describe, expect, it } from "vitest"
 import { fixtureTopic } from "./findings-fixture.ts"
-import { methodInput, richRun } from "./method-fixture.ts"
+import { methodInput, mixedInput, richRun } from "./method-fixture.ts"
 
 // The rich run, at 1x on its own: a 20 second run stretched to the replay's 9 seconds, so its scale is 0.45.
 // Its steps, in order, with their replay times in milliseconds:
@@ -176,5 +176,50 @@ describe("replayInputOf", () => {
     const input = replayInputOf(decodeFindings([fixtureTopic()]))
     expect(input.sources).toEqual([{ source_id: "fixture-source-1", host: "example.com" }])
     expect(Object.keys(input.sources[0] ?? {}).sort()).toEqual(["host", "source_id"])
+  })
+})
+
+// Per-step reconstruction. A step is reconstructed when its own note says its times were rebuilt, or when the run's
+// note says the whole run was and the step has no note of its own. A measured step keeps its real times.
+describe("per-step reconstruction", () => {
+  // Red until the rule is per step: today one reconstructed step flags the whole run.
+  it.fails("flags each step of a mixed run by its own note, so its measured steps stay measured", () => {
+    const timeline = timelineOf(mixedInput(), "fixture-mixed")
+    expect(timeline.cards.map((card) => card.reconstructed)).toEqual([true, false, false])
+  })
+
+  it.fails("draws the measured steps of a mixed run at their real times, on one scale", () => {
+    const timeline = timelineOf(mixedInput(), "fixture-mixed")
+    const [, fetch, derive] = timeline.cards
+    // Measured from the first measured start (10:00:10): 5 s of real time fits TARGET_MS, so the scale is 1.8.
+    expect(fetch).toMatchObject({ startMs: 0, endMs: 7200 })
+    expect(derive).toMatchObject({ startMs: 7200, endMs: 9000 })
+  })
+
+  it("reconstructs every step with no note of its own when the run's note says the whole run was", () => {
+    const run = { ...richRun(), note: "Timings reconstructed after the run" }
+    const timeline = timelineOf({ ...methodInput(), manifests: [run] }, "fixture")
+    expect(timeline.cards.every((card) => card.reconstructed)).toBe(true)
+  })
+
+  it.fails("keeps a step measured when its own note says nothing about timing, even under a whole-run note", () => {
+    const [first, ...rest] = richRun().steps
+    const run = { ...richRun(), note: "Timings reconstructed after the run", steps: [{ ...first!, note: "Crane dump ok" }, ...rest] }
+    const timeline = timelineOf({ ...methodInput(), manifests: [run] }, "fixture")
+    expect(timeline.cards.find((card) => card.id.endsWith("search-directory"))?.reconstructed).toBe(false)
+  })
+})
+
+// A claim or a record with no source or no claim is not yet in: an empty list is not a ledger entry.
+describe("tallyAt with empty lists", () => {
+  it.fails("never counts an empty claim or an empty record as in", () => {
+    const input = methodInput()
+    const timeline = timelineOf(input, "fixture")
+    const padded = {
+      ...input,
+      claims: [...input.claims, { claim_id: "claim-empty", cited_source_ids: [] }],
+      records: [...input.records, []]
+    }
+    expect(tallyAt(padded, timeline, timeline.durationMs)).toEqual({ sources: 1, evidence: 1, claims: 1, records: 4 })
   })
 })

@@ -92,5 +92,21 @@ layer(Layer.merge(TestHost.layer(), TestMediaQueries.layer), { buildPerTest: tru
       yield* play.expect(card(FETCH, "Retried after 3 attempts")).toExist()
       yield* play.expect(HtmlLocator.role("button", { name: "Play" })).toExist()
     }))
-})
 
+  // Red until the arrow keys act only from inside the replay. With focus outside it, ArrowRight must not step.
+  it.effect.fails("arrow keys step the replay only when focus is inside it", () =>
+    Effect.gen(function*() {
+      const play = yield* HtmlPlay.make(MethodReplay, input)
+      yield* play.press("r")
+      yield* play.press("ArrowRight")
+      yield* play.expect(card(SECOND, "Queued")).toExist()
+    }))
+
+  it.effect("with focus on a replay control, ArrowRight steps the replay", () =>
+    Effect.gen(function*() {
+      const play = yield* HtmlPlay.make(MethodReplay, input)
+      yield* play.click("Restart")
+      yield* play.press("ArrowRight")
+      yield* play.expect(card(SECOND, "Running")).toExist()
+    }))
+})

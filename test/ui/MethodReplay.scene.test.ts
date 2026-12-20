@@ -75,4 +75,30 @@ describe("MethodReplay", () => {
         .expect(card("Search the example directory", "Success")).toExist()
         .expect(HtmlLocator.role("button", { name: "Play" })).toExist()
     }))
+
+  // Red until the page says how many steps are reconstructed, marks each one, and drops the empty host line.
+  it.effect.fails("states how many steps have reconstructed times, on the page", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(MethodReplay, input)
+      s.expect(Locator.text("3 of 8 steps have reconstructed times", { exact: false })).toExist()
+    }))
+
+  it.effect.fails("marks each reconstructed card on the page", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(MethodReplay, input)
+      s.expect(Locator.text("Reconstructed time")).toHaveCount(3)
+    }))
+
+  it.effect.fails("gives cards no aria-label, so their text is what a reader gets", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(MethodReplay, input)
+      s.expect(Locator.and(Locator.tag("li"), Locator.attr("aria-label"))).toBeAbsent()
+    }))
+
+  it.effect.fails("draws no host line when a source has no host", () =>
+    Effect.gen(function*() {
+      const blank = { ...input, sources: input.sources.map((source) => ({ ...source, host: "" })) }
+      const s = yield* HtmlScene.make(MethodReplay, blank)
+      s.expect(Locator.className("replay-card-host")).toBeAbsent()
+    }))
 })

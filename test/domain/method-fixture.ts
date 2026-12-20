@@ -15,9 +15,16 @@ const manifest = (name: string) =>
 
 export const richRun = () => manifest("run_manifest.json")
 export const reconstructedRun = () => manifest("competitor_run.json")
+export const mixedRun = () => manifest("mixed_run.json")
 
 // The fixture ledger, with the two method runs in place of its own one-step run.
 export const methodInput = (): ReplayInput => {
   const findings = decodeFindings([fixtureTopic()])
   return { ...replayInputOf(findings), manifests: [richRun(), reconstructedRun()] }
+}
+
+// The fixture ledger with one mixed run: its first step is reconstructed, its other two are measured.
+export const mixedInput = (): ReplayInput => {
+  const findings = decodeFindings([fixtureTopic()])
+  return { ...replayInputOf(findings), manifests: [mixedRun()] }
 }

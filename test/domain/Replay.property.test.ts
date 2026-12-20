@@ -1,5 +1,5 @@
 import type { RunManifest, RunStep } from "#domain/Findings"
-import { cardViewsAt, type ReplayInput, tallyAt, timelineOf } from "#domain/Replay"
+import { type Card, cardViewsAt, type ReplayInput, tallyAt, timelineOf } from "#domain/Replay"
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
 
@@ -167,6 +167,43 @@ describe("replay timeline properties", () => {
       expect(previous.evidence).toBeLessThanOrEqual(input.evidence.length)
       expect(previous.claims).toBeLessThanOrEqual(input.claims.length)
       expect(previous.records).toBeLessThanOrEqual(input.records.length)
+    }))
+  })
+
+  // Red until a measured step is drawn exactly: today the shortest card is floored, and a mixed run is staggered.
+  it.fails("draws every measured step at its real start and duration, on one scale", () => {
+    fc.assert(fc.property(manifestsArb, fc.constantFrom(...TOPICS), (manifests, topic) => {
+      const timeline = timelineOf(ledgerFor(manifests), topic)
+      const real = new Map<string, { start: number; finish: number }>()
+      for (const run of manifests) {
+        for (const step of run.steps) {
+          real.set(`${run.topic}/${run.run_id}/${step.step_id}`, {
+            start: Date.parse(step.started_at),
+            finish: Date.parse(step.finished_at)
+          })
+        }
+      }
+      const measured = timeline.cards.filter((card) => !card.reconstructed)
+      const runOf = (id: string) => id.slice(0, id.lastIndexOf("/"))
+      // A run's measured steps are placed from its first measured start.
+      const origin = new Map<string, number>()
+      for (const card of measured) {
+        const start = real.get(card.id)!.start
+        origin.set(runOf(card.id), Math.min(origin.get(runOf(card.id)) ?? Infinity, start))
+      }
+      // The scale is read off the longest measured step, which carries the least rounding.
+      const longest = measured.reduce<{ card: Card; span: number } | undefined>((best, card) => {
+        const { start, finish } = real.get(card.id)!
+        const span = finish - start
+        return best === undefined || span > best.span ? { card, span } : best
+      }, undefined)
+      if (longest === undefined || longest.span <= 0) return
+      const scale = (longest.card.endMs - longest.card.startMs) / longest.span
+      for (const card of measured) {
+        const { start, finish } = real.get(card.id)!
+        expect(Math.abs((card.endMs - card.startMs) - scale * (finish - start))).toBeLessThanOrEqual(1)
+        expect(Math.abs(card.startMs - scale * (start - origin.get(runOf(card.id))!))).toBeLessThanOrEqual(1)
+      }
     }))
   })
 })
