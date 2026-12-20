@@ -50,28 +50,88 @@ interface Competitor {
   readonly status_date?: string
   readonly claim_ids: ReadonlyArray<string>
 }
+interface Step {
+  readonly step_id: string
+  readonly label: string
+  readonly kind: string
+  readonly started_at: string
+  readonly finished_at: string
+  readonly outcome: string
+  readonly attempts: number
+  readonly source_id?: string
+  readonly note?: string
+}
+interface Manifest {
+  readonly run_id: string
+  readonly topic: string
+  readonly started_at: string
+  readonly finished_at: string
+  readonly steps: ReadonlyArray<Step>
+}
+
+// The contract's area list. Scope is the glossary's "Delta, Richmond or Surrey", so New
+// Westminster and Other are listed but not allowed for a competitor.
+const AREAS = [
+  "Tilbury",
+  "Annacis Island",
+  "Deltaport",
+  "Boundary Bay",
+  "North Delta",
+  "Ladner",
+  "Tsawwassen",
+  "East Richmond",
+  "Richmond",
+  "Surrey",
+  "New Westminster",
+  "Other",
+]
+const SCOPE_AREAS = AREAS.filter((a) => a !== "New Westminster" && a !== "Other")
+
+// Each factual field of a competitor is backed by its own claim, named claim-<slug>-<field>.
+const FACT_FIELDS = ["address", "services", "location", "cvse", "status"]
 
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/
+const PHONE = /\(?\d{3}\)?[-. ]?\d{3}[-. ]\d{4}/
+
+const CONTRACT_FILES = [
+  "sources.jsonl",
+  "evidence.jsonl",
+  "claims.jsonl",
+  "competitors.json",
+  "run_manifest.json",
+]
 
 const sources = readJsonl<Source>("sources.jsonl")
 const evidence = readJsonl<Evidence>("evidence.jsonl")
 const claims = readJsonl<Claim>("claims.jsonl")
 const competitors = readJson<ReadonlyArray<Competitor>>("competitors.json")
+const manifest = readJson<Manifest>("run_manifest.json")
 
 const ids = <T>(items: ReadonlyArray<T>, pick: (item: T) => string): Array<string> =>
   items.map(pick)
 
+// Compare URLs without scheme, leading www., trailing slash or case.
+const normalizeUrl = (url: string): string =>
+  url
+    .trim()
+    .replace(/^https?:\/\//i, "")
+    .replace(/^www\./i, "")
+    .replace(/\/+$/, "")
+    .toLowerCase()
+
 describe("fleet competitor ledger", () => {
   it("has every file the contract names", () => {
-    for (const name of [
-      "sources.jsonl",
-      "evidence.jsonl",
-      "claims.jsonl",
-      "competitors.json",
-      "run_manifest.json",
-    ]) {
+    for (const name of CONTRACT_FILES) {
       expect(existsSync(join(root, name)), name).toBe(true)
     }
+  })
+
+  it("is not empty: every ledger file has at least one record", () => {
+    expect(sources.length, "sources").toBeGreaterThan(0)
+    expect(evidence.length, "evidence").toBeGreaterThan(0)
+    expect(claims.length, "claims").toBeGreaterThan(0)
+    expect(competitors.length, "competitors").toBeGreaterThan(0)
+    expect(manifest.steps.length, "manifest steps").toBeGreaterThan(0)
   })
 
   it("gives every source a unique id and a locator", () => {
@@ -112,6 +172,17 @@ describe("fleet competitor ledger", () => {
     }
   })
 
+  it("takes each claim's evidence only from a source that the claim cites", () => {
+    const evidenceById = new Map(evidence.map((e) => [e.evidence_id, e] as const))
+    for (const c of claims) {
+      for (const eid of c.evidence_ids) {
+        const e = evidenceById.get(eid)
+        if (e === undefined) continue
+        expect(c.cited_source_ids, `${c.claim_id} evidence ${eid}`).toContain(e.source_id)
+      }
+    }
+  })
+
   it("gives every competitor a unique stable kebab id", () => {
     const competitorIds = ids(competitors, (c) => c.competitor_id)
     expect(new Set(competitorIds).size).toBe(competitorIds.length)
@@ -130,12 +201,45 @@ describe("fleet competitor ledger", () => {
     }
   })
 
+  it("backs each factual field of a competitor with its own claim", () => {
+    const claimIds = new Set(ids(claims, (c) => c.claim_id))
+    for (const c of competitors) {
+      const slug = c.competitor_id.replace(/^fc-/, "")
+      for (const field of FACT_FIELDS) {
+        const claimId = `claim-${slug}-${field}`
+        expect(claimIds.has(claimId), `${c.competitor_id} needs ${claimId}`).toBe(true)
+        expect(c.claim_ids, `${c.competitor_id} lists ${claimId}`).toContain(claimId)
+      }
+    }
+  })
+
+  it("requires a CVSE facility claim with evidence when the shop is marked yes", () => {
+    const claimById = new Map(claims.map((c) => [c.claim_id, c] as const))
+    for (const c of competitors) {
+      if (c.cvse_facility !== "yes") continue
+      const claim = claimById.get(`claim-${c.competitor_id.replace(/^fc-/, "")}-cvse`)
+      expect(claim?.evidence_ids.length ?? 0, `${c.competitor_id} cvse evidence`).toBeGreaterThanOrEqual(1)
+    }
+  })
+
   it("places every competitor inside the Lower Mainland box", () => {
     for (const c of competitors) {
       expect(c.location.lat, c.competitor_id).toBeGreaterThanOrEqual(48.9)
       expect(c.location.lat, c.competitor_id).toBeLessThanOrEqual(49.5)
       expect(c.location.lon, c.competitor_id).toBeGreaterThanOrEqual(-123.4)
       expect(c.location.lon, c.competitor_id).toBeLessThanOrEqual(-122.4)
+    }
+  })
+
+  it("uses only the area names the contract allows", () => {
+    for (const c of competitors) {
+      expect(AREAS, c.competitor_id).toContain(c.area)
+    }
+  })
+
+  it("keeps every competitor inside the glossary scope: Delta, Richmond or Surrey", () => {
+    for (const c of competitors) {
+      expect(SCOPE_AREAS, `${c.competitor_id} in ${c.area}`).toContain(c.area)
     }
   })
 
@@ -148,21 +252,51 @@ describe("fleet competitor ledger", () => {
     }
   })
 
+  it("backs a status other than open with a supported claim, not a partial one", () => {
+    const claimById = new Map(claims.map((c) => [c.claim_id, c] as const))
+    for (const c of competitors) {
+      if (c.status === "open") continue
+      const claim = claimById.get(`claim-${c.competitor_id.replace(/^fc-/, "")}-status`)
+      expect(claim?.support_status, `${c.competitor_id} status`).toBe("supported")
+    }
+  })
+
   it("uses only the CVSE facility values the contract allows", () => {
     for (const c of competitors) {
       expect(["yes", "no", "unknown"]).toContain(c.cvse_facility)
     }
   })
 
+  it("gives every manifest step a kind and outcome from the contract", () => {
+    for (const s of manifest.steps) {
+      expect(["search", "fetch", "parse", "derive"], s.step_id).toContain(s.kind)
+      expect(["success", "retry", "failure"], s.step_id).toContain(s.outcome)
+    }
+  })
+
+  it("links a manifest step to the registered source that its URL names", () => {
+    const registered = sources.map((s) => ({
+      source_id: s.source_id,
+      key: normalizeUrl(s.canonical_locator),
+    }))
+    for (const step of manifest.steps) {
+      const url = step.label.match(/https?:\/\/\S+/)?.[0]
+      if (url === undefined) continue
+      const match = registered.find((s) => s.key === normalizeUrl(url))
+      if (match === undefined) continue
+      expect(step.source_id, `${step.step_id} fetches ${match.source_id}`).toBe(match.source_id)
+    }
+  })
+
   it("keeps email addresses out of every fleet-competitor file", () => {
-    for (const name of [
-      "sources.jsonl",
-      "evidence.jsonl",
-      "claims.jsonl",
-      "competitors.json",
-      "run_manifest.json",
-    ]) {
+    for (const name of CONTRACT_FILES) {
       expect(EMAIL.test(readFileSync(join(root, name), "utf8")), name).toBe(false)
+    }
+  })
+
+  it("keeps phone numbers out of every fleet-competitor file", () => {
+    for (const name of CONTRACT_FILES) {
+      expect(PHONE.test(readFileSync(join(root, name), "utf8")), name).toBe(false)
     }
   })
 })
