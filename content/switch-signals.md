@@ -62,7 +62,7 @@ strong, the evidence grade behind each signal. It is not a prospect score; that 
 | 2026-08-10 | MCL McGill Carriers (prospect, Delta) | prospect_ownership_change: agreed sale to Proficient Auto Logistics | strong | Company update (read); SEC filing note (read) |
 | 2026-08-17 | Supersonic Transport (prospect, Surrey) | fleet_hiring: long haul driver | weak | Job Bank employer page, via search summary |
 | 2026-10-28 | Kapa Logistics (prospect, Delta) | fleet_hiring: long haul driver | weak | Job Bank posting, via search summary |
-| 2026-11-13 | Lenmark Trucklines (prospect, Surrey) | fleet_hiring: long haul driver | weak | Job Bank employer page, via search summary |
+| 2026-11-13 | Lenmark Truckline (prospect, Surrey; Job Bank lists it as Lenmark Trucklines Ltd) | fleet_hiring: long haul driver | weak | Job Bank employer page, via search summary |
 | 2026-11-19 | Supreme Chain Logistics (prospect, Surrey) | fleet_hiring: transportation manager | weak | Job Bank posting, via search summary |
 | 2026-11-23 | HAP Trucking (prospect, Delta) | fleet_hiring: long haul driver, LMIA requested | weak | Job Bank posting, via search summary |
 | 2026-12-15 | Supersonic Transport (prospect, Surrey) | fleet_hiring: long haul driver | weak | Job Bank employer page, via search summary |
@@ -137,7 +137,7 @@ its basis.
   six-month window. Earlier 2026 items are also outside it: LMIA approvals for Wagon Transport in
   Q1 2026, and a driver posting for Ancor Transport reported in March 2026.
 - **Not a catalogue type.** Two 2025 items about prospects concern pay or a regulator, not a
-  maintenance provider, and fall outside every window. Neither is counted.
+  maintenance provider. Neither fits a catalogue type, so neither is counted.
 - **Not counted for lack of a dated, free source.** An Atlantic Truck Lines posting dated 2026-10-27
   came from a job aggregator, not Job Bank, so it is not counted. A Nijjar Trucking posting from
   "August 2026" and an Acme assistant transportation manager posting from "November 2026" have
