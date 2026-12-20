@@ -1,4 +1,4 @@
-// The Pages artifact and the scripts that serve and check it. Each `it.fails` is a known failure: the module or
+// The Pages artifact and the scripts that serve and check it. A remaining `it.fails` is a known failure: the module or
 // export it names does not exist yet, so the test fails until the fixing commit adds it and the marker goes.
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
@@ -43,7 +43,7 @@ describe("the Pages artifact gate", () => {
 })
 
 describe("the static server", () => {
-  it.fails("serves dist under the base, answers 404.html for any other path, and stays inside dist", async () => {
+  it("serves dist under the base, answers 404.html for any other path, and stays inside dist", async () => {
     const server = await load("../../scripts/serve-static.mjs")
     const dist = distOf({ "index.html": "home", "404.html": "missing", "secret.txt": "secret" })
     const app = server.createSiteServer({ dist, base: "/holms-mechanical" })
