@@ -32,8 +32,13 @@ layer(playLayer)("project decisions", (it) => {
 
       const trigger = HtmlLocator.role("button", { name: new RegExp(`^${escape(chain.goal.title)}`) })
       yield* play.click(trigger)
+      // Let the closing panel of the first chain finish its exit, so only the clicked chain's badges remain.
+      yield* TestHost.settle
       yield* play.expect(HtmlLocator.role("button", { name: new RegExp(`^${escape(chain.goal.title)}`), expanded: true })).toExist()
-      yield* play.expect(Locator.text("Chosen", { exact: true })).toHaveCount(chosen)
-      yield* play.expect(Locator.text("Rejected", { exact: true })).toHaveCount(rejected)
+      yield* play.expect(HtmlLocator.role("button", { name: new RegExp(`^${escape(projectData.chains[0]!.goal.title)}`), expanded: true })).toHaveCount(0)
+      // The badges are read inside the clicked chain's panel, which is the region its trigger labels.
+      const panel = HtmlLocator.role("region", { name: new RegExp(`^${escape(chain.goal.title)}`) })
+      yield* play.expect(Locator.text("Chosen", { exact: true }).pipe(Locator.inside(panel))).toHaveCount(chosen)
+      yield* play.expect(Locator.text("Rejected", { exact: true }).pipe(Locator.inside(panel))).toHaveCount(rejected)
     }))
 })

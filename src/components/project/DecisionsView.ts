@@ -50,7 +50,7 @@ const chainBody = <Msg>(h: Html.H<Msg>, chain: DecisionChain) => [
     ? h.p.children("No options were recorded for this goal.")
     : h.ul.class("project-list").children(
       chain.options.map((choice) =>
-        h.li.key(choice.option.id).children(
+        h.li.key(`${choice.option.id}-${choice.decision?.id ?? choice.verdict}`).children(
           h.span.class("project-tag").attr("data-verdict", choice.verdict).children(verdictLabel[choice.verdict]),
           " ",
           choice.option.title,
@@ -142,7 +142,7 @@ const DecisionsScreen = Html.component({
       h.section.children(
         h.h2.children("What the decision graph holds"),
         h.p.class("project-note").children(
-          `Records by type, ${total} in total, from the committed decision graph. Read it as the shape of the work, not as a score.`
+          `Records by type, ${total} in total, from the decision graph, as of ${snapshot.generated_at.slice(0, 10)}. Read it as the shape of the work, not as a score.`
         ),
         h.ul.class("project-bars").attr("aria-label", "Count of decision-graph records by type").children(
           counts.map((row) =>
