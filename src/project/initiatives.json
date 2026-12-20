@@ -1,0 +1,137 @@
+[
+  {
+    "id": "mkt-gbp-weekly-posts",
+    "area": "marketing",
+    "title": "Three Google posts a week",
+    "pitch": "One offer, one proof point or one review highlight each week, on the Google profile Delta drivers already check.",
+    "source": "marketing-plan",
+    "issue": 12
+  },
+  {
+    "id": "mkt-review-requests",
+    "area": "marketing",
+    "title": "Ask for a review after every job",
+    "pitch": "A text or email the day after pickup, with the Google review link. The local leaders have about 100 more reviews.",
+    "source": "marketing-plan"
+  },
+  {
+    "id": "mkt-reels",
+    "area": "marketing",
+    "title": "Three short Reels a week",
+    "pitch": "Thirty-second clips from real inspections, filmed with the customer's OK, so people see the work before they book.",
+    "source": "content-calendar",
+    "issue": 13
+  },
+  {
+    "id": "mkt-explainer",
+    "area": "marketing",
+    "title": "A 45-second inspection explainer",
+    "pitch": "How an inspection works, made once and pinned on Instagram and Facebook, and added to the Google profile photos.",
+    "source": "content-calendar"
+  },
+  {
+    "id": "mkt-kit-email",
+    "area": "marketing",
+    "title": "A monthly reminder email",
+    "pitch": "Sign-ups at the counter and on invoices, then one reminder a month to the people who opted in. The first goes out on 20 January.",
+    "source": "content-calendar",
+    "issue": 14
+  },
+  {
+    "id": "mkt-winter-check",
+    "area": "marketing",
+    "title": "A winter check, with the terms set by the shop",
+    "pitch": "A battery, tire, wiper and light check for the cold weeks. The shop sets what it includes and the price, or makes it free with a service.",
+    "source": "content-calendar"
+  },
+  {
+    "id": "camp-keep-moving",
+    "area": "marketing",
+    "title": "Keep Moving, See Everything",
+    "pitch": "A four-creative campaign built on the courtesy cars, and on the photos and video sent before any work starts.",
+    "source": "campaign-keep-moving"
+  },
+  {
+    "id": "mkt-instagram-revival",
+    "area": "marketing",
+    "title": "Bring Instagram back",
+    "pitch": "Quiet since August 2025, and scored 2 out of 10 in the audit. The weekly rhythm in the content calendar is the way back.",
+    "source": "marketing-plan"
+  },
+  {
+    "id": "mkt-fix-facts",
+    "area": "marketing",
+    "title": "Make the facts match everywhere",
+    "pitch": "The opening time, the warranty terms and the unit number differ between pages. Fix them before any post repeats them.",
+    "source": "marketing-plan"
+  },
+  {
+    "id": "ops-t0-dms-export",
+    "area": "operations",
+    "title": "Scheduled repair-order export",
+    "pitch": "Find the shop system that holds the repair orders, then plan a scheduled export. The Tier 1 automations need that data.",
+    "source": "automation-roadmap",
+    "tier": 0,
+    "issue": 3
+  },
+  {
+    "id": "ops-cvse-board",
+    "area": "operations",
+    "title": "CVSE compliance calendar",
+    "pitch": "Each fleet unit gets its inspection due dates from BC's rules, so fleets stop calling late for inspections.",
+    "source": "use-cases-fleet",
+    "tier": 1,
+    "issue": 5
+  },
+  {
+    "id": "ops-due-soon-board",
+    "area": "operations",
+    "title": "Due-soon service board",
+    "pitch": "Each unit's next service date and kilometres, worked out from its odometer readings, so nobody chases fleet oil changes by hand.",
+    "source": "use-cases-fleet",
+    "tier": 1,
+    "issue": 6
+  },
+  {
+    "id": "ops-declined-work",
+    "area": "operations",
+    "title": "Declined-work pipeline",
+    "pitch": "Repair lines the customer turned down, aged and valued, with a follow-up status, so declined work does not quietly disappear.",
+    "source": "use-cases-shop-ops",
+    "tier": 1,
+    "issue": 7
+  },
+  {
+    "id": "ops-invoice-margin",
+    "area": "operations",
+    "title": "Supplier invoice margin check",
+    "pitch": "Match supplier invoice lines to repair-order lines, to flag parts never billed and core credits never claimed.",
+    "source": "use-cases-documents",
+    "tier": 1,
+    "issue": 8
+  },
+  {
+    "id": "ops-changeover-forecast",
+    "area": "operations",
+    "title": "Tire changeover season forecast",
+    "pitch": "Forecast the October to November and March to April rush from last season's bookings and stored sets, so campaigns start early.",
+    "source": "use-cases-shop-ops",
+    "tier": 2
+  },
+  {
+    "id": "ops-tire-storage",
+    "area": "operations",
+    "title": "Tire storage rack tracker",
+    "pitch": "A tag, a rack and a slot for every stored set, with a pickup reminder, so the free storage offer stays easy to keep.",
+    "source": "use-cases-shop-ops",
+    "tier": 2
+  },
+  {
+    "id": "ops-fleet-portal",
+    "area": "operations",
+    "title": "Read-only fleet portal",
+    "pitch": "Each fleet sees its units, what is due, and its open estimates and invoices, without calling the shop.",
+    "source": "use-cases-fleet",
+    "tier": 2
+  }
+]
