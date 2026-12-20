@@ -243,8 +243,9 @@ interface Icon {
 }
 // A `null` in a field means that the document owes nothing there (a not-found page owes no canonical).
 interface Doc {
-  readonly title: string
-  readonly h1: ReadonlyArray<string>
+  // Null where the law does not judge the value (the method page's title and h1).
+  readonly title: string | null
+  readonly h1: ReadonlyArray<string> | null
   readonly canonical: ReadonlyArray<string> | null
   readonly summary: string | null
   readonly description: ReadonlyArray<string> | null
@@ -273,9 +274,6 @@ const ICON: Icon = { type: "image/svg+xml", inlineSvg: true }
 // The findings overview is a reserved route that links from the header nav (decided 2026-12-20).
 const FINDINGS_TITLE = pageTitle("Findings")
 const FINDINGS_H1 = "Findings"
-// The method page at /findings/method: its own title and h1 (decided with the owner's 2026-12-20 amendment).
-const METHOD_TITLE = pageTitle("How it was found")
-const METHOD_H1 = "How it was found"
 // The site title is the header's anchor to the home page (src/components/Layout.ts).
 const TITLE_HREF = "/"
 const NAV: ReadonlyArray<string> = ["/", "/findings", ...ROUTABLE.map((file) => `/${file.slug}`)].sort()
@@ -339,8 +337,8 @@ const finalFor = (parts: ReadonlyArray<string>): Final => {
       kind: "method",
       status: 200,
       doc: {
-        title: METHOD_TITLE,
-        h1: [METHOD_H1],
+        title: null,
+        h1: null,
         canonical: ["/findings/method"],
         summary: null,
         description: null,
@@ -622,21 +620,21 @@ const LAW_SAFE_TARGET = "safe-target"
 const LAW_FINDINGS = "findings-route"
 const LAW_RESERVED = "reserved-slug"
 
-// The findings pages: a 200 at their own path, with their title, their one h1 and exactly one canonical link.
+// The findings pages: a 200 at their own path with exactly one canonical link. The overview also has its title and
+// h1. The method page's title and h1 are not judged (an owner question), so only its status and link are.
 const checkFindingsRoute = (_target: string, trace: ReadonlyArray<Observation>, expected: Expected): Verdict => {
   const final = finalOf(trace)
+  const canonical = final?.doc?.canonical ?? null
   const method = expected.final.kind === "method"
   return noError(LAW_FINDINGS, trace) ??
     differs("status", LAW_FINDINGS, observed(trace, "status"), 200) ??
     differs(
       "final",
       LAW_FINDINGS,
-      { title: final?.doc?.title ?? null, h1: final?.doc?.h1 ?? null, canonical: final?.doc?.canonical ?? null },
-      {
-        title: method ? METHOD_TITLE : FINDINGS_TITLE,
-        h1: [method ? METHOD_H1 : FINDINGS_H1],
-        canonical: expected.final.doc.canonical
-      }
+      method ? { canonical } : { title: final?.doc?.title ?? null, h1: final?.doc?.h1 ?? null, canonical },
+      method
+        ? { canonical: expected.final.doc.canonical }
+        : { title: FINDINGS_TITLE, h1: [FINDINGS_H1], canonical: expected.final.doc.canonical }
     ) ??
     pass
 }
@@ -687,7 +685,11 @@ const checkNotFound = (law: string) =>
 
 // A page or the home page: its status 200, title, and one h1.
 const checkRoutableDocument = (_target: string, trace: ReadonlyArray<Observation>, expected: Expected): Verdict => {
-  if (expected.final.kind === "not-found") return noError(LAW_ROUTABLE_DOCUMENT, trace) ?? pass
+  // The method page is not a routable page: its status and link are judged by routes/findings-route, and its title
+  // and h1 are not judged at all (an owner question).
+  if (expected.final.kind === "not-found" || expected.final.kind === "method") {
+    return noError(LAW_ROUTABLE_DOCUMENT, trace) ?? pass
+  }
   const final = finalOf(trace)
   return noError(LAW_ROUTABLE_DOCUMENT, trace) ??
     differs(
@@ -947,7 +949,8 @@ oracleProperty<Target, Expected, string>({
       "For every request that reaches a routable page or the home page, the final answer has status 200, the title `<page title> · Project notes`, and exactly one h1 whose text is the page title.",
     authority:
       "src/components/MarkdownBody.ts and src/components/Layout.ts: each page has one h1 of its own, and the page title is set by each page's head; src/App.ts wraps it as `${title} · ${siteTitle}`.",
-    limits: "The page body's own headings are checked by routes/body-rendered, not here."
+    limits:
+      "The page body's own headings are checked by routes/body-rendered, not here. The method page's title and h1 are not judged: owner question."
   },
   histories: campaign(40),
   label: (target) => targetText(target),
@@ -1407,11 +1410,11 @@ oracleProperty<Target, Expected, string>({
   id: "routes/findings-route",
   law: {
     statement:
-      "For the request `/findings`, the answer is the findings overview with status 200, its title `Findings · Project notes`, one h1 `Findings`, and exactly one canonical link to `/findings`. For the request `/findings/method`, the answer is the method page with status 200, its title `How it was found · Project notes`, one h1 `How it was found`, and exactly one canonical link to `/findings/method`.",
+      "For the request `/findings`, the answer is the findings overview with status 200, its title `Findings · Project notes`, one h1 `Findings`, and exactly one canonical link to `/findings`. For the request `/findings/method`, the answer is the method page with status 200 and exactly one canonical link to `/findings/method`.",
     authority:
-      "Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings` renders a findings page with status 200 and exactly one canonical link, like every other page of the site. The method page is `/findings/method`, under the same decision (ticket #33). Its title and h1 come from the ticket's title, a judgement call for the owner to confirm.",
+      "Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings` renders a findings page with status 200 and exactly one canonical link, like every other page of the site. The method page is `/findings/method`, under the same decision (ticket #33). The owner's approval covers the status and the one canonical link; it does not name the method page's title or h1.",
     limits:
-      "Only `/findings` and `/findings/method` are checked here. `/findings/why-tilbury`, `/findings/prospects` and `/findings/prospects/<id>` are added as their tickets land, and each unknown prospect id then answers the not-found page with 404. The overview's numbers and answers, and the replay's cards and counts, are checked by the unit, scene and play tests, not here."
+      "Only `/findings` and `/findings/method` are checked here. The method page's title and h1 are not judged: owner question. `/findings/why-tilbury`, `/findings/prospects` and `/findings/prospects/<id>` are added as their tickets land, and each unknown prospect id then answers the not-found page with 404. The overview's numbers and answers, and the replay's cards and counts, are checked by the unit, scene and play tests, not here."
   },
   histories: [at(["findings"]), at(["findings", "method"])],
   label: (target) => targetText(target),
@@ -1444,12 +1447,6 @@ oracleProperty<Target, Expected, string>({
       law: LAW_FINDINGS,
       history: { enumerated: 1 },
       corrupt: (trace) => corruptFinal(trace, (final) => withDoc(final, (doc) => ({ ...doc, canonical: [] })))
-    },
-    {
-      name: "method page with the overview's title",
-      law: LAW_FINDINGS,
-      history: { enumerated: 1 },
-      corrupt: (trace) => corruptFinal(trace, (final) => withDoc(final, (doc) => ({ ...doc, title: FINDINGS_TITLE })))
     },
     {
       name: "method page answered as not found",
