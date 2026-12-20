@@ -229,7 +229,7 @@ describe("catalogue availability", () => {
     return withFile("catalogue.json", JSON.stringify([entry]))
   }
 
-  it.fails.each(["detected", "partial", "not_available"])("accepts availability %s", (availability) => {
+  it.each(["detected", "partial", "not_available"])("accepts availability %s", (availability) => {
     expect(() => decodeFindings([catalogueWith({ availability })])).not.toThrow()
   })
 
@@ -262,15 +262,17 @@ describe("switch-signal ranking", () => {
     files: { [file]: JSON.stringify(entries) }
   })
 
-  it.fails("decodes a ranking whose parts sum to its total", () => {
-    expect(() => decodeFindings([universe(), switchSignals([ranking()])])).not.toThrow()
+  it("decodes a ranking whose parts sum to its total", () => {
+    const findings = decodeFindings([universe(), switchSignals([ranking()])])
+    expect(findings.rankings).toHaveLength(1)
+    expect(findings.rankings[0]?.total).toBe(60)
   })
 
   it("is optional: the topic decodes without it", () => {
-    expect(() => decodeFindings([universe()])).not.toThrow()
+    expect(decodeFindings([universe()]).rankings).toEqual([])
   })
 
-  it.fails("refuses parts that do not sum to the total", () => {
+  it("refuses parts that do not sum to the total", () => {
     expect(() => decodeFindings([universe(), switchSignals([ranking({ total: 61 })])])).toThrow(/sum/)
   })
 
@@ -279,7 +281,7 @@ describe("switch-signal ranking", () => {
     expect(() => decodeFindings([universe(), switchSignals([ranking(parts)])])).toThrow()
   })
 
-  it.fails("refuses a prospect that is not in fleet-universe", () => {
+  it("refuses a prospect that is not in fleet-universe", () => {
     expect(() => decodeFindings([universe(), switchSignals([ranking({ prospect_id: "no-such-prospect" })])])).toThrow(
       /no-such-prospect/
     )

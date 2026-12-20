@@ -215,9 +215,24 @@ export const CatalogueEntry = Schema.Struct({
   base_strength: Unit,
   window_months: Positive,
   // How the type is detected, and its limits, in the researcher's words.
-  notes: Schema.optionalKey(Text)
+  notes: Schema.optionalKey(Text),
+  availability: Schema.optionalKey(Schema.Literals(["detected", "partial", "not_available"]))
 })
 export type CatalogueEntry = typeof CatalogueEntry.Type
+
+// Amendment 3: a prospect's switch-signal ranking. The five parts are whole points that sum to the total,
+// which is 0 to 100 (checked in decodeTopic, because a sum is a rule across fields).
+export const Ranking = Schema.Struct({
+  prospect_id: Kebab,
+  total: Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 100 })),
+  fit: Count,
+  signal: Count,
+  proximity: Count,
+  why_now: Count,
+  opener: Count,
+  reasons: Schema.Array(Text)
+})
+export type Ranking = typeof Ranking.Type
 
 export const Signal = Schema.Struct({
   signal_id: Kebab,
@@ -251,7 +266,8 @@ export const RECORD_FILES: ReadonlyArray<string> = [
   "prospects.json",
   "catalogue.json",
   "signals.json",
-  "links.json"
+  "links.json",
+  "ranking.json"
 ]
 
 // One topic's files, by file name, with their texts.
@@ -275,6 +291,7 @@ export interface Findings {
   readonly catalogue: ReadonlyArray<CatalogueEntry>
   readonly signals: ReadonlyArray<Signal>
   readonly links: ReadonlyArray<Link>
+  readonly rankings: ReadonlyArray<Ranking>
 }
 
 export const emptyFindings: Findings = {
@@ -289,7 +306,8 @@ export const emptyFindings: Findings = {
   prospects: [],
   catalogue: [],
   signals: [],
-  links: []
+  links: [],
+  rankings: []
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -357,6 +375,7 @@ interface TopicData {
   readonly catalogue: ReadonlyArray<CatalogueEntry>
   readonly signals: ReadonlyArray<Signal>
   readonly links: ReadonlyArray<Link>
+  readonly rankings: ReadonlyArray<Ranking>
 }
 
 const decodeTopic = (input: TopicInput): TopicData => {
@@ -390,6 +409,10 @@ const decodeTopic = (input: TopicInput): TopicData => {
   const catalogue = decodeList("catalogue.json", CatalogueEntry)
   const signals = decodeList("signals.json", Signal)
   const links = decodeList("links.json", Link)
+  const rankings = decodeList("ranking.json", Ranking)
+  if (rankings.length > 0 && topic !== "switch-signals") {
+    refuse(topic, "ranking.json", "is named by the data contract only under switch-signals")
+  }
 
   const sourceIds = idsOf(sources, (item) => item.source_id)
   const evidenceIds = idsOf(evidence, (item) => item.evidence_id)
@@ -457,6 +480,12 @@ const decodeTopic = (input: TopicInput): TopicData => {
     const owner = `link ${link.prospect_id} to ${link.competitor_id}`
     citesKnown(topic, "links.json", owner, "claim", link.claim_ids, claimIds)
   }
+  for (const entry of rankings) {
+    const parts = entry.fit + entry.signal + entry.proximity + entry.why_now + entry.opener
+    if (parts !== entry.total) {
+      refuse(topic, "ranking.json", `prospect ${entry.prospect_id} has parts that do not sum to the total ${entry.total}`)
+    }
+  }
 
   return {
     topic,
@@ -470,7 +499,8 @@ const decodeTopic = (input: TopicInput): TopicData => {
     prospects,
     catalogue,
     signals,
-    links
+    links,
+    rankings
   }
 }
 
@@ -534,6 +564,7 @@ export const decodeFindings = (inputs: ReadonlyArray<TopicInput>): Findings => {
   const catalogue = topics.flatMap((topic) => topic.catalogue)
   const signals = topics.flatMap((topic) => topic.signals)
   const links = topics.flatMap((topic) => topic.links)
+  const rankings = topics.flatMap((topic) => topic.rankings)
 
   const unique = (kind: string, ids: ReadonlyArray<string>): void => {
     const seen = new Set<string>()
@@ -575,6 +606,14 @@ export const decodeFindings = (inputs: ReadonlyArray<TopicInput>): Findings => {
       throw new Error(`research: link ${link.prospect_id} to ${link.competitor_id} names a record that does not exist`)
     }
   }
+  const universeIds = new Set(
+    topics.filter((topic) => topic.topic === "fleet-universe").flatMap((topic) => topic.prospects).map((prospect) => prospect.prospect_id)
+  )
+  for (const entry of rankings) {
+    if (!universeIds.has(entry.prospect_id)) {
+      throw new Error(`research: the ranking names the prospect "${entry.prospect_id}", which is not in fleet-universe`)
+    }
+  }
 
   return {
     topics: topics.map((topic) => topic.topic),
@@ -588,7 +627,8 @@ export const decodeFindings = (inputs: ReadonlyArray<TopicInput>): Findings => {
     prospects,
     catalogue,
     signals,
-    links
+    links,
+    rankings
   }
 }
 
