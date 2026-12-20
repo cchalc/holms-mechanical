@@ -1,6 +1,6 @@
 ---
 title: "Switch signals: which nearby fleets might change provider"
-summary: "What public data can and cannot say about fleets about to switch maintenance provider: the catalogue of signal types, the dated signals found by 2026-12-20, the fleets near a listed competitor, and the limits."
+summary: "What public data can and cannot say about fleets about to switch maintenance provider: the catalogue of signal types, the dated signals found by 2026-12-20, the fleets near a listed competitor, the ranked list of nearby fleets, and the limits."
 date: 2026-12-20
 tags: [fleet, switch-signals, prospects, holms-mechanical]
 draft: false
@@ -52,7 +52,7 @@ registry_change (24 months) and in_house_mechanic_role (6 months, as for hiring)
 ## The signals found
 
 Ten signals fall inside their windows as of 2026-12-20. Strength is shown as weak, moderate or
-strong, the evidence grade behind each signal. It is not a prospect score; that is ticket #37.
+strong, the evidence grade behind each signal. It is not a prospect score; the ranked list below uses these signals.
 
 | Date (first seen or posted) | Subject | Type | Evidence | Source |
 | :--- | :--- | :--- | :--- | :--- |
@@ -118,6 +118,104 @@ No probable-customer link was found. Nothing public ties any of the 53 prospects
 competitor (no review, case study, sponsorship or vehicle photo). Reviews of ATI, Freeway and
 Walker were read; they name no prospect. If one appears, it becomes a `probable_customer` link with
 its basis.
+
+## The ranked list: which nearby fleets to call first
+
+Each of the 53 prospects in the fleet universe is scored as of 2026-12-20. None is marked as an
+existing account, so all 53 are ranked. The top 15 are below, with the parts of each score, a
+reason to call now, and a draft opener. The full list, one row per prospect, is in
+`research/switch-signals/ranking.json`. An opener is a draft for the owner to read and edit. None
+has been sent to anyone.
+
+14 of the 15 below have no dated switch signal. Their place comes from fit and distance. A rank says who to call first, not that a fleet plans to change provider.
+
+### Top 15
+
+1. **Marpole Transport** (Tilbury, 1.5 km): **58**. Fit 38, signal 0, proximity 20.
+   - Why now: No dated signal in its window. Fit 38 of 40 and 1.5 km away.
+   - Draft opener (not sent): "Hi Marpole Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in. Would a short call this week suit you?"
+2. **Bobell Express** (Tilbury, 1.5 km): **53**. Fit 33, signal 0, proximity 20.
+   - Why now: No dated signal in its window. Fit 33 of 40 and 1.5 km away.
+   - Draft opener (not sent): "Hi Bobell Express team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
+3. **R S Gill Express** (Tilbury, 0.2 km): **50**. Fit 30, signal 0, proximity 20.
+   - Why now: No dated signal in its window. Fit 30 of 40 and 0.2 km away.
+   - Draft opener (not sent): "Hi R S Gill Express team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
+4. **Kapa Logistics** (Tilbury, 1.6 km): **50**. Fit 29, signal 1, proximity 20.
+   - Why now: Posted a fleet role on 2026-10-28, 53 days before the reference date. Hiring shows growth or restaffing, not a decision to change shop.
+   - Draft opener (not sent): "Hi Kapa Logistics team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
+5. **Thunder Bal Distributors** (Tilbury, 1.6 km): **49**. Fit 29, signal 0, proximity 20.
+   - Why now: No dated signal in its window. Fit 29 of 40 and 1.6 km away.
+   - Draft opener (not sent): "Hi Thunder Bal Distributors team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
+6. **Blue Land Transportation** (Tilbury, 2.5 km): **48**. Fit 33, signal 0, proximity 15.
+   - Why now: No dated signal in its window. Fit 33 of 40 and 2.5 km away.
+   - Draft opener (not sent): "Hi Blue Land Transportation team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
+7. **Blue Trans Logistics** (Tilbury, 2.5 km): **48**. Fit 33, signal 0, proximity 15.
+   - Why now: No dated signal in its window. Fit 33 of 40 and 2.5 km away.
+   - Draft opener (not sent): "Hi Blue Trans Logistics team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
+8. **Stryder Motorfreight Canada** (East Richmond, 3.5 km): **48**. Fit 33, signal 0, proximity 15.
+   - Why now: No dated signal in its window. Fit 33 of 40 and 3.5 km away.
+   - Draft opener (not sent): "Hi Stryder Motorfreight Canada team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
+9. **Bronco Transportation Systems** (Tilbury, 3.9 km): **48**. Fit 33, signal 0, proximity 15.
+   - Why now: No dated signal in its window. Fit 33 of 40 and 3.9 km away.
+   - Draft opener (not sent): "Hi Bronco Transportation Systems team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
+10. **Pacific Blue Cold Storage** (Tilbury, 3.9 km): **48**. Fit 33, signal 0, proximity 15.
+   - Why now: No dated signal in its window. Fit 33 of 40 and 3.9 km away.
+   - Draft opener (not sent): "Hi Pacific Blue Cold Storage team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
+11. **Gulzar Transport** (Tilbury, 3.1 km): **46**. Fit 31, signal 0, proximity 15.
+   - Why now: No dated signal in its window. Fit 31 of 40 and 3.1 km away.
+   - Draft opener (not sent): "Hi Gulzar Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in. Would a short call this week suit you?"
+12. **Triple S Logistics** (Tilbury, 3.1 km): **45**. Fit 30, signal 0, proximity 15.
+   - Why now: No dated signal in its window. Fit 30 of 40 and 3.1 km away.
+   - Draft opener (not sent): "Hi Triple S Logistics team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
+13. **Sistema Transport** (Ladner, 4.5 km): **45**. Fit 30, signal 0, proximity 15.
+   - Why now: No dated signal in its window. Fit 30 of 40 and 4.5 km away.
+   - Draft opener (not sent): "Hi Sistema Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
+14. **Trans Can Movers** (Annacis Island, 7.3 km): **45**. Fit 35, signal 0, proximity 10.
+   - Why now: No dated signal in its window. Fit 35 of 40 and 7.3 km away.
+   - Draft opener (not sent): "Hi Trans Can Movers team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in. Would a short call this week suit you?"
+15. **Wagon Transport** (North Delta, 9.5 km): **45**. Fit 33, signal 2, proximity 10.
+   - Why now: No dated signal in its window. Fit 33 of 40 and 9.5 km away. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).
+   - Draft opener (not sent): "Hi Wagon Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?"
+
+### How the score works
+
+Each prospect scores up to 100 in three parts. The parts add up to the total.
+
+- **Fit, up to 40.** Fleet size, up to 15: the midpoint of the estimated size. Five to 29 units
+  score best. Very large fleets, which often run their own shops, score less. What the fleet runs,
+  up to 15: vans 15, medium and straight trucks 13, trailers 12, tow and rental units 8, tractors 4,
+  buses 3. A fleet with several types gets the average of them. CVSE inspection likelihood, up to
+  10: high 10, medium 5, low 0.
+- **Signal, up to 40.** Each dated signal inside its window counts for its catalogue base strength,
+  times the strength of its evidence, times how recent it is. Recency falls in a straight line from
+  1 on the event date to 0 at the end of the window. Each further signal adds a share of what is left, so the signals never pass 40. A
+  prospect near a competitor that may be listed for sale gets 2 points, for distance alone. The listing is unconfirmed.
+- **Proximity, up to 20.** 20 points within 2 km, falling to 3 within 25 km, and none beyond that.
+
+A catalogue type marked as not available counts nothing. A tie goes to the nearer prospect. Every
+weight is in one module, `src/domain/ProspectScore.ts`, and the reasons are in
+`docs/adr/0002-prospect-score.md`.
+
+### Limits
+
+- **Hiring shows growth, not a decision to shop around.** A posted driver or fleet manager role
+  means a fleet is growing or restaffing. It is a reason to call. It is not evidence of a switch.
+- **The signal part is small today.** 6 of the 53 have a dated in-window signal (the highest is 8, MCL McGill); another 17 score only the 2-point Newton bonus, which is distance, not a signal; the order is set mostly by fit and distance.
+- **The Newton listing adds 2 points to 20 nearby fleets.** The listing is not confirmed to be the
+  same business as the DealStream listing, and its buyer is unknown. Nearby fleets are not customers.
+- **Tractor fleets score less on vehicle fit, but still fill the top of the list.** 36 of the 53
+  prospects run tractors. Fleets with tractors only (4) have a median rank of 10.5 of 53, and fleets
+  with tractors and trailers only (30) a median of 24. Fleets with no tractors (17) have a median of 43.
+  Tractor-and-trailer fleets average 8 of 15 on vehicle points, where a van or truck fleet gets 13 to
+  15. At the same size and CVSE likelihood, a tractor fleet scores less on fit. Even so, 13 of the top
+  15 include tractors, because distance and CVSE carry most of the score. Whether to weight tractors
+  more heavily, or to count only trailers, vans and trucks, is an owner decision (ADR 0002, options 1
+  to 3).
+- **Openers are drafts.** One is written for every prospect so the data is complete, but only the
+  top 15 are shown here. None has been sent.
+- **One proposed window moves a score today.** The 24-month window for a prospect's ownership change
+  is a proposal for the owner to confirm. It scores the MCL McGill change.
+- **Sizes are estimates.** A low-confidence size earns at most 8 fleet-size points.
 
 ## What was checked and not counted
 
@@ -193,4 +291,5 @@ outside the window are left out of the signal file and noted above.
   They are marked as such.
 - Three proposals await the owner: the eleventh type, prospect ownership change (24 months), the
   24-month window for registry changes, and the 6-month window for in-house mechanic roles. Each
-  should be confirmed before the ranking in ticket #37 uses it.
+  should be confirmed before the ranking relies on it. Only the first one moves a score today, since
+  no registry or in-house role change is counted.
