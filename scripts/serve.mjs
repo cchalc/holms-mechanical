@@ -10,10 +10,21 @@ import { createServer } from "node:http"
 import { dirname, join, resolve, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 import { handler } from "../.vite/server/index.js"
+import { safeTarget } from "./request-target.mjs"
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const client = join(root, "dist")
 const port = Number(process.env.HM_PORT ?? 5173)
+
+// Every request's target is made safe before the router reads it, so a path with a bad percent escape
+// reaches the not-found page rather than an empty 404 (see request-target.mjs).
+const listen = () => {
+  const server = createServer()
+  server.prependListener("request", (request) => {
+    request.url = safeTarget(request.url)
+  })
+  return server
+}
 
 // Only files inside dist/. A missing file is a 404 with no body, not a page.
 const serveAsset = (request) => {
@@ -38,7 +49,7 @@ const Routes = Layer.mergeAll(
 
 // The page handler logs each request already, so the router's own logger stays off.
 const Main = HttpRouter.serve(Routes, { disableLogger: true }).pipe(
-  Layer.provide(NodeHttpServer.layer(createServer, { port }))
+  Layer.provide(NodeHttpServer.layer(listen, { port }))
 )
 
 Layer.launch(Main).pipe(NodeRuntime.runMain)
