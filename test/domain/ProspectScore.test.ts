@@ -253,7 +253,7 @@ describe("the CVSE opener says only what the brand brief supports", () => {
 })
 
 describe("the mechanic-role label", () => {
-  it.fails("describes a dropped in-house mechanic role, which may now need an outside shop", () => {
+  it("describes a dropped in-house mechanic role, which may now need an outside shop", () => {
     const signal: SwitchSignal = {
       signal_id: "sig-test-mechanic",
       type: "in_house_mechanic_role",

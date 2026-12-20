@@ -155,7 +155,7 @@ export const windowStart = (referenceDate: string, months: number): string => {
 
 const TYPE_LABEL: Readonly<Record<string, string>> = {
   fleet_hiring: "Fleet hiring",
-  in_house_mechanic_role: "Mechanic role posted",
+  in_house_mechanic_role: "Dropped an in-house mechanic role",
   prospect_ownership_change: "Ownership change",
   provider_complaint: "Complaint about a provider",
   new_business_or_location: "New business or site",
@@ -324,7 +324,7 @@ const whyNow = (prospect: ProspectInput, evaluation: Evaluation, referenceDate: 
         case "fleet_hiring":
           return `Posted a fleet role ${when}. Hiring shows growth or restaffing, not a decision to change shop.`
         case "in_house_mechanic_role":
-          return `Posted a mechanic role ${when}. It may be building its own shop, so it may not outsource.`
+          return `Dropped an in-house mechanic role ${when}. It may now need an outside shop.`
         case "prospect_ownership_change":
           return `Changed hands ${when}. A new owner may consolidate its maintenance.`
         case "new_business_or_location":
