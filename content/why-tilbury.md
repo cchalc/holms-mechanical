@@ -39,9 +39,9 @@ the ledger.
    survey name a loaner or shuttle as a major factor in choosing a shop. In J.D. Power's 2017
    Australian luxury study, customers offered a free loan car were more satisfied (855) than those
    who paid for a rental (828). Both are directional, not Delta-specific.
-2. **The opening time is the wrong time for the most important shift.** Deltaport's day shifts
-   start at 7:00 a.m., and the shop opens at 7:00. A day-shift worker cannot drop a car at
-   opening and be on time. An early key drop is the play that reaches them. Night-shift workers at
+2. **The 7:00 opening does not fit every shift.** Deltaport schedules in the foremen's (ILWU Local
+   514) agreement start at 7:00 a.m.; longshore shift times were not checked. The shop opens at
+   7:00, so a worker who starts then cannot drop a car at opening and be on time. An early key drop is the play that reaches them. Night-shift workers at
    Annacis Island (2 p.m. to midnight in one posting) can drop a car before their shift but finish
    after closing, so an after-hours key return is what serves them. The shop also lists 7:00 on its
    site and 7:30 on Google, so one of them needs fixing first.

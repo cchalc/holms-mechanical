@@ -12,7 +12,7 @@
     },
     "drivers": [
       {
-        "text": "Drop on the way in. Deltaport's day shifts start at 7:00 a.m., and the shop opens at 7:00 on weekdays. A worker who must be on shift on time can only drop a car before opening if the shop offers a key drop or early valet.",
+        "text": "Drop on the way in. Deltaport schedules in the foremen's (ILWU Local 514) agreement start at 7:00 a.m., longshore times were not checked, and the shop opens at 7:00 on weekdays. A worker who must be on shift on time can only drop a car before opening if the shop offers a key drop or early valet.",
         "claim_ids": ["clm-deltaport-day-shift-0700", "clm-holms-hours-7"]
       },
       {
