@@ -22,7 +22,8 @@ coverage/
 *.tsbuildinfo
 .vite/
 
-# Test output
+# Test output (the oracle gap check works in .oracle-gaps-<pid>/ while it runs)
+.oracle-gaps-*/
 .tear-failures/
 bombadil-output/
 test-results/
