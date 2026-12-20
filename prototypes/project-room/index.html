@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Project room (prototype) | Holm's Mechanical</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --navy: #0a0094;
+    --navy-hover: #06006b;
+    --yellow: #ffc836;
+    --ink: #111827;
+    --ink-2: #374151;
+    --muted: #4b5563;
+    --grey: #f2f2f2;
+    --white: #ffffff;
+    --mid: #b3b0e4;
+    --pale: #e6e5f7;
+    --rule: #d1d5db;
+    --line: 2px solid var(--ink);
+    --shadow: 4px 4px 0 var(--navy);
+  }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+  body {
+    margin: 0;
+    font-family: Poppins, "Segoe UI", Helvetica, Arial, system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--grey);
+    line-height: 1.5;
+  }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; box-shadow: 0 0 0 5px var(--navy); }
+  h1[tabindex="-1"]:focus { outline: none; box-shadow: none; }
+
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--yellow); color: var(--ink); padding: .5rem .8rem; font-weight: 700; border: var(--line); z-index: 30; }
+  .skip:focus { left: .5rem; top: .5rem; }
+
+  .banner {
+    background: var(--yellow); color: var(--ink); font-weight: 600; font-size: .85rem;
+    padding: .45rem 1rem; text-align: center; border-bottom: var(--line);
+  }
+  header.top { background: var(--navy); color: var(--white); padding: 1.1rem 1rem; border-bottom: 6px solid var(--yellow); }
+  .wordmark { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 1.05rem; max-width: 1100px; margin: 0 auto; }
+  .wordmark span { display: block; font-weight: 400; letter-spacing: 0; text-transform: none; font-size: .85rem; opacity: .9; }
+
+  nav.tabs { background: var(--white); border-bottom: var(--line); position: sticky; top: 0; z-index: 5; }
+  nav.tabs ul { display: flex; margin: 0 auto; padding: 0; list-style: none; max-width: 1100px; overflow-x: auto; }
+  nav.tabs a {
+    display: block; padding: .8rem 1.05rem; color: var(--navy); font-weight: 600; text-decoration: none;
+    border-bottom: 4px solid transparent; white-space: nowrap;
+  }
+  nav.tabs a:hover { background: var(--grey); }
+  nav.tabs a[aria-current="page"] { border-bottom-color: var(--yellow); background: var(--grey); text-decoration: underline; text-underline-offset: 4px; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 2rem; }
+  main:focus { outline: none; }
+  h1 { font-size: 1.85rem; line-height: 1.2; color: var(--navy); margin: .2rem 0 .5rem; }
+  h2 { font-size: 1.25rem; color: var(--navy); margin: 1.75rem 0 .6rem; line-height: 1.3; }
+  h3 { font-size: 1rem; margin: 0 0 .4rem; line-height: 1.35; }
+  p { margin: 0 0 .75rem; }
+  .lede { max-width: 68ch; font-size: 1.02rem; }
+  .eyebrow { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin: 0 0 .2rem; }
+  .note { font-size: .88rem; color: var(--ink-2); }
+  a { color: var(--navy); font-weight: 600; }
+  ul.plain { list-style: none; margin: 0; padding: 0; }
+  ul.plain li { padding: .35rem 0; border-bottom: 1px solid var(--rule); font-size: .92rem; }
+  ul.plain li:last-child { border-bottom: 0; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85em; background: var(--grey); padding: 0 .2rem; }
+
+  .card {
+    background: var(--white); border: var(--line); box-shadow: var(--shadow); padding: 1rem 1.1rem; margin-bottom: 1.25rem;
+  }
+
+  /* buttons and chips */
+  button, .btn {
+    font: inherit; font-weight: 600; font-size: .9rem; background: var(--navy); color: var(--white);
+    border: var(--line); padding: .45rem .85rem; cursor: pointer; text-decoration: none; display: inline-block;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  button:hover, .btn:hover { background: var(--navy-hover); }
+  button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  button.ghost { background: var(--white); color: var(--navy); }
+  button.ghost:hover { background: var(--grey); }
+  .btn.yellow { background: var(--yellow); color: var(--ink); }
+  .btn.yellow:hover { background: #ffbb17; }
+  .chip { box-shadow: none; background: var(--white); color: var(--navy); padding: .3rem .7rem; font-size: .85rem; }
+  .chip[aria-pressed="true"] { background: var(--yellow); color: var(--ink); }
+  .chip .n { font-weight: 400; opacity: .85; margin-left: .25rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 1rem; }
+
+  .badge {
+    display: inline-block; align-self: flex-start; font-size: .68rem; font-weight: 700; line-height: 1.3;
+    padding: .1rem .42rem; border: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .03em;
+    background: var(--white); color: var(--ink); white-space: nowrap;
+  }
+  .badge.chosen { background: var(--yellow); }
+  .badge.rej { background: var(--white); color: var(--ink-2); border-style: dashed; }
+  .badge.open { background: var(--white); color: var(--navy); border-color: var(--navy); }
+  .badge.closed { background: var(--grey); color: var(--ink-2); }
+  .badge.active { background: var(--yellow); }
+  .badge.pending { background: var(--pale); }
+  .badge.completed { background: var(--white); }
+  .badge.lane { background: var(--white); color: var(--navy); border-color: var(--navy); }
+  .badge.kind { background: var(--grey); color: var(--ink-2); border-style: solid; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* story */
+  .hero {
+    background: var(--navy); color: var(--white); border: var(--line); box-shadow: 6px 6px 0 var(--yellow);
+    padding: 1.6rem 1.4rem 1.5rem; margin: .5rem 0 1.25rem;
+  }
+  .hero h1 { color: var(--white); font-size: clamp(1.9rem, 4.5vw, 2.8rem); margin: 0 0 .6rem; }
+  .hero .eyebrow { color: var(--yellow); }
+  .hero .lede { color: var(--white); margin-bottom: 1.1rem; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .hero .btn.ghost2 { background: var(--white); color: var(--navy); }
+  .hero .btn.ghost2:hover { background: var(--grey); }
+  .kpis { list-style: none; padding: 0; margin: 1.25rem 0 .5rem; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .kpis li { background: var(--white); border: var(--line); box-shadow: var(--shadow); padding: .8rem .9rem; }
+  .kpis b { display: block; font-size: 2.1rem; line-height: 1.1; color: var(--navy); }
+  .kpis span { font-size: .9rem; color: var(--ink-2); }
+  .lanes { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .lane { display: flex; flex-direction: column; margin: 0; }
+  .lane h3 { font-size: 1.05rem; color: var(--navy); }
+  .lane .stats { font-size: .85rem; color: var(--ink-2); margin-bottom: .6rem; }
+  .lane .go { margin-top: auto; font-weight: 700; }
+  .next { background: var(--white); border: var(--line); box-shadow: var(--shadow); padding: .9rem 1.1rem; margin-top: 1.25rem; }
+  .next ol { margin: .4rem 0 0; padding-left: 1.2rem; }
+  .next li { margin-bottom: .3rem; }
+
+  /* timeline */
+  .day { font-size: 1rem; color: var(--navy); margin: 1.6rem 0 .6rem; }
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 1.4rem; border-left: 4px solid var(--navy); }
+  .timeline li { position: relative; margin: 0 0 .7rem; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -1.65rem; top: 1rem; width: 14px; height: 14px;
+    background: var(--yellow); border: 2px solid var(--ink);
+  }
+  .event {
+    display: block; width: 100%; text-align: left; background: var(--white); color: var(--ink);
+    border: var(--line); box-shadow: 3px 3px 0 var(--navy); padding: .6rem .8rem; font-weight: 600;
+  }
+  .event:hover { background: #fff8e0; }
+  .event:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--navy); }
+  .event .row { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-bottom: .2rem; }
+  .event time { font-size: .8rem; color: var(--ink-2); font-weight: 600; }
+  .event .t { display: block; font-size: .95rem; }
+
+  /* workstreams */
+  .tablist { display: flex; flex-wrap: wrap; gap: .5rem; border-bottom: var(--line); margin-bottom: 1rem; }
+  .tablist button {
+    background: var(--white); color: var(--navy); box-shadow: none; border: var(--line); border-bottom: 0;
+    margin-bottom: -2px; padding: .55rem .9rem;
+  }
+  .tablist button[aria-selected="true"] { background: var(--yellow); color: var(--ink); }
+  .tablist button:hover { background: var(--grey); }
+  .tablist button[aria-selected="true"]:hover { background: #ffbb17; }
+  .panel-grid { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 760px) { .panel-grid { grid-template-columns: 1fr; } }
+  .meter { height: 16px; background: var(--white); border: var(--line); position: relative; margin: .3rem 0 .4rem; }
+  .meter i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--navy); }
+  .progress-label { font-size: .9rem; font-weight: 600; }
+
+  /* decisions */
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: .5rem; list-style: none; padding: 0; margin: 1rem 0; }
+  .flow .step {
+    flex: 1 1 150px; background: var(--white); border: var(--line); box-shadow: var(--shadow);
+    padding: .7rem .8rem;
+  }
+  .flow .step b { display: block; color: var(--navy); font-size: 1rem; }
+  .flow .step span { font-size: .85rem; color: var(--ink-2); }
+  .flow .arrow { flex: 0 0 auto; align-self: center; font-size: 1.4rem; font-weight: 700; color: var(--navy); }
+  @media (max-width: 760px) { .flow .arrow { display: none; } }
+  .acc { background: var(--white); border: var(--line); box-shadow: var(--shadow); margin-bottom: 1rem; }
+  .acc h3 { margin: 0; }
+  .acc-btn {
+    width: 100%; display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; text-align: left;
+    background: var(--white); color: var(--navy); border: 0; box-shadow: none; padding: .9rem 1rem; font-size: .98rem; font-weight: 700;
+  }
+  .acc-btn:hover { background: var(--grey); }
+  .acc-btn:active { transform: none; box-shadow: none; }
+  .acc-btn .chev { flex: none; font-size: 1.1rem; line-height: 1.3; }
+  .acc-panel { padding: 0 1rem 1rem; border-top: 1px solid var(--rule); }
+  .acc-panel .lbl { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); margin: .8rem 0 .25rem; }
+  .acc-panel ul { margin: 0; padding-left: 0; list-style: none; }
+  .acc-panel li { margin-bottom: .4rem; font-size: .92rem; display: flex; gap: .5rem; align-items: flex-start; }
+
+  .chart-card { background: var(--white); border: var(--line); box-shadow: var(--shadow); padding: 1rem 1.1rem; margin-top: .5rem; }
+  .bars { list-style: none; margin: 0; padding: 0; }
+  .bar-row { position: relative; display: grid; grid-template-columns: 8.5rem 1fr; gap: .7rem; align-items: center; padding: .3rem .2rem; }
+  .bar-row:focus-visible { border-radius: 0; }
+  .bar-name { font-size: .9rem; }
+  .bar-track {
+    position: relative; height: 22px;
+    background-image: linear-gradient(to right, #e5e7eb 1px, transparent 1px);
+    background-size: 12.6% 100%;
+    border-left: 2px solid var(--ink);
+  }
+  .bar {
+    position: absolute; left: 0; top: 2px; height: 18px; width: calc(var(--p) * 0.84%);
+    background: var(--navy); border-radius: 0 4px 4px 0; min-width: 2px;
+  }
+  .bar-val { position: absolute; top: 1px; left: calc(var(--p) * 0.84% + 6px); font-size: .88rem; font-weight: 700; color: var(--ink); }
+  .bar-tip {
+    display: none; position: absolute; right: 0; top: -2.1rem; background: var(--ink); color: var(--white);
+    font-size: .78rem; padding: .2rem .5rem; white-space: nowrap; z-index: 2;
+  }
+  .bar-row:hover .bar-tip, .bar-row:focus .bar-tip { display: block; }
+  .bar-row:hover .bar { background: var(--navy-hover); }
+  details.table-view { margin-top: .75rem; font-size: .9rem; }
+  details.table-view summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+  table { border-collapse: collapse; margin-top: .5rem; min-width: 260px; }
+  th, td { text-align: left; padding: .3rem .8rem .3rem 0; border-bottom: 1px solid var(--rule); }
+  th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+
+  /* choose */
+  .summary {
+    position: sticky; bottom: 0; z-index: 4; margin-top: 1.25rem; background: var(--navy); color: var(--white);
+    border: var(--line); padding: .7rem .9rem; display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: space-between;
+  }
+  .summary .pills { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .pill { background: var(--white); color: var(--ink); border: 2px solid var(--ink); padding: .1rem .55rem; font-size: .85rem; font-weight: 700; }
+  .pill.y { background: var(--yellow); }
+  .summary .btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .summary button { background: var(--white); color: var(--navy); box-shadow: none; }
+  .summary button:hover { background: var(--grey); }
+  .summary button.yellow-btn { background: var(--yellow); color: var(--ink); }
+  .summary button.yellow-btn:hover { background: #ffbb17; }
+  .summary :focus-visible { box-shadow: 0 0 0 4px var(--yellow); outline: 2px solid var(--white); }
+  .group-title { margin-top: 1.5rem; }
+  .init-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+  .init { background: var(--white); border: var(--line); box-shadow: var(--shadow); padding: 1rem; display: flex; flex-direction: column; gap: .55rem; margin: 0; }
+  .init .meta { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: .82rem; color: var(--ink-2); margin: 0; }
+  .init h3 { font-size: 1.02rem; color: var(--navy); margin: 0; }
+  .init p { margin: 0; font-size: .92rem; }
+  .init .src { font-size: .82rem; color: var(--ink-2); }
+  .init[data-choice="proceed"] { border-color: var(--navy); }
+  fieldset.seg { border: 0; padding: 0; margin: .2rem 0 0; min-width: 0; }
+  fieldset.seg legend { font-size: .8rem; font-weight: 700; margin-bottom: .3rem; padding: 0; color: var(--ink-2); }
+  .seg-opts { display: grid; grid-template-columns: repeat(3, 1fr); border: var(--line); }
+  .seg-opts label {
+    position: relative; text-align: center; font-size: .86rem; font-weight: 600; padding: .45rem .3rem; cursor: pointer;
+    background: var(--white); color: var(--ink); border-left: var(--line);
+  }
+  .seg-opts label:first-child { border-left: 0; }
+  .seg-opts label:hover { background: var(--grey); }
+  .seg-opts input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+  .seg-opts label:has(input:checked) { background: var(--navy); color: var(--white); }
+  .seg-opts label:has(input:focus-visible) { outline: 3px solid var(--yellow); outline-offset: -3px; box-shadow: inset 0 0 0 2px var(--navy); }
+  .note-label { font-size: .8rem; font-weight: 700; color: var(--ink-2); }
+  textarea {
+    font: inherit; font-size: .9rem; width: 100%; min-height: 3.2rem; resize: vertical; padding: .4rem .5rem;
+    border: var(--line); background: var(--white); color: var(--ink);
+  }
+  .counter { font-size: .75rem; color: var(--ink-2); text-align: right; margin: 0; }
+  .status-line { font-size: .9rem; font-weight: 600; margin: .4rem 0 0; }
+
+  .toast {
+    position: fixed; top: 1rem; right: 1rem; z-index: 40; background: var(--ink); color: var(--white);
+    border: var(--line); box-shadow: 4px 4px 0 var(--yellow); padding: .6rem .9rem; font-weight: 600; font-size: .9rem; max-width: 22rem;
+  }
+  .toast:empty { display: none; }
+
+  /* drawer */
+  dialog.drawer {
+    margin: 0 0 0 auto; padding: 0; border: 0; border-left: var(--line); height: 100%; max-height: 100%;
+    width: min(440px, 100%); max-width: 100%; background: var(--white); color: var(--ink); box-shadow: -6px 0 0 var(--navy);
+  }
+  dialog.drawer::backdrop { background: rgba(17, 24, 39, .45); }
+  dialog.drawer[open] { animation: slide .18s ease-out; }
+  @keyframes slide { from { transform: translateX(16px); opacity: .4; } to { transform: none; opacity: 1; } }
+  .drawer-in { padding: 1.1rem 1.2rem 1.5rem; }
+  .drawer-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .4rem; }
+  .drawer h2 { margin: .2rem 0 .8rem; font-size: 1.2rem; }
+  dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1rem; margin: 0 0 1rem; font-size: .92rem; }
+  dl.facts dt { font-weight: 700; color: var(--navy); }
+  dl.facts dd { margin: 0; }
+
+  footer.site { max-width: 1100px; margin: 0 auto; padding: 1rem 1rem 3rem; font-size: .9rem; color: var(--ink-2); border-top: var(--line); }
+  noscript p { background: var(--white); border: var(--line); padding: .8rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner">Prototype: illustrative data. Counts are a snapshot taken 2026-12-20. Your choices stay in this browser.</div>
+<header class="top">
+  <div class="wordmark">Holm's Mechanical<span>Project room</span></div>
+</header>
+<nav class="tabs" aria-label="Project room sections">
+  <ul>
+    <li><a href="#/story" data-route="story">Story</a></li>
+    <li><a href="#/timeline" data-route="timeline">Timeline</a></li>
+    <li><a href="#/workstreams" data-route="workstreams">Workstreams</a></li>
+    <li><a href="#/decisions" data-route="decisions">Decisions</a></li>
+    <li><a href="#/choose" data-route="choose">Choose</a></li>
+  </ul>
+</nav>
+<noscript><p>This prototype needs JavaScript to show the views and to save choices.</p></noscript>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============ STORY ============ -->
+  <section id="view-story" class="view" aria-labelledby="story-h" hidden>
+    <div class="hero">
+      <p class="eyebrow">Project room</p>
+      <h1 id="story-h">Keep moving. See everything.</h1>
+      <p class="lede">This room shows what has been built for Holm's Mechanical so far, the work behind it, and what happens next. The counts come from the project itself.</p>
+      <div class="actions">
+        <a class="btn yellow" href="#/choose">Make your choices</a>
+        <a class="btn ghost2" href="#/timeline">See the timeline</a>
+      </div>
+    </div>
+
+    <h2>What we did, in numbers</h2>
+    <ul class="kpis">
+      <li><b>28</b><span>Markdown pages in content/ (26 lane pages, the home page and a test fixture)</span></li>
+      <li><b>52</b><span>GitHub issues, 45 of them still open</span></li>
+      <li><b>164</b><span>decision-graph records, linked by 201 connections</span></li>
+      <li><b>188</b><span>research sources behind five research pages</span></li>
+    </ul>
+    <p class="note">Counted on 2026-12-20 from content/, the issue list (all states), the decision graph and the research source files. The numbers do not update live.</p>
+
+    <h2>Five lanes</h2>
+    <div class="lanes" id="lane-cards"></div>
+
+    <div class="next" aria-labelledby="next-h">
+      <h2 id="next-h" style="margin-top:0">What's next</h2>
+      <ol id="next-list"></ol>
+    </div>
+  </section>
+
+  <!-- ============ TIMELINE ============ -->
+  <section id="view-timeline" class="view" aria-labelledby="timeline-h" hidden>
+    <p class="eyebrow">Timeline</p>
+    <h1 id="timeline-h">What happened, day by day</h1>
+    <p class="lede">Pages published and pull requests merged, newest day first. Filter by lane, then open an event for the detail.</p>
+    <div class="chips" role="group" aria-label="Filter events by lane" id="lane-chips"></div>
+    <p class="note" id="timeline-count" aria-live="polite"></p>
+    <div id="timeline-days"></div>
+  </section>
+
+  <!-- ============ WORKSTREAMS ============ -->
+  <section id="view-workstreams" class="view" aria-labelledby="ws-h" hidden>
+    <p class="eyebrow">Workstreams</p>
+    <h1 id="ws-h">Five lanes, and where each one stands</h1>
+    <p class="lede">Each lane lists its pages and its GitHub issues. The bar shows issues closed, not effort spent.</p>
+    <div class="tablist" role="tablist" aria-label="Lanes" id="ws-tabs"></div>
+    <div id="ws-panels"></div>
+  </section>
+
+  <!-- ============ DECISIONS ============ -->
+  <section id="view-decisions" class="view" aria-labelledby="dec-h" hidden>
+    <p class="eyebrow">Decisions</p>
+    <h1 id="dec-h">How the agents work, and what they chose</h1>
+    <p class="lede">Work runs as a graph. A goal leads to options. One option is chosen, and the others are turned down. The decision then leads to actions, and the actions lead to outcomes.</p>
+
+    <h2>How the agents work</h2>
+    <div class="flow" role="list" aria-label="The path through the decision graph">
+      <div class="step" role="listitem"><b>Goal</b><span>What the owner asked for</span></div>
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+      <div class="step" role="listitem"><b>Options</b><span>Approaches weighed</span></div>
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+      <div class="step" role="listitem"><b>Decision</b><span>The option picked</span></div>
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+      <div class="step" role="listitem"><b>Actions</b><span>Changes made</span></div>
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+      <div class="step" role="listitem"><b>Outcomes</b><span>What happened</span></div>
+    </div>
+    <p class="note">Observations can attach to any step. A decision is only recorded once an option is actually chosen. Records are made as the work happens, not written up afterwards.</p>
+
+    <h2>Four goals, traced</h2>
+    <div id="goal-acc"></div>
+
+    <h2>What the decision graph holds</h2>
+    <p class="note">Records by type. 164 in total. Read it as the shape of the work, not as a score.</p>
+    <div class="chart-card">
+      <ul class="bars" id="bars" aria-label="Count of decision-graph records by type"></ul>
+      <details class="table-view">
+        <summary>View as table</summary>
+        <table>
+          <thead><tr><th scope="col">Record type</th><th scope="col">Count</th></tr></thead>
+          <tbody id="bars-table"></tbody>
+        </table>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ CHOOSE ============ -->
+  <section id="view-choose" class="view" aria-labelledby="choose-h" hidden>
+    <p class="eyebrow">Choose</p>
+    <h1 id="choose-h">Which initiatives should go ahead?</h1>
+    <p class="lede">Each initiative below came from the marketing plan or the automation roadmap. For each one, pick Proceed, Not now or Discuss, and add a note if you like. Nothing is sent anywhere. Copy the link to share your choices, or download them.</p>
+    <p class="status-line" id="load-status" role="status"></p>
+
+    <div id="choices"></div>
+
+    <div class="summary" role="region" aria-label="Your choices so far">
+      <div class="pills" aria-live="polite" id="summary-pills"></div>
+      <div class="btns">
+        <button type="button" id="btn-copy">Copy share link</button>
+        <button type="button" id="btn-json">Download JSON</button>
+        <button type="button" id="btn-md">Download Markdown</button>
+        <button type="button" id="btn-clear" class="yellow-btn">Clear all</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <p><a id="report-link" href="https://github.com/cchalc/holms-mechanical/issues/new?labels=needs-triage">Report a technical problem</a> on GitHub. Opens a new issue with the page name filled in. Your choices and notes are not included.</p>
+  <p>Prototype for review. Built from the public repository, not from the live site.</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<dialog id="drawer" class="drawer" aria-labelledby="drawer-title">
+  <div class="drawer-in">
+    <div class="drawer-head">
+      <p class="eyebrow" id="drawer-kind"></p>
+      <button type="button" class="ghost" id="drawer-close">Close</button>
+    </div>
+    <h2 id="drawer-title"></h2>
+    <dl class="facts">
+      <dt>Date</dt><dd id="d-date"></dd>
+      <dt>Lane</dt><dd id="d-lane"></dd>
+      <dt>Source</dt><dd id="d-source"></dd>
+    </dl>
+    <p id="d-summary"></p>
+    <p><a id="d-link" href="#" target="_blank" rel="noopener">Open on GitHub</a></p>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  var REPO = 'https://github.com/cchalc/holms-mechanical';
+  var STORE = 'holms-project-room-choices-v1';
+  var ROUTES = ['story', 'timeline', 'workstreams', 'decisions', 'choose'];
+
+  var LANES = [
+    { id: 'research', name: 'Research', blurb: 'Who the shop serves, how the market looks, and which fleets might switch.' },
+    { id: 'marketing', name: 'Marketing', blurb: 'Getting found and showing the work, with a free 30-day plan.' },
+    { id: 'operations', name: 'Operations and automation', blurb: 'Automation use cases ranked by value and by the data the shop already records.' },
+    { id: 'platform', name: 'Platform', blurb: 'The plumbing: the site, tests, agents, the decision graph and this room.' },
+    { id: 'collaboration', name: 'Collaboration', blurb: 'What only the owner can answer, and how work reaches the board.' }
+  ];
+  var LANE_NAME = {};
+  LANES.forEach(function (l) { LANE_NAME[l.id] = l.name; });
+
+  // Pages: content/*.md (home page and the example fixture are left out of the lanes)
+  var PAGES = [
+    { slug: 'research-summary', title: 'Research summary: Holm\'s Mechanical market picture', date: '2026-12-19', lane: 'research', summary: 'Start here. What the research found about the shop, its market and its customers.' },
+    { slug: 'holms-baseline', title: 'Holm\'s Mechanical: business baseline', date: '2026-12-19', lane: 'research', summary: 'What the shop offers, how a customer reaches it, and what its website says about where it is heading.' },
+    { slug: 'competitive-landscape', title: 'Competitive landscape: Delta and the South Fraser', date: '2026-12-19', lane: 'research', summary: 'Who the shop competes with across Delta, Ladner, Tsawwassen and Tilbury, and where the open ground is.' },
+    { slug: 'industry-operations', title: 'How independent auto repair and tire shops operate in Canada and the Lower Mainland', date: '2026-12-19', lane: 'research', summary: 'A cited report on the market, operating model, labour, technology and BC rules for an independent shop.' },
+    { slug: 'user-research-synthesis', title: 'Voice of the customer: secondary user research', date: '2026-12-19', lane: 'research', summary: 'What Lower Mainland drivers say about choosing a repair or tire shop, in themes and personas.' },
+    { slug: 'customer-journey', title: 'Customer journeys: how typical services flow end to end', date: '2026-12-19', lane: 'research', summary: 'The generic repair-shop journey and seven service flows, with pain points and automation hooks.' },
+    { slug: 'fleet-universe', title: 'Fleet universe: prospects within reach of the shop', date: '2026-12-20', lane: 'research', summary: 'Businesses within about 25 km that run vehicles the shop can service, with the sources behind each fact.' },
+    { slug: 'fleet-competitors', title: 'Fleet competitors around Tilbury', date: '2026-12-20', lane: 'research', summary: 'The shops that service trucks, trailers and fleets in Delta, Richmond and Surrey.' },
+    { slug: 'switch-signals', title: 'Switch signals: which nearby fleets might change provider', date: '2026-12-20', lane: 'research', summary: 'What public data can and cannot say about fleets that might change maintenance provider.' },
+    { slug: 'why-tilbury', title: 'Why Tilbury: who drives in, and what reaches them', date: '2026-12-20', lane: 'research', summary: 'Why drivers choose a shop in an industrial park, and which channels reach them.' },
+    { slug: 'marketing-plan', title: 'Marketing kickstart: 30 days to more booked jobs', date: '2026-12-19', lane: 'marketing', summary: 'The first 30 days: one outcome, one number, five free tools with one job each, and a day-30 review.' },
+    { slug: 'campaign-keep-moving', title: 'Campaign idea: Keep Moving, See Everything', date: '2026-12-19', lane: 'marketing', summary: 'A social campaign built on the courtesy-car fleet and the photo and video inspection.' },
+    { slug: 'brand-brief', title: 'Brand brief: how Holm\'s Mechanical sounds and what it says', date: '2026-12-19', lane: 'marketing', summary: 'Positioning, one message per customer group, voice, and the proof behind each claim.' },
+    { slug: 'brand-profile', title: 'Brand profile: Holm\'s Mechanical at a glance', date: '2026-12-20', lane: 'marketing', summary: 'The shop\'s identity, values, tone, visual style and services on one page.' },
+    { slug: 'social-media-audit', title: 'Social media audit: where Holm\'s shows up, and where it should', date: '2026-12-19', lane: 'marketing', summary: 'A scored audit of the shop\'s social and local profiles, with a verdict per platform.' },
+    { slug: 'content-calendar', title: 'Content calendar: January 2027', date: '2026-12-19', lane: 'marketing', summary: 'The weekly posting rhythm and a four-week January calendar.' },
+    { slug: 'first-week-drafts', title: 'First-week drafts: January 4 to 10, 2027', date: '2026-12-19', lane: 'marketing', summary: 'Drafts for launch week, ready for the owner to approve. Nothing goes out without approval.' },
+    { slug: 'marketing-tools', title: 'Marketing tools: one job each', date: '2026-12-19', lane: 'marketing', summary: 'The free AI marketing tools behind the kickstart, and the paid tools left out for now.' },
+    { slug: 'blog-content-audit', title: 'Blog and local SEO audit', date: '2026-12-19', lane: 'marketing', summary: 'What the blog publishes, which searches it can win, and the gaps to fix before a push.' },
+    { slug: 'automation-roadmap', title: 'Automation roadmap: what to build first', date: '2026-12-19', lane: 'operations', summary: 'Automation use cases ranked by money back and by whether the data already exists.' },
+    { slug: 'data-model', title: 'Data model: one model for the shop, the fleets and the paperwork', date: '2026-12-19', lane: 'operations', summary: 'The entities behind every use case: the repair order at the centre, with vehicles and documents around it.' },
+    { slug: 'use-cases-fleet', title: 'Fleet use cases: compliance, due-soon service and a fleet portal', date: '2026-12-19', lane: 'operations', summary: 'What automation can do for fleet customers, grounded in BC\'s CVSE inspection rules.' },
+    { slug: 'use-cases-documents', title: 'Document use cases: invoices, contracts and warranties', date: '2026-12-19', lane: 'operations', summary: 'Which documents are worth parsing, and what checks they could run to recover money.' },
+    { slug: 'use-cases-shop-ops', title: 'Shop operations use cases: declined work, tire season and storage', date: '2026-12-19', lane: 'operations', summary: 'Where automation pays at the service desk: declined work, the tire rush and stored sets.' },
+    { slug: 'decisions', title: 'Decisions: what we chose and why', date: '2026-12-20', lane: 'platform', summary: 'Every piece of work on the project, the options weighed, what was chosen or turned down, and why.' },
+    { slug: 'questions-for-the-owner', title: 'Questions for the owner', date: '2026-12-19', lane: 'collaboration', summary: 'Seven questions whose answers decide which automation use cases go first.' }
+  ];
+
+  // GitHub issues (all states). lane: which workstream they belong to.
+  var ISSUES = [
+    [1, 'OPEN', 'Automation roadmap: Tier 0 and Tier 1', 'operations'],
+    [2, 'OPEN', 'Ask the owner the seven roadmap questions', 'operations'],
+    [3, 'OPEN', 'Tier 0: identify the DMS and plan a scheduled RO export', 'operations'],
+    [4, 'OPEN', 'Synthetic shop dataset for the prototypes', 'operations'],
+    [5, 'OPEN', 'Prototype: CVSE compliance board', 'operations'],
+    [6, 'OPEN', 'Prototype: due-soon service board', 'operations'],
+    [7, 'OPEN', 'Prototype: declined-work pipeline', 'operations'],
+    [8, 'OPEN', 'Prototype: supplier invoice margin-leakage report', 'operations'],
+    [9, 'OPEN', 'Marketing kickstart: 30 days to more booked jobs', 'marketing'],
+    [10, 'OPEN', 'Owner sign-off: confirm facts and approve launch week', 'marketing'],
+    [11, 'OPEN', 'Week 0 setup: baseline, profiles, Buffer, Kit, Pomelli', 'marketing'],
+    [12, 'OPEN', 'Get found: weekly posts and the review request', 'marketing'],
+    [13, 'OPEN', 'Show the work: three Reels a week and one explainer', 'marketing'],
+    [14, 'OPEN', 'Keep them: counter sign-ups and the Jan 20 email', 'marketing'],
+    [15, 'OPEN', 'Day-30 review on 2027-02-03', 'marketing'],
+    [22, 'OPEN', 'Spec: Why Tilbury, walk-in demand and channel plays', 'research'],
+    [23, 'OPEN', 'Spec: Fleet universe, prospects and fleet competitors', 'research'],
+    [24, 'OPEN', 'Spec: Switch signals and prospect scoring', 'research'],
+    [25, 'OPEN', 'Spec: Findings app, interactive results on GitHub Pages', 'platform'],
+    [26, 'CLOSED', 'Findings tracer bullet: ledger decode and branded overview', 'platform'],
+    [27, 'CLOSED', 'HTML layout mock of the findings views', 'platform'],
+    [28, 'CLOSED', 'Why Tilbury research: segments and channel plays', 'research'],
+    [29, 'CLOSED', 'Fleet competitors: who serves fleets around Tilbury', 'research'],
+    [30, 'CLOSED', 'Fleet universe: prospects within reach of the shop', 'research'],
+    [31, 'OPEN', 'Prerender the site and deploy it to GitHub Pages', 'platform'],
+    [32, 'OPEN', 'Fleet prospects view: ranked table, filters and drawer', 'platform'],
+    [33, 'OPEN', 'How it was found: animated replay of the research run', 'platform'],
+    [34, 'OPEN', 'Why Tilbury view: segment tabs and channel-play matrix', 'platform'],
+    [35, 'OPEN', 'Switch-signal catalogue and detection', 'platform'],
+    [36, 'OPEN', 'Area map of prospects and fleet competitors', 'platform'],
+    [37, 'OPEN', 'Prospect score and ranked list', 'platform'],
+    [38, 'OPEN', 'Real data in every view, deployed and checked', 'platform'],
+    [40, 'OPEN', 'Customer acquisition: walk-in drivers and fleet prospects', 'research'],
+    [41, 'CLOSED', 'Targeting rules for the customer-acquisition spike', 'research'],
+    [42, 'CLOSED', 'Which public sources can feed the fleet universe and switch signals?', 'research'],
+    [45, 'OPEN', 'Overnight run 2026-12-20: customer acquisition', 'collaboration'],
+    [51, 'OPEN', 'Replace example.md with a test fixture', 'platform'],
+    [57, 'OPEN', 'Project room: client app, story, choices and deck', 'platform'],
+    [58, 'OPEN', 'Which Effect UI kit components work with SSR and hydration here?', 'platform'],
+    [59, 'OPEN', 'How does the choices sync create and update Fizzy cards?', 'platform'],
+    [60, 'OPEN', 'Prototype: Project room design mock', 'platform'],
+    [61, 'OPEN', 'Task: public-safe project data snapshot', 'platform'],
+    [62, 'OPEN', 'Task: initiative catalogue with stable ids', 'platform'],
+    [63, 'OPEN', 'What may the client see of the agent process and the unconfirmed facts?', 'collaboration'],
+    [64, 'OPEN', 'What do client choices mean on the Fizzy board?', 'collaboration'],
+    [65, 'OPEN', 'Project room data: contract, snapshot, initiatives', 'platform'],
+    [66, 'OPEN', 'Project room deck and tour wizard', 'platform'],
+    [67, 'OPEN', 'Project room shell: routes, law and story page', 'platform'],
+    [68, 'OPEN', 'Project room screens: timeline, workstreams, decisions', 'platform'],
+    [69, 'OPEN', 'Project room choose screen and Fizzy sync', 'platform'],
+    [70, 'OPEN', 'Project room in Bombadil, docs and checkpoint', 'platform'],
+    [71, 'OPEN', 'Overnight run 2026-12-20: project room', 'collaboration']
+  ].map(function (r) { return { n: r[0], state: r[1], title: r[2], lane: r[3] }; });
+
+  // Merged pull requests (recent, public titles)
+  var PRS = [
+    { n: 19, title: 'Add a routes oracle and fix canonical links and malformed escapes', lane: 'platform' },
+    { n: 43, title: 'chore(oracles): finish the oracle setup', lane: 'platform' },
+    { n: 44, title: 'chore(fizzy): sync cards and flag Fizzy tokens', lane: 'collaboration' },
+    { n: 46, title: 'docs(prototype): findings views layout mock', lane: 'platform' },
+    { n: 47, title: 'docs(research): add the fleet universe', lane: 'research' },
+    { n: 48, title: 'docs(research): why Tilbury segments and channel plays', lane: 'research' },
+    { n: 49, title: 'docs(research): add fleet competitors', lane: 'research' },
+    { n: 50, title: 'docs(checkpoint): hand off to the ui session', lane: 'collaboration' },
+    { n: 52, title: 'feat(findings): decode research and add /findings', lane: 'platform' },
+    { n: 53, title: 'docs: technical README, client GUIDE, decisions page and wizards', lane: 'platform' },
+    { n: 54, title: 'Switch-signal catalogue and detection (#35)', lane: 'research' },
+    { n: 55, title: 'fix(findings): accept the merged research data', lane: 'platform' }
+  ];
+
+  var GRAPH = {
+    nodes: 164,
+    edges: 201,
+    types: [
+      { key: 'goal', label: 'Goals', n: 17 },
+      { key: 'option', label: 'Options', n: 36 },
+      { key: 'decision', label: 'Decisions', n: 26 },
+      { key: 'action', label: 'Actions', n: 47 },
+      { key: 'outcome', label: 'Outcomes', n: 23 },
+      { key: 'observation', label: 'Observations', n: 14 },
+      { key: 'revisit', label: 'Revisits', n: 1 }
+    ]
+  };
+
+  var STATUS_LABEL = { completed: 'Completed', pending: 'Pending', active: 'Active', abandoned: 'Abandoned' };
+
+  // Goals traced from the decision graph (titles only)
+  var GOALS = [
+    {
+      id: 'g-front', status: 'completed',
+      title: 'Front doors: technical README + client GUIDE, generated decisions page, onboarding wizards',
+      decision: 'GUIDE.md + site home; generated decisions page; dev wizard + client tour; teach left to the owner',
+      chosen: ['Decisions: generated page from graph.json', 'Onboarding: wizard scripts for devs and a client tour'],
+      rejected: ['Client guide: site page only']
+    },
+    {
+      id: 'g-automation', status: 'pending',
+      title: 'Break Holm\'s Mechanical services into prioritised automation use cases (TS prototypes + analytics platform)',
+      decision: 'Prioritise Tier 0 data foundation + Tier 1 (CVSE calendar, due-soon board, declined work, invoice margin check)',
+      chosen: ['Fleet: CVSE compliance calendar + odometer due-soon board + read-only portal'],
+      rejected: ['Custom service reminders and courtesy-car calendar', 'Model on Unity Ontology as the system of record']
+    },
+    {
+      id: 'g-project', status: 'active',
+      title: 'Project room: client-facing app with story, choices, deck and wizard',
+      decision: 'Serve the client app at /project with an owner-approved routes law',
+      chosen: [],
+      rejected: ['Route group /studio or /story']
+    },
+    {
+      id: 'g-marketing', status: 'active',
+      title: 'Marketing kickstart: 30 days to more booked jobs for Holm\'s Mechanical',
+      decision: 'Free tools only for now: drop Spyglass and the paid phase 2 (Playad, Frase); no paid tiers or credits',
+      chosen: [],
+      rejected: ['Paid phase 2 after day 30 (Spyglass, Playad, Frase)']
+    }
+  ];
+
+  // Initiatives taken from content/marketing-plan.md and content/automation-roadmap.md
+  var INITIATIVES = [
+    { id: 'mkt-owner-signoff', area: 'marketing', title: 'Owner sign-off on the facts and launch week', pitch: 'Confirm the opening time, warranty terms and unit number before any post repeats them.', effort: 'S', source: 'Marketing kickstart: questions for the owner', issue: 10 },
+    { id: 'mkt-week0', area: 'marketing', title: 'Week 0 setup: baseline, profiles and free tools', pitch: 'Record the baseline numbers, make the listings agree, and connect scheduling, email and visuals before the first post.', effort: 'S', source: 'Marketing kickstart: week 0', issue: 11 },
+    { id: 'mkt-get-found', area: 'marketing', title: 'Weekly posts and a review request', pitch: 'Three posts a week, each with one offer, one trust point or one review. Ask for a review the day after pickup.', effort: 'S', source: 'Marketing kickstart: the system, step 2', issue: 12 },
+    { id: 'mkt-reels', area: 'marketing', title: 'Three short Reels a week and one explainer', pitch: 'Phone video of real inspections, with the customer\'s OK, and faces and plates blurred. Proof, not slogans.', effort: 'M', source: 'Content calendar', issue: 13 },
+    { id: 'mkt-keep', area: 'marketing', title: 'Counter sign-ups and a monthly email', pitch: 'A sign-up card at the counter and on invoices, then one reminder a month to people who opted in.', effort: 'S', source: 'Marketing kickstart: step 4', issue: 14 },
+    { id: 'mkt-winter-offer', area: 'marketing', title: 'January offer idea (no price set)', pitch: 'A winter check or a battery test, if the shop wants one. No price is set, and none goes out until the owner sets it.', effort: 'S', source: 'Marketing kickstart: owner questions', issue: null },
+    { id: 'ops-t0-dms', area: 'operations', title: 'Find the shop system and schedule an export', pitch: 'Every automation needs repair-order data. Identify the system the shop runs and plan a scheduled export.', effort: 'M', source: 'Automation roadmap: Tier 0', issue: 3 },
+    { id: 'ops-cvse', area: 'operations', title: 'CVSE compliance board', pitch: 'Inspection due dates for each fleet unit, from BC\'s intervals, so fleets hear about inspections before they are late.', effort: 'M', source: 'Automation roadmap: Tier 1', issue: 5 },
+    { id: 'ops-due-soon', area: 'operations', title: 'Due-soon service board', pitch: 'Each fleet unit\'s next service, worked out from its own rate of kilometres per day, so the shop calls before it is due.', effort: 'M', source: 'Automation roadmap: Tier 1', issue: 6 },
+    { id: 'ops-declined', area: 'operations', title: 'Declined-work pipeline', pitch: 'Declined repair-order lines, aged and valued, with a follow-up status for each one.', effort: 'S', source: 'Automation roadmap: Tier 1', issue: 7 },
+    { id: 'ops-invoice', area: 'operations', title: 'Supplier invoice margin check', pitch: 'Match supplier parts to repair-order lines and flag any part that was never billed.', effort: 'M', source: 'Automation roadmap: Tier 1', issue: 8 },
+    { id: 'ops-questions', area: 'operations', title: 'Answer the seven roadmap questions', pitch: 'The answers decide which use cases go first. One conversation with the owner covers them all.', effort: 'S', source: 'Automation roadmap: questions', issue: 2 },
+    { id: 'ops-fleet-portal', area: 'operations', title: 'Read-only fleet portal', pitch: 'Each fleet sees its units, what is due, and its open estimates and invoices. It only reads data.', effort: 'L', source: 'Automation roadmap: Tier 2', issue: null },
+    { id: 'ops-tire-storage', area: 'operations', title: 'Tire storage rack tracker', pitch: 'A tag, a rack and a slot for each stored set, with a pickup reminder. Keeps the storage offer on track.', effort: 'S', source: 'Automation roadmap: Tier 2', issue: null },
+    { id: 'ops-warranty', area: 'operations', title: 'Warranty recovery tracker', pitch: 'Worth building only if the shop files parts-warranty claims with suppliers today. Confirm that first.', effort: 'M', source: 'Automation roadmap: Tier 2', issue: null }
+  ];
+  var AREA_NAME = { marketing: 'Marketing', operations: 'Operations and automation' };
+  var EFFORT_NAME = { S: 'small', M: 'medium', L: 'large' };
+  var CHOICE_NAME = { p: 'Proceed', n: 'Not now', d: 'Discuss' };
+  var CHOICE_KEY = { proceed: 'p', 'not-now': 'n', discuss: 'd' };
+  var CHOICE_SLUG = { p: 'proceed', n: 'not-now', d: 'discuss' };
+
+  // ---------- helpers ----------
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function $(id) { return document.getElementById(id); }
+  function dayLabel(iso) {
+    var d = new Date(iso + 'T12:00:00');
+    return d.toLocaleDateString('en-CA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  function shortDate(iso) {
+    var d = new Date(iso + 'T12:00:00');
+    return d.toLocaleDateString('en-CA', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function laneCount(lane) {
+    return {
+      pages: PAGES.filter(function (p) { return p.lane === lane; }).length,
+      issues: ISSUES.filter(function (i) { return i.lane === lane; }).length,
+      open: ISSUES.filter(function (i) { return i.lane === lane && i.state === 'OPEN'; }).length,
+      closed: ISSUES.filter(function (i) { return i.lane === lane && i.state === 'CLOSED'; }).length
+    };
+  }
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.textContent = ''; }, 3200);
+  }
+
+  // ---------- events ----------
+  var EVENTS = PAGES.map(function (p) {
+    return {
+      id: 'p-' + p.slug, kind: 'page', date: p.date, lane: p.lane, title: p.title, summary: p.summary,
+      source: 'Page in content/', href: REPO + '/blob/main/content/' + p.slug + '.md'
+    };
+  }).concat(PRS.map(function (p) {
+    return {
+      id: 'pr-' + p.n, kind: 'pull request', date: '2026-12-20', lane: p.lane, title: p.title,
+      summary: 'Merged as pull request #' + p.n + '. The title is the change as merged.',
+      source: 'Pull request #' + p.n, href: REPO + '/pull/' + p.n
+    };
+  })).sort(function (a, b) {
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+    if (a.lane !== b.lane) return a.lane < b.lane ? -1 : 1;
+    return a.title < b.title ? -1 : (a.title > b.title ? 1 : 0);
+  });
+  var EVENT_BY_ID = {};
+  EVENTS.forEach(function (e) { EVENT_BY_ID[e.id] = e; });
+
+  // ---------- story ----------
+  function renderStory() {
+    $('lane-cards').innerHTML = LANES.map(function (l) {
+      var c = laneCount(l.id);
+      return '<article class="card lane"><h3>' + esc(l.name) + '</h3>' +
+        '<p>' + esc(l.blurb) + '</p>' +
+        '<p class="stats">' + c.pages + (c.pages === 1 ? ' page' : ' pages') + ', ' + c.issues + ' issues (' + c.open + ' open)</p>' +
+        '<p class="go"><a href="#/workstreams/' + l.id + '">Open the lane<span class="sr-only"> ' + esc(l.name) + '</span></a></p></article>';
+    }).join('');
+    var next = [
+      { t: 'Owner sign-off on the facts and launch week', n: 10 },
+      { t: 'Week 0 setup: baseline, profiles and free tools', n: 11 },
+      { t: 'Find the shop system and schedule a repair-order export', n: 3 },
+      { t: 'Answer the seven roadmap questions', n: 2 }
+    ];
+    $('next-list').innerHTML = next.map(function (x) {
+      return '<li>' + esc(x.t) + ' <a href="' + REPO + '/issues/' + x.n + '">#' + x.n + '</a></li>';
+    }).join('');
+  }
+
+  // ---------- timeline ----------
+  var timelineSel = new Set();
+  function renderChips() {
+    var all = '<button type="button" class="chip" data-lane="all" aria-pressed="' + (timelineSel.size === 0) + '">All lanes<span class="n">' + EVENTS.length + '</span></button>';
+    var rest = LANES.map(function (l) {
+      var n = EVENTS.filter(function (e) { return e.lane === l.id; }).length;
+      return '<button type="button" class="chip" data-lane="' + l.id + '" aria-pressed="' + timelineSel.has(l.id) + '">' + esc(l.name) + '<span class="n">' + n + '</span></button>';
+    }).join('');
+    $('lane-chips').innerHTML = all + rest;
+  }
+  function renderTimeline() {
+    var evs = EVENTS.filter(function (e) { return timelineSel.size === 0 || timelineSel.has(e.lane); });
+    var days = [];
+    evs.forEach(function (e) {
+      if (!days.length || days[days.length - 1].date !== e.date) days.push({ date: e.date, items: [] });
+      days[days.length - 1].items.push(e);
+    });
+    $('timeline-count').textContent = 'Showing ' + evs.length + ' of ' + EVENTS.length + ' events.';
+    if (!days.length) {
+      $('timeline-days').innerHTML = '<p>No events in these lanes.</p>';
+      return;
+    }
+    $('timeline-days').innerHTML = days.map(function (d) {
+      return '<h2 class="day"><time datetime="' + d.date + '">' + esc(dayLabel(d.date)) + '</time></h2>' +
+        '<ol class="timeline">' + d.items.map(function (e) {
+          return '<li><button type="button" class="event" data-event="' + esc(e.id) + '" aria-haspopup="dialog">' +
+            '<span class="row"><span class="badge lane">' + esc(LANE_NAME[e.lane]) + '</span><span class="badge kind">' + esc(e.kind) + '</span><time datetime="' + e.date + '">' + esc(shortDate(e.date)) + '</time></span>' +
+            '<span class="t">' + esc(e.title) + '</span></button></li>';
+        }).join('') + '</ol>';
+    }).join('');
+  }
+  function openDrawer(id) {
+    var e = EVENT_BY_ID[id];
+    if (!e) return;
+    $('drawer-kind').textContent = e.kind === 'page' ? 'Page' : 'Pull request';
+    $('drawer-title').textContent = e.title;
+    $('d-date').textContent = dayLabel(e.date);
+    $('d-lane').textContent = LANE_NAME[e.lane];
+    $('d-source').textContent = e.source;
+    $('d-summary').textContent = e.summary;
+    $('d-link').href = e.href;
+    $('drawer').showModal();
+  }
+
+  // ---------- workstreams ----------
+  function renderWorkstreams() {
+    $('ws-tabs').innerHTML = LANES.map(function (l, i) {
+      return '<button type="button" role="tab" id="tab-' + l.id + '" aria-controls="panel-' + l.id + '" aria-selected="false" tabindex="-1" data-lane="' + l.id + '">' + esc(l.name) + '</button>';
+    }).join('');
+    $('ws-panels').innerHTML = LANES.map(function (l) {
+      var c = laneCount(l.id);
+      var pct = c.issues ? Math.round(c.closed / c.issues * 100) : 0;
+      var pages = PAGES.filter(function (p) { return p.lane === l.id; });
+      var issues = ISSUES.filter(function (i) { return i.lane === l.id; });
+      return '<div role="tabpanel" id="panel-' + l.id + '" aria-labelledby="tab-' + l.id + '" tabindex="0" hidden>' +
+        '<h2 style="margin-top:0">' + esc(l.name) + '</h2>' +
+        '<p>' + esc(l.blurb) + '</p>' +
+        '<div class="meter" role="progressbar" aria-label="Issues closed in ' + esc(l.name) + '" aria-valuemin="0" aria-valuemax="' + c.issues + '" aria-valuenow="' + c.closed + '" aria-valuetext="' + c.closed + ' of ' + c.issues + ' issues closed"><i style="width:' + pct + '%"></i></div>' +
+        '<p class="progress-label">' + c.closed + ' of ' + c.issues + ' issues closed. ' + c.pages + ' pages published.</p>' +
+        '<div class="panel-grid">' +
+          '<section class="card" aria-labelledby="pg-' + l.id + '"><h3 id="pg-' + l.id + '">Pages</h3>' +
+            (pages.length ? '<ul class="plain">' + pages.map(function (p) {
+              return '<li><a href="' + REPO + '/blob/main/content/' + p.slug + '.md">' + esc(p.title) + '</a></li>';
+            }).join('') + '</ul>' : '<p class="note">No pages in this lane yet.</p>') +
+          '</section>' +
+          '<section class="card" aria-labelledby="is-' + l.id + '"><h3 id="is-' + l.id + '">Issues</h3>' +
+            (issues.length ? '<ul class="plain">' + issues.map(function (i) {
+              return '<li><a href="' + REPO + '/issues/' + i.n + '">#' + i.n + '</a> ' + esc(i.title) + ' <span class="badge ' + (i.state === 'OPEN' ? 'open' : 'closed') + '">' + (i.state === 'OPEN' ? 'Open' : 'Closed') + '</span></li>';
+            }).join('') + '</ul>' : '<p class="note">No issues in this lane.</p>') +
+          '</section>' +
+        '</div></div>';
+    }).join('');
+  }
+  function selectLane(lane, moveFocus) {
+    var found = false;
+    LANES.forEach(function (l) {
+      var on = l.id === lane;
+      if (on) found = true;
+      var tab = $('tab-' + l.id);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.setAttribute('tabindex', on ? '0' : '-1');
+      $('panel-' + l.id).hidden = !on;
+      if (on && moveFocus) tab.focus();
+    });
+    return found;
+  }
+
+  // ---------- decisions ----------
+  function renderGoals() {
+    $('goal-acc').innerHTML = GOALS.map(function (g, i) {
+      var open = i === 0;
+      return '<div class="acc"><h3><button type="button" class="acc-btn" id="acc-b-' + g.id + '" aria-expanded="' + open + '" aria-controls="acc-p-' + g.id + '">' +
+        '<span>' + esc(g.title) + '</span><span><span class="badge ' + g.status + '">' + esc(STATUS_LABEL[g.status]) + '</span> <span class="chev" aria-hidden="true">' + (open ? '&minus;' : '+') + '</span></span></button></h3>' +
+        '<div class="acc-panel" id="acc-p-' + g.id + '" role="region" aria-labelledby="acc-b-' + g.id + '"' + (open ? '' : ' hidden') + '>' +
+          '<p class="lbl" style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#374151;margin:.8rem 0 .25rem">Decision</p>' +
+          '<p>' + esc(g.decision) + '</p>' +
+          (g.chosen.length ? '<p style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#374151;margin:.8rem 0 .25rem">Options chosen</p><ul>' + g.chosen.map(function (c) {
+            return '<li><span class="badge chosen">Chosen</span> ' + esc(c) + '</li>';
+          }).join('') + '</ul>' : '') +
+          '<p style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#374151;margin:.8rem 0 .25rem">Turned down</p><ul>' + g.rejected.map(function (r) {
+            return '<li><span class="badge rej">Turned down</span> ' + esc(r) + '</li>';
+          }).join('') + '</ul>' +
+        '</div></div>';
+    }).join('');
+  }
+  function renderBars() {
+    var max = Math.max.apply(null, GRAPH.types.map(function (t) { return t.n; }));
+    $('bars').innerHTML = GRAPH.types.map(function (t) {
+      var p = Math.round(t.n / max * 100);
+      return '<li class="bar-row" tabindex="0" aria-label="' + esc(t.label) + ': ' + t.n + '">' +
+        '<span class="bar-name">' + esc(t.label) + '</span>' +
+        '<span class="bar-track" style="--p:' + p + '">' +
+          '<span class="bar"></span>' +
+          '<span class="bar-val">' + t.n + '</span>' +
+          '<span class="bar-tip" aria-hidden="true">' + t.n + ' ' + esc(t.label.toLowerCase()) + ' in the graph</span>' +
+        '</span></li>';
+    }).join('');
+    $('bars-table').innerHTML = GRAPH.types.map(function (t) {
+      return '<tr><td>' + esc(t.label) + '</td><td>' + t.n + '</td></tr>';
+    }).join('') + '<tr><td><b>Total</b></td><td><b>' + GRAPH.nodes + '</b></td></tr>';
+  }
+
+  // ---------- choose ----------
+  var state = { v: 1, e: {} };
+
+  function b64urlEncode(str) {
+    var bytes = new TextEncoder().encode(str), bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64urlDecode(s) {
+    var t = s.replace(/-/g, '+').replace(/_/g, '/');
+    while (t.length % 4) t += '=';
+    var bin = atob(t), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  }
+  var KNOWN = {};
+  INITIATIVES.forEach(function (i) { KNOWN[i.id] = true; });
+
+  // Keep only known ids, known choice codes, and notes capped at 500 characters.
+  function sanitize(obj) {
+    var out = { v: 1, e: {} };
+    if (!obj || typeof obj !== 'object' || !obj.e || typeof obj.e !== 'object') return out;
+    Object.keys(obj.e).forEach(function (id) {
+      if (!KNOWN[id] || !obj.e[id] || typeof obj.e[id] !== 'object') return;
+      var c = obj.e[id].c, n = obj.e[id].n;
+      var entry = {};
+      if (c === 'p' || c === 'n' || c === 'd') entry.c = c;
+      if (typeof n === 'string' && n.trim()) entry.n = n.slice(0, 500);
+      if (entry.c || entry.n) out.e[id] = entry;
+    });
+    return out;
+  }
+  function encodeState() {
+    var has = Object.keys(state.e).length;
+    return has ? b64urlEncode(JSON.stringify(sanitize(state))) : '';
+  }
+  function decodeHashState(raw) {
+    try { return sanitize(JSON.parse(b64urlDecode(raw))); } catch (err) { return null; }
+  }
+  function loadStored() {
+    try { return sanitize(JSON.parse(localStorage.getItem(STORE) || 'null')); } catch (err) { return null; }
+  }
+  function saveStored() {
+    try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (err) { /* storage can be blocked */ }
+  }
+  function writeHash() {
+    var code = encodeState();
+    var target = '#/choose' + (code ? '?s=' + code : '');
+    if (location.hash !== target) history.replaceState(null, '', target);
+  }
+  function counts() {
+    var c = { p: 0, n: 0, d: 0, none: 0 };
+    INITIATIVES.forEach(function (i) {
+      var x = state.e[i.id] && state.e[i.id].c;
+      if (x) c[x]++; else c.none++;
+    });
+    return c;
+  }
+  function renderSummary() {
+    var c = counts();
+    $('summary-pills').innerHTML =
+      '<span class="pill y">Proceed ' + c.p + '</span>' +
+      '<span class="pill">Not now ' + c.n + '</span>' +
+      '<span class="pill">Discuss ' + c.d + '</span>' +
+      '<span class="pill">No choice yet ' + c.none + '</span>';
+  }
+  function renderChoices() {
+    var groups = ['marketing', 'operations'].map(function (area) {
+      var items = INITIATIVES.filter(function (i) { return i.area === area; });
+      return '<h2 class="group-title">' + esc(AREA_NAME[area]) + '</h2><div class="init-grid">' + items.map(function (i) {
+        var s = state.e[i.id] || {};
+        var name = 'c-' + i.id;
+        var radios = ['p', 'n', 'd'].map(function (code) {
+          return '<label><input type="radio" name="' + name + '" value="' + CHOICE_SLUG[code] + '"' + (s.c === code ? ' checked' : '') + '><span>' + CHOICE_NAME[code] + '</span></label>';
+        }).join('');
+        return '<article class="init" data-id="' + i.id + '" data-choice="' + (s.c ? CHOICE_SLUG[s.c] : 'none') + '" aria-labelledby="h-' + i.id + '">' +
+          '<p class="meta"><span class="badge">' + esc(AREA_NAME[i.area]) + '</span><span>Effort: ' + EFFORT_NAME[i.effort] + '</span></p>' +
+          '<h3 id="h-' + i.id + '">' + esc(i.title) + '</h3>' +
+          '<p>' + esc(i.pitch) + '</p>' +
+          '<p class="src">Source: ' + esc(i.source) + (i.issue ? ' · <a href="' + REPO + '/issues/' + i.issue + '">Issue #' + i.issue + '</a>' : '') + '</p>' +
+          '<fieldset class="seg"><legend>Your choice</legend><div class="seg-opts">' + radios + '</div></fieldset>' +
+          '<label class="note-label" for="n-' + i.id + '">Note (optional)</label>' +
+          '<textarea id="n-' + i.id + '" data-note="' + i.id + '" maxlength="500" rows="2">' + esc(s.n || '') + '</textarea>' +
+          '<p class="counter"><span data-count="' + i.id + '">' + ((s.n || '').length) + '</span>/500</p>' +
+        '</article>';
+      }).join('') + '</div>';
+    });
+    $('choices').innerHTML = groups.join('');
+    renderSummary();
+  }
+  function setChoice(id, code) {
+    if (!state.e[id]) state.e[id] = {};
+    if (code) state.e[id].c = code; else delete state.e[id].c;
+    if (!state.e[id].c && !state.e[id].n) delete state.e[id];
+    afterChange(id);
+  }
+  function setNote(id, text) {
+    if (!state.e[id]) state.e[id] = {};
+    var t = text.slice(0, 500);
+    if (t) state.e[id].n = t; else delete state.e[id].n;
+    if (!state.e[id] || (!state.e[id].c && !state.e[id].n)) delete state.e[id];
+    afterChange(id);
+  }
+  function afterChange(id) {
+    saveStored();
+    writeHash();
+    $('load-status').textContent = 'Saved in this browser. The address bar holds the same choices.';
+    var card = document.querySelector('article.init[data-id="' + id + '"]');
+    if (card) {
+      var s = state.e[id] || {};
+      card.setAttribute('data-choice', s.c ? CHOICE_SLUG[s.c] : 'none');
+      var counter = card.querySelector('[data-count="' + id + '"]');
+      if (counter) counter.textContent = (s.n || '').length;
+    }
+    renderSummary();
+  }
+  function choiceRows() {
+    return INITIATIVES.map(function (i) {
+      var s = state.e[i.id] || {};
+      return { id: i.id, area: AREA_NAME[i.area], title: i.title, issue: i.issue, choice: s.c ? CHOICE_SLUG[s.c] : 'not-set', note: s.n || '' };
+    });
+  }
+  function download(name, type, text) {
+    var blob = new Blob([text], { type: type });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand && document.execCommand('copy');
+      ta.remove();
+      ok ? resolve() : reject(new Error('copy failed'));
+    });
+  }
+  function shareUrl() {
+    return location.href.split('#')[0] + '#/choose' + (encodeState() ? '?s=' + encodeState() : '');
+  }
+  function markdownExport() {
+    var lines = ['# Project room choices', '', '_Prototype: illustrative data. Exported ' + new Date().toISOString().slice(0, 10) + '._', ''];
+    ['Marketing', 'Operations and automation'].forEach(function (area) {
+      lines.push('## ' + area, '');
+      choiceRows().filter(function (r) { return r.area === area; }).forEach(function (r) {
+        lines.push('### ' + r.title);
+        lines.push('- Choice: ' + (r.choice === 'not-set' ? 'not set' : CHOICE_NAME[CHOICE_KEY[r.choice]]));
+        if (r.issue) lines.push('- Issue: #' + r.issue);
+        if (r.note) lines.push('- Note: ' + r.note.replace(/\n+/g, ' '));
+        lines.push('');
+      });
+    });
+    return lines.join('\n');
+  }
+
+  // ---------- routing ----------
+  function currentRoute() {
+    var raw = location.hash.replace(/^#\/?/, '');
+    var parts = raw.split('?');
+    var seg = parts[0].split('/');
+    return { route: ROUTES.indexOf(seg[0]) >= 0 ? seg[0] : 'story', arg: seg[1] || '', query: new URLSearchParams(parts[1] || '') };
+  }
+  var TITLES = { story: 'Story', timeline: 'Timeline', workstreams: 'Workstreams', decisions: 'Decisions', choose: 'Choose' };
+
+  function showRoute() {
+    var r = currentRoute();
+    ROUTES.forEach(function (name) {
+      $('view-' + name).hidden = name !== r.route;
+    });
+    document.querySelectorAll('nav.tabs a').forEach(function (a) {
+      if (a.getAttribute('data-route') === r.route) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    document.title = TITLES[r.route] + ' | Project room (prototype) | Holm\'s Mechanical';
+    if (r.route === 'workstreams') {
+      selectLane(LANE_NAME[r.arg] ? r.arg : 'research', false);
+      if (!LANE_NAME[r.arg]) history.replaceState(null, '', '#/workstreams/research');
+    }
+    if (r.route === 'choose') {
+      var fromHash = r.query.get('s') ? decodeHashState(r.query.get('s')) : null;
+      var status;
+      if (fromHash && Object.keys(fromHash.e).length) {
+        state = fromHash; saveStored();
+        status = 'Loaded your choices from the link.';
+      } else {
+        var stored = loadStored();
+        if (stored && Object.keys(stored.e).length) {
+          state = stored;
+          status = 'Loaded your saved choices.';
+        } else {
+          state = { v: 1, e: {} };
+          status = 'No choices yet. They save in this browser as you go.';
+        }
+      }
+      renderChoices();
+      $('load-status').textContent = status;
+      writeHash();
+    }
+    var reportText = 'Project room prototype: technical problem on the ' + TITLES[r.route] + ' view';
+    $('report-link').href = REPO + '/issues/new?labels=needs-triage&title=' + encodeURIComponent(reportText) +
+      '&body=' + encodeURIComponent('Page: Project room, ' + TITLES[r.route] + ' view\n\nWhat happened:\n\n');
+    var h = document.querySelector('#view-' + r.route + ' h1');
+    if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
+  }
+
+  // ---------- events wiring ----------
+  $('lane-chips').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-lane]');
+    if (!b) return;
+    var lane = b.getAttribute('data-lane');
+    if (lane === 'all') timelineSel = new Set();
+    else if (timelineSel.has(lane)) timelineSel.delete(lane);
+    else timelineSel.add(lane);
+    renderChips();
+    renderTimeline();
+  });
+  $('timeline-days').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-event]');
+    if (b) openDrawer(b.getAttribute('data-event'));
+  });
+  $('drawer-close').addEventListener('click', function () { $('drawer').close(); });
+  $('drawer').addEventListener('click', function (ev) {
+    if (ev.target === $('drawer')) $('drawer').close();
+  });
+
+  $('ws-tabs').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[role="tab"]');
+    if (!b) return;
+    selectLane(b.getAttribute('data-lane'), false);
+    history.replaceState(null, '', '#/workstreams/' + b.getAttribute('data-lane'));
+  });
+  $('ws-tabs').addEventListener('keydown', function (ev) {
+    var keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+    if (keys.indexOf(ev.key) < 0) return;
+    ev.preventDefault();
+    var idx = LANES.findIndex(function (l) { return $('tab-' + l.id) === document.activeElement; });
+    if (idx < 0) idx = 0;
+    var next = ev.key === 'ArrowRight' ? (idx + 1) % LANES.length
+      : ev.key === 'ArrowLeft' ? (idx - 1 + LANES.length) % LANES.length
+      : ev.key === 'Home' ? 0 : LANES.length - 1;
+    var lane = LANES[next].id;
+    selectLane(lane, true);
+    history.replaceState(null, '', '#/workstreams/' + lane);
+  });
+
+  $('goal-acc').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button.acc-btn');
+    if (!b) return;
+    var panel = $(b.getAttribute('aria-controls'));
+    var open = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', open ? 'false' : 'true');
+    panel.hidden = open;
+    var chev = b.querySelector('.chev');
+    if (chev) chev.innerHTML = open ? '+' : '&minus;';
+  });
+
+  $('choices').addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (t.matches('input[type="radio"]')) {
+      var id = t.name.replace(/^c-/, '');
+      var code = CHOICE_KEY[t.value];
+      setChoice(id, code);
+    }
+  });
+  $('choices').addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (t.matches('textarea[data-note]')) {
+      setNote(t.getAttribute('data-note'), t.value);
+      if (t.value.length > 500) t.value = t.value.slice(0, 500);
+    }
+  });
+
+  $('btn-copy').addEventListener('click', function () {
+    copyText(shareUrl()).then(function () { toast('Link copied. Anyone with it sees your choices.'); },
+      function () { toast('Copy failed. The link is in the address bar.'); });
+  });
+  $('btn-json').addEventListener('click', function () {
+    var doc = { version: 1, prototype: true, exported_at: new Date().toISOString(), choices: choiceRows() };
+    download('project-room-choices.json', 'application/json', JSON.stringify(doc, null, 2) + '\n');
+    toast('Downloaded project-room-choices.json');
+  });
+  $('btn-md').addEventListener('click', function () {
+    download('project-room-choices.md', 'text/markdown', markdownExport() + '\n');
+    toast('Downloaded project-room-choices.md');
+  });
+  $('btn-clear').addEventListener('click', function () {
+    if (!Object.keys(state.e).length) { toast('Nothing to clear yet.'); return; }
+    if (!window.confirm('Clear all choices and notes in this browser?')) return;
+    state = { v: 1, e: {} };
+    saveStored();
+    writeHash();
+    renderChoices();
+    $('load-status').textContent = 'Cleared. No choices yet.';
+    toast('All choices cleared.');
+  });
+
+  window.addEventListener('hashchange', showRoute);
+
+  // ---------- init ----------
+  renderStory();
+  renderChips();
+  renderTimeline();
+  renderWorkstreams();
+  renderGoals();
+  renderBars();
+  showRoute();
+})();
+</script>
+</body>
+</html>
