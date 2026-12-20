@@ -1,9 +1,11 @@
 import * as Content from "#content/Content"
-import { findingsOverview, findingsReplay, whyTilbury } from "#content/Findings"
+import { findings, findingsOverview, findingsReplay, prospectBoard, whyTilbury } from "#content/Findings"
+import { isKnownProspect } from "#domain/Prospects"
 import { Layout, siteTitle } from "#components/Layout"
 import { projectData } from "#content/Project"
 import { ContentPage } from "#pages/ContentPage"
 import { FindingsPage } from "#pages/FindingsPage"
+import { ProspectsPage } from "#pages/FindingsProspectsPage"
 import { MethodPage } from "#pages/MethodPage"
 import { HomePage } from "#pages/HomePage"
 import { NotFoundPage } from "#pages/NotFoundPage"
@@ -54,6 +56,13 @@ export const App = Html.component({
           Home: () => HomePage(h, { key: "home" }),
           Findings: () => FindingsPage(h, { key: "findings", props: { overview: findingsOverview } }),
           WhyTilbury: () => WhyTilburyPage(h, { key: "why-tilbury", props: { view: whyTilbury } }),
+          // The list and the drawer share one page, keyed alike.
+          FindingsProspects: (prospects) =>
+            ProspectsPage(h, { key: "prospects", props: { route: prospects, board: prospectBoard } }),
+          FindingsProspect: (prospect) =>
+            isKnownProspect(findings, prospect.params.id)
+              ? ProspectsPage(h, { key: "prospects", props: { route: prospect, board: prospectBoard } })
+              : NotFoundPage(h, { key: "not-found" }),
           Method: () => MethodPage(h, { key: "method", props: { replay: findingsReplay } }),
           Project: () => ProjectPage(h, { key: "project", props: { section: "overview", data: projectData } }),
           ProjectSection: (room) =>

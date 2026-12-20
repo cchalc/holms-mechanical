@@ -795,19 +795,17 @@ export const overviewOf = (findings: Findings): Overview => {
       }
       : researching,
     // Every prospect a likely existing account is an answer too: there is no open call, and the text says so.
+    // The count of likely existing accounts stays in the data (`existingAccounts`), not in this public text.
     calls: open === 0 && existingAccounts === 0
       ? researching
       : open === 0
         ? {
           state: "ready",
-          text: `Every prospect in the fleet universe is a likely existing account: ${counted(existingAccounts, "prospect", "prospects")}, so there is no open call to make.`
+          text: "Every prospect in the fleet universe is a likely existing account, so there is no open call to make."
         }
         : {
           state: "ready",
-          text: `${counted(open, "prospect", "prospects")} in the fleet universe ${open === 1 ? "is" : "are"} not a likely existing account.` +
-            (existingAccounts === 0
-              ? ""
-              : ` ${counted(existingAccounts, "likely existing account", "likely existing accounts")} ${existingAccounts === 1 ? "is" : "are"} left out of this count.`)
+          text: `${counted(open, "prospect", "prospects")} in the fleet universe ${open === 1 ? "is" : "are"} not a likely existing account.`
         }
   }
 }

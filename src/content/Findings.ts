@@ -1,3 +1,4 @@
+import { boardOf, inputsOf, type ProspectBoard } from "#domain/Prospects"
 import { decodeFindings, type Findings, overviewOf, type Overview, topicInputs } from "#domain/Findings"
 import { whyTilburyOf, type WhyTilburyView } from "#domain/WhyTilbury"
 import { replayInputOf, type ReplayInput } from "#domain/Replay"
@@ -19,5 +20,8 @@ export const findingsOverview: Overview = overviewOf(findings)
 
 // The Why Tilbury view on /findings/why-tilbury: the segments, their drivers and sources, and the channel-play matrix.
 export const whyTilbury: WhyTilburyView = whyTilburyOf(findings)
+// The ranked prospects on /findings/prospects, with the scores and briefs of the committed ranking (#37).
+export const prospectBoard: ProspectBoard = boardOf(findings, inputsOf(findings.rankings))
+
 // The runs and ledger counts the replay on /findings/method reads, computed once.
 export const findingsReplay: ReplayInput = replayInputOf(findings)

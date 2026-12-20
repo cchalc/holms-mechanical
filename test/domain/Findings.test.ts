@@ -197,13 +197,13 @@ describe("overviewOf", () => {
     expect(overview.calls.text).not.toContain("follows the prospect score")
   })
 
-  it("says in plain words which prospects the count leaves out", () => {
+  // The count of likely existing accounts is kept in the data, but no public text states it (the owner decides).
+  it("keeps the count of likely existing accounts in the data, and not in the public answer", () => {
     const prospect = JSON.parse(fixtureTopic().files["prospects.json"] ?? "[]")[0]
     const existing = { ...prospect, prospect_id: "existing-account", likely_existing_account: true }
     const overview = overviewOf(decodeFindings([withFile("prospects.json", JSON.stringify([prospect, existing]))]))
-    expect(overview.calls.text).toBe(
-      "1 prospect in the fleet universe is not a likely existing account. 1 likely existing account is left out of this count."
-    )
+    expect(overview.existingAccounts).toBe(1)
+    expect(overview.calls.text).toBe("1 prospect in the fleet universe is not a likely existing account.")
   })
 
   // Review finding 4: when every prospect is a likely existing account, the calls answer says so, and does

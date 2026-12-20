@@ -128,7 +128,7 @@ browsers:
 
 # Every production file an oracle owns (src/content/Content.ts is left out: the gap check's
 # instrumenter breaks import.meta.glob; reported upstream in the feedback log).
-oracle_sources := "src/domain/Page.ts,src/routes.ts,src/entry.server.ts,src/App.ts,src/components/Layout.ts,src/pages/ContentPage.ts,src/pages/HomePage.ts,src/pages/NotFoundPage.ts,src/pages/FindingsPage.ts,src/pages/ProjectPage.ts,src/pages/MethodPage.ts,src/pages/WhyTilburyPage.ts,scripts/request-target.mjs"
+oracle_sources := "src/domain/Page.ts,src/routes.ts,src/entry.server.ts,src/App.ts,src/components/Layout.ts,src/pages/ContentPage.ts,src/pages/HomePage.ts,src/pages/NotFoundPage.ts,src/pages/FindingsPage.ts,src/pages/FindingsProspectsPage.ts,src/pages/ProjectPage.ts,src/pages/MethodPage.ts,src/pages/WhyTilburyPage.ts,scripts/request-target.mjs"
 
 # TanStack Oracles gap check: run the oracles, mutate the owned code, report each change no law notices.
 # With no arguments it checks every owned file; pass files to narrow it, extra flags after `--`.

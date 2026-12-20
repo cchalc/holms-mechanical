@@ -1,3 +1,4 @@
+import { ProspectSearchFields } from "#domain/Prospects"
 import { RoomSections } from "#domain/Project"
 import { Schema } from "effect"
 import { Route } from "effect/ui"
@@ -6,6 +7,8 @@ import { Route } from "effect/ui"
 // content store, and an unknown slug renders the not-found page with a 404 status (see entry.server.ts).
 // `/findings` is the findings overview, a reserved slug that no content file may use (src/domain/Page.ts).
 // `/findings/why-tilbury` is the Why Tilbury view; the other findings routes join it as their tickets land.
+// `/findings/prospects` is the ranked prospects list, and `/findings/prospects/<id>` the same list with that
+// prospect's drawer open. Their search is the list's filters and sort, so the filters live in the address.
 // `/findings/method` is the replay of the research run.
 // `/*` is the catch-all, which the router needs so every URL parses.
 // The Project room (`/project`) and its four sections. The section is a literal union, so an unknown
@@ -17,6 +20,11 @@ export const AppRoute = Route.union({
   Home: Route.make("/"),
   Findings: Route.make("/findings"),
   WhyTilbury: Route.make("/findings/why-tilbury"),
+  FindingsProspects: Route.make("/findings/prospects", { search: ProspectSearchFields }),
+  FindingsProspect: Route.make("/findings/prospects/:id", {
+    params: { id: Schema.String },
+    search: ProspectSearchFields
+  }),
   Method: Route.make("/findings/method"),
   Project: Route.make("/project"),
   ProjectSection: Route.make("/project/:section", { params: { section: RoomSection } }),
