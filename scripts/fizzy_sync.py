@@ -12,9 +12,8 @@ Commands:
   push N      create a card for GitHub issue N, then comment the card URL on the issue
   sync        push every open issue that has no entry in .fizzy-map.json
 
---no-comment (push, sync) skips that GitHub comment. The justfile always passes it: this script
-never writes to GitHub, because card URLs carry the Fizzy account id. Card status and comments
-come back through scripts/fizzy_webhook.py instead, with ids and URLs stripped.
+--no-comment (push, sync) skips that GitHub comment. The justfile always passes it: the mirror
+is one-way and never writes to GitHub, because card URLs carry the Fizzy account id.
 
 --dry-run (push, sync) prints the plan, writes nothing, and needs no token.
 

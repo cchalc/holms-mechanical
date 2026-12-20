@@ -42,12 +42,12 @@ Used by `/wayfinder`. The **map** is a single issue with **child** issues as tic
 - **Claim**: `gh issue edit <n> --add-assignee @me`, the session's first write.
 - **Resolve**: `gh issue comment <n> --body "<answer>"`, then `gh issue close <n>`, then append a context pointer (gist + link) to the map's Decisions-so-far.
 
-## Fizzy board (mirror, webhook back-sync + MCP)
+## Fizzy board (one-way mirror + MCP)
 
 A Fizzy board mirrors GitHub issues as cards for collaborators who work in Fizzy. GitHub is
-canonical. `fizzy_sync.py` only creates cards and **never writes to GitHub**. The way back is the
-webhook receiver (below), which carries card status and comments to the issues with every Fizzy
-URL, the account id, emails and names stripped, because this repo is public.
+canonical: closing or editing a card does not change the issue, and the mirror **never writes back
+to GitHub** (no comments, no labels), because card URLs carry the Fizzy account id and this repo is
+public.
 
 - Ids: `FIZZY_ACCOUNT` and `FIZZY_BOARD` live in `.env.local` only, never in a tracked file, an
   issue or a commit message. `FIZZY_API_TOKEN` is the owner's personal token, entered by the owner.
@@ -61,42 +61,6 @@ URL, the account id, emails and names stripped, because this repo is public.
 - Agents read and update cards through the hosted Fizzy MCP server (`fizzy` in `.mcp.json`), after
   the owner signs in with `/mcp`. The owner picks **Read only** or **Read and write** at sign-in.
   Card text follows the public-repo-hygiene behavior too.
-
-### Webhook back-sync (card events → issues)
-
-`scripts/fizzy_webhook.py` receives the board's webhook and applies card events to the mirrored
-issue (found through `.fizzy-map.json`, or the card title's `#N` prefix):
-
-| Fizzy event | GitHub change |
-| :---- | :---- |
-| Card moved to Done (`card_closed`) | Issue closed as completed |
-| Card reopened (`card_reopened`) | Issue reopened |
-| Column changed (`card_triaged`) | Label `fizzy:<column>`, other `fizzy:*` labels removed |
-| Not Now, manual or inactivity (`card_postponed`, `card_auto_postponed`) | Label `fizzy:not-now` |
-| Back to Maybe (`card_sent_back_to_triage`) | Label `fizzy:maybe` |
-| Comment added (`comment_created`) | Issue comment "From the Fizzy board:", quoted plain text with Fizzy URLs, the account id and emails removed, and no author name |
-| Card added, board changed, assigned, unassigned | Logged only. Assignee names stay off GitHub |
-
-Running it is the owner's call (see `.agents/behaviors/human-only-gates`), because it comments on
-public issues:
-
-```bash
-just fizzy-webhook-dry   # or just fizzy-webhook to write to GitHub; listens on 127.0.0.1:8787/fizzy
-just fizzy-tunnel        # prints a https://<random>.trycloudflare.com URL
-```
-
-In Fizzy, create a webhook on the board whose URL is `<tunnel URL>/fizzy`. Fizzy cannot edit a
-webhook's URL, so each new tunnel URL needs a new webhook (delete the old one). Put its signing
-secret in `.env.local` as `FIZZY_WEBHOOK_SECRET`.
-
-- The receiver checks `X-Webhook-Signature` (hex HMAC-SHA256 of the body), refuses deliveries more
-  than five minutes old (`X-Webhook-Timestamp` isn't signed), and ignores other boards.
-- Fizzy sends each delivery once, with a 7 s timeout and no retries. The receiver answers 202 at
-  once and applies changes on a worker thread. A Fizzy webhook is switched off after 10
-  consecutive failures over an hour, so stop it in Fizzy when the receiver is down for long.
-- Each event id is recorded in `.fizzy-webhook.jsonl` (gitignored: ids, actions, numbers and
-  outcomes only), so a duplicate delivery is never applied twice, including across restarts.
-- GitHub writes go through `gh` as the active account. Pin it with `GH_TOKEN` in `.envrc.local`.
 
 ### Fizzy CLI (collaborators and agents)
 

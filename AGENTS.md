@@ -90,9 +90,8 @@ Bug fixes start with a failing test at the lowest layer that reproduces the bug.
 
 ### Issue tracker
 
-GitHub Issues on `cchalc/holms-mechanical` are canonical. A Fizzy board mirrors issues as cards for
-collaborators. While the owner runs the webhook receiver, card status and sanitized comments flow
-back to the issues. See `docs/agents/issue-tracker.md`.
+GitHub Issues on `cchalc/holms-mechanical` are canonical. A Fizzy board mirrors issues one-way as
+cards for collaborators, and never writes back to GitHub. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
