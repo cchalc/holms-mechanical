@@ -2,6 +2,12 @@ import { describe, expect, it } from "vitest"
 import { decodeFindings, emptyFindings, overviewOf, type TopicInput, topicInputs } from "#domain/Findings"
 import { fixtureTopic } from "./findings-fixture.ts"
 
+// The fixture topic with one of its files replaced.
+const withFile = (name: string, text: string) => {
+  const topic = fixtureTopic()
+  return { ...topic, files: { ...topic.files, [name]: text } }
+}
+
 describe("decodeFindings", () => {
   it("decodes the fixture ledger into one record of each kind", () => {
     const findings = decodeFindings([fixtureTopic()])
@@ -115,6 +121,29 @@ describe("decodeFindings", () => {
   })
 })
 
+describe("misnamed research", () => {
+  // A folder that is a contract topic spelt another way is refused, not left out as an unrelated topic.
+  it.each(["why_tilbury", "Why-Tilbury", "fleet_universe"])("refuses the topic folder %s", (folder) => {
+    expect(() => topicInputs({ [`research/${folder}/segments.json`]: "[]" })).toThrow(folder)
+  })
+
+  it("refuses a file nested under a topic folder", () => {
+    expect(() => topicInputs({ "research/why-tilbury/archive/segments.json": "[]" })).toThrow(/nested/)
+  })
+
+  it("refuses a file directly under research/", () => {
+    expect(() => topicInputs({ "research/notes.md": "x" })).toThrow(/notes\.md/)
+  })
+
+  it.each(["prospects.jsn", "claims.JSONL", "claims.jsonl.bak"])("refuses %s under a contract topic", (file) => {
+    expect(() => decodeFindings(topicInputs({ [`research/fleet-universe/${file}`]: "[]" }))).toThrow(file)
+  })
+
+  it("still leaves out a topic that is not near a contract topic", () => {
+    expect(topicInputs({ "research/industry-operations/claims.jsonl": "" })).toEqual([])
+  })
+})
+
 describe("topicInputs", () => {
   it("keeps only the topics of the data contract, grouped by topic", () => {
     const inputs = topicInputs({
@@ -140,9 +169,42 @@ describe("overviewOf", () => {
 
   it("says research is in progress when there is no data", () => {
     const overview = overviewOf(emptyFindings)
-    expect(overview).toMatchObject({ prospects: 0, segments: 0, plays: 0 })
+    // A figure with no records is null, not zero: zero would read as a finding.
+    expect(overview).toMatchObject({ prospects: null, segments: null, plays: null })
     expect(overview.targets.state).toBe("researching")
     expect(overview.calls.state).toBe("researching")
+  })
+
+  it("does not call a target ready when no channel play supports it", () => {
+    const overview = overviewOf(decodeFindings([withFile("channel_plays.json", "[]")]))
+    expect(overview.plays).toBeNull()
+    expect(overview.targets.state).toBe("researching")
+  })
+
+  it("does not promise a ranked call list the data does not yet hold", () => {
+    const overview = overviewOf(decodeFindings([fixtureTopic()]))
+    expect(overview.calls.text).not.toContain("ranked")
+    expect(overview.calls.text).not.toContain("follows the prospect score")
+  })
+
+  it("says in plain words which prospects the count leaves out", () => {
+    const prospect = JSON.parse(fixtureTopic().files["prospects.json"] ?? "[]")[0]
+    const existing = { ...prospect, prospect_id: "existing-account", likely_existing_account: true }
+    const overview = overviewOf(decodeFindings([withFile("prospects.json", JSON.stringify([prospect, existing]))]))
+    expect(overview.calls.text).toBe(
+      "1 prospect in the fleet universe is not a likely existing account. 1 likely existing account is left out of this count."
+    )
+  })
+
+  // Review finding 4: when every prospect is a likely existing account, the calls answer says so, and does
+  // not read "research in progress".
+  it("says so, rather than research in progress, when every prospect is a likely existing account", () => {
+    const prospect = JSON.parse(fixtureTopic().files["prospects.json"] ?? "[]")[0]
+    const overview = overviewOf(
+      decodeFindings([withFile("prospects.json", JSON.stringify([{ ...prospect, likely_existing_account: true }]))])
+    )
+    expect(overview.calls.state).toBe("ready")
+    expect(overview.calls.text).toContain("likely existing account")
   })
 })
 
@@ -161,5 +223,111 @@ describe("a segment without a size", () => {
     expect(findings.segments).toHaveLength(1)
     expect(findings.segments[0]?.size).toBeUndefined()
     expect(overviewOf(findings).targets.text).toContain("not sized")
+  })
+})
+
+// Amendment 2 (issue #26): a catalogue entry may say how its type is detected.
+describe("catalogue availability", () => {
+  const catalogueWith = (extra: Record<string, unknown>) => {
+    const entry = {
+      type: "fixture_signal",
+      definition: "A fixture signal.",
+      sources: ["fixture-source-1"],
+      base_strength: 0.5,
+      window_months: 6,
+      ...extra
+    }
+    return withFile("catalogue.json", JSON.stringify([entry]))
+  }
+
+  it.each(["detected", "partial", "not_available"])("accepts availability %s", (availability) => {
+    expect(() => decodeFindings([catalogueWith({ availability })])).not.toThrow()
+  })
+
+  it("refuses an availability outside the contract", () => {
+    expect(() => decodeFindings([catalogueWith({ availability: "maybe" })])).toThrow(/availability/)
+  })
+})
+
+// Amendment 3 (issue #26): switch-signals/ranking.json ranks prospects; it is optional.
+describe("switch-signal ranking", () => {
+  // The fleet-universe topic is the fixture, renamed; the switch-signals topic holds only the ranking.
+  const universe = (): TopicInput => {
+    const fixture = fixtureTopic()
+    const manifest = JSON.parse(fixture.files["run_manifest.json"] ?? "{}")
+    return { topic: "fleet-universe", files: { ...fixture.files, "run_manifest.json": JSON.stringify({ ...manifest, topic: "fleet-universe" }) } }
+  }
+  const ranking = (overrides: Record<string, unknown> = {}) => ({
+    prospect_id: "fixture-prospect",
+    total: 45,
+    fit: 20,
+    signal: 15,
+    proximity: 10,
+    why_now: "A fixture reason to call now.",
+    opener: "A fixture draft opener.",
+    reasons: ["A fixture reason."],
+    ...overrides
+  })
+  const switchSignals = (entries: ReadonlyArray<Record<string, unknown>>, file = "ranking.json"): TopicInput => ({
+    topic: "switch-signals",
+    files: { [file]: JSON.stringify(entries) }
+  })
+
+  it("decodes a ranking whose parts sum to its total", () => {
+    const findings = decodeFindings([universe(), switchSignals([ranking()])])
+    expect(findings.rankings).toHaveLength(1)
+    expect(findings.rankings[0]?.total).toBe(45)
+  })
+
+  it("is optional: the topic decodes without it", () => {
+    expect(decodeFindings([universe()]).rankings).toEqual([])
+  })
+
+  it("refuses parts that do not sum to the total", () => {
+    expect(() => decodeFindings([universe(), switchSignals([ranking({ total: 46 })])])).toThrow(/sum/)
+  })
+
+  it.each([101, -1, 60.5])("refuses a total of %s", (total) => {
+    const parts = { total, fit: 0, signal: 0, proximity: 0 }
+    expect(() => decodeFindings([universe(), switchSignals([ranking(parts)])])).toThrow()
+  })
+
+  it("refuses a prospect that is not in fleet-universe", () => {
+    expect(() => decodeFindings([universe(), switchSignals([ranking({ prospect_id: "no-such-prospect" })])])).toThrow(
+      /no-such-prospect/
+    )
+  })
+
+  it("reads why_now and opener as text, not points", () => {
+    expect(() => decodeFindings([universe(), switchSignals([ranking({ why_now: 10 })])])).toThrow()
+    expect(() => decodeFindings([universe(), switchSignals([ranking({ opener: 5 })])])).toThrow()
+  })
+
+  it("refuses ranking.json outside switch-signals", () => {
+    const misplaced: TopicInput = { topic: "why-tilbury", files: { "ranking.json": JSON.stringify([ranking()]) } }
+    expect(() => decodeFindings([universe(), misplaced])).toThrow(/ranking\.json/)
+  })
+
+  // Review finding 5: a prospect has one ranking, so a second ranking for it is refused, as other ids are.
+  it("refuses two rankings for one prospect", () => {
+    expect(() => decodeFindings([universe(), switchSignals([ranking(), ranking()])])).toThrow(/ranking/)
+  })
+})
+
+// Review finding 6: an unknown folder under research/ whose name is near a contract topic, and that holds
+// a contract file, is refused rather than dropped. A folder with an unrelated name is an earlier run's, and
+// is left out (research/industry-operations).
+describe("research folders", () => {
+  it("refuses a misnamed topic folder that holds a contract file", () => {
+    expect(() => topicInputs({ "research/fleet-universes/prospects.json": "[]" })).toThrow(/fleet-universes/)
+  })
+
+  it("refuses a numbered copy of a topic folder that holds a contract file", () => {
+    expect(() => topicInputs({ "research/fleet-universe-2/prospects.json": "[]" })).toThrow(/fleet-universe-2/)
+  })
+
+  it("leaves out an earlier run's folder that has another name", () => {
+    const inputs = topicInputs({ "research/industry-operations/claims.jsonl": "", "research/why-tilbury/segments.json": "[]" })
+    expect(inputs.map((input) => input.topic)).toEqual(["why-tilbury"])
   })
 })
