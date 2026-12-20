@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+import { findings } from "#content/Findings"
 import { type ChannelPlay, type Claim, emptyFindings, type Findings, type Segment, type Source } from "#domain/Findings"
 import {
   cellCostOf,
@@ -166,13 +167,19 @@ describe("whyTilburyOf", () => {
   })
 })
 
-// Strict expected failures (RED): the keyword patterns file two committed channels under columns they do not belong to.
-describe("channel keywords (review)", () => {
-  it.fails("does not file a search-while-driving listing under Google listing and reviews", () => {
-    expect(channelOf(play("p", "s", "Google search while driving (listing with call button)", "free", "weak")).id).not.toBe("google-listing")
+describe("channel keywords", () => {
+  it("does not file a search-while-driving listing under Google listing and reviews", () => {
+    expect(channelOf(play("p", "s", "Google search while driving (listing with call button)", "free", "weak")).id).toBe("other")
   })
 
-  it.fails("does not file a website page and reel under Facebook, Instagram and Reels", () => {
-    expect(channelOf(play("p", "s", "Website page and Reel: out-of-province inspection explainer", "free", "strong")).id).not.toBe("social")
+  it("does not file a website page and reel under Facebook, Instagram and Reels", () => {
+    expect(channelOf(play("p", "s", "Website page and Reel: out-of-province inspection explainer", "free", "strong")).id).toBe("other")
+  })
+
+  // The committed research: only the two channels no keyword names go to Other. A new play that a keyword misses
+  // shows up here, so the matrix is reviewed when the research changes.
+  it("files every committed channel under a keyword column except the two no keyword names", () => {
+    const other = findings.channelPlays.filter((play) => channelOf(play).id === "other").map((play) => play.play_id)
+    expect(other).toEqual(["p-corridor-gbp-search", "p-newcomer-explainer"])
   })
 })

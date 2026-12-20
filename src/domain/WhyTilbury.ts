@@ -18,8 +18,8 @@ export interface ChannelColumn {
 
 // Free channels first, then the paid ones. The order is the matrix's column order.
 export const ChannelColumns: ReadonlyArray<ChannelColumn> = [
-  { id: "google-listing", name: "Google listing and reviews", pattern: /google business|google reviews|listing/i },
-  { id: "social", name: "Facebook, Instagram and Reels", pattern: /posts|reels?|short video|page and reel/i },
+  { id: "google-listing", name: "Google listing and reviews", pattern: /google business|google reviews/i },
+  { id: "social", name: "Facebook, Instagram and Reels", pattern: /\bposts\b|\breels\b|short video/i },
   { id: "nextdoor-page", name: "Nextdoor page", pattern: /nextdoor (business )?page/i },
   { id: "email", name: "Email list", pattern: /\bemail\b/i },
   { id: "shop-offer", name: "Shop hours and key drop", pattern: /shop hours|key drop/i },
