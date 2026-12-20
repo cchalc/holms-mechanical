@@ -70,7 +70,10 @@ const parts = (day: string): readonly [year: number, month: number, date: number
 // "Saturday 19 December 2026", from a YYYY-MM-DD day.
 export const dayLabel = (day: string): string => {
   const [year, month, date] = parts(day)
-  const weekday = WEEKDAYS[new Date(Date.UTC(year, month - 1, date)).getUTCDay()] ?? ""
+  // setUTCFullYear, not Date.UTC: Date.UTC reads the years 0 to 99 as 1900 to 1999.
+  const when = new Date(0)
+  when.setUTCFullYear(year, month - 1, date)
+  const weekday = WEEKDAYS[when.getUTCDay()] ?? ""
   return `${weekday} ${date} ${MONTHS[month - 1] ?? ""} ${year}`
 }
 
