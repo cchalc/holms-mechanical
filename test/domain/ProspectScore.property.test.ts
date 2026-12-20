@@ -14,7 +14,14 @@ import {
 // come up often; tear shrinks any failure to a minimal case.
 //
 
-const DAYS_PER_MONTH = 365.25 / 12
+// The window in whole days: calendar months back from the reference date, with the cutoff day inside it.
+// This is the research rule (setUTCMonth), so a generated event is in the window exactly when the
+// ledger counts it.
+const windowDaysFor = (months: number): number => {
+  const cutoff = new Date(`${REFERENCE_DATE}T00:00:00Z`)
+  cutoff.setUTCMonth(cutoff.getUTCMonth() - months)
+  return (Date.parse(`${REFERENCE_DATE}T00:00:00Z`) - cutoff.getTime()) / 86_400_000
+}
 
 const daysBefore = (date: string, days: number): string => {
   const out = new Date(Date.parse(`${date}T00:00:00Z`) - days * 86_400_000)
@@ -52,7 +59,7 @@ const signalGen = gen
 const inWindowGen = gen
   .record({ type: signalType, strength: unit, base_strength: unit, window_months: windowMonths, pick: gen.int(0, 999) })
   .map(({ type, strength, base_strength, window_months, pick }): ScoringSignal => {
-    const windowDays = Math.floor(window_months * DAYS_PER_MONTH)
+    const windowDays = windowDaysFor(window_months)
     return {
       type,
       event_date: daysBefore(REFERENCE_DATE, pick % windowDays),
@@ -116,7 +123,7 @@ describe("prospect score (properties)", () => {
     verified(
       checkProperty(inWindowGen, gen.int(0, 999), gen.int(0, 999), prospectGen, (template, a, b, prospect) => {
         // Both ages are in the window, then ordered: the smaller age is the newer event.
-        const windowDays = Math.floor(template.window_months * DAYS_PER_MONTH)
+        const windowDays = windowDaysFor(template.window_months)
         const x = a % windowDays
         const y = b % windowDays
         const make = (ageDays: number): ScoringSignal => ({
@@ -171,12 +178,10 @@ describe("prospect score (properties)", () => {
         windowMonths,
         gen.int(0, 400),
         (prospect, signals, months, extraDays) => {
-          // The window is fractional days (6 months is 182.625). An age is whole days, so the first
-          // expired age is the next whole day up: a floor would leave an age inside the window.
-          const windowDays = Math.ceil(months * DAYS_PER_MONTH)
+          // The cutoff day is the last in-window day, so the first expired age is the day after it.
           const expired: ScoringSignal = {
             type: "fleet_hiring",
-            event_date: daysBefore(REFERENCE_DATE, windowDays + extraDays),
+            event_date: daysBefore(REFERENCE_DATE, windowDaysFor(months) + 1 + extraDays),
             strength: 1,
             base_strength: 1,
             window_months: months

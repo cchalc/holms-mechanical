@@ -67,7 +67,9 @@ role cannot count.
 
 **Signal, 0 to 40.** Each signal counts by its catalogue base strength times its evidence strength
 times its recency. Recency is 1 on the event date and falls straight to 0 at the end of the type's
-window. Signals from after the reference date do not count, and expired signals count 0. The
+window. The window is calendar months back from the reference date, and its first day, the cutoff,
+is still inside it: six months back from 2026-12-20 starts on 2026-06-20. That is the rule the
+research test uses. Signals from after the reference date do not count, and expired signals count 0. The
 in-window signals combine so that each adds a share of what is left. Two weak postings count more
 than one, but they never add up past 40. A prospect near a competitor that may be listed for sale
 gets a bonus of 2 points in the signal part. The listing is unconfirmed. That bonus comes from

@@ -304,7 +304,7 @@
       "Fleet of 214 (high confidence): 4 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
       "CVSE inspection likelihood high: 10 of 10 points.",
-      "Ownership change on 2026-08-10, 132 of 731 window days: base 0.5 x evidence 0.5 x recency 0.82 = 0.205.",
+      "Ownership change on 2026-08-10, 132 of 730 window days: base 0.5 x evidence 0.5 x recency 0.82 = 0.205.",
       "Signals combined: 8 of 40 points.",
       "9.1 km from the shop: 10 of 20 points."
     ]

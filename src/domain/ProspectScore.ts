@@ -141,10 +141,17 @@ export const vehicleCategory = (type: string): { readonly name: string; readonly
   VEHICLE_RULES.find((rule) => rule.match.test(type)) ?? UNSTATED_VEHICLE
 
 const DAY_MS = 86_400_000
-const DAYS_PER_MONTH = 365.25 / 12
 
 const daysBetween = (from: string, to: string): number =>
   (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY_MS
+
+// The first day of a window of calendar months back from the reference date. It is the same rule the
+// research test uses (setUTCMonth on the date), so the score and the ledger count the same events.
+export const windowStart = (referenceDate: string, months: number): string => {
+  const start = new Date(`${referenceDate}T00:00:00Z`)
+  start.setUTCMonth(start.getUTCMonth() - months)
+  return start.toISOString().slice(0, 10)
+}
 
 const TYPE_LABEL: Readonly<Record<string, string>> = {
   fleet_hiring: "Fleet hiring",
@@ -164,7 +171,8 @@ const labelOf = (type: string): string => TYPE_LABEL[type] ?? type
 
 // The recency decay. A signal counts from its event date to the end of its window. It is worth
 // its full value on the day it happens and nothing at the end of the window. Events after the
-// reference date have not happened yet, so they do not count.
+// reference date have not happened yet, so they do not count. The window is calendar months back, and
+// its first day (the cutoff) is inside it, as in the research rule.
 export interface SignalValue {
   readonly ageDays: number
   readonly windowDays: number
@@ -175,8 +183,8 @@ export interface SignalValue {
 
 export const signalValue = (signal: ScoringSignal, referenceDate: string): SignalValue => {
   const ageDays = daysBetween(signal.event_date, referenceDate)
-  const windowDays = signal.window_months * DAYS_PER_MONTH
-  const inWindow = ageDays >= 0 && ageDays < windowDays
+  const windowDays = daysBetween(windowStart(referenceDate, signal.window_months), referenceDate)
+  const inWindow = ageDays >= 0 && ageDays <= windowDays
   const recency = inWindow ? 1 - ageDays / windowDays : 0
   const value = inWindow ? signal.base_strength * signal.strength * recency : 0
   return { ageDays, windowDays, inWindow, recency, value }

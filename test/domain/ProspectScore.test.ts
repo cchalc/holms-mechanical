@@ -190,11 +190,20 @@ describe("switch-signal window is calendar months, inclusive, as the research ru
     window_months: 6
   })
 
-  it.fails("counts an event on 2026-06-20 as inside a six-month window on 2026-12-20", () => {
+  // Boundary witnesses: the cutoff day is the last in-window day, and the day before it is the first
+  // day after the window.
+  it("counts the cutoff day, 2026-06-20, as inside a six-month window on 2026-12-20", () => {
     expect(signalValue(sixMonthHiring("2026-06-20"), REFERENCE_DATE).inWindow).toBe(true)
+    expect(signalValue(sixMonthHiring("2026-06-19"), REFERENCE_DATE).inWindow).toBe(false)
   })
 
-  it.fails("does not call an event on 2026-06-20 outside its window", () => {
+  it("gives the twelve-month window the same inclusive cutoff: 2025-12-20 in, 2025-12-19 out", () => {
+    const twelve = (eventDate: string): ScoringSignal => ({ ...sixMonthHiring(eventDate), window_months: 12 })
+    expect(signalValue(twelve("2025-12-20"), REFERENCE_DATE).inWindow).toBe(true)
+    expect(signalValue(twelve("2025-12-19"), REFERENCE_DATE).inWindow).toBe(false)
+  })
+
+  it("does not call an event on 2026-06-20 outside its window", () => {
     const result = score(fleet({}), [sixMonthHiring("2026-06-20")], REFERENCE_DATE)
     expect(result.reasons.join(" ")).not.toMatch(/outside its 6-month window/)
   })
