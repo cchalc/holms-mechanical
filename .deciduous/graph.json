@@ -10,6 +10,16 @@
       "to_change_id": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
       "weight": 1.0
     },
+    "0479c4660103dd1f7f21": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:37:50.035028-07:00",
+      "edge_id": "0479c4660103dd1f7f21",
+      "edge_type": "leads_to",
+      "from_change_id": "38d0707c-942e-40f6-8d31-85a2c6ec3cce",
+      "rationale": "Prompted by",
+      "to_change_id": "0fd0539c-7f17-4ef4-b5d3-47b932a691b1",
+      "weight": 1.0
+    },
     "054074aece7650ad7719": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:23:49.573286-07:00",
@@ -62,6 +72,26 @@
       "from_change_id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
       "rationale": "option",
       "to_change_id": "a97bfd83-e5ec-4e8b-bc89-1ea831df1869",
+      "weight": 1.0
+    },
+    "0e992e55e99da5ddd10a": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:40:40.211013-07:00",
+      "edge_id": "0e992e55e99da5ddd10a",
+      "edge_type": "rejected",
+      "from_change_id": "6c3f723d-74dd-4bc1-8f4a-60b6d96d6477",
+      "rationale": "owner: no Spyglass, avoid paid for now",
+      "to_change_id": "f7256375-311d-4e3c-a07d-30503b6ef065",
+      "weight": 1.0
+    },
+    "133f957f7d503be30134": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:37:50.895529-07:00",
+      "edge_id": "133f957f7d503be30134",
+      "edge_type": "leads_to",
+      "from_change_id": "38d0707c-942e-40f6-8d31-85a2c6ec3cce",
+      "rationale": "Hosting option",
+      "to_change_id": "ac6cd871-46d8-452e-a467-b3a7c666a141",
       "weight": 1.0
     },
     "13813c454f6626d5c908": {
@@ -156,6 +186,16 @@
       "to_change_id": "b28e8331-8c44-4ef9-a7e3-99704a967443",
       "weight": 1.0
     },
+    "2f69bf19d56f26270170": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:37:51.171189-07:00",
+      "edge_id": "2f69bf19d56f26270170",
+      "edge_type": "rejected",
+      "from_change_id": "a94c9d99-0264-4d99-9933-5e1bfda927d5",
+      "rationale": "Owner wants comments too",
+      "to_change_id": "5bafc607-7086-425d-b6d7-6b2a1844dc27",
+      "weight": 1.0
+    },
     "3758c35b6c48e159cb63": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:55:41.869628-07:00",
@@ -174,6 +214,16 @@
       "from_change_id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
       "rationale": "deps",
       "to_change_id": "4e0d37d5-6fa6-4265-a29e-a61d743daa78",
+      "weight": 1.0
+    },
+    "3d72f758aef77ed0aac0": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:37:50.703380-07:00",
+      "edge_id": "3d72f758aef77ed0aac0",
+      "edge_type": "leads_to",
+      "from_change_id": "38d0707c-942e-40f6-8d31-85a2c6ec3cce",
+      "rationale": "Hosting option",
+      "to_change_id": "9a809a05-ccfe-4d13-aa94-07e0489250bf",
       "weight": 1.0
     },
     "3eefb75b6f5db6710466": {
@@ -240,6 +290,16 @@
       "to_change_id": "6bb4077b-e978-43cf-9cf9-b86d23c32e7b",
       "weight": 1.0
     },
+    "4c262829a8c9ca5c3547": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:37:51.258590-07:00",
+      "edge_id": "4c262829a8c9ca5c3547",
+      "edge_type": "chosen",
+      "from_change_id": "ac6cd871-46d8-452e-a467-b3a7c666a141",
+      "rationale": "Owner choice: try locally first",
+      "to_change_id": "5bafc607-7086-425d-b6d7-6b2a1844dc27",
+      "weight": 1.0
+    },
     "4fe204889b23986a2449": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:19:46.835273-07:00",
@@ -290,6 +350,16 @@
       "to_change_id": "e1537465-a0d5-41a5-a5d4-6dfa7ee28768",
       "weight": 1.0
     },
+    "5fa78edb73f3aa6337bd": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:40:39.847110-07:00",
+      "edge_id": "5fa78edb73f3aa6337bd",
+      "edge_type": "leads_to",
+      "from_change_id": "30493825-8724-43cf-a60f-c9c4028c21b8",
+      "rationale": "owner redirect: free five only",
+      "to_change_id": "f7256375-311d-4e3c-a07d-30503b6ef065",
+      "weight": 1.0
+    },
     "60ad595082d55c18f802": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:13:05.914035-07:00",
@@ -308,6 +378,16 @@
       "from_change_id": "30493825-8724-43cf-a60f-c9c4028c21b8",
       "rationale": "approach considered",
       "to_change_id": "74201090-0303-4121-a1e5-25c496a4682e",
+      "weight": 1.0
+    },
+    "64c182932a1d80dfe638": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:37:51.348314-07:00",
+      "edge_id": "64c182932a1d80dfe638",
+      "edge_type": "rejected",
+      "from_change_id": "9a809a05-ccfe-4d13-aa94-07e0489250bf",
+      "rationale": "Deferred until payloads are proven",
+      "to_change_id": "5bafc607-7086-425d-b6d7-6b2a1844dc27",
       "weight": 1.0
     },
     "6776b801d66a5e26e50c": {
@@ -452,6 +532,16 @@
       "to_change_id": "9bf2674d-e59c-48f8-80e6-e182fd54172e",
       "weight": 1.0
     },
+    "8cb7fac5ee4fd403a045": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:42:45.648875-07:00",
+      "edge_id": "8cb7fac5ee4fd403a045",
+      "edge_type": "leads_to",
+      "from_change_id": "f7256375-311d-4e3c-a07d-30503b6ef065",
+      "rationale": "implements free-only decision",
+      "to_change_id": "b8dc55ec-c103-481e-b99e-41cad9014fad",
+      "weight": 1.0
+    },
     "8cd865bf12514af1fe18": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T23:16:32.407356-07:00",
@@ -482,6 +572,16 @@
       "to_change_id": "4f439b51-6ff6-40bb-9f12-0cc84fbdab65",
       "weight": 1.0
     },
+    "963f2d87c4027f53cd86": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:40:40.098699-07:00",
+      "edge_id": "963f2d87c4027f53cd86",
+      "edge_type": "leads_to",
+      "from_change_id": "30493825-8724-43cf-a60f-c9c4028c21b8",
+      "rationale": "approach considered",
+      "to_change_id": "6c3f723d-74dd-4bc1-8f4a-60b6d96d6477",
+      "weight": 1.0
+    },
     "9ee5902e4496b74215f0": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:23:50.418614-07:00",
@@ -502,6 +602,26 @@
       "to_change_id": "2863dad1-29b6-4224-ab59-ccf371dda9f5",
       "weight": 1.0
     },
+    "a551e86c76759cf0e669": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:37:51.455666-07:00",
+      "edge_id": "a551e86c76759cf0e669",
+      "edge_type": "leads_to",
+      "from_change_id": "0fd0539c-7f17-4ef4-b5d3-47b932a691b1",
+      "rationale": "Revisit resolved",
+      "to_change_id": "5bafc607-7086-425d-b6d7-6b2a1844dc27",
+      "weight": 1.0
+    },
+    "a66cb6dc3d729aa9335a": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:37:51.083001-07:00",
+      "edge_id": "a66cb6dc3d729aa9335a",
+      "edge_type": "chosen",
+      "from_change_id": "418dcc76-72c1-44c7-b730-3af32d9b5011",
+      "rationale": "Owner choice",
+      "to_change_id": "5bafc607-7086-425d-b6d7-6b2a1844dc27",
+      "weight": 1.0
+    },
     "a9f0aacc05eb5ff89ac8": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:52:55.414715-07:00",
@@ -520,6 +640,16 @@
       "from_change_id": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
       "rationale": "Re-parented from retitled goal",
       "to_change_id": "9bf2674d-e59c-48f8-80e6-e182fd54172e",
+      "weight": 1.0
+    },
+    "aa619842f1116b8137cc": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:37:49.912823-07:00",
+      "edge_id": "aa619842f1116b8137cc",
+      "edge_type": "leads_to",
+      "from_change_id": "799bb3d3-b0cc-4ee3-849c-53a958a9ff7c",
+      "rationale": "Owner now wants card status and comments on issues",
+      "to_change_id": "0fd0539c-7f17-4ef4-b5d3-47b932a691b1",
       "weight": 1.0
     },
     "afe8d24ab4414a65d7c7": {
@@ -594,6 +724,16 @@
       "to_change_id": "f7121e9b-809d-46e3-8795-c50920f9bdc5",
       "weight": 1.0
     },
+    "c0f5f34898c324f40024": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:37:50.231784-07:00",
+      "edge_id": "c0f5f34898c324f40024",
+      "edge_type": "leads_to",
+      "from_change_id": "38d0707c-942e-40f6-8d31-85a2c6ec3cce",
+      "rationale": "Scope option",
+      "to_change_id": "a94c9d99-0264-4d99-9933-5e1bfda927d5",
+      "weight": 1.0
+    },
     "c424b6ce7ce31231d39e": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T23:16:32.649537-07:00",
@@ -604,6 +744,16 @@
       "to_change_id": "f2139dd3-52ce-4185-9d10-0d974602d9b2",
       "weight": 1.0
     },
+    "c57a5bad56b7eecc1ad4": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:37:50.486346-07:00",
+      "edge_id": "c57a5bad56b7eecc1ad4",
+      "edge_type": "leads_to",
+      "from_change_id": "38d0707c-942e-40f6-8d31-85a2c6ec3cce",
+      "rationale": "Scope option",
+      "to_change_id": "418dcc76-72c1-44c7-b730-3af32d9b5011",
+      "weight": 1.0
+    },
     "c635bda9c3889398e7d3": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:54:23.266171-07:00",
@@ -612,6 +762,16 @@
       "from_change_id": "2eace5b0-4bad-489c-b157-60a84cc9f38c",
       "rationale": "harness",
       "to_change_id": "3e9f7c7f-72b5-4e6d-81a8-ae6ab0d1c501",
+      "weight": 1.0
+    },
+    "cf5a6961144e5b464d16": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:42:45.968444-07:00",
+      "edge_id": "cf5a6961144e5b464d16",
+      "edge_type": "leads_to",
+      "from_change_id": "b8dc55ec-c103-481e-b99e-41cad9014fad",
+      "rationale": "result",
+      "to_change_id": "afd1eb9d-277c-4ae4-a2d7-70e8332bb794",
       "weight": 1.0
     },
     "d10f72967a68762c9867": {
@@ -938,6 +1098,19 @@
       "title": "Break Holm's Mechanical services into prioritised automation use cases (TS prototypes + analytics platform)",
       "updated_at": "2026-12-19T22:58:16.111211-07:00"
     },
+    "0fd0539c-7f17-4ef4-b5d3-47b932a691b1": {
+      "author": "Christopher Chalcraft",
+      "change_id": "0fd0539c-7f17-4ef4-b5d3-47b932a691b1",
+      "created_at": "2026-12-19T23:37:49.814227-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 80
+      },
+      "node_type": "revisit",
+      "status": "completed",
+      "title": "Reopen 'Fizzy one-way mirror that never comments on GitHub'",
+      "updated_at": "2026-12-19T23:37:51.709588-07:00"
+    },
     "11f867ba-d94f-4216-89f1-deb3dab28510": {
       "author": "Christopher Chalcraft",
       "change_id": "11f867ba-d94f-4216-89f1-deb3dab28510",
@@ -1116,6 +1289,20 @@
       "title": "Added research summary and index",
       "updated_at": "2026-12-19T22:33:05.473637-07:00"
     },
+    "38d0707c-942e-40f6-8d31-85a2c6ec3cce": {
+      "author": "Christopher Chalcraft",
+      "change_id": "38d0707c-942e-40f6-8d31-85a2c6ec3cce",
+      "created_at": "2026-12-19T23:37:49.704601-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 75,
+        "prompt": "commit early and often. I also want to add the webhooks [Fizzy webhook settings: name 'github sync', URL set to the repo issues page, HMAC-SHA256 secret (stored in .env.local), events: card added, board changed, comment added, assigned, unassigned, column changed, moved to Done, reopened, moved to Not Now, auto Not Now, moved back to Maybe]"
+      },
+      "node_type": "goal",
+      "status": "active",
+      "title": "Sync Fizzy card status and comments back to GitHub issues via webhook",
+      "updated_at": "2026-12-19T23:37:52.274017-07:00"
+    },
     "3e9f7c7f-72b5-4e6d-81a8-ae6ab0d1c501": {
       "author": "Christopher Chalcraft",
       "change_id": "3e9f7c7f-72b5-4e6d-81a8-ae6ab0d1c501",
@@ -1129,6 +1316,19 @@
       "status": "pending",
       "title": "Drive Bombadil with the pinned npm binary and chrome-headless-shell (CHROME or the puppeteer cache)",
       "updated_at": "2026-12-19T22:54:22.627848-07:00"
+    },
+    "418dcc76-72c1-44c7-b730-3af32d9b5011": {
+      "author": "Christopher Chalcraft",
+      "change_id": "418dcc76-72c1-44c7-b730-3af32d9b5011",
+      "created_at": "2026-12-19T23:37:50.332502-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 70
+      },
+      "node_type": "option",
+      "status": "completed",
+      "title": "Status + comments, ids and URLs stripped, no names",
+      "updated_at": "2026-12-19T23:37:51.893155-07:00"
     },
     "43bc38b4-1f68-430a-9575-b23e3b021e73": {
       "author": "Christopher Chalcraft",
@@ -1259,6 +1459,19 @@
       "title": "side-project skill v0.1.0 in the public skills repo, draft PR stacked on bootstrap-project",
       "updated_at": "2026-12-19T23:20:33.038026-07:00"
     },
+    "5bafc607-7086-425d-b6d7-6b2a1844dc27": {
+      "author": "Christopher Chalcraft",
+      "change_id": "5bafc607-7086-425d-b6d7-6b2a1844dc27",
+      "created_at": "2026-12-19T23:37:50.994311-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 75
+      },
+      "node_type": "decision",
+      "status": "completed",
+      "title": "Two-way: status + comments via a local stdlib receiver behind a tunnel; writes through gh",
+      "updated_at": "2026-12-19T23:37:51.804283-07:00"
+    },
     "5d376cbf-6c63-413d-81de-15a340d1db2d": {
       "author": "Christopher Chalcraft",
       "change_id": "5d376cbf-6c63-413d-81de-15a340d1db2d",
@@ -1323,6 +1536,19 @@
       "title": "Unity Ontology docs describe a Genie context layer (metric views, domains, certified data); no documented entity/table mapping or GA status",
       "updated_at": "2026-12-19T22:23:50.972227-07:00"
     },
+    "6c3f723d-74dd-4bc1-8f4a-60b6d96d6477": {
+      "author": "Christopher Chalcraft",
+      "change_id": "6c3f723d-74dd-4bc1-8f4a-60b6d96d6477",
+      "created_at": "2026-12-19T23:40:39.992118-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 50
+      },
+      "node_type": "option",
+      "status": "rejected",
+      "title": "Paid phase 2 after day 30 (Spyglass, Playad, Frase)",
+      "updated_at": "2026-12-19T23:40:40.313443-07:00"
+    },
     "6ea9af4f-0af6-46a3-97b2-a70a38fb93bb": {
       "author": "Christopher Chalcraft",
       "change_id": "6ea9af4f-0af6-46a3-97b2-a70a38fb93bb",
@@ -1384,9 +1610,9 @@
         "confidence": 85
       },
       "node_type": "decision",
-      "status": "pending",
+      "status": "superseded",
       "title": "Fizzy: hosted MCP plus one-way mirror that never comments on GitHub (public repo)",
-      "updated_at": "2026-12-19T22:01:43.508227-07:00"
+      "updated_at": "2026-12-19T23:37:51.588426-07:00"
     },
     "7f0330f5-8bda-4f47-bf36-8490e9d34dd5": {
       "author": "Christopher Chalcraft",
@@ -1539,6 +1765,19 @@
       "title": "Use Effect UI; Foldkit is its predecessor and gets only critical fixes",
       "updated_at": "2026-12-19T22:03:31.668791-07:00"
     },
+    "9a809a05-ccfe-4d13-aa94-07e0489250bf": {
+      "author": "Christopher Chalcraft",
+      "change_id": "9a809a05-ccfe-4d13-aa94-07e0489250bf",
+      "created_at": "2026-12-19T23:37:50.594100-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 60
+      },
+      "node_type": "option",
+      "status": "rejected",
+      "title": "Cloudflare Worker receiver",
+      "updated_at": "2026-12-19T23:37:52.186598-07:00"
+    },
     "9bcf8c4a-6551-42d0-99d6-1713acb853a4": {
       "author": "Christopher Chalcraft",
       "change_id": "9bcf8c4a-6551-42d0-99d6-1713acb853a4",
@@ -1579,6 +1818,19 @@
       "title": "tear plants caught: slug bug shrinks to Z.md; App navigation bug fails at 2 steps; both replay",
       "updated_at": "2026-12-19T22:54:22.897127-07:00"
     },
+    "a94c9d99-0264-4d99-9933-5e1bfda927d5": {
+      "author": "Christopher Chalcraft",
+      "change_id": "a94c9d99-0264-4d99-9933-5e1bfda927d5",
+      "created_at": "2026-12-19T23:37:50.140136-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 70
+      },
+      "node_type": "option",
+      "status": "rejected",
+      "title": "Status only (close/reopen/labels)",
+      "updated_at": "2026-12-19T23:37:52.071534-07:00"
+    },
     "a97bfd83-e5ec-4e8b-bc89-1ea831df1869": {
       "author": "Christopher Chalcraft",
       "change_id": "a97bfd83-e5ec-4e8b-bc89-1ea831df1869",
@@ -1591,6 +1843,32 @@
       "status": "rejected",
       "title": "Foldkit 0.x",
       "updated_at": "2026-12-19T22:03:11.885134-07:00"
+    },
+    "ac6cd871-46d8-452e-a467-b3a7c666a141": {
+      "author": "Christopher Chalcraft",
+      "change_id": "ac6cd871-46d8-452e-a467-b3a7c666a141",
+      "created_at": "2026-12-19T23:37:50.802171-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 70
+      },
+      "node_type": "option",
+      "status": "completed",
+      "title": "Local receiver behind a tunnel, gh CLI for GitHub writes",
+      "updated_at": "2026-12-19T23:37:51.983088-07:00"
+    },
+    "afd1eb9d-277c-4ae4-a2d7-70e8332bb794": {
+      "author": "Christopher Chalcraft",
+      "change_id": "afd1eb9d-277c-4ae4-a2d7-70e8332bb794",
+      "created_at": "2026-12-19T23:42:45.839496-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 90
+      },
+      "node_type": "outcome",
+      "status": "completed",
+      "title": "Free-only pages merged; just check green",
+      "updated_at": "2026-12-19T23:42:45.839496-07:00"
     },
     "b28e8331-8c44-4ef9-a7e3-99704a967443": {
       "author": "Christopher Chalcraft",
@@ -1630,6 +1908,26 @@
       "status": "completed",
       "title": "Publish public shop facts; build strategy and drafts on the existing market research; four deliverables (pages, issues, skills, first-week drafts)",
       "updated_at": "2026-12-19T23:00:36.932977-07:00"
+    },
+    "b8dc55ec-c103-481e-b99e-41cad9014fad": {
+      "author": "Christopher Chalcraft",
+      "change_id": "b8dc55ec-c103-481e-b99e-41cad9014fad",
+      "created_at": "2026-12-19T23:42:45.504446-07:00",
+      "metadata": {
+        "branch": "main",
+        "commit": "a06e61b02765916f904189c4587c20070beede3524aa8572d2005c950c5c852d",
+        "confidence": 90,
+        "files": [
+          "content/marketing-tools.md",
+          "content/marketing-plan.md",
+          "content/content-calendar.md",
+          ".agents/product-marketing.md"
+        ]
+      },
+      "node_type": "action",
+      "status": "completed",
+      "title": "Rework tools page, plan, calendar and context for free tools only",
+      "updated_at": "2026-12-19T23:42:46.115791-07:00"
     },
     "bab86d81-42ad-4bb1-9710-aa6029f13059": {
       "author": "Christopher Chalcraft",
@@ -1825,6 +2123,20 @@
       "status": "rejected",
       "title": "Keep private shop details in a gitignored local brief",
       "updated_at": "2026-12-19T23:00:36.420833-07:00"
+    },
+    "f7256375-311d-4e3c-a07d-30503b6ef065": {
+      "author": "Christopher Chalcraft",
+      "change_id": "f7256375-311d-4e3c-a07d-30503b6ef065",
+      "created_at": "2026-12-19T23:40:39.742305-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 90,
+        "prompt": "well... no spyglass. avoid paid for now. \n\n\nFree five:\n\n- Marketing Skills — 50+ marketing playbooks for Claude Code/Codex/Cursor (npx skills add coreyhaines31/marketingskills)\n- Pomelli — Google Labs, learns the shop's brand from its website, makes on-brand posts/campaigns/promo videos\n- Tesseract — free AI video editor for phone footage\n- HyperFrames — animated promo/explainer videos from a description (GitHub)\n- Kit — email list/newsletters, free to 10,000 subscribers"
+      },
+      "node_type": "decision",
+      "status": "completed",
+      "title": "Free tools only for now: drop Spyglass and the paid phase 2 (Playad, Frase); no paid tiers or credits",
+      "updated_at": "2026-12-19T23:42:46.269298-07:00"
     },
     "fc34f486-dd36-400e-af3e-cfcc2314a159": {
       "author": "Christopher Chalcraft",
