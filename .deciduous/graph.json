@@ -216,6 +216,16 @@
       "to_change_id": "25c248f5-6088-4c55-8ca6-9b8b77f8fc16",
       "weight": 1.0
     },
+    "3645b71fe14e8c35880a": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-20T00:07:43.070508-07:00",
+      "edge_id": "3645b71fe14e8c35880a",
+      "edge_type": "leads_to",
+      "from_change_id": "332431e6-79cb-4789-a1e3-f2c331c0f5a4",
+      "rationale": "frontmatter",
+      "to_change_id": "83b9815a-ac6a-44f1-9261-b3292a2797a4",
+      "weight": 1.0
+    },
     "3758c35b6c48e159cb63": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:55:41.869628-07:00",
@@ -254,6 +264,16 @@
       "from_change_id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
       "rationale": "option",
       "to_change_id": "bad905ca-4904-485c-8887-73f05d9b1163",
+      "weight": 1.0
+    },
+    "3f802191523ebeb96f80": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-20T00:12:33.415423-07:00",
+      "edge_id": "3f802191523ebeb96f80",
+      "edge_type": "leads_to",
+      "from_change_id": "b1e0ad88-e219-45c9-a647-7d74ced96b9a",
+      "rationale": "Step 0 of the spike",
+      "to_change_id": "b25fc88a-78aa-4b52-aee9-1505a34ab97b",
       "weight": 1.0
     },
     "442db62a2dcb189204e9": {
@@ -338,6 +358,16 @@
       "from_change_id": "8d6a3931-c34b-496e-9e45-c4c8b036bdc4",
       "rationale": "Unblocked the merge gate",
       "to_change_id": "8868abdb-3d21-470a-98c3-839aa04b91a2",
+      "weight": 1.0
+    },
+    "55915384c7111d5e876f": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-20T00:10:22.504899-07:00",
+      "edge_id": "55915384c7111d5e876f",
+      "edge_type": "leads_to",
+      "from_change_id": "c825f96d-f82a-428e-9a3b-4e91a8e5a25c",
+      "rationale": "Owner intake answers 2026-12-20",
+      "to_change_id": "b1e0ad88-e219-45c9-a647-7d74ced96b9a",
       "weight": 1.0
     },
     "576407bdcaf817bda2b2": {
@@ -430,6 +460,16 @@
       "to_change_id": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
       "weight": 1.0
     },
+    "6af7434985a5f22cb281": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:53:13.502181-07:00",
+      "edge_id": "6af7434985a5f22cb281",
+      "edge_type": "leads_to",
+      "from_change_id": "b9936dde-3ba5-4ff1-8ead-b404acab59c1",
+      "rationale": "outcome",
+      "to_change_id": "332431e6-79cb-4789-a1e3-f2c331c0f5a4",
+      "weight": 1.0
+    },
     "73f28b3735c77e9695cc": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:03:22.051714-07:00",
@@ -478,6 +518,16 @@
       "from_change_id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
       "rationale": "tracker",
       "to_change_id": "799bb3d3-b0cc-4ee3-849c-53a958a9ff7c",
+      "weight": 1.0
+    },
+    "7eb6682484df3cb6fbd3": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-20T00:12:40.413110-07:00",
+      "edge_id": "7eb6682484df3cb6fbd3",
+      "edge_type": "leads_to",
+      "from_change_id": "38d0707c-942e-40f6-8d31-85a2c6ec3cce",
+      "rationale": "Goal dropped",
+      "to_change_id": "e27eb94f-c214-4f90-93c3-cf2580005ee7",
       "weight": 1.0
     },
     "7f6e1720dd32b3b163ce": {
@@ -602,6 +652,16 @@
       "to_change_id": "6c3f723d-74dd-4bc1-8f4a-60b6d96d6477",
       "weight": 1.0
     },
+    "9923b48d0558718f9201": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-20T00:12:40.709911-07:00",
+      "edge_id": "9923b48d0558718f9201",
+      "edge_type": "leads_to",
+      "from_change_id": "38d0707c-942e-40f6-8d31-85a2c6ec3cce",
+      "rationale": "Finding before scrapping",
+      "to_change_id": "c2a6ab39-1644-4da2-acb1-daee938a7c8e",
+      "weight": 1.0
+    },
     "9ee5902e4496b74215f0": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:23:50.418614-07:00",
@@ -610,6 +670,16 @@
       "from_change_id": "b28e8331-8c44-4ef9-a7e3-99704a967443",
       "rationale": "Too little data for one shop; partner with telematics vendors later",
       "to_change_id": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+      "weight": 1.0
+    },
+    "a1f6379f2ccedd29568c": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:53:13.318073-07:00",
+      "edge_id": "a1f6379f2ccedd29568c",
+      "edge_type": "leads_to",
+      "from_change_id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+      "rationale": "oracles",
+      "to_change_id": "30e9a358-44e2-4e9e-85ca-6b4163c40e50",
       "weight": 1.0
     },
     "a4bae17473175a8b68c9": {
@@ -630,6 +700,26 @@
       "from_change_id": "0fd0539c-7f17-4ef4-b5d3-47b932a691b1",
       "rationale": "Revisit resolved",
       "to_change_id": "5bafc607-7086-425d-b6d7-6b2a1844dc27",
+      "weight": 1.0
+    },
+    "a5a5735f41603e218524": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-20T00:12:40.996404-07:00",
+      "edge_id": "a5a5735f41603e218524",
+      "edge_type": "leads_to",
+      "from_change_id": "e27eb94f-c214-4f90-93c3-cf2580005ee7",
+      "rationale": "Implements",
+      "to_change_id": "fba7563c-b377-49ac-b446-a90ea57bd9e2",
+      "weight": 1.0
+    },
+    "a5d358977b78f51cf3ee": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:53:13.407964-07:00",
+      "edge_id": "a5d358977b78f51cf3ee",
+      "edge_type": "leads_to",
+      "from_change_id": "30e9a358-44e2-4e9e-85ca-6b4163c40e50",
+      "rationale": "listing",
+      "to_change_id": "b9936dde-3ba5-4ff1-8ead-b404acab59c1",
       "weight": 1.0
     },
     "a66cb6dc3d729aa9335a": {
@@ -714,6 +804,16 @@
       "to_change_id": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
       "weight": 1.0
     },
+    "b5f1fedb0e69e4bff3ee": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:49:42.877963-07:00",
+      "edge_id": "b5f1fedb0e69e4bff3ee",
+      "edge_type": "leads_to",
+      "from_change_id": "30493825-8724-43cf-a60f-c9c4028c21b8",
+      "rationale": "prompt 2 of the session",
+      "to_change_id": "70e636d4-0452-8f5f-926b-0462ad3d0803",
+      "weight": 1.0
+    },
     "b9fd0d3e9ad05650969e": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T23:05:48.452700-07:00",
@@ -792,6 +892,16 @@
       "from_change_id": "2eace5b0-4bad-489c-b157-60a84cc9f38c",
       "rationale": "harness",
       "to_change_id": "3e9f7c7f-72b5-4e6d-81a8-ae6ab0d1c501",
+      "weight": 1.0
+    },
+    "c953aba57dd55c2cd6dc": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-20T00:12:40.217414-07:00",
+      "edge_id": "c953aba57dd55c2cd6dc",
+      "edge_type": "leads_to",
+      "from_change_id": "5bafc607-7086-425d-b6d7-6b2a1844dc27",
+      "rationale": "Superseded: local receiver + tunnel was too many moving parts",
+      "to_change_id": "e27eb94f-c214-4f90-93c3-cf2580005ee7",
       "weight": 1.0
     },
     "cf5a6961144e5b464d16": {
@@ -928,6 +1038,16 @@
       "from_change_id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
       "rationale": "skill",
       "to_change_id": "595d5fd1-4e69-48e3-afe6-81e785972ab0",
+      "weight": 1.0
+    },
+    "e8b9e6576b562d650e67": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-20T00:07:43.148276-07:00",
+      "edge_id": "e8b9e6576b562d650e67",
+      "edge_type": "leads_to",
+      "from_change_id": "83b9815a-ac6a-44f1-9261-b3292a2797a4",
+      "rationale": "outcome",
+      "to_change_id": "a8b4bcfb-4c46-41c5-828e-175fa1f9510d",
       "weight": 1.0
     },
     "ea0fbe738980529999d1": {
@@ -1342,6 +1462,32 @@
       "title": "Added research summary and index",
       "updated_at": "2026-12-19T22:33:05.473637-07:00"
     },
+    "30e9a358-44e2-4e9e-85ca-6b4163c40e50": {
+      "author": "Christopher Chalcraft",
+      "change_id": "30e9a358-44e2-4e9e-85ca-6b4163c40e50",
+      "created_at": "2026-12-19T23:53:13.020601-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 85
+      },
+      "node_type": "goal",
+      "status": "pending",
+      "title": "Oracles: three spots in parallel (routes, listing, frontmatter), decisions delegated to the agents",
+      "updated_at": "2026-12-19T23:53:13.020601-07:00"
+    },
+    "332431e6-79cb-4789-a1e3-f2c331c0f5a4": {
+      "author": "Christopher Chalcraft",
+      "change_id": "332431e6-79cb-4789-a1e3-f2c331c0f5a4",
+      "created_at": "2026-12-19T23:53:13.230093-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 90
+      },
+      "node_type": "outcome",
+      "status": "completed",
+      "title": "Listing oracle: localeCompare disagreed across locales on 15% of title pairs; fixed; 16/165 red to 165/165 green; 9 gaps to 0 (PR #17)",
+      "updated_at": "2026-12-19T23:53:13.230093-07:00"
+    },
     "38d0707c-942e-40f6-8d31-85a2c6ec3cce": {
       "author": "Christopher Chalcraft",
       "change_id": "38d0707c-942e-40f6-8d31-85a2c6ec3cce",
@@ -1352,9 +1498,9 @@
         "prompt": "commit early and often. I also want to add the webhooks [Fizzy webhook settings: name 'github sync', URL set to the repo issues page, HMAC-SHA256 secret (stored in .env.local), events: card added, board changed, comment added, assigned, unassigned, column changed, moved to Done, reopened, moved to Not Now, auto Not Now, moved back to Maybe]"
       },
       "node_type": "goal",
-      "status": "active",
+      "status": "abandoned",
       "title": "Sync Fizzy card status and comments back to GitHub issues via webhook",
-      "updated_at": "2026-12-19T23:37:52.274017-07:00"
+      "updated_at": "2026-12-20T00:12:41.247996-07:00"
     },
     "3e9f7c7f-72b5-4e6d-81a8-ae6ab0d1c501": {
       "author": "Christopher Chalcraft",
@@ -1555,9 +1701,9 @@
         "confidence": 75
       },
       "node_type": "decision",
-      "status": "completed",
+      "status": "superseded",
       "title": "Two-way: status + comments via a local stdlib receiver behind a tunnel; writes through gh",
-      "updated_at": "2026-12-19T23:37:51.804283-07:00"
+      "updated_at": "2026-12-20T00:12:41.117893-07:00"
     },
     "5d376cbf-6c63-413d-81de-15a340d1db2d": {
       "author": "Christopher Chalcraft",
@@ -1649,6 +1795,27 @@
       "title": "Custom service reminders and courtesy-car calendar",
       "updated_at": "2026-12-19T22:23:51.443515-07:00"
     },
+    "70e636d4-0452-8f5f-926b-0462ad3d0803": {
+      "author": "Christopher Chalcraft",
+      "change_id": "70e636d4-0452-8f5f-926b-0462ad3d0803",
+      "created_at": "2026-12-20T06:40:13.810Z",
+      "metadata": {
+        "branch": "main",
+        "evidence": {
+          "kind": "proven",
+          "session": "d5ccbcc0-21f8-4bd7-9bd4-6d21844976db",
+          "source": "transcript",
+          "uuids": [
+            "36362d3f-e9c8-45b9-8c69-9f463f1a2b79"
+          ]
+        },
+        "prompt": "well... no spyglass. avoid paid for now. \n\n\n<pasted_content id=\"98c5\">\nFree five:\n\n- Marketing Skills — 50+ marketing playbooks for Claude Code/Codex/Cursor (npx skills add coreyhaines31/marketingskills)\n- Pomelli — Google Labs, learns the shop's brand from its website, makes on-brand posts/campaigns/promo videos\n- Tesseract — free AI video editor for phone footage\n- HyperFrames — animated promo/explainer videos from a description (GitHub)\n- Kit — email list/newsletters, free to 10,000 subscribers\n</pasted_content id=\"98c5\">"
+      },
+      "node_type": "goal",
+      "status": "completed",
+      "title": "well... no spyglass. avoid paid for now.",
+      "updated_at": "2026-12-20T06:40:13.810Z"
+    },
     "73dec097-94bf-4d76-87ad-0c0097bcad59": {
       "author": "Christopher Chalcraft",
       "change_id": "73dec097-94bf-4d76-87ad-0c0097bcad59",
@@ -1732,6 +1899,19 @@
       "status": "completed",
       "title": "Added ultradeep industry operations report and evidence store",
       "updated_at": "2026-12-19T22:28:52.329089-07:00"
+    },
+    "83b9815a-ac6a-44f1-9261-b3292a2797a4": {
+      "author": "Christopher Chalcraft",
+      "change_id": "83b9815a-ac6a-44f1-9261-b3292a2797a4",
+      "created_at": "2026-12-20T00:07:42.915552-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 85
+      },
+      "node_type": "decision",
+      "status": "pending",
+      "title": "Frontmatter: real calendar dates; title/summary trimmed and non-blank; tags deduped (first kept, case-sensitive); one [ ] pair accepted as list form",
+      "updated_at": "2026-12-20T00:07:42.915552-07:00"
     },
     "860a59b0-e113-46e5-8453-e7782b87c701": {
       "author": "Christopher Chalcraft",
@@ -1891,6 +2071,19 @@
       "title": "Shop ops: declined-work pipeline, tire changeover forecast, storage rack tracker",
       "updated_at": "2026-12-19T22:23:51.851740-07:00"
     },
+    "a8b4bcfb-4c46-41c5-828e-175fa1f9510d": {
+      "author": "Christopher Chalcraft",
+      "change_id": "a8b4bcfb-4c46-41c5-828e-175fa1f9510d",
+      "created_at": "2026-12-20T00:07:43.000025-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 85
+      },
+      "node_type": "outcome",
+      "status": "completed",
+      "title": "Frontmatter oracle: 48/157 red on main, all fixed; 15 gaps to 1 (suspected gap-check bug, logged); content files unchanged (PR #16)",
+      "updated_at": "2026-12-20T00:07:43.000025-07:00"
+    },
     "a8d7eb1c-1be0-49f4-a99b-ca1e3b5bfda7": {
       "author": "Christopher Chalcraft",
       "change_id": "a8d7eb1c-1be0-49f4-a99b-ca1e3b5bfda7",
@@ -1957,6 +2150,33 @@
       "title": "Free-only pages merged; just check green",
       "updated_at": "2026-12-19T23:42:45.839496-07:00"
     },
+    "b1e0ad88-e219-45c9-a647-7d74ced96b9a": {
+      "author": "Christopher Chalcraft",
+      "change_id": "b1e0ad88-e219-45c9-a647-7d74ced96b9a",
+      "created_at": "2026-12-20T00:10:22.414301-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 90
+      },
+      "node_type": "decision",
+      "status": "pending",
+      "title": "Public data, public-web sources, paid channels evaluated but flagged, GitHub Pages prerendered deploy",
+      "updated_at": "2026-12-20T00:10:22.414301-07:00"
+    },
+    "b25fc88a-78aa-4b52-aee9-1505a34ab97b": {
+      "author": "Christopher Chalcraft",
+      "change_id": "b25fc88a-78aa-4b52-aee9-1505a34ab97b",
+      "created_at": "2026-12-20T00:12:33.268852-07:00",
+      "metadata": {
+        "branch": "main",
+        "commit": "b68bd74035412e7a6d63614515673220189225ebad68e066ccee58f37fcf15fb",
+        "confidence": 95
+      },
+      "node_type": "action",
+      "status": "completed",
+      "title": "Added content/brand-profile.md and cross-links",
+      "updated_at": "2026-12-20T00:12:33.556998-07:00"
+    },
     "b28e8331-8c44-4ef9-a7e3-99704a967443": {
       "author": "Christopher Chalcraft",
       "change_id": "b28e8331-8c44-4ef9-a7e3-99704a967443",
@@ -2016,6 +2236,19 @@
       "title": "Rework tools page, plan, calendar and context for free tools only",
       "updated_at": "2026-12-19T23:42:46.115791-07:00"
     },
+    "b9936dde-3ba5-4ff1-8ead-b404acab59c1": {
+      "author": "Christopher Chalcraft",
+      "change_id": "b9936dde-3ba5-4ff1-8ead-b404acab59c1",
+      "created_at": "2026-12-19T23:53:13.125839-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 85
+      },
+      "node_type": "decision",
+      "status": "pending",
+      "title": "Listing order is total and locale-free: date desc, undated after, then ASCII-folded title, raw title, slug (code units)",
+      "updated_at": "2026-12-19T23:53:13.125839-07:00"
+    },
     "bab86d81-42ad-4bb1-9710-aa6029f13059": {
       "author": "Christopher Chalcraft",
       "change_id": "bab86d81-42ad-4bb1-9710-aa6029f13059",
@@ -2055,6 +2288,20 @@
       "title": "wt merge squash fails the commit-msg hook (generated 'Changes to N files' header); use --no-squash for multi-commit streams",
       "updated_at": "2026-12-19T23:08:59.260176-07:00"
     },
+    "c2a6ab39-1644-4da2-acb1-daee938a7c8e": {
+      "author": "Christopher Chalcraft",
+      "change_id": "c2a6ab39-1644-4da2-acb1-daee938a7c8e",
+      "created_at": "2026-12-20T00:12:40.554547-07:00",
+      "description": "cloudflared /ready showed 0 connections with QUIC; --protocol http2 connected at once. Moot after the webhook was scrapped",
+      "metadata": {
+        "branch": "main",
+        "confidence": 90
+      },
+      "node_type": "observation",
+      "status": "completed",
+      "title": "Quick tunnel never connected over QUIC on this network (error 1033); HTTP/2 worked",
+      "updated_at": "2026-12-20T00:12:40.554547-07:00"
+    },
     "c2e03ff2-3537-497b-aede-f7d5f4a8927a": {
       "author": "Christopher Chalcraft",
       "change_id": "c2e03ff2-3537-497b-aede-f7d5f4a8927a",
@@ -2067,6 +2314,20 @@
       "status": "pending",
       "title": "jj colocated in primary only; Worktrunk git worktrees per stream (wt has no jj workspace support)",
       "updated_at": "2026-12-19T22:01:43.327140-07:00"
+    },
+    "c825f96d-f82a-428e-9a3b-4e91a8e5a25c": {
+      "author": "Christopher Chalcraft",
+      "change_id": "c825f96d-f82a-428e-9a3b-4e91a8e5a25c",
+      "created_at": "2026-12-20T00:10:15.745580-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 85,
+        "prompt": "Let's start a spike.\n\n[collaborator]: Sounds like more than anything he needs customers. I would be curious if the AI could research what drives people to a location like saachas in an industrial area, what advertising is the most effective for the group that is most likely to take their vehicles there. That kinda stuff to start. Like can it come up with any insights.\n[owner]: I see I see\n[collaborator]: He also does fleet maintenance. What are the odds it could somehow find companies about to change their provider. Like a fleet shop hair closed and figure out who uses them. Iono, some of that wizardry\n\nTake a look at the fizzy board, open sessions, and github issues. Review content that is already created and let's make a plan to target these things that [collaborator] mentioned. They seem like they are the core problem to focus on.\n\nOnce this is done let's use the /mattpocock-skills:triage everything that is outstanding and consolidate to some targetting stratgies and worklines. /mattpocock-skills:to-spec for each workstream. /mattpocock-skills:to-tickets and then /mattpocock-skills:wayfinder . Once all of this is complete we want to /work-through-the-night and itereate as needed. Then let's build it into an interactive application to display the results and present it back to the client. WE can prototype with html but I really want to make sure to use effect ts and some of the nice functionality to display stuff. See these in the visual effect https://effect.kitlangton.com/\n\nThis is what I got from a brand overview when planning some content: [brand overview pasted: identity, values, tone, visual aesthetics, Poppins, colours, contact, hours, socials, services]\n\nAdd it to the repo so we can refine and iterate on it. But this is a good starting point that matches the current site."
+      },
+      "node_type": "goal",
+      "status": "pending",
+      "title": "Customer acquisition spike: why-Tilbury demand and fleet switch prospects",
+      "updated_at": "2026-12-20T00:10:15.745580-07:00"
     },
     "d34dc1fb-b7a4-4770-b216-92a46b4cb828": {
       "author": "Christopher Chalcraft",
@@ -2125,6 +2386,20 @@
       "status": "rejected",
       "title": "Model on Unity Ontology as the system of record",
       "updated_at": "2026-12-19T22:23:51.529573-07:00"
+    },
+    "e27eb94f-c214-4f90-93c3-cf2580005ee7": {
+      "author": "Christopher Chalcraft",
+      "change_id": "e27eb94f-c214-4f90-93c3-cf2580005ee7",
+      "created_at": "2026-12-20T00:12:40.053225-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 85,
+        "prompt": "Maybe we should just scrap this webhook stuff. As long as we have some way to coordinate between fizzy and github we should be fine."
+      },
+      "node_type": "decision",
+      "status": "completed",
+      "title": "Scrap the Fizzy webhook: GitHub canonical, fizzy-sync mirrors issues to cards, Fizzy MCP/CLI for card reads and updates",
+      "updated_at": "2026-12-20T00:12:41.419121-07:00"
     },
     "e371334c-ffc5-436b-b852-09e8cc36c54e": {
       "author": "Christopher Chalcraft",
@@ -2238,6 +2513,20 @@
       "status": "completed",
       "title": "Free tools only for now: drop Spyglass and the paid phase 2 (Playad, Frase); no paid tiers or credits",
       "updated_at": "2026-12-19T23:42:46.269298-07:00"
+    },
+    "fba7563c-b377-49ac-b446-a90ea57bd9e2": {
+      "author": "Christopher Chalcraft",
+      "change_id": "fba7563c-b377-49ac-b446-a90ea57bd9e2",
+      "created_at": "2026-12-20T00:12:40.866839-07:00",
+      "metadata": {
+        "branch": "main",
+        "commit": "1a05a6568c18da11ce2e6c0f954482e0752aef19713c5a946e65c7bfa53bc14c",
+        "confidence": 90
+      },
+      "node_type": "action",
+      "status": "completed",
+      "title": "Remove webhook back-sync: delete Fizzy webhook, close PR #20, revert receiver/recipes/docs",
+      "updated_at": "2026-12-20T00:12:41.578100-07:00"
     },
     "fc34f486-dd36-400e-af3e-cfcc2314a159": {
       "author": "Christopher Chalcraft",
