@@ -20,14 +20,15 @@ Behaviour until the owner decides issue #64 (conservative defaults):
   proceed, discuss  create one card per initiative with no card; otherwise update its title and
                     description, set its tags to exactly one of choice-proceed / choice-discuss plus
                     project-room, and comment the note when it changed since the last sync
-  not-now           with a card: tag it choice-not-now and comment "Client marked Not now" (once,
-                    when the tag is first added); without a card: do nothing and say so
+  not-now           with a card: rewrite its description to "Client choice: Not now", tag it
+                    choice-not-now and comment "Client marked Not now" (once, when the tag is first
+                    added); without a card: do nothing and say so
   no choice         nothing
 Cards are never moved between columns, never closed, and GitHub is never written to.
 
 The map .fizzy-choices.json holds only {"<initiative-id>": {"card_number": N, "note_sha": "..."}}:
-no ids, URLs or account data. It is written after each successful create, so a crash cannot
-duplicate a card. --dry-run writes nothing, not even the map.
+no ids, URLs or account data. It is written after each successful create; if that write fails, the error names the card
+to add by hand. --dry-run writes nothing, not even the map.
 
 Fizzy API facts used (basecamp/fizzy docs/api/sections, read 2026-12-20):
   - POST /<acct>/boards/<board>/cards   body {"card": {"title", "description"}}; 201 + Location
@@ -35,7 +36,9 @@ Fizzy API facts used (basecamp/fizzy docs/api/sections, read 2026-12-20):
   - GET  /<acct>/cards/<n>              "tags" is a list of titles
   - POST /<acct>/cards/<n>/taggings     body {"tag_title"}; TOGGLES the tag; 204
   - POST /<acct>/cards/<n>/comments     body {"comment": {"body"}}; 201
-  - every POST takes an Idempotency-Key. A retry after 429 or 5xx resends the same key.
+  - every POST takes an Idempotency-Key. A POST is resent (same key) after a 429, which the server
+    refuses before acting; after a 5xx only while responses carry Idempotency-Key-Honored: ?1.
+    Otherwise a POST whose answer was lost stops with "the write may have gone through".
 Not handled: column placement, attachments, deleting cards.
 """
 
@@ -169,11 +172,13 @@ def _send(method: str, path: str, token: str, payload: dict | None, key: str | N
         req = urllib.request.Request(BASE + path, data=data, method=method, headers=headers)
         with urllib.request.urlopen(req, timeout=30) as resp:
             raw = resp.read()
-            if resp.headers.get("Idempotency-Key-Honored") == "?1":
-                _KEY_HONORED[0] = True
+            # Trust kept keys only while the server keeps saying so: a success without the header ends it.
+            _KEY_HONORED[0] = resp.headers.get("Idempotency-Key-Honored") == "?1"
             try:
                 body = json.loads(raw) if raw else None
             except ValueError:
+                if method == "POST":
+                    raise MaybeWritten("Fizzy POST answered with something that is not JSON; the write went through") from None
                 raise Fail(f"Fizzy {method} answered with something that is not JSON") from None
             return resp.status, resp.headers, body
     except urllib.error.HTTPError as err:
@@ -528,12 +533,19 @@ def create_item(item, choice, note, mapping, board, dry_run, say) -> str:
         add, _ = tag_changes([], choice, True)
         say(f"{item_id}: create card {item['title']!r}; {_tags_text(add, [])}; no comment")
         return "created"
-    # Everything that can fail locally is computed before the POST, so a card is never left unmapped.
+    # Everything that can fail locally is computed before the POST. If the map cannot be written after
+    # the card exists, the error names the card, so it can be added to the map by hand before a rerun.
     digest = note_digest(note)
     description = card_description(item, choice, note)
     number = board.create_card(item["title"], description)
     mapping[item_id] = {"card_number": number, "note_sha": digest}
-    save_map(mapping)
+    try:
+        save_map(mapping)
+    except OSError:
+        raise Fail(
+            f"{item_id}: created card {number}, but {MAP_PATH.name} could not be written; add "
+            f'"{item_id}": {{"card_number": {number}}} to it by hand before re-running'
+        ) from None
     add, remove = tag_changes(board.card_tags(number), choice, True)
     _apply_tags(board, number, add, remove)
     say(f"{item_id}: created card {number}")
