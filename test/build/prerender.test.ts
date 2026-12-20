@@ -6,17 +6,16 @@ import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { HttpRouter } from "effect/http"
-import { afterAll, describe, expect, it } from "vitest"
+import { afterAll, describe, expect, inject, it } from "vitest"
 
-const BASE = import.meta.env.BASE_URL.replace(/\/$/, "")
+const BASE = inject("basePath")
 
 type WebHandler = (request: Request) => Promise<Response>
 let served: Promise<{ readonly handler: WebHandler; readonly dispose: () => Promise<void>; readonly prerender: ReadonlyArray<string> }> | undefined
 const server = () => {
   served ??= import("#entry.server").then((entry) => {
-    if (!("prerender" in entry)) throw new Error("the server entry exports no prerender paths")
-    const web = HttpRouter.toWebHandler(entry.default, { disableLogger: true })
-    return { handler: web.handler, dispose: web.dispose, prerender: entry.prerender as ReadonlyArray<string> }
+    const web = HttpRouter.toWebHandler(entry.serverLayer(`${BASE}/`), { disableLogger: true })
+    return { handler: web.handler, dispose: web.dispose, prerender: entry.prerender }
   })
   return served
 }
@@ -39,15 +38,13 @@ const linkedPaths = (html: string): ReadonlyArray<string> =>
     .filter((href) => href === `${BASE}/` || href.startsWith(`${BASE}/`))
     .map((href) => href.slice(BASE.length).replace(/(?<=.)\/$/, ""))
 
-// RED: `fails` marks the known failure until the server entry exports its prerender paths. The commit that
-// adds them removes the marker, so these tests then pass as ordinary tests.
 describe("prerendered site", () => {
-  it.fails("prerenders the home page, the findings overview and every listed page", async () => {
+  it("prerenders the home page, the findings overview and every listed page", async () => {
     const { prerender } = await server()
     expect(prerender).toEqual(expect.arrayContaining(["/", "/findings", ...routableSlugs.map((slug) => `/${slug}`)]))
   })
 
-  it.fails("answers every prerendered path with its page, and one path as 404.html", async () => {
+  it("answers every prerendered path with its page, and one path as 404.html", async () => {
     const { handler, prerender } = await server()
     const statuses = await Promise.all(prerender.map(async (path) => {
       const response = await handler(new Request(`http://localhost${BASE}${path}`))
@@ -62,7 +59,7 @@ describe("prerendered site", () => {
     }
   })
 
-  it.fails("lists every page that a prerendered page links to", async () => {
+  it("lists every page that a prerendered page links to", async () => {
     const { handler, prerender } = await server()
     const linked = new Set<string>()
     for (const path of prerender) {

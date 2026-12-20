@@ -20,5 +20,16 @@ const status = (route: typeof AppRoute.Type): number =>
 // path its tests use, because Vitest runs every module at the root.
 export const serverLayer = (base: string) => layerHttp(App, { routes: AppRoute, document, status, base })
 
+// The paths `vite build` renders to static HTML, one file each. The Vite plugin requests them under the base
+// path, so they are app-relative. Every listed page, the home page, the findings overview, and one path that
+// no page can have, which renders the not-found page as 404.html. Findings subroutes join this list as they
+// land: test/build/prerender.test.ts fails for a page that links to an unlisted path.
+export const prerender: ReadonlyArray<string> = [
+  "/",
+  "/findings",
+  ...Content.listed.map((page) => `/${page.slug}`),
+  "/_missing"
+]
+
 // The Vite plugin serves the default export in dev, and scripts/serve.mjs serves it in production.
 export default serverLayer(import.meta.env.BASE_URL)

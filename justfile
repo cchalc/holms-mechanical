@@ -26,6 +26,13 @@ dev:
 build:
     pnpm exec vite build
 
+# Static site for GitHub Pages in dist/: the server render path writes each prerender path as a page, and
+# the not-found page as 404.html (any other status fails the build). BASE_PATH sets the URL prefix; the
+# Pages project site is BASE_PATH=/holms-mechanical/.
+prerender:
+    pnpm exec vite build
+    test -f dist/index.html && test -f dist/404.html && test -f dist/.nojekyll
+
 # Serve the production build with the server-rendering host (http://localhost:{{port}})
 preview: build
     NODE_ENV=production HM_PORT={{port}} node scripts/serve.mjs
