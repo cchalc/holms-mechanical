@@ -1,6 +1,7 @@
 import { assert, describe, it } from "@effect/vitest"
 import { findings, findingsOverview } from "#content/Findings"
 import { ContractTopics } from "#domain/Findings"
+import { whyTilburyOf } from "#domain/WhyTilbury"
 
 // The loader reads research/ at build time, so these tests hold for whatever topics are committed. Only
 // the rules are asserted here: the fixture-based tests cover what each record must look like.
@@ -18,5 +19,12 @@ describe("findings loader", () => {
     assert.strictEqual(findingsOverview.prospects, counted(findings.prospects.filter((item) => !item.likely_existing_account).length))
     assert.strictEqual(findingsOverview.segments, counted(findings.segments.length))
     assert.strictEqual(findingsOverview.plays, counted(findings.channelPlays.length))
+  })
+
+  // A committed play that no channel column names would drop into the Other column. Naming it is the fix, so this
+  // holds for the research as it is committed.
+  it("puts every committed channel play in a named matrix column", () => {
+    const view = whyTilburyOf(findings)
+    assert.deepStrictEqual(view.plays.filter((play) => play.channelId === "other").map((play) => play.channel), [])
   })
 })

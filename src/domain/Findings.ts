@@ -700,7 +700,7 @@ const backedFreePlays = (findings: Findings, segmentId: string): number =>
 // The lead segment: the one with the most backed free plays. Segments are read in their segments.json order and a
 // later one replaces the lead only with a strictly higher count, so a tie goes to the segment listed first. No
 // segment with zero backed plays leads, so a target is never named without a play behind it.
-const leadSegment = (findings: Findings): Segment | undefined => {
+export const leadSegment = (findings: Findings): Segment | undefined => {
   let lead: Segment | undefined
   let most = 0
   for (const segment of findings.segments) {
@@ -714,7 +714,7 @@ const leadSegment = (findings: Findings): Segment | undefined => {
 }
 
 // A count as text with thousands separators: 105976 reads 105,976.
-const countText = (count: number): string => String(count).replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+export const countText = (count: number): string => String(count).replace(/\B(?=(\d{3})+(?!\d))/g, ",")
 
 // The head of a size's unit, before its source note or a derived figure: "people in North Delta (2021 Census); about
 // 37,800 households" reads "people in North Delta". A unit with no such note is read whole.
