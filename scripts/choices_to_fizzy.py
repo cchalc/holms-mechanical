@@ -208,7 +208,7 @@ def _http_failure(method: str, code: int, detail: str, headers) -> Exception:
     if code == 404:
         return Fail(
             "Fizzy could not find the item (HTTP 404): a card in .fizzy-choices.json may have been "
-            "deleted on the board. Tell the owner; do not edit the map by hand."
+            "deleted on the board. Tell the owner before changing the map."
         )
     if code == 422:
         return Fail(f"Fizzy refused the change (HTTP 422): {_validation_text(detail)}")
@@ -542,9 +542,10 @@ def create_item(item, choice, note, mapping, board, dry_run, say) -> str:
     try:
         save_map(mapping)
     except OSError:
+        entry = json.dumps({item_id: mapping[item_id]})
         raise Fail(
-            f"{item_id}: created card {number}, but {MAP_PATH.name} could not be written; add "
-            f'"{item_id}": {{"card_number": {number}}} to it by hand before re-running'
+            f"{item_id}: created card {number}, but {MAP_PATH.name} could not be written. Before "
+            f"re-running, add this entry to it (merge it into the existing object): {entry}"
         ) from None
     add, remove = tag_changes(board.card_tags(number), choice, True)
     _apply_tags(board, number, add, remove)
