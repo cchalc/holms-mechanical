@@ -8,6 +8,7 @@ import { Snapshot, StrictDecode } from "#domain/Project"
 const raw = {
   version: 1,
   generated_at: "2026-12-20T10:00:00Z",
+  source: { graph: "decision graph (working copy)", github: "GitHub issues and pull requests" },
   graph: {
     nodes: [
       { id: "g1", type: "goal", title: "Marketing kickstart", status: "active", created_at: "2026-12-19T22:00:00Z", workstream: "marketing" },

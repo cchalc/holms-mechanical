@@ -1,5 +1,5 @@
 import { Schema } from "effect"
-import type { Page } from "#domain/Page"
+import { isRoutable, type Page } from "#domain/Page"
 
 // The Project room's data contract: the public snapshot of the decision graph and GitHub
 // (src/project/snapshot.json, written by scripts/project_snapshot.py), the client-choosable
@@ -109,6 +109,8 @@ export const Snapshot = Schema.Struct({
   version: Schema.Literal(1),
   // The newest input timestamp, so a rerun over unchanged inputs writes the same file.
   generated_at: Instant,
+  // Where the data came from, by name only (no paths), so the room can say what it is "as of".
+  source: Schema.Struct({ graph: Text, github: Text }),
   graph: Graph,
   github: Schema.Array(GithubItem)
 })
@@ -126,9 +128,10 @@ export const Initiative = Schema.Struct({
   title: Text,
   // One line, in the brand voice, that says what the initiative does for the shop.
   pitch: Text,
-  effort: Schema.Literals(["S", "M", "L"]),
   // The content page (slug) that proposes the idea.
   source: Kebab,
+  // The automation roadmap's tier, for the items it ranks. Only a page that ranks an item sets it.
+  tier: Schema.optionalKey(Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 3 }))),
   // The GitHub issue that tracks it, when there is one.
   issue: Schema.optionalKey(Positive)
 })
@@ -193,4 +196,206 @@ export interface Kpis {
   readonly issuesOpen: number
   readonly issuesClosed: number
   readonly prsMerged: number
+}
+
+// ---------------------------------------------------------------------------------------------------
+// Pure functions
+// ---------------------------------------------------------------------------------------------------
+
+// Three-way comparison in UTF-16 code-unit order, as the page listing does: no locale takes part.
+const compareText = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0)
+
+const REPO = "https://github.com/cchalc/holms-mechanical"
+
+// The lane of a content page, from its tags. The first tag that names a lane decides; a page with no
+// such tag is platform work.
+const TagLanes: ReadonlyMap<string, Workstream> = new Map<string, Workstream>([
+  ["why-tilbury", "research"],
+  ["deep-research", "research"],
+  ["research", "research"],
+  ["industry", "research"],
+  ["user-research", "research"],
+  ["competitors", "research"],
+  ["competitive-analysis", "research"],
+  ["prospects", "research"],
+  ["switch-signals", "research"],
+  ["personas", "research"],
+  ["segments", "research"],
+  ["baseline", "research"],
+  ["summary", "research"],
+  ["marketing", "marketing"],
+  ["social", "marketing"],
+  ["social-media", "marketing"],
+  ["campaign", "marketing"],
+  ["brand", "marketing"],
+  ["positioning", "marketing"],
+  ["voice", "marketing"],
+  ["seo", "marketing"],
+  ["content", "marketing"],
+  ["blog", "marketing"],
+  ["copy", "marketing"],
+  ["email", "marketing"],
+  ["calendar", "marketing"],
+  ["drafts", "marketing"],
+  ["pomelli", "marketing"],
+  ["operations", "operations"],
+  ["automation", "operations"],
+  ["roadmap", "operations"],
+  ["use-cases", "operations"],
+  ["shop-ops", "operations"],
+  ["cvse", "operations"],
+  ["invoices", "operations"],
+  ["documents", "operations"],
+  ["tires", "operations"],
+  ["scheduling", "operations"],
+  ["declined-work", "operations"],
+  ["kpis", "operations"],
+  ["customer-journey", "operations"],
+  ["decisions", "collaboration"],
+  ["how-we-work", "collaboration"],
+  ["owner", "collaboration"],
+  ["github", "collaboration"],
+  ["fizzy", "collaboration"]
+])
+
+export const workstreamOfTags = (tags: ReadonlyArray<string>): Workstream => {
+  for (const tag of tags) {
+    const lane = TagLanes.get(tag)
+    if (lane !== undefined) return lane
+  }
+  return "platform"
+}
+
+const dayOf = (instant: string): string => instant.slice(0, 10)
+
+// Newest date first; then kind; then title; then the link, so the order is total.
+const byTimeline = (a: TimelineEvent, b: TimelineEvent): number =>
+  compareText(b.date, a.date) ||
+  compareText(a.kind, b.kind) ||
+  compareText(a.title, b.title) ||
+  compareText(a.href ?? "", b.href ?? "")
+
+// Every dated thing the room shows: routable pages, goals, decisions and outcomes from the graph, merged
+// pull requests, and closed issues. Undated pages are left out. Returns a new, sorted array.
+export const timelineOf = (snapshot: Snapshot, pages: ReadonlyArray<Page>): ReadonlyArray<TimelineEvent> => {
+  const events: Array<TimelineEvent> = []
+  for (const page of pages) {
+    if (!isRoutable(page) || page.date === undefined) continue
+    events.push({ date: page.date, kind: "page", title: page.title, workstream: workstreamOfTags(page.tags), href: `/${page.slug}` })
+  }
+  for (const node of snapshot.graph.nodes) {
+    if (node.type !== "goal" && node.type !== "decision" && node.type !== "outcome") continue
+    events.push({ date: dayOf(node.created_at), kind: node.type, title: node.title, workstream: node.workstream })
+  }
+  for (const item of snapshot.github) {
+    if (item.kind === "pr" && item.state === "merged" && item.merged_at !== null) {
+      events.push({ date: dayOf(item.merged_at), kind: "pr", title: item.title, workstream: item.workstream, href: `${REPO}/pull/${item.number}` })
+    }
+    if (item.kind === "issue" && item.state === "closed" && item.closed_at !== null) {
+      events.push({ date: dayOf(item.closed_at), kind: "issue", title: item.title, workstream: item.workstream, href: `${REPO}/issues/${item.number}` })
+    }
+  }
+  return events.sort(byTimeline)
+}
+
+// The events in the chosen lanes, in their order. All five lanes give back the whole timeline.
+export const filterTimeline = (events: ReadonlyArray<TimelineEvent>, lanes: ReadonlyArray<Workstream>): ReadonlyArray<TimelineEvent> => {
+  const keep = new Set<Workstream>(lanes)
+  return events.filter((event) => keep.has(event.workstream))
+}
+
+export const openIssuesOf = (snapshot: Snapshot): ReadonlyArray<GithubItem> =>
+  snapshot.github
+    .filter((item) => item.kind === "issue" && item.state === "open")
+    .sort((a, b) => a.number - b.number)
+
+// One summary per lane, in lane order. `done` and `total` count the goals and actions in the lane.
+export const workstreamsOf = (snapshot: Snapshot, pages: ReadonlyArray<Page>): ReadonlyArray<WorkstreamSummary> => {
+  const open = openIssuesOf(snapshot)
+  return Workstreams.map((lane): WorkstreamSummary => {
+    const nodes = snapshot.graph.nodes.filter((node) => node.workstream === lane)
+    const workItems = nodes.filter((node) => node.type === "goal" || node.type === "action")
+    return {
+      workstream: lane,
+      pages: pages.filter((page) => isRoutable(page) && workstreamOfTags(page.tags) === lane),
+      issues: open.filter((issue) => issue.workstream === lane),
+      decisions: nodes.filter((node) => node.type === "decision"),
+      done: workItems.filter((node) => node.status === "completed").length,
+      total: workItems.length
+    }
+  })
+}
+
+const byCreated = (a: GraphNode, b: GraphNode): number => compareText(a.created_at, b.created_at) || compareText(a.id, b.id)
+
+// One chain per goal, newest goal first. A chain holds what the goal reaches on the way, without passing
+// through another goal: its options (with the verdict and reason from the option's edge to a decision),
+// decisions, actions, outcomes and observations, oldest first.
+export const decisionChains = (snapshot: Snapshot): ReadonlyArray<DecisionChain> => {
+  const nodes = new Map(snapshot.graph.nodes.map((node) => [node.id, node] as const))
+  const outgoing = new Map<string, Array<GraphEdge>>()
+  for (const edge of snapshot.graph.edges) {
+    outgoing.set(edge.from, [...(outgoing.get(edge.from) ?? []), edge])
+  }
+  const reach = (start: string): ReadonlyArray<GraphNode> => {
+    const seen = new Set<string>([start])
+    const stack = [start]
+    while (stack.length > 0) {
+      for (const edge of outgoing.get(stack.pop()!) ?? []) {
+        if (seen.has(edge.to) || nodes.get(edge.to)?.type === "goal") continue
+        seen.add(edge.to)
+        stack.push(edge.to)
+      }
+    }
+    seen.delete(start)
+    return [...seen].flatMap((id) => nodes.get(id) ?? []).sort(byCreated)
+  }
+  const goals = snapshot.graph.nodes.filter((node) => node.type === "goal").sort((a, b) => byCreated(b, a))
+  return goals.map((goal): DecisionChain => {
+    const members = reach(goal.id)
+    const ofTypes = (...types: ReadonlyArray<NodeType>) => members.filter((node) => types.includes(node.type))
+    const decisions = ofTypes("decision")
+    const decisionIds = new Set(decisions.map((node) => node.id))
+    const options = ofTypes("option").flatMap((option): ReadonlyArray<OptionChoice> => {
+      const verdicts = (outgoing.get(option.id) ?? []).filter(
+        (edge) => (edge.type === "chosen" || edge.type === "rejected") && decisionIds.has(edge.to)
+      )
+      if (verdicts.length === 0) return [{ option, verdict: "open", decision: undefined, rationale: undefined }]
+      return verdicts.map((edge): OptionChoice => ({
+        option,
+        verdict: edge.type === "chosen" ? "chosen" : "rejected",
+        decision: nodes.get(edge.to),
+        rationale: edge.rationale
+      }))
+    })
+    return {
+      goal,
+      options,
+      decisions,
+      actions: ofTypes("action"),
+      outcomes: ofTypes("outcome"),
+      observations: ofTypes("observation", "revisit")
+    }
+  })
+}
+
+// The numbers the overview's cards show. Pages are the routable ones.
+export const kpisOf = (snapshot: Snapshot, pages: ReadonlyArray<Page>): Kpis => {
+  const nodes = snapshot.graph.nodes
+  const count = (type: NodeType) => nodes.filter((node) => node.type === type).length
+  const edges = (type: EdgeType) => snapshot.graph.edges.filter((edge) => edge.type === type).length
+  const issues = snapshot.github.filter((item) => item.kind === "issue")
+  return {
+    pages: pages.filter(isRoutable).length,
+    goals: count("goal"),
+    goalsCompleted: nodes.filter((node) => node.type === "goal" && node.status === "completed").length,
+    decisions: count("decision"),
+    chosen: edges("chosen"),
+    rejected: edges("rejected"),
+    actionsCompleted: nodes.filter((node) => node.type === "action" && node.status === "completed").length,
+    outcomes: count("outcome"),
+    issuesOpen: issues.filter((item) => item.state === "open").length,
+    issuesClosed: issues.filter((item) => item.state === "closed").length,
+    prsMerged: snapshot.github.filter((item) => item.kind === "pr" && item.state === "merged").length
+  }
 }

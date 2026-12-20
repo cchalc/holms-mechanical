@@ -66,6 +66,7 @@ const snapshotGen = gen
     return {
       version: 1 as const,
       generated_at: "2026-12-31T23:59:59Z",
+      source: { graph: "graph", github: "github" },
       graph: { nodes: live, edges },
       github
     }
