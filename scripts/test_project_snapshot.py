@@ -302,6 +302,37 @@ class TranscriptAndEdgeTest(unittest.TestCase):
         self.assertNotIn("pr1", ids)
         self.assertIn("keep", ids)
 
+    def add_goal(self, key: str, title: str, prompt: str) -> None:
+        self.raw["nodes"][key] = {
+            "change_id": key,
+            "node_type": "goal",
+            "title": title,
+            "status": "completed",
+            "created_at": "2026-12-19T22:30:00Z",
+            "metadata": {"prompt": prompt},
+        }
+
+    def test_short_title_that_prefixes_a_longer_prompt_is_skipped(self) -> None:
+        self.add_goal("short", "Commit early and often", "Commit early and often. Commit push PR always, then keep going")
+        self.run_script()
+        self.assertNotIn("short", [node["id"] for node in self.snapshot()["graph"]["nodes"]])
+
+    def test_double_spaces_do_not_hide_an_echo(self) -> None:
+        self.add_goal("spaced", "Commit early  and often. Commit push PR always.", "Commit early and often. Commit push PR always, then keep going")
+        self.run_script()
+        self.assertNotIn("spaced", [node["id"] for node in self.snapshot()["graph"]["nodes"]])
+
+    def test_a_path_inside_the_prompt_still_matches_the_scrubbed_title(self) -> None:
+        self.add_goal("path", f"Read {USERS_ROOT}{SEP}notes and write the summary now", f"Read {USERS_ROOT}{SEP}notes and write the summary now, please")
+        self.run_script()
+        self.assertNotIn("path", [node["id"] for node in self.snapshot()["graph"]["nodes"]])
+        self.assertNotIn(SEP + "Users" + SEP, self.out.read_text(encoding="utf-8"))
+
+    def test_a_tiny_title_is_never_taken_for_an_echo(self) -> None:
+        self.add_goal("tiny", "Commit", "Commit early and often, then push the branch and open the pull request")
+        self.run_script()
+        self.assertIn("tiny", [node["id"] for node in self.snapshot()["graph"]["nodes"]])
+
     def test_unknown_edge_type_is_skipped_with_a_warning(self) -> None:
         self.raw["edges"]["emy"] = {"edge_id": "emy", "from_change_id": "aaa", "to_change_id": "bbb", "edge_type": "mystery", "created_at": "2026-12-19T22:14:00Z"}
         code, errors = self.run_script()
