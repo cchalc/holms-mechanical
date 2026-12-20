@@ -57,10 +57,14 @@
 //   may use it.
 // - Decided by Christopher Chalcraft (cchalc), 2026-12-20: the site header nav gains exactly one link, to
 //   `/findings`.
-// - Decided by Christopher Chalcraft (cchalc), 2026-12-20: "project" is a reserved slug, and `/project` and its
-//   four sections (`/project/timeline`, `/project/workstreams`, `/project/decisions`, `/project/choose`) render
-//   the Project room with status 200, one canonical link and one h1 each. Unknown paths under `/project` answer
-//   the not-found page with 404. The room's own law is test/oracles/project.oracle.test.ts.
+// - Decided by Christopher Chalcraft (cchalc), 2026-12-20, the approved law for the Project room: "For every
+//   path in the client-app route table, the server returns 200, the page has exactly one canonical link and one
+//   h1, and the nav links to it. Its name is a reserved slug, and unknown paths under it return 404." The route
+//   table is `/project`, `/project/timeline`, `/project/workstreams`, `/project/decisions` and `/project/choose`.
+//   The room's own law is test/oracles/project.oracle.test.ts. Here the room is part of this model for clause
+//   (c): the room's paths answer 200 with one canonical link and one h1 (the title and the copy are not pinned),
+//   and `project` is reserved (routes/reserved-slug). The `room` final kind, the `room` state and the room's
+//   words in the alphabet exist to reach that clause.
 // - Decided by Christopher Chalcraft (cchalc), 2026-12-20: under a deploy base path, every canonical, nav
 //   and asset link carries that prefix. `BASE_PATH` names the base path (the GitHub Pages build sets it to
 //   `/holms-mechanical/`). With it set, the whole check runs under that prefix: the requests, the model's
@@ -226,6 +230,9 @@ const ALPHABET: ReadonlyArray<string> = [
     "project",
     "timeline",
     "choose",
+    "workstreams",
+    "decisions",
+    "PROJECT",
     "nope",
     "",
     "%zz",
@@ -307,15 +314,10 @@ const decodeSegment = (raw: string): string | undefined => {
   }
 }
 
-// The Project room: `/project` and its four sections, each answering 200 with its title, one h1 and its own
-// canonical link. Written out by hand (the same table is in test/oracles/project.oracle.test.ts).
-const ROOM: ReadonlyArray<{ readonly path: string; readonly title: string; readonly h1: string }> = [
-  { path: "/project", title: "Project room", h1: "Keep moving. See everything." },
-  { path: "/project/timeline", title: "Project room: timeline", h1: "Timeline" },
-  { path: "/project/workstreams", title: "Project room: workstreams", h1: "Workstreams" },
-  { path: "/project/decisions", title: "Project room: decisions", h1: "Decisions" },
-  { path: "/project/choose", title: "Project room: choose", h1: "Choose what goes ahead" }
-]
+// The Project room: `/project` and its four sections. Each answers 200 with one canonical link to its own path.
+// The room's title and h1 copy are not pinned here (the approved law says "one h1"): the room's check judges
+// the h1 count, and the room's title is not judged. Written out by hand (test/oracles/project.oracle.test.ts).
+const ROOM: ReadonlyArray<string> = ["/project", "/project/timeline", "/project/workstreams", "/project/decisions", "/project/choose"]
 
 const finalFor = (parts: ReadonlyArray<string>): Final => {
   if (parts.length === 0) {
@@ -339,16 +341,18 @@ const finalFor = (parts: ReadonlyArray<string>): Final => {
   }
   const decoded = parts.map(decodeSegment)
   const room = decoded.every((part) => part !== undefined)
-    ? ROOM.find((entry) => entry.path === `/${decoded.join("/")}`)
+    ? ROOM.find((path) => path === `/${decoded.join("/")}`)
     : undefined
   if (room !== undefined) {
     return {
       kind: "room",
       status: 200,
       doc: {
-        title: pageTitle(room.title),
-        h1: [room.h1],
-        canonical: [room.path],
+        // Not pinned: the room's copy is not part of the approved law, so `checkRoutableDocument` judges the
+        // room's status and h1 count only.
+        title: "",
+        h1: [],
+        canonical: [link(room)],
         summary: null,
         description: null,
         headings: null,
@@ -742,7 +746,8 @@ const checkNotFound = (law: string) =>
     pass
 }
 
-// A page or the home page: its status 200, title, and one h1.
+// A page or the home page: its status 200, title, and one h1. A room page: its status 200 and one h1; its
+// title and copy are not judged (see ROOM).
 const checkRoutableDocument = (_target: string, trace: ReadonlyArray<Observation>, expected: Expected): Verdict => {
   // The method page is not a routable page: its status and link are judged by routes/findings-route, and its title
   // and h1 are not judged at all (an owner question).
@@ -750,6 +755,16 @@ const checkRoutableDocument = (_target: string, trace: ReadonlyArray<Observation
     return noError(LAW_ROUTABLE_DOCUMENT, trace) ?? pass
   }
   const final = finalOf(trace)
+  if (expected.final.kind === "room") {
+    return noError(LAW_ROUTABLE_DOCUMENT, trace) ??
+      differs(
+        "final",
+        LAW_ROUTABLE_DOCUMENT,
+        { status: final?.status ?? null, h1Count: final?.doc?.h1.length ?? null },
+        { status: 200, h1Count: 1 }
+      ) ??
+      pass
+  }
   return noError(LAW_ROUTABLE_DOCUMENT, trace) ??
     differs(
       "final",
@@ -1009,7 +1024,7 @@ oracleProperty<Target, Expected, string>({
     authority:
       "src/components/MarkdownBody.ts and src/components/Layout.ts: each page has one h1 of its own, and the page title is set by each page's head; src/App.ts wraps it as `${title} · ${siteTitle}`.",
     limits:
-      "The page body's own headings are checked by routes/body-rendered, not here. The method page's title and h1 are not judged: owner question."
+      "The page body's own headings are checked by routes/body-rendered, not here. The method page's title and h1 are not judged: owner question. The Project room's pages (the room and its sections) are judged for status 200 and one h1 only: their title and copy are not part of the approved law."
   },
   histories: campaign(40),
   label: (target) => targetText(target),
@@ -1024,6 +1039,12 @@ oracleProperty<Target, Expected, string>({
       law: LAW_ROUTABLE_DOCUMENT,
       history: { constructed: "page" },
       corrupt: (trace) => corruptFinal(trace, (final) => withDoc(final, (doc) => ({ ...doc, title: "Wrong title" })))
+    },
+    {
+      name: "room page with two h1s",
+      law: LAW_ROUTABLE_DOCUMENT,
+      history: { constructed: "project overview" },
+      corrupt: (trace) => corruptFinal(trace, (final) => withDoc(final, (doc) => ({ ...doc, h1: ["Room", "Room"] })))
     }
   ],
   owns: [
@@ -1622,7 +1643,10 @@ oracleProperty<ReservedHistory, boolean, ReservedHistory>({
     arbitrary: fc.record({ slug: fc.constantFrom("findings", "project", "Findings", "Project", "findings-2", "projects", "finding", "index", "a", "") }),
     runs: 100,
     fixedSeeds: [1],
-    fixed: [{ name: "reserved slug", history: { slug: "findings" } }]
+    fixed: [
+      { name: "reserved slug", history: { slug: "findings" } },
+      { name: "room name", history: { slug: "project" } }
+    ]
   },
   model: (history) => RESERVED_SLUGS.includes(history.slug),
   driver: (history, observe) => {
@@ -1640,6 +1664,12 @@ oracleProperty<ReservedHistory, boolean, ReservedHistory>({
       name: "reserved slug accepted as a content slug",
       law: LAW_RESERVED,
       history: { fixed: "reserved slug" },
+      corrupt: (trace) => corruptCheckpoint(trace, "reserved", false)
+    },
+    {
+      name: "room name accepted as a content slug",
+      law: LAW_RESERVED,
+      history: { fixed: "room name" },
       corrupt: (trace) => corruptCheckpoint(trace, "reserved", false)
     }
   ],
