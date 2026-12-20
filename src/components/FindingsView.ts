@@ -24,6 +24,7 @@ export const findingsCss = `
 .findings-number { background: var(--navy); color: var(--white); padding: 1rem 1.25rem; }
 .findings-number strong { display: block; font-size: 2.25rem; font-weight: 700; }
 .findings-number span { font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.findings-method { margin: 1.5rem 0 0; font-weight: 600; }
 .findings a:focus-visible { outline: 0.25rem solid var(--yellow); outline-offset: 2px; }
 `
 
@@ -65,6 +66,11 @@ export const FindingsView = <Msg>(h: Html.H<Msg>, overview: Overview) =>
         Figure(h, "Prospects, excluding likely existing accounts", overview.prospects),
         Figure(h, "Segments", overview.segments),
         Figure(h, "Channel plays", overview.plays)
+      ),
+      h.p.class("findings-method").children(
+        "See ",
+        h.a.attr("href", AppRoute.Method.href()).children("How it was found"),
+        " for the research run, replayed."
       )
     )
   )

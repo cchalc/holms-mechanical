@@ -61,3 +61,15 @@ layer(siteAt("/findings/why-tilbury"), { buildPerTest: true })("why tilbury page
       yield* play.expect(HtmlLocator.role("heading", { name: "Channel-play matrix" })).toExist()
     }))
 })
+
+layer(siteAt("/findings/method"), { buildPerTest: true })("method page", (it) => {
+  it.effect("renders the replay inside the site frame, with its controls", () =>
+    Effect.gen(function*() {
+      const play = yield* HtmlPlay.make(App, Router.props(AppRoute))
+      assert.strictEqual(play.root.head().title, "How it was found · Project notes")
+      yield* play.expect(HtmlLocator.role("heading", { name: "How it was found" })).toExist()
+      yield* play.expect(HtmlLocator.role("button", { name: "Play" })).toExist()
+      // The header nav links the findings overview once, and the method page does not add a second link.
+      yield* play.expect(HtmlLocator.role("link", { name: "Findings" })).toHaveCount(1)
+    }))
+})

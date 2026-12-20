@@ -1,8 +1,9 @@
 import * as Content from "#content/Content"
-import { findingsOverview, whyTilbury } from "#content/Findings"
+import { findingsOverview, findingsReplay, whyTilbury } from "#content/Findings"
 import { Layout, siteTitle } from "#components/Layout"
 import { ContentPage } from "#pages/ContentPage"
 import { FindingsPage } from "#pages/FindingsPage"
+import { MethodPage } from "#pages/MethodPage"
 import { HomePage } from "#pages/HomePage"
 import { NotFoundPage } from "#pages/NotFoundPage"
 import { WhyTilburyPage } from "#pages/WhyTilburyPage"
@@ -51,6 +52,7 @@ export const App = Html.component({
           Home: () => HomePage(h, { key: "home" }),
           Findings: () => FindingsPage(h, { key: "findings", props: { overview: findingsOverview } }),
           WhyTilbury: () => WhyTilburyPage(h, { key: "why-tilbury", props: { view: whyTilbury } }),
+          Method: () => MethodPage(h, { key: "method", props: { replay: findingsReplay } }),
           Page: (page) =>
             ContentPage(h, { key: AppRoute.printPath(page), props: { slug: page.params.slug } }),
           NotFound: () => NotFoundPage(h, { key: "not-found" })

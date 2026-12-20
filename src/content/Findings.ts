@@ -1,5 +1,6 @@
 import { decodeFindings, type Findings, overviewOf, type Overview, topicInputs } from "#domain/Findings"
 import { whyTilburyOf, type WhyTilburyView } from "#domain/WhyTilbury"
+import { replayInputOf, type ReplayInput } from "#domain/Replay"
 
 // Every file under research/, as text, at any depth. Read at build time, like the Markdown in content/, so
 // the server and the browser decode the same records. topicInputs refuses a file the data contract does not
@@ -18,3 +19,5 @@ export const findingsOverview: Overview = overviewOf(findings)
 
 // The Why Tilbury view on /findings/why-tilbury: the segments, their drivers and sources, and the channel-play matrix.
 export const whyTilbury: WhyTilburyView = whyTilburyOf(findings)
+// The runs and ledger counts the replay on /findings/method reads, computed once.
+export const findingsReplay: ReplayInput = replayInputOf(findings)

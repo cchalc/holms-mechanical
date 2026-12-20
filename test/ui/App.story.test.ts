@@ -23,4 +23,11 @@ describe("App", () => {
       s.send(AppMessage.ChangedRoute({ route: AppRoute.Findings() }))
       assert.strictEqual(s.model.route._tag, "Findings")
     }))
+
+  it.effect("moves the model to the method page", () =>
+    Effect.gen(function*() {
+      const s = yield* Story.make(App, { route: AppRoute.Home() })
+      s.send(AppMessage.ChangedRoute({ route: AppRoute.Method() }))
+      assert.strictEqual(s.model.route._tag, "Method")
+    }))
 })

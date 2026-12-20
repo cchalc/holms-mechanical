@@ -29,6 +29,8 @@ describe("FindingsPage", () => {
         .expect(Locator.text("Research in progress")).toHaveCount(0)
         // Five list items: the two answers and the three headline numbers.
         .expect(HtmlLocator.role("listitem")).toHaveCount(5)
+        // The overview links to the replay of the research run, outside the answers and numbers.
+        .expect(HtmlLocator.role("link", { name: "How it was found" })).toHaveCount(1)
     }))
 
   it.effect("says research is in progress for each question when there is no data", () =>
