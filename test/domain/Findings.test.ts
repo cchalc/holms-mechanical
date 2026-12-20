@@ -248,12 +248,12 @@ describe("switch-signal ranking", () => {
   }
   const ranking = (overrides: Record<string, unknown> = {}) => ({
     prospect_id: "fixture-prospect",
-    total: 60,
+    total: 45,
     fit: 20,
     signal: 15,
     proximity: 10,
-    why_now: 10,
-    opener: 5,
+    why_now: "A fixture reason to call now.",
+    opener: "A fixture draft opener.",
     reasons: ["A fixture reason."],
     ...overrides
   })
@@ -265,7 +265,7 @@ describe("switch-signal ranking", () => {
   it("decodes a ranking whose parts sum to its total", () => {
     const findings = decodeFindings([universe(), switchSignals([ranking()])])
     expect(findings.rankings).toHaveLength(1)
-    expect(findings.rankings[0]?.total).toBe(60)
+    expect(findings.rankings[0]?.total).toBe(45)
   })
 
   it("is optional: the topic decodes without it", () => {
@@ -273,11 +273,11 @@ describe("switch-signal ranking", () => {
   })
 
   it("refuses parts that do not sum to the total", () => {
-    expect(() => decodeFindings([universe(), switchSignals([ranking({ total: 61 })])])).toThrow(/sum/)
+    expect(() => decodeFindings([universe(), switchSignals([ranking({ total: 46 })])])).toThrow(/sum/)
   })
 
   it.each([101, -1, 60.5])("refuses a total of %s", (total) => {
-    const parts = { total, fit: 0, signal: 0, proximity: 0, why_now: 0, opener: 0 }
+    const parts = { total, fit: 0, signal: 0, proximity: 0 }
     expect(() => decodeFindings([universe(), switchSignals([ranking(parts)])])).toThrow()
   })
 
@@ -285,6 +285,11 @@ describe("switch-signal ranking", () => {
     expect(() => decodeFindings([universe(), switchSignals([ranking({ prospect_id: "no-such-prospect" })])])).toThrow(
       /no-such-prospect/
     )
+  })
+
+  it("reads why_now and opener as text, not points", () => {
+    expect(() => decodeFindings([universe(), switchSignals([ranking({ why_now: 10 })])])).toThrow()
+    expect(() => decodeFindings([universe(), switchSignals([ranking({ opener: 5 })])])).toThrow()
   })
 
   it("refuses ranking.json outside switch-signals", () => {

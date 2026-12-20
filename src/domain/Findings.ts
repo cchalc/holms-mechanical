@@ -220,7 +220,7 @@ export const CatalogueEntry = Schema.Struct({
 })
 export type CatalogueEntry = typeof CatalogueEntry.Type
 
-// Amendment 3: a prospect's switch-signal ranking. The five parts are whole points that sum to the total,
+// Amendment 3: a prospect's switch-signal ranking. Fit, signal and proximity are whole points that sum to the total,
 // which is 0 to 100 (checked in decodeTopic, because a sum is a rule across fields).
 export const Ranking = Schema.Struct({
   prospect_id: Kebab,
@@ -228,8 +228,9 @@ export const Ranking = Schema.Struct({
   fit: Count,
   signal: Count,
   proximity: Count,
-  why_now: Count,
-  opener: Count,
+  // The reason to call now and a draft opener for the owner, in words. Drafts are never sent.
+  why_now: Text,
+  opener: Text,
   reasons: Schema.Array(Text)
 })
 export type Ranking = typeof Ranking.Type
@@ -481,7 +482,7 @@ const decodeTopic = (input: TopicInput): TopicData => {
     citesKnown(topic, "links.json", owner, "claim", link.claim_ids, claimIds)
   }
   for (const entry of rankings) {
-    const parts = entry.fit + entry.signal + entry.proximity + entry.why_now + entry.opener
+    const parts = entry.fit + entry.signal + entry.proximity
     if (parts !== entry.total) {
       refuse(topic, "ranking.json", `prospect ${entry.prospect_id} has parts that do not sum to the total ${entry.total}`)
     }
