@@ -57,6 +57,10 @@
 //   may use it.
 // - Decided by Christopher Chalcraft (cchalc), 2026-12-20: the site header nav gains exactly one link, to
 //   `/findings`.
+// - Decided by Christopher Chalcraft (cchalc), 2026-12-20: "project" is a reserved slug, and `/project` and its
+//   four sections (`/project/timeline`, `/project/workstreams`, `/project/decisions`, `/project/choose`) render
+//   the Project room with status 200, one canonical link and one h1 each. Unknown paths under `/project` answer
+//   the not-found page with 404. The room's own law is test/oracles/project.oracle.test.ts.
 // - Decided by Christopher Chalcraft (cchalc), 2026-12-20: under a deploy base path, every canonical, nav
 //   and asset link carries that prefix. `BASE_PATH` names the base path (the GitHub Pages build sets it to
 //   `/holms-mechanical/`). With it set, the whole check runs under that prefix: the requests, the model's
@@ -219,6 +223,9 @@ const ALPHABET: ReadonlyArray<string> = [
     "FINDINGS",
     "method",
     "METHOD",
+    "project",
+    "timeline",
+    "choose",
     "nope",
     "",
     "%zz",
@@ -269,7 +276,7 @@ interface Doc {
   readonly listing: Listing | null
 }
 interface Final {
-  readonly kind: "home" | "page" | "findings" | "method" | "not-found"
+  readonly kind: "home" | "page" | "findings" | "method" | "room" | "not-found"
   readonly status: number
   readonly doc: Doc
 }
@@ -285,7 +292,7 @@ const ICON: Icon = { type: "image/svg+xml", inlineSvg: true }
 // The findings overview is a reserved route that links from the header nav (decided 2026-12-20).
 const FINDINGS_TITLE = pageTitle("Findings")
 const FINDINGS_H1 = "Findings"
-const NAV: ReadonlyArray<string> = [link("/"), link("/findings"), ...ROUTABLE.map((file) => link(`/${file.slug}`))].sort()
+const NAV: ReadonlyArray<string> = [link("/"), link("/findings"), link("/project"), ...ROUTABLE.map((file) => link(`/${file.slug}`))].sort()
 const LISTING: Listing = {
   headings: ["Pages"],
   items: ROUTABLE.map((file) => ({ href: link(`/${file.slug}`), title: file.title, summary: file.summary })).sort(byHref)
@@ -299,6 +306,16 @@ const decodeSegment = (raw: string): string | undefined => {
     return undefined
   }
 }
+
+// The Project room: `/project` and its four sections, each answering 200 with its title, one h1 and its own
+// canonical link. Written out by hand (the same table is in test/oracles/project.oracle.test.ts).
+const ROOM: ReadonlyArray<{ readonly path: string; readonly title: string; readonly h1: string }> = [
+  { path: "/project", title: "Project room", h1: "Keep moving. See everything." },
+  { path: "/project/timeline", title: "Project room: timeline", h1: "Timeline" },
+  { path: "/project/workstreams", title: "Project room: workstreams", h1: "Workstreams" },
+  { path: "/project/decisions", title: "Project room: decisions", h1: "Decisions" },
+  { path: "/project/choose", title: "Project room: choose", h1: "Choose what goes ahead" }
+]
 
 const finalFor = (parts: ReadonlyArray<string>): Final => {
   if (parts.length === 0) {
@@ -317,6 +334,29 @@ const finalFor = (parts: ReadonlyArray<string>): Final => {
         icon: ICON,
         nav: NAV,
         listing: LISTING
+      }
+    }
+  }
+  const decoded = parts.map(decodeSegment)
+  const room = decoded.every((part) => part !== undefined)
+    ? ROOM.find((entry) => entry.path === `/${decoded.join("/")}`)
+    : undefined
+  if (room !== undefined) {
+    return {
+      kind: "room",
+      status: 200,
+      doc: {
+        title: pageTitle(room.title),
+        h1: [room.h1],
+        canonical: [room.path],
+        summary: null,
+        description: null,
+        headings: null,
+        opening: null,
+        lang: "en",
+        icon: ICON,
+        nav: NAV,
+        listing: null
       }
     }
   }
@@ -421,6 +461,7 @@ const STATES = [
   "page",
   "findings",
   "method",
+  "room",
   "redirect",
   "query",
   "percent-encoded",
@@ -794,6 +835,7 @@ const constructed: ReadonlyArray<ConstructedHistory<Target>> = [
   { name: "page", enters: ["page"], build: (): Target => at([page.slug]) },
   { name: "findings", enters: ["findings"], build: (): Target => at(["findings"]) },
   { name: "method", enters: ["method"], build: (): Target => at(["findings", "method"]) },
+  { name: "project overview", enters: ["room"], build: (): Target => at(["project"]) },
   { name: "trailing slash", enters: ["redirect", "page"], build: (): Target => at([page.slug], { trailing: true }) },
   { name: "double slash", enters: ["redirect", "page"], build: (): Target => at([page.slug], { lead: "//" }) },
   { name: "percent-encoded slug", enters: ["percent-encoded", "page"], build: (): Target => at([percentFirst(page.slug)]) },
@@ -1565,22 +1607,24 @@ oracleProperty<Target, Expected, string>({
 interface ReservedHistory {
   readonly slug: string
 }
+// The route names of the site: the findings overview and the Project room (decided 2026-12-20).
+const RESERVED_SLUGS: ReadonlyArray<string> = ["findings", "project"]
 oracleProperty<ReservedHistory, boolean, ReservedHistory>({
   id: "routes/reserved-slug",
   law: {
-    statement: "For every slug, the reserved-slug test is true exactly for `findings`, the one slug that no content file may use.",
+    statement: "For every slug, the reserved-slug test is true exactly for `findings` and `project`, the slugs that no content file may use.",
     authority:
       "Decided by Christopher Chalcraft (cchalc), 2026-12-20: \"findings\" is a reserved slug: no content file may use it. Slugs are case-sensitive (routes/case-sensitive-slugs), so `Findings` is not reserved by this law.",
     limits:
       "The model restates the predicate's one name, so this law checks only that the predicate names exactly that slug. The guard against a content file is the loader's check, `toEntry` in src/content/Content.ts, which reads files with import.meta.glob and so is not driven here. test/content/Content.test.ts drives `toEntry` on a fixture module: a file named findings throws the reserved-slug message, and no file is written into content/."
   },
   histories: {
-    arbitrary: fc.record({ slug: fc.constantFrom("findings", "Findings", "findings-2", "finding", "index", "a", "") }),
+    arbitrary: fc.record({ slug: fc.constantFrom("findings", "project", "Findings", "Project", "findings-2", "projects", "finding", "index", "a", "") }),
     runs: 100,
     fixedSeeds: [1],
     fixed: [{ name: "reserved slug", history: { slug: "findings" } }]
   },
-  model: (history) => history.slug === "findings",
+  model: (history) => RESERVED_SLUGS.includes(history.slug),
   driver: (history, observe) => {
     try {
       observe("error", null)
