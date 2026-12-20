@@ -58,12 +58,14 @@ Tonight's run: #71.
 2. After the first real client sheet, run `just choices-dry`, then (owner) `just choices-sync`.
 3. Rerun `just project-data` when the decision graph has moved, and commit the snapshot from a
    branch.
-4. Fog on the map (#57), "Not yet specified":
+4. Fog on the map (#57), "Not yet specified" (the full list is on the map):
    - whether the room law should cover each section's own screen;
    - re-reading a share link pasted into an open page;
    - a site-wide stylesheet;
    - two-way Fizzy status;
-   - client sign-in.
+   - client sign-in;
+   - analytics on which screens the client uses;
+   - whether the timeline refreshes on a schedule or only through `just project-data`.
 
 ## Conventions that matter
 
@@ -95,7 +97,10 @@ Tonight's run: #71.
 - [ ] Send `oracles-feedback.md` (repo root, git-excluded) to the Oracles maintainers, GitHub
       KyleAMathews. It includes two suspected tool bugs: the instrumenter breaks
       `import.meta.glob`, and one false gap in the frontmatter spot.
-- [ ] The 31 open gaps:
+- [ ] Oracles own the files in `oracle_sources` (justfile); run `just oracles` before merging a change
+      to them.
+- [ ] The open gaps (31 when `oracle_sources` listed 8 files; it lists more now, so rerun `just oracles`
+      for today's count):
   - About 24 are client-side; they belong to Story/Play tests and Bombadil.
   - 4 are the not-found wording, which the owner kept minimal.
   - 1 is the empty-listing branch.
