@@ -153,7 +153,7 @@ describe("the Switch signals page and ADR 0002 state the ranking's numbers", () 
     expect(page).toContain("Each further signal adds a share of what is left, so the signals never pass 40.")
   })
 
-  it.fails("says the listed-for-sale competitor may be unconfirmed on the page", () => {
+  it("says the listed-for-sale competitor may be unconfirmed on the page", () => {
     expect(page).toContain("a competitor that may be listed for sale gets 2 points, for distance alone")
   })
 })

@@ -85,7 +85,7 @@ describe("signal and proximity", () => {
     const nearby = score(fleet({ near_listed_competitor: true }), [], REFERENCE_DATE)
     expect(nearby.signal - plain.signal).toBe(WEIGHTS.signal.nearbyListedBonus)
     expect(WEIGHTS.signal.nearbyListedBonus).toBeLessThanOrEqual(3)
-    expect(nearby.reasons.join(" ")).toMatch(/near a competitor that is listed for sale/i)
+    expect(nearby.reasons.join(" ")).toMatch(/near a competitor that may be listed for sale/i)
   })
 
   it("gives the proximity band points by distance", () => {
@@ -211,13 +211,13 @@ describe("the listed-competitor bonus is stated as unconfirmed", () => {
     claim_ids: ["claim-test"]
   }
 
-  it.fails("says in the reasons that the listing may be unconfirmed and that nearness is not evidence of a customer", () => {
+  it("says in the reasons that the listing may be unconfirmed and that nearness is not evidence of a customer", () => {
     const result = score(fleet({ near_listed_competitor: true }), [], REFERENCE_DATE)
     expect(result.reasons.join(" ")).toMatch(/may be listed for sale \(the listing is unconfirmed; proximity only\)/)
     expect(result.reasons.join(" ")).toMatch(/not evidence that it is a customer/)
   })
 
-  it.fails("says in the why-now line that the listing may be unconfirmed", () => {
+  it("says in the why-now line that the listing may be unconfirmed", () => {
     const [row] = rankProspects({
       prospects: [fleet({})],
       signals: [listing],

@@ -172,7 +172,7 @@ has been sent to anyone.
    - Why now: No dated signal in its window. Fit 35 of 40 and 7.3 km away.
    - Draft opener (not sent): "Hi Trans Can Movers team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. We also have courtesy cars, subject to availability, so a driver can keep working while a unit is in. Would a short call this week suit you?"
 15. **Wagon Transport** (North Delta, 9.5 km): **45**. Fit 33, signal 2, proximity 10.
-   - Why now: No dated signal in its window. Fit 33 of 40 and 9.5 km away. It is also near a competitor listed for sale (proximity only).
+   - Why now: No dated signal in its window. Fit 33 of 40 and 9.5 km away. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).
    - Draft opener (not sent): "Hi Wagon Transport team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together. Would a short call this week suit you?"
 
 ### How the score works
@@ -187,7 +187,7 @@ Each prospect scores up to 100 in three parts. The parts add up to the total.
 - **Signal, up to 40.** Each dated signal inside its window counts for its catalogue base strength,
   times the strength of its evidence, times how recent it is. Recency falls in a straight line from
   1 on the event date to 0 at the end of the window. Signals add together, but never past 40. A
-  prospect near a competitor that is listed for sale gets 2 points, for distance alone.
+  prospect near a competitor that may be listed for sale gets 2 points, for distance alone. The listing is unconfirmed.
 - **Proximity, up to 20.** 20 points within 2 km, falling to 3 within 25 km, and none beyond that.
 
 A catalogue type marked as not available counts nothing. A tie goes to the nearer prospect. Every

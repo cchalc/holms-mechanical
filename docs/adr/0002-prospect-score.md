@@ -69,9 +69,9 @@ role cannot count.
 times its recency. Recency is 1 on the event date and falls straight to 0 at the end of the type's
 window. Signals from after the reference date do not count, and expired signals count 0. The
 in-window signals combine so that each adds a share of what is left. Two weak postings count more
-than one, but they never add up past 40. A prospect near a competitor that is listed for sale gets
-a bonus of 2 points in the signal part. That bonus comes from distance alone, so it is small, and
-the reasons label it as proximity only.
+than one, but they never add up past 40. A prospect near a competitor that may be listed for sale
+gets a bonus of 2 points in the signal part. The listing is unconfirmed. That bonus comes from
+distance alone, so it is small, and the reasons label it as proximity only.
 
 **Proximity, 0 to 20.** Within 2 km scores 20. Within 5 km scores 15, within 10 km 10, within 15 km
 6, and within 25 km 3. Beyond 25 km scores 0.

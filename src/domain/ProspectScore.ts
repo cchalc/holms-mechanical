@@ -43,7 +43,8 @@ export const WEIGHTS = {
   },
   signal: {
     max: 40,
-    // Added to the signal part when the prospect is near a competitor that is listed for sale.
+    // Added to the signal part when the prospect is near a competitor that may be listed for sale.
+    // The listing is unconfirmed, so this is proximity only.
     // It comes from distance alone, so it is kept small.
     nearbyListedBonus: 2
   },
@@ -255,7 +256,7 @@ const evaluate = (
   reasons.push(
     `Signals combined: ${combined} of ${WEIGHTS.signal.max} points.` +
       (bonus > 0
-        ? ` Near a competitor that is listed for sale: +${bonus} points. This is proximity only, a fleet close to a listed shop, not evidence that it is a customer.`
+        ? ` Near a competitor that may be listed for sale (the listing is unconfirmed; proximity only): +${bonus} points. A fleet near a shop is not evidence that it is a customer.`
         : ``)
   )
 
@@ -300,7 +301,10 @@ export const draftOpener = (prospect: ProspectInput): string => {
 }
 
 const whyNow = (prospect: ProspectInput, evaluation: Evaluation, referenceDate: string): string => {
-  const nearby = prospect.near_listed_competitor === true ? " It is also near a competitor listed for sale (proximity only)." : ""
+  const nearby =
+    prospect.near_listed_competitor === true
+      ? " It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only)."
+      : ""
   const strongest = evaluation.strongest
   if (strongest !== undefined) {
     const { signal } = strongest
