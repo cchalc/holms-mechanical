@@ -21,10 +21,14 @@ describe("findings loader", () => {
     assert.strictEqual(findingsOverview.plays, counted(findings.channelPlays.length))
   })
 
-  // A committed play that no channel column names would drop into the Other column. Naming it is the fix, so this
-  // holds for the research as it is committed.
-  it("puts every committed channel play in a named matrix column", () => {
+  // A committed play that no channel keyword names goes to the Other column. The research has two such plays: a
+  // search-while-driving listing and a website page with a reel, which no keyword files truthfully. Any other play in
+  // Other is new, and the matrix is reviewed when it appears.
+  it("puts every committed channel play in a named matrix column but the two no keyword names", () => {
     const view = whyTilburyOf(findings)
-    assert.deepStrictEqual(view.plays.filter((play) => play.channelId === "other").map((play) => play.channel), [])
+    assert.deepStrictEqual(
+      view.plays.filter((play) => play.channelId === "other").map((play) => play.id),
+      ["p-corridor-gbp-search", "p-newcomer-explainer"]
+    )
   })
 })
