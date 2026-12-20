@@ -27,36 +27,50 @@ build time.
 ## Decision
 
 Host the site on GitHub Pages, from a prerendered static build that hydrates in the browser
-(option 1). The Pages workflow (`.github/workflows/pages.yml`) runs `just check`, then
-`BASE_PATH=/holms-mechanical/ just prerender`, then uploads `dist/` and deploys it. It deploys only
-after the gate passes on `main`.
+(option 1). The Pages workflow (`.github/workflows/pages.yml`) runs on `main` only. Its build job runs
+`just check`, then `BASE_PATH=/holms-mechanical/ just prerender`, then `just check-pages` on `dist/`, then
+`just test-ui-static` against the prerendered files, and uploads `dist/`. Its deploy job, which needs the build,
+is the only job with `pages: write` and `id-token: write`. Manual dispatch on another ref builds nothing and
+deploys nothing.
 
 The build renders through the server entry, so there is one render path. The server entry lists the
 paths to prerender (`prerender` in `src/entry.server.ts`), and the Effect UI Vite plugin writes each
-one. The base path is set with `BASE_PATH` at build time, and the default `/` keeps local dev,
-preview and the tests at the root.
+one. The base path is set with `BASE_PATH` at build time, validated by `scripts/base-path.mjs`, and the
+default `/` keeps local dev, preview and the tests at the root.
 
 ## Consequences
 
 - **Status codes.** A static host has no server to answer a status. An unknown path gets the
-  prerendered `404.html`, which Pages serves with status 404. The routes oracle's not-found law holds
-  for that path. Any other status fails the build.
-- **Trailing slashes.** A page is written as `<slug>.html`, with no `<slug>/` directory, so a
-  trailing-slash spelling such as `/<slug>/` finds no file and answers `404.html` on the live site. The
-  routes oracle allows a 301 or the page with its canonical link, and the static host can give neither.
-  The canonical URL is `/<slug>`, and that is what the site links.
-- **Base path.** Every canonical, nav, listing, body and asset URL carries the prefix when
-  `BASE_PATH` is set. The routes oracle checks this under `BASE_PATH=/holms-mechanical/` (law
-  `routes/base-path`). Local dev, preview and tests run at the root.
+  prerendered `404.html`, which Pages serves with status 404. The routes oracle's not-found law is
+  judged on the Node host (`scripts/serve.mjs`), not on this static build. The static build is checked by
+  `just check-pages` (the 404.html file) and by `just test-ui-static` (Bombadil, which requests an unknown
+  path). Any other status fails the build.
+- **Trailing slashes, case, double slashes and percent spellings.** A page is written as `<slug>.html`,
+  with no `<slug>/` directory, so a trailing-slash spelling such as `/<slug>/` finds no file and answers
+  `404.html` on the live site. The routes oracle's trailing-slash, case, double-slash and percent laws allow
+  a 301 for some spellings, and Pages cannot give one. Those laws are not changed here. Open owner decision
+  L3: should they be scoped to the Node host?
+- **Base path.** Under `BASE_PATH`, the routes oracle's law `routes/base-path` judges every canonical,
+  header and asset link on the page, and the body is outside it. Open owner decision L1: should the law be
+  extended to body links? Today `just check-pages` judges the root-relative links on the built files, body
+  included. A relative link in a body, such as `(blog-content-audit)`, resolves against the page's own URL,
+  which already carries the base path, so the gate does not judge it. `vite.config.ts` and the static server
+  read the base from `BASE_PATH`. Vitest forces `BASE_URL` to `/`, so the law does not judge the default
+  export under the base; the static build gate covers it.
 - **Prerender list.** A route is live on the static site only if it is in the `prerender` list. The
-  prerender test fails when a link on a prerendered page is not in that list, so a new findings
-  subroute must be added to the list as it lands.
+  prerender test fails when a canonical link, an image or an anchor on a prerendered page names a path that
+  is not in that list. Findings subroutes must be added as their PRs land: `/findings/method` (#75) and
+  `/findings/prospects` (#76) are not yet in the list.
 - **No runtime API.** Pages has no server, so the site cannot add a route that reads data at request
   time. Findings and content are decoded at build time, which the site already does.
 - **Preview.** `just preview` still runs the Node host, which is not the deployed artifact. Bombadil
   runs against the prerendered output with `just test-ui-static`, and against the Node host with
   `just test-ui`.
 - **Public repository.** Pages serves the built site publicly. The build holds only what the
-  repository already publishes, and the leak scan runs before every deploy.
-- **Deploy control.** The workflow deploys on push to `main` and on manual dispatch. Enabling Pages
-  and choosing the deploy source is a repository setting that the owner changes.
+  repository already publishes. `just check` runs the leak scan before the build, so it runs before every deploy.
+- **Deploy control.** The workflow deploys only from `main`. The `github-pages` environment's
+  deployment-branch policy is a repository setting, which the owner changes. Open owner decision L5: should
+  that policy also restrict deploys to `main`? This change does not touch it. Enabling Pages and choosing
+  the deploy source is also a repository setting that the owner changes.
+- **Open owner decision L4.** Should the Pages `404.html` half of the approved law (item 4) get its own oracle
+  law, or stay a build and deploy gate (`check-pages`, `test-ui-static`)?
