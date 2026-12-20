@@ -1,0 +1,13 @@
+[
+  {
+    "competitor_id": "fixture-competitor",
+    "name": "Example Fleet Services Ltd.",
+    "area": "Richmond",
+    "address": "1000 Example Way, Richmond, BC",
+    "location": {"lat": 49.1666, "lon": -123.1336},
+    "services": ["heavy-duty repair", "box truck service"],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": ["fixture-claim-1"]
+  }
+]
