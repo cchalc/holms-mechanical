@@ -14,7 +14,9 @@ export interface Entry {
 
 const ContentModule = Schema.Struct({ default: Schema.Unknown, frontmatter: Schema.Unknown })
 
-const toEntry = (path: string, mod: unknown): Entry => {
+// One module's entry, or the build's refusal: a file whose name or frontmatter breaks a rule fails here. Pure,
+// so the tests drive it with a fixture module instead of writing into content/.
+export const toEntry = (path: string, mod: unknown): Entry => {
   const slug = slugFromFileName(path)
   if (Option.isNone(slug)) {
     throw new Error(`content file ${path} must be named in lower case with hyphens, ending in .md`)

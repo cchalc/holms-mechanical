@@ -37,8 +37,13 @@ const Answer = <Msg>(h: Html.H<Msg>, question: string, answer: Headline) =>
       : h.p.class("findings-researching").children("Research in progress. The answer appears when the data is in.")
   )
 
-const Figure = <Msg>(h: Html.H<Msg>, label: string, value: number) =>
-  h.li.class("findings-number").children(h.strong.children(String(value)), h.span.children(label))
+// A headline number. With no records behind it, it shows a dash and a research-in-progress note, never a zero.
+const Figure = <Msg>(h: Html.H<Msg>, label: string, value: number | null) =>
+  h.li.class("findings-number").children(
+    h.strong.children(value === null ? "—" : String(value)),
+    h.span.children(label),
+    ...(value === null ? [h.span.class("findings-researching").children("Research in progress")] : [])
+  )
 
 // The findings overview: its title band, the two answers, and the headline numbers. Its own layout, in
 // the brand theme, inside the site's main element.
@@ -55,7 +60,7 @@ export const FindingsView = <Msg>(h: Html.H<Msg>, overview: Overview) =>
         Answer(h, "Which fleets to call", overview.calls)
       ),
       h.ul.class("findings-numbers").children(
-        Figure(h, "Prospects", overview.prospects),
+        Figure(h, "Prospects, excluding likely existing accounts", overview.prospects),
         Figure(h, "Segments", overview.segments),
         Figure(h, "Channel plays", overview.plays)
       ),
