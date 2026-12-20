@@ -122,8 +122,10 @@ are the people in the group, and the share who would bring a car is not measured
   them, not only the ones with a vehicle to register). British Columbia admitted about 50,640 in
   2025. Confidence medium. Only a share has a car from outside B.C.
 - **Why they would choose Holm's:** the inspection. Vehicles from outside B.C. generally need a
-  passed inspection from a designated B.C. facility before registration. Vehicles from Alberta,
-  Saskatchewan or Manitoba may be exempt if they are four years old or newer. A commercial vehicle
+  passed inspection from a designated B.C. facility before registration. Privately owned vehicles
+  from Alberta, Saskatchewan or Manitoba, 3,500 kg or less, may be exempt: those four years old or
+  newer outright, and older ones with a passed inspection from that province in the last 90 days.
+  Company-owned vehicles are not exempt. A commercial vehicle
   must be registered immediately.
 - **Do this first:** one page and one Reel that explain the inspection, the 30-day window and the
   price, once the price is confirmed. Send the same checklist to counter sign-ups in the winter.
