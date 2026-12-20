@@ -46,6 +46,7 @@ import base64
 import binascii
 import hashlib
 import html
+import http.client
 import json
 import os
 import re
@@ -65,10 +66,11 @@ CATALOGUE_PATH = ROOT / "src" / "project" / "initiatives.json"
 MAX_INPUT_BYTES = 64 * 1024
 NOTE_LIMIT = 500
 ID_RE = re.compile(r"[A-Za-z0-9_-]+")
+KEBAB_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")  # the key rule of ChoiceSheet.ts
 B64URL_RE = re.compile(r"[A-Za-z0-9_-]*")
 
 CHOICES = ("proceed", "not-now", "discuss")
-CHOICE_LABEL = {"proceed": "Proceed", "discuss": "Discuss"}
+CHOICE_LABEL = {"proceed": "Proceed", "discuss": "Discuss", "not-now": "Not now"}
 PROJECT_TAG = "project-room"
 CHOICE_TAGS = {"proceed": "choice-proceed", "discuss": "choice-discuss", "not-now": "choice-not-now"}
 CHOICE_TAG_SET = frozenset(CHOICE_TAGS.values())
@@ -84,6 +86,8 @@ RETRY_WAIT_MAX = 30.0
 DETAIL_CHARS = 200
 
 _SECRETS: list[str] = []
+# True once a response carried Idempotency-Key-Honored: ?1. Only then may a POST that got a 5xx be sent again.
+_KEY_HONORED = [False]
 
 
 class Fail(Exception):
@@ -91,11 +95,16 @@ class Fail(Exception):
 
 
 class _Retry(Exception):
-    """A 429 or 5xx answer: api() waits once and sends the same request again."""
+    """A 429 or 5xx answer: api() waits once and may send the same request again."""
 
-    def __init__(self, message: str, wait: float) -> None:
+    def __init__(self, message: str, wait: float, status: int) -> None:
         super().__init__(message)
         self.wait = wait
+        self.status = status
+
+
+class MaybeWritten(Fail):
+    """A POST whose answer was lost. The write may have happened, so it is not sent again."""
 
 
 # --- redaction ---------------------------------------------------------------------
@@ -114,7 +123,7 @@ def redact(text: str) -> str:
 
 
 def config() -> tuple[str, str, str]:
-    token = os.environ.get("FIZZY_API_TOKEN", "")
+    token = os.environ.get("FIZZY_API_TOKEN", "").strip()
     account = os.environ.get("FIZZY_ACCOUNT", "").strip().strip("/")
     board = os.environ.get("FIZZY_BOARD", "").strip().strip("/")
     missing = [
@@ -156,10 +165,12 @@ def _send(method: str, path: str, token: str, payload: dict | None, key: str | N
         headers["Content-Type"] = "application/json"
     if key:
         headers["Idempotency-Key"] = key
-    req = urllib.request.Request(BASE + path, data=data, method=method, headers=headers)
     try:
+        req = urllib.request.Request(BASE + path, data=data, method=method, headers=headers)
         with urllib.request.urlopen(req, timeout=30) as resp:
             raw = resp.read()
+            if resp.headers.get("Idempotency-Key-Honored") == "?1":
+                _KEY_HONORED[0] = True
             try:
                 body = json.loads(raw) if raw else None
             except ValueError:
@@ -168,8 +179,12 @@ def _send(method: str, path: str, token: str, payload: dict | None, key: str | N
     except urllib.error.HTTPError as err:
         detail = err.read(2000).decode("utf-8", "replace")
         raise _http_failure(method, err.code, detail, err.headers) from None
-    except (urllib.error.URLError, OSError) as err:
-        raise Fail(f"Fizzy {method} could not reach the server: {getattr(err, 'reason', err)}") from None
+    except (urllib.error.URLError, OSError, ValueError, http.client.HTTPException) as err:
+        # The message never repeats the exception text: a client error can echo the header value.
+        if method == "POST":
+            raise MaybeWritten(f"Fizzy POST could not be completed; the write may have gone through") from None
+        reason = f": {err.reason}" if isinstance(err, urllib.error.URLError) else ""
+        raise Fail(f"Fizzy {method} request could not be completed{reason}") from None
 
 
 def _http_failure(method: str, code: int, detail: str, headers) -> Exception:
@@ -198,7 +213,7 @@ def _http_failure(method: str, code: int, detail: str, headers) -> Exception:
             wait = min(max(float(headers.get("Retry-After", RETRY_WAIT)), 1.0), RETRY_WAIT_MAX)
         except (TypeError, ValueError):
             wait = RETRY_WAIT
-        return _Retry(f"Fizzy {method} failed: HTTP {code}", wait)
+        return _Retry(f"Fizzy {method} failed: HTTP {code}", wait, code)
     tail = detail.strip()[:DETAIL_CHARS]
     return Fail(f"Fizzy {method} failed: HTTP {code}" + (f" {tail}" if tail else ""))
 
@@ -218,14 +233,23 @@ def _validation_text(detail: str) -> str:
 
 
 def api(method: str, path: str, token: str, payload: dict | None = None, key: str | None = None):
-    """Return (status, headers, json-or-None). One retry on 429 and 5xx, with the same key."""
+    """Return (status, headers, json-or-None).
+
+    A GET or PUT that gets a 429 or 5xx is retried once. A POST is retried once on a 429, which means
+    it was not run. A POST that gets a 5xx may have run, so it is retried only when the server has
+    said it keeps keys; otherwise MaybeWritten stops the run.
+    """
     try:
         return _send(method, path, token, payload, key)
     except _Retry as first:
+        if method == "POST" and first.status != 429 and not _KEY_HONORED[0]:
+            raise MaybeWritten(f"{first}; the write may have gone through") from None
         pause(first.wait)
     try:
         return _send(method, path, token, payload, key)
     except _Retry as second:
+        if method == "POST" and second.status != 429:
+            raise MaybeWritten(f"{second}; the write may have gone through") from None
         raise Fail(f"{second} (after one retry)") from None
 
 
@@ -240,13 +264,18 @@ class Board:
     def _card(self, number: int, tail: str = "") -> str:
         return f"/{self.account}/cards/{number}{tail}"
 
+    def _write(self, what: str, path: str, payload: dict):
+        """A POST. If its answer was lost, the message says what to check before a re-run."""
+        try:
+            return api("POST", path, self.token, payload, new_key())
+        except MaybeWritten:
+            raise Fail(f"the write may have gone through: {what}") from None
+
     def create_card(self, title: str, description: str) -> int:
-        _, headers, _ = api(
-            "POST",
+        _, headers, _ = self._write(
+            "the card may already exist; check the board before re-running, or it will be duplicated",
             f"/{self.account}/boards/{self.board}/cards",
-            self.token,
             {"card": {"title": title, "description": description}},
-            new_key(),
         )
         location = (headers.get("Location") if headers is not None else None) or ""
         match = re.search(r"/cards/(\d+)", location)
@@ -268,10 +297,14 @@ class Board:
         return tags
 
     def toggle_tag(self, number: int, tag: str) -> None:
-        api("POST", self._card(number, "/taggings"), self.token, {"tag_title": tag}, new_key())
+        self._write(f"check card {number} on the board before re-running", self._card(number, "/taggings"), {"tag_title": tag})
 
     def add_comment(self, number: int, body_html: str) -> None:
-        api("POST", self._card(number, "/comments"), self.token, {"comment": {"body": body_html}}, new_key())
+        self._write(
+            f"check card {number} on the board before re-running",
+            self._card(number, "/comments"),
+            {"comment": {"body": body_html}},
+        )
 
 
 # --- reading the sheet -------------------------------------------------------------
@@ -369,6 +402,8 @@ def check_sheet(raw, catalogue: dict[str, dict]) -> tuple[dict[str, dict], list[
     answers: dict[str, dict] = {}
     unknown: list[str] = []
     for key, entry in entries.items():
+        if not isinstance(key, str) or not KEBAB_RE.fullmatch(key):
+            raise Fail(f"{_label(key)} is not a valid initiative id (kebab-case, as in ChoiceSheet.ts)")
         if not isinstance(entry, dict) or not set(entry) <= {"choice", "note"}:
             raise Fail(f"entry {_label(key)} must be an object with only choice and note")
         choice = entry.get("choice")
@@ -379,6 +414,10 @@ def check_sheet(raw, catalogue: dict[str, dict]) -> tuple[dict[str, dict], list[
             note = entry["note"]
             if not isinstance(note, str):
                 raise Fail(f"note for {_label(key)} must be text")
+            try:
+                note.encode("utf-8")
+            except UnicodeEncodeError:
+                raise Fail(f"note for {_label(key)} is not valid text") from None
             if _utf16_length(note) > NOTE_LIMIT:
                 raise Fail(f"note for {_label(key)} is over {NOTE_LIMIT} characters")
             text = note.strip()
@@ -489,9 +528,11 @@ def create_item(item, choice, note, mapping, board, dry_run, say) -> str:
         add, _ = tag_changes([], choice, True)
         say(f"{item_id}: create card {item['title']!r}; {_tags_text(add, [])}; no comment")
         return "created"
+    # Everything that can fail locally is computed before the POST, so a card is never left unmapped.
+    digest = note_digest(note)
     description = card_description(item, choice, note)
     number = board.create_card(item["title"], description)
-    mapping[item_id] = {"card_number": number, "note_sha": note_digest(note)}
+    mapping[item_id] = {"card_number": number, "note_sha": digest}
     save_map(mapping)
     add, remove = tag_changes(board.card_tags(number), choice, True)
     _apply_tags(board, number, add, remove)
@@ -523,21 +564,25 @@ def update_item(item, choice, note, entry, mapping, board, dry_run, say) -> str:
     return "updated"
 
 
-def not_now_item(item_id, entry, board, dry_run, say) -> str:
+def not_now_item(item, note, entry, board, dry_run, say) -> str:
+    item_id = item["id"]
     number = entry["card_number"]
     if dry_run:
         if board is None:
-            say(f"{item_id}: Not now; card {number} gets choice-not-now (tags not checked: no token)")
-            return "not-now"
-        add, remove = tag_changes(board.card_tags(number), "not-now", False)
-        comment = "comment" if CHOICE_TAGS["not-now"] in add else "no comment"
-        say(f"{item_id}: Not now; card {number}; {_tags_text(add, remove)}; {comment}")
+            tags = "tags not checked (no token)"
+            comment = "comment if the tag is new"
+        else:
+            add, remove = tag_changes(board.card_tags(number), "not-now", False)
+            tags = _tags_text(add, remove)
+            comment = "comment" if CHOICE_TAGS["not-now"] in add else "no comment"
+        say(f"{item_id}: Not now; update card {number}; {tags}; {comment}")
         return "not-now"
+    board.update_card(number, item["title"], card_description(item, "not-now", note))
     add, remove = tag_changes(board.card_tags(number), "not-now", False)
     if CHOICE_TAGS["not-now"] in add:
         board.add_comment(number, NOT_NOW_HTML)
     _apply_tags(board, number, add, remove)
-    say(f"{item_id}: Not now; card {number} tagged")
+    say(f"{item_id}: Not now; card {number} updated")
     return "not-now"
 
 
@@ -555,7 +600,7 @@ def sync(answers, catalogue, mapping, board, dry_run, say) -> dict[str, int]:
                 say(f"{item_id}: Not now, and no card yet; nothing to do")
                 counts["no-card"] += 1
             else:
-                counts[not_now_item(item_id, entry, board, dry_run, say)] += 1
+                counts[not_now_item(item, note, entry, board, dry_run, say)] += 1
         elif entry is None:
             counts[create_item(item, choice, note, mapping, board, dry_run, say)] += 1
         else:
