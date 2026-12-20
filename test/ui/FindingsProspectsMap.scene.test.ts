@@ -177,7 +177,7 @@ describe("area map points", () => {
     }))
 
   // With no prospect kept, the text alternative says so, and does not say the points cluster in no area.
-  it.effect.fails("says no prospect matches when the filters keep none", () =>
+  it.effect("says no prospect matches when the filters keep none", () =>
     Effect.gen(function*() {
       const search = { sort: "score" as const, fleet: 100000 }
       const s = yield* HtmlScene.make(ProspectsPage, { route: AppRoute.FindingsProspects({ search }), board: prospectBoard })

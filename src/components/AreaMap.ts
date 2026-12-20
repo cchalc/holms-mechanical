@@ -134,6 +134,9 @@ export const AreaMap = <M>(
   const areaLabels = placed.slice(1 + badged.length)
   const shownAreas = props.rows.map((row) => row.prospect.area)
   const competitorAreas = board.competitors.map((competitor) => competitor.area)
+  const prospectsText = props.rows.length === 0
+    ? "No prospects match the filters."
+    : `${props.rows.length} prospects shown, clustered in ${clustersOf(shownAreas)}.`
 
   const labelAttrs = (label: MapLabel, className: string) => ({
     class: className,
@@ -147,7 +150,7 @@ export const AreaMap = <M>(
       h.svg.class("area-map-svg").attrs({
         viewBox: `0 0 ${MAP_VIEWPORT.width} ${MAP_VIEWPORT.height}`,
         role: "img",
-        "aria-label": `Area map around the shop, a visual summary of the list. ${props.rows.length} prospects shown, clustered in ${clustersOf(shownAreas)}; ${board.competitors.length} fleet competitors, clustered in ${clustersOf(competitorAreas)}. Rings are at ${RING_KM.join(", ")} km, straight-line. The prospects are in the table.`
+        "aria-label": `Area map around the shop, a visual summary of the list. ${prospectsText} ${board.competitors.length} fleet competitors, clustered in ${clustersOf(competitorAreas)}. Rings are at ${RING_KM.join(", ")} km, straight-line. The prospects are in the table.`
       }).children(
         h.rect.attrs({ x: "0", y: "0", width: String(width), height: String(height), fill: "#ffffff" }),
         layout.rings.map(({ km, path }) => h.path.key(`ring-${km}`).attrs({ class: "area-map-ring", d: path })),
