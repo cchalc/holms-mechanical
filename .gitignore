@@ -1,0 +1,45 @@
+# Secrets and per-developer settings. Named explicitly: a .env* glob would also hide .envrc and
+# .env.example, which are committed.
+.env
+.env.local
+.env.*.local
+.envrc.local
+.leak-terms.local
+.fizzy-map.json
+
+# Dev environment
+.devenv/
+.devenv.flake.nix
+.direnv/
+
+# Node / build
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+
+# Test output
+.tear-failures/
+bombadil-output/
+test-results/
+
+# Smithers run journal (if a flow is ever added here)
+.flows/
+
+# Runtime state lives outside the repo
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Deciduous: keep the config and the merged graph; the local DB and backups stay local
+.deciduous/*
+!.deciduous/config.toml
+!.deciduous/graph.json
