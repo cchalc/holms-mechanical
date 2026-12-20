@@ -4,6 +4,7 @@
 import { Schema } from "effect"
 import { UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
+import { AppRoute } from "#routes"
 import { makeTabs, Progress } from "effect/ui/kit"
 import type { ProjectData } from "#content/Project"
 import { type TimelineEvent, type WorkstreamSummary, Workstream, Workstreams } from "#domain/Project"
@@ -24,7 +25,7 @@ const WorkstreamTabs = Html.component({
   model: Schema.Struct({ lane: Workstream }),
   message: LaneMessage
 }).make({
-  init: () => ({ lane: "research" as const }),
+  init: () => ({ lane: Workstreams[0] }),
   update: { OpenedLane: ($, { lane }) => $.evolve({ lane }) },
   head: () => [HtmlHead.style(workstreamsCss, { key: "project-workstreams" })],
   view: (h, model) => {
@@ -59,9 +60,7 @@ const WorkstreamTabs = Html.component({
                         progress.root(h.div.class("project-progress")).children(
                           progress.label(h.span.class("project-kpi-label")).children("Goals and actions done"),
                           progress.track(h.div.class("track")).children(
-                            progress.indicator(
-                              h.div.class("fill").attr("style", `width: ${summary.total === 0 ? 0 : Math.round((summary.done / summary.total) * 100)}%`)
-                            )
+                            progress.indicator(h.div.class("fill"))
                           )
                         )
                     }),
@@ -75,7 +74,7 @@ const WorkstreamTabs = Html.component({
                           ? h.p.children("No pages in this lane yet.")
                           : h.ul.class("project-list").children(
                             summary.pages.map((page) =>
-                              h.li.key(page.slug).children(h.a.attr("href", `/${page.slug}`).children(page.title))
+                              h.li.key(page.slug).children(h.a.attr("href", AppRoute.Page.href({ params: { slug: page.slug } })).children(page.title))
                             )
                           )
                       ),

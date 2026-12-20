@@ -35,6 +35,13 @@ const ALL = "all"
 const isLane = (value: string): value is Workstream => (Workstreams as ReadonlyArray<string>).includes(value)
 const pressedOf = (lanes: ReadonlyArray<Workstream>): ReadonlyArray<string> => (lanes.length === 0 ? [ALL] : lanes)
 
+// Where an entry links: a page by its route (so the site's base path is printed under the route), a
+// GitHub link as it is, and a graph entry to the decisions screen, which is where the record is read.
+const hrefOf = (event: TimelineEvent): string => {
+  if (event.href === undefined) return AppRoute.ProjectSection.href({ params: { section: "decisions" } })
+  return event.href.startsWith("/") ? AppRoute.Page.href({ params: { slug: event.href.slice(1) } }) : event.href
+}
+
 const LaneMessage = UiSchema.TaggedEnum({ ToggledLanes: { value: Schema.Array(Schema.String) } })
 
 // A disclosure per entry: what kind of record it is, and when and where it sits. Its state is its own.
@@ -128,7 +135,7 @@ const Timeline = Html.component({
                     h.span.class("project-tag").children(laneName[event.workstream]),
                     h.span.class("project-tag").children(kindLabel[event.kind])
                   ),
-                  h.a.attr("href", event.href ?? AppRoute.ProjectSection.href({ params: { section: "decisions" } })).children(event.title),
+                  h.a.attr("href", hrefOf(event)).children(event.title),
                   EventDetail(h, {
                     key: `d${index}`,
                     props: {
