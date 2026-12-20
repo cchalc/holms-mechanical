@@ -784,7 +784,11 @@ class DeliveryTests(RealApiTestCase):
             code = self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}})])
         self.assertEqual(code, 1)
         self.assertIn("card 101", self.err.getvalue())
-        self.assertIn(PROCEED_ID, self.err.getvalue())
+        # The entry it prints is one the next run accepts: pasted into the map, it loads and maps the card.
+        printed = re.search(r'(\{"[^"]+": \{[^{}]*\}\})', self.err.getvalue())
+        self.assertIsNotNone(printed, self.err.getvalue())
+        self.map_path.write_text(printed.group(1), encoding="utf-8")
+        self.assertEqual(cf.load_map()[PROCEED_ID]["card_number"], 101)
 
     def test_timeout_on_create_says_the_card_may_already_exist(self) -> None:
         router = Router(post_script=[urllib.error.URLError("timed out")])
