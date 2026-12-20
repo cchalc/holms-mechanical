@@ -24,7 +24,7 @@
         "claim_ids": ["clm-survey-drivers-2023"]
       },
       {
-        "text": "Shifts do not all start at 7:00. One Annacis employer posts night shifts from 2 p.m. to midnight, so an 8:00 to 5:30 counter cannot serve every shift; after-hours key drop is what reaches them.",
+        "text": "Shifts do not all start at 7:00. One Annacis employer posts night shifts from 2 p.m. to midnight. Those workers can drop a car before their shift but finish after closing, so an after-hours key return is what serves them.",
         "claim_ids": ["clm-annacis-night-shift", "clm-holms-hours-7"]
       },
       {

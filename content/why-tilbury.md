@@ -41,9 +41,10 @@ the ledger.
    worker with one car, the loaner is the reason the car goes in at all.
 2. **The opening time is the wrong time for the most important shift.** Deltaport's day shifts
    start at 7:00 a.m., and the shop opens at 7:00. A day-shift worker cannot drop a car at
-   opening and be on time. An early key drop is the play that reaches them, and night shifts at
-   Annacis Island (2 p.m. to midnight in one posting) fall outside opening hours altogether. The
-   shop also lists 7:00 on its site and 7:30 on Google, so one of them needs fixing first.
+   opening and be on time. An early key drop is the play that reaches them. Night-shift workers at
+   Annacis Island (2 p.m. to midnight in one posting) can drop a car before their shift but finish
+   after closing, so an after-hours key return is what serves them. The shop also lists 7:00 on its
+   site and 7:30 on Google, so one of them needs fixing first.
 3. **Newcomers have a deadline, which makes them the easiest group to reach.** A new resident
    has 30 days after arriving to register, license and insure a vehicle from elsewhere, and most
    vehicles from outside B.C. need a passed inspection from a designated B.C. facility first. That
