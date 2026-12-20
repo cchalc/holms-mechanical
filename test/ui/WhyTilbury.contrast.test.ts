@@ -20,8 +20,9 @@ describe("why tilbury tones", () => {
     expect(contrastRatio("#000000", "#ffffff")).toBeCloseTo(21, 5)
   })
 
-  // Strict expected failure (RED): an empty cell's border is an edge a reader must see, so it meets 3:1 (WCAG non-text).
-  it.fails("gives the empty cell border 3 to 1 against the cell", () => {
-    expect(contrastRatio(matrixTones.none.border, matrixTones.none.background)).toBeGreaterThanOrEqual(3)
+  // A cell's border is the edge a reader sees against the matrix's white ground, so every cell meets 3:1 there (WCAG
+  // non-text contrast), the empty cell included.
+  it.each(Object.entries(matrixTones))("gives the %s cell border 3 to 1 against the matrix ground", (_name, tone) => {
+    expect(contrastRatio(tone.border, "#ffffff")).toBeGreaterThanOrEqual(3)
   })
 })

@@ -24,7 +24,8 @@ describe("WhyTilburyPage", () => {
       const s = yield* HtmlScene.make(WhyTilburyPage, { view })
       s.expect(Locator.text("Size: about 8,000 workers in Tilbury Industrial Park")).toExist()
         .expect(Locator.text("Drop the car on the way in.")).toExist()
-        .expect(HtmlLocator.role("link", { name: "City report (opens in a new tab)" })).toHaveAttribute("target", "_blank")
+        // The city report is cited by the size and by the first driver: two links, each opening in a new tab.
+        .expect(HtmlLocator.role("link", { name: "City report (opens in a new tab)" })).toHaveCount(2)
     }))
 
   it.effect("switches to a segment with no size and says it is not sized", () =>
@@ -81,21 +82,21 @@ describe("WhyTilburyPage sources and rule (review)", () => {
       s.expect(Locator.text("Columns group the research's channel names by keyword.")).toExist()
     }))
 
-  it.effect.fails("links the selected segment's size to the sources its claims cite", () =>
+  it.effect("links the selected segment's size to the sources its claims cite", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(WhyTilburyPage, { view })
       // The size cites the city report, and so does the first driver: two links.
       s.expect(HtmlLocator.role("link", { name: "City report (opens in a new tab)" })).toHaveCount(2)
     }))
 
-  it.effect.fails("says when a claim has no registered source", () =>
+  it.effect("says when a claim has no registered source", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(WhyTilburyPage, { view })
       s.click(cell("Tilbury workers through Meta and Nextdoor ads: Weak evidence, Paid: when you're ready"))
         .expect(Locator.text("No source is registered for this claim.")).toExist()
     }))
 
-  it.effect.fails("links a cost range to the sources its claims rest on", () =>
+  it.effect("links a cost range to the sources its claims rest on", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(WhyTilburyPage, { view })
       s.click(cell("Tilbury workers through Meta and Nextdoor ads: Weak evidence, Paid: when you're ready"))

@@ -109,6 +109,8 @@ export const SegmentView = Schema.Struct({
   // The size as the views print it, or "not sized". The full unit and its confidence are in `sizeDetail`.
   size: Schema.String,
   sizeDetail: Schema.NullOr(Schema.String),
+  // The sources the size's claims cite. Empty when the segment has no size, or none is registered.
+  sizeSources: Schema.Array(SourceRef),
   drivers: Schema.Array(DriverView)
 })
 export type SegmentView = typeof SegmentView.Type
@@ -193,6 +195,7 @@ export const whyTilburyOf = (findings: Findings): WhyTilburyView => {
     summary: segment.summary,
     size: segmentSize(segment),
     sizeDetail: segment.size === undefined ? null : `${segment.size.unit}; ${segment.size.confidence} confidence`,
+    sizeSources: segment.size === undefined ? [] : sourcesOf(claimsFor(segment.size.claim_ids), sourcesById),
     drivers: segment.drivers.map((driver) => ({
       text: driver.text,
       sources: sourcesOf(claimsFor(driver.claim_ids), sourcesById)

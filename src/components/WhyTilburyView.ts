@@ -29,7 +29,7 @@ export const matrixTones: Readonly<Record<Strength | "none", Tone>> = {
   strong: { background: "#0a0094", text: "#ffffff", border: "#0a0094" },
   moderate: { background: "#ffc836", text: "#111827", border: "#111827" },
   weak: { background: "#f2f2f2", text: "#111827", border: "#111827" },
-  none: { background: "#ffffff", text: "#4b5563", border: "#9ca3af" }
+  none: { background: "#ffffff", text: "#4b5563", border: "#6b7280" }
 }
 
 export const badgeTones: Readonly<Record<CostTier, Tone>> = {
@@ -141,7 +141,16 @@ const SegmentPanel = <Msg>(h: Html.H<Msg>, view: View, segment: SegmentView) =>
     h.h3(segment.name),
     h.p.class("why-size").children(`Size: ${segment.size}`),
     ...(segment.sizeDetail === null ? [] : [h.p.class("why-note").children(segment.sizeDetail)]),
+    ...(segment.sizeDetail === null
+      ? []
+      : [
+        segment.sizeSources.length === 0
+          ? h.p.class("why-note").children("No source is registered for this size.")
+          : h.ul.class("why-note").children(segment.sizeSources.map((source) => h.li.children(SourceLink(h, source))))
+      ]),
     h.p.children(segment.summary),
+    // The summary is not a claim in the research, so no source is registered for it.
+    h.p.class("why-note").children("No source is registered for this summary."),
     ...(view.leadId === segment.id
       ? [h.p.class("why-note").children("This is the target the findings overview names.")]
       : []),
@@ -223,6 +232,22 @@ const MatrixSvg = (h: Html.H<WhyTilburyMsg>, view: View, model: WhyTilburyModel)
   )
 }
 
+// The sources a cost range rests on: the play's claims' sources, each once, or the note that none is registered.
+const costSourcesNote = <Msg>(h: Html.H<Msg>, play: PlayView) => {
+  const seen = new Set<string>()
+  const sources = play.claims.flatMap((claim) => claim.sources).filter((source) => {
+    if (seen.has(source.id)) return false
+    seen.add(source.id)
+    return true
+  })
+  return sources.length === 0
+    ? h.p.class("why-note").children("No source is registered for this cost range.")
+    : h.p.class("why-note").children(
+      "The cost range rests on these sources: ",
+      ...sources.flatMap((source, index) => [...(index === 0 ? [] : ["; "]), SourceLink(h, source)])
+    )
+}
+
 // One play in the detail: its words, its cost and range, its kickstart issue and its claims with their sources.
 const PlayDetail = <Msg>(h: Html.H<Msg>, play: PlayView) =>
   h.article.children(
@@ -234,7 +259,9 @@ const PlayDetail = <Msg>(h: Html.H<Msg>, play: PlayView) =>
       h.dt("Cost"),
       h.dd.children(
         h.span.class(`why-badge ${play.cost}`).children(play.costLabel),
-        play.costRange === null ? "" : ` ${play.costRange}`
+        play.costRange === null ? "" : ` ${play.costRange}`,
+        // The range rests on the claims the play cites, so it links their sources.
+        ...(play.costRange === null ? [] : [costSourcesNote(h, play)])
       ),
       h.dt("Kickstart"),
       h.dd.children(play.kickstart === null ? "Not in the kickstart yet" : `Kickstart issue #${play.kickstart}`)
@@ -246,7 +273,9 @@ const PlayDetail = <Msg>(h: Html.H<Msg>, play: PlayView) =>
         play.claims.map((claim) =>
           h.li.children(
             h.p.children(claim.text),
-            h.ul.class("why-note").children(claim.sources.map((source) => h.li.children(SourceLink(h, source))))
+            claim.sources.length === 0
+              ? h.p.class("why-note").children("No source is registered for this claim.")
+              : h.ul.class("why-note").children(claim.sources.map((source) => h.li.children(SourceLink(h, source))))
           )
         )
       )
