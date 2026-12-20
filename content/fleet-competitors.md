@@ -70,14 +70,15 @@ independent repair shops.
 
 ## Status changes in 2025 and 2026
 
-**One change found: a truck and trailer repair business in the Newton industrial district of
-Surrey was listed for sale in July 2026.**
+**One being-sold signal, not a status change: a truck and trailer repair business in the Newton
+industrial district of Surrey was listed for sale in July 2026.** Its status stays open.
 
 - **Type:** for sale (business and real estate listed separately). This is a being-sold signal, not
   a closure, and no sale is confirmed.
-- **Date:** listed 2026-07-21 and renewed 2026-08-31 (DealStream listing, from a search summary;
-  the page blocked automated reads).
-- **Source:** the [Commercial Sutton / Taurus Business Advisors listing](https://commercialsutton.com/listings-2/truck-and-trailer-repair-shop/)
+- **Date:** first seen 2026-07-21 and renewed 2026-08-31, per a search summary of a DealStream
+  listing. The page blocked automated reads, and the DealStream listing is not confirmed to be the
+  business below.
+- **Operating:** the [Commercial Sutton / Taurus Business Advisors listing](https://commercialsutton.com/listings-2/truck-and-trailer-repair-shop/)
   describes the business as "currently operating a mechanic shop specializing in commercial truck
   and trailer repair" and gives the business price of $550,000. The listing does not name the
   business, so it is recorded without a name.
@@ -88,46 +89,53 @@ so it is not counted. Searches of local news and directories turned up nothing e
 
 **Not counted as changes:**
 
-- Freeway Truck Repair's site shows a "CLOSED" badge at the time of the crawl. The page gives no
-  closure notice and lists its services, so it is recorded as open.
-- Right Trucks Sales & Service is listed as active (status A) in the federal carrier census, and a
-  June 2026 customer review in search results describes a recent purchase. Its own site blocked
-  automated reads.
+- Right Trucks Sales & Service is listed as active (status A) in the federal carrier census. Its
+  own site blocked automated reads.
 - Maxim Truck & Trailer Surrey and Freeway Heavy Duty Service both list 19011 96 Avenue. Which
   business occupies the site now is unresolved, and it may be a move or a stale web page.
 
 ## Where Holm's is different
 
-Holm's is not on this list. Its fleet offer (CVSE inspections, Sprinter and Transit vans, trucks,
-trailers, RVs) is not unique among the shops above, since seven of them say they are inspection
-facilities. The differences visible from these pages are about coverage and proof, not the service
-list:
+Holm's fleet offer overlaps theirs. Most of these shops advertise fleet maintenance, and several
+describe fleet plans, maintenance programs or account managers: Rigmaster (fleet plans), Vancouver
+Axle & Frame (a preventative maintenance reminder program), Maxim (contract maintenance on truck
+and trailer leases) and Tirecraft (fleet maintenance programs). Sammy's and Freeway Truck Repair
+also describe fleet services on their own sites.
 
-- **Few fleet-account pages.** The pages read describe repair and inspection. Only a few mention a
-  fleet service on their site: Vancouver Axle & Frame (fleet inspections), Velocity (DOT
-  inspections), Overland Outfitters (a fleet page) and Sammy's (fleet services in a search summary).
-  None of the pages read describes a single fleet contact or a maintenance plan.
-- **Hours.** Rigmaster and North Richmond list Sunday closures. Other hours were not compared.
-- **Mobile and roadside cover.** The Road Rangers, Grewal and Cheema advertise 24/7 or mobile
-  service. Triple S and Freeway Truck Repair advertise mobile work as well.
+Mobile or roadside repair is common too: Walker (a service van), Triple S, Freeway Truck Repair,
+Rigmaster, Maxim (certain areas), The Road Rangers and Cheema (per a directory listing).
+
+Where Holm's may still differ, on what the sources support:
+
+- **Vans and light-duty work.** Holm's has pages for Ford Transit and Sprinter vans. None of the
+  shop pages re-checked for this review names a van line. They describe heavy-duty truck and
+  trailer work.
+- **Loaners and valet.** Holm's offers 15+ courtesy vehicles and free valet pickup within 30 km, per
+  its own site. None of the shop pages re-checked for this review mentions a loaner or valet
+  service.
+- **Reviews.** Holm's has a 4.7 Google rating from 113 reviews. Competitor reviews were not gathered
+  (see Limits), so this page cannot compare ratings.
 
 ## Sources that worked
 
-- **Shop websites, read with Crane.** About two-thirds of the 34 were read on their own site or on
-  a listing page. Crane returned empty or blocked pages for about a third of the URLs it was given.
-- **Delta Local directory.** Its truck repair category listed nine Delta and Surrey shops with
-  addresses and business names. A directory shows presence, not current status.
+- **Shop websites, read with Crane.** Most of the 33 were read on their own site or a listing page.
+  Crane returned empty or blocked pages for about a third of the URLs it was given.
+- **Delta Local directory.** Its truck repair category lists six of the shops here with addresses
+  (Motor-Way, Torque Tech, Sammy's, Delta Truck and Trailer, Speed and Cheema) and still lists ATI.
+  A directory shows presence, not current status.
 - **FMCSA Company Census (open data).** It confirmed the one shop-type carrier, Right Trucks, as
   active. It lists trucking companies, not repair shops, so it adds little for this question. It is
   more useful for the fleet universe.
-- **OpenStreetMap geocoding** for coordinates. Most addresses matched at building level. Twelve
-  matched only at street or area level and are marked approximate in the ledger.
+- **OpenStreetMap geocoding** for coordinates. Most addresses matched at building level. Ten shops
+  and the Newton listing matched only at street or area level and are marked approximate in the
+  ledger.
 
 ## Sources that did not work
 
 - **CVSE Designated Inspection Facility list (2022 PDF).** The PDF's first page says its information
   "has been replaced" by an online app. That app returned no content, and the PDF's facility table
-  could not be decoded. This is the biggest gap: the seven "yes" entries are self-reported.
+  could not be decoded. This is the biggest gap: the nine "yes" entries are self-reported or come
+  from a parts directory.
 - **Right Trucks, Cullen Western Star and Dueck Isuzu sites.** Bot verification or 403 responses.
   Their details come from search summaries and are marked weak.
 - **Review sites.** Google reviews cannot be read from this environment, and the BestProsInTown
@@ -136,17 +144,29 @@ list:
 
 ## Limits
 
-- **CVSE status is mostly unknown.** Only seven shops say they are inspection facilities, and none
-  of those claims is checked against the CVSE list.
-- **Open status is a last-seen check.** Each shop was live or listed when read on 2026-12-20.
-  Only one status change was found, and no closure was confirmed.
+- **CVSE status is mostly unknown.** Nine shops say they are inspection facilities, eight on their
+  own sites and one in a parts directory. None of those claims is checked against the CVSE list.
+- **Open status is a last-seen check.** Each shop was live or listed when read on 2026-12-20. No
+  closure was confirmed. The Newton listing is a being-sold signal, not a status change.
 - **Reviews are not summarised.** No review gist is recorded for any shop.
-- **Coordinates are approximate for twelve shops and the Newton listing.** Distances from Holm's are
+- **Coordinates are approximate for ten shops and the Newton listing.** Distances from Holm's are
   not computed here.
-- **Addresses to confirm by phone.** Right Trucks: the census and BBB agree on Scott Road, but a
-  Board of Trade entry lists an older address. ARL Truck Repairs and Dhillon Truck Repair share
-  13175 115 Avenue, Surrey; the relationship was not checked. Freeway Heavy Duty and Maxim share
-  19011 96 Avenue.
-- **Excluded.** KDM Welding & Manufacturing advertises as a Richmond trailer shop, but its visit
-  address is in Abbotsford, outside the three-city scope. Solid Heavy Repair is a mobile shop whose
-  base address was not published, so it is left out.
+- **Addresses to confirm by phone.** Right Trucks: the census gives Scott Road, and a Surrey Board
+  of Trade entry lists an older address on Old Yale Road. ARL Truck Repairs and Dhillon Truck
+  Repair share 13175 115 Avenue, Surrey; the relationship was not checked. Freeway Heavy Duty and
+  Maxim share 19011 96 Avenue.
+- **Excluded.** These were looked at and left out:
+  - KDM Welding & Manufacturing advertises as a Richmond trailer shop, but its visit address is in
+    Abbotsford, outside the three-city scope.
+  - Fraser River Paint & Body has its address in New Westminster, outside the Delta, Richmond and
+    Surrey scope.
+  - Solid Heavy Repair is a mobile shop whose base address was not published, so it is left out.
+  - prolinetruckbody.com (Proline Truck and Trailer Autobody) does body and collision work on
+    trucks and trailers in Delta. No mechanical repair, inspection or fleet service is stated on
+    the page, so it is not counted.
+  - flagshiptires.ca (Flagship Tires) is a wholesale tire importer with a Richmond hub and a Delta
+    office. It sells to fleets but lists no service bays, so it is a supplier, not a competitor.
+  - dit.ca returned a bot-verification page on every read, so the business could not be identified
+    or checked.
+  - mainlandtts.com returned a browser-check page on every read, so the business could not be
+    identified or checked.
