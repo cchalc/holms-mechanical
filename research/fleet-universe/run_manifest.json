@@ -2,7 +2,7 @@
   "run_id": "fleet-universe-2026-12-20-01",
   "topic": "fleet-universe",
   "started_at": "2026-12-20T10:20:00-08:00",
-  "finished_at": "2026-12-20T10:24:36-08:00",
+  "finished_at": "2026-12-20T10:25:16-08:00",
   "steps": [
     {
       "step_id": "step-01",
@@ -49,239 +49,279 @@
     },
     {
       "step_id": "step-05",
-      "label": "Open Richmond Business Directory download page",
+      "label": "Read FMCSA census metadata for unit field definitions",
       "kind": "fetch",
       "started_at": "2026-12-20T10:20:43-08:00",
       "finished_at": "2026-12-20T10:20:53-08:00",
-      "outcome": "failure",
+      "outcome": "success",
       "attempts": 1,
-      "note": "Page loaded, but both downloads are ASP.NET form postbacks. Not submitted: the brief rules out forms. Gap for owner decision."
+      "source_id": "fleet-src-fmcsa-census-bc",
+      "note": "Column names only; the metadata has no field descriptions."
     },
     {
       "step_id": "step-06",
-      "label": "Open Surrey Business Directory page",
-      "kind": "fetch",
+      "label": "Search for the FMCSA census data dictionary",
+      "kind": "search",
       "started_at": "2026-12-20T10:20:53-08:00",
       "finished_at": "2026-12-20T10:21:03-08:00",
       "outcome": "success",
       "attempts": 1,
-      "note": "Download button points at the Surrey open data hub, not a file."
+      "source_id": "fleet-src-fmcsa-data-dictionary",
+      "note": "Only a third-party copy (Rev07) was found; the official attachment was not retrieved. Unit definitions are provisional."
     },
     {
       "step_id": "step-07",
-      "label": "Request Surrey hub CSV download endpoint",
+      "label": "Open Richmond Business Directory download page",
       "kind": "fetch",
       "started_at": "2026-12-20T10:21:03-08:00",
       "finished_at": "2026-12-20T10:21:13-08:00",
       "outcome": "failure",
       "attempts": 1,
-      "note": "HTTP 400: item id rejected by the hub download API."
+      "note": "Page loaded, but both downloads are ASP.NET form postbacks. Not submitted: the brief rules out forms. Gap for owner decision."
     },
     {
       "step_id": "step-08",
-      "label": "Read Surrey hub dataset metadata",
+      "label": "Open Surrey Business Directory page",
       "kind": "fetch",
       "started_at": "2026-12-20T10:21:13-08:00",
       "finished_at": "2026-12-20T10:21:23-08:00",
       "outcome": "success",
       "attempts": 1,
-      "note": "Metadata names a public Feature Service for Business Licenses."
+      "note": "Download button points at the Surrey open data hub, not a file."
     },
     {
       "step_id": "step-09",
-      "label": "Read Surrey Feature Service layer metadata and record count",
+      "label": "Request Surrey hub CSV download endpoint",
       "kind": "fetch",
       "started_at": "2026-12-20T10:21:23-08:00",
       "finished_at": "2026-12-20T10:21:33-08:00",
+      "outcome": "failure",
+      "attempts": 1,
+      "note": "HTTP 400: item id rejected by the hub download API."
+    },
+    {
+      "step_id": "step-10",
+      "label": "Read Surrey hub dataset metadata",
+      "kind": "fetch",
+      "started_at": "2026-12-20T10:21:33-08:00",
+      "finished_at": "2026-12-20T10:21:43-08:00",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "Metadata names a public Feature Service for Business Licenses."
+    },
+    {
+      "step_id": "step-11",
+      "label": "Read Surrey Feature Service layer metadata and record count",
+      "kind": "fetch",
+      "started_at": "2026-12-20T10:21:43-08:00",
+      "finished_at": "2026-12-20T10:21:53-08:00",
       "outcome": "success",
       "attempts": 1,
       "source_id": "fleet-src-surrey-business-licences",
       "note": "27,192 records. Phone field excluded from the pull."
     },
     {
-      "step_id": "step-10",
+      "step_id": "step-12",
       "label": "Pull Surrey licence records, 2,000 per page, geometry included",
       "kind": "fetch",
-      "started_at": "2026-12-20T10:21:33-08:00",
-      "finished_at": "2026-12-20T10:21:43-08:00",
+      "started_at": "2026-12-20T10:21:53-08:00",
+      "finished_at": "2026-12-20T10:22:03-08:00",
       "outcome": "success",
       "attempts": 1,
       "source_id": "fleet-src-surrey-business-licences"
     },
     {
-      "step_id": "step-11",
+      "step_id": "step-13",
       "label": "Filter Surrey licences to fleet categories within 19.5 km straight line",
       "kind": "parse",
-      "started_at": "2026-12-20T10:21:43-08:00",
-      "finished_at": "2026-12-20T10:21:53-08:00",
+      "started_at": "2026-12-20T10:22:03-08:00",
+      "finished_at": "2026-12-20T10:22:13-08:00",
       "outcome": "success",
       "attempts": 1,
       "source_id": "fleet-src-surrey-business-licences",
       "note": "2,898 candidates; then hand-picked for name and sector."
     },
     {
-      "step_id": "step-12",
-      "label": "Read Job Bank package metadata",
-      "kind": "fetch",
-      "started_at": "2026-12-20T10:21:53-08:00",
-      "finished_at": "2026-12-20T10:22:03-08:00",
-      "outcome": "success",
-      "attempts": 1,
-      "source_id": "fleet-src-job-bank-nov-2026"
-    },
-    {
-      "step_id": "step-13",
-      "label": "Download Job Bank November 2026 CSV (52.6 MB)",
-      "kind": "fetch",
-      "started_at": "2026-12-20T10:22:03-08:00",
-      "finished_at": "2026-12-20T10:22:13-08:00",
-      "outcome": "success",
-      "attempts": 1,
-      "source_id": "fleet-src-job-bank-nov-2026"
-    },
-    {
       "step_id": "step-14",
-      "label": "Parse Job Bank CSV directly",
-      "kind": "parse",
+      "label": "Match census carrier addresses to licence-layer points by street address",
+      "kind": "derive",
       "started_at": "2026-12-20T10:22:13-08:00",
       "finished_at": "2026-12-20T10:22:23-08:00",
+      "outcome": "success",
+      "attempts": 1,
+      "source_id": "fleet-src-surrey-business-licences",
+      "note": "11 Surrey census carriers and 1 web-named business matched a licence point; the rest use the geocoder."
+    },
+    {
+      "step_id": "step-15",
+      "label": "Read Job Bank package metadata",
+      "kind": "fetch",
+      "started_at": "2026-12-20T10:22:23-08:00",
+      "finished_at": "2026-12-20T10:22:33-08:00",
+      "outcome": "success",
+      "attempts": 1,
+      "source_id": "fleet-src-job-bank-nov-2026"
+    },
+    {
+      "step_id": "step-16",
+      "label": "Download Job Bank November 2026 CSV (52.6 MB)",
+      "kind": "fetch",
+      "started_at": "2026-12-20T10:22:33-08:00",
+      "finished_at": "2026-12-20T10:22:43-08:00",
+      "outcome": "success",
+      "attempts": 1,
+      "source_id": "fleet-src-job-bank-nov-2026"
+    },
+    {
+      "step_id": "step-17",
+      "label": "Parse Job Bank CSV directly",
+      "kind": "parse",
+      "started_at": "2026-12-20T10:22:43-08:00",
+      "finished_at": "2026-12-20T10:22:53-08:00",
       "outcome": "failure",
       "attempts": 1,
       "source_id": "fleet-src-job-bank-nov-2026",
       "note": "Header unreadable: file is UTF-16 with a BOM, tab-separated."
     },
     {
-      "step_id": "step-15",
+      "step_id": "step-18",
       "label": "Decode Job Bank file to UTF-8 and parse as tab-separated",
       "kind": "parse",
-      "started_at": "2026-12-20T10:22:23-08:00",
-      "finished_at": "2026-12-20T10:22:36-08:00",
+      "started_at": "2026-12-20T10:22:53-08:00",
+      "finished_at": "2026-12-20T10:23:06-08:00",
       "outcome": "success",
       "attempts": 2,
       "source_id": "fleet-src-job-bank-nov-2026",
       "note": "Retried after UTF-16 decode."
     },
     {
-      "step_id": "step-16",
+      "step_id": "step-19",
       "label": "Count driver, truck, mechanic and dispatch vacancies by city",
       "kind": "derive",
-      "started_at": "2026-12-20T10:22:36-08:00",
-      "finished_at": "2026-12-20T10:22:46-08:00",
+      "started_at": "2026-12-20T10:23:06-08:00",
+      "finished_at": "2026-12-20T10:23:16-08:00",
       "outcome": "success",
       "attempts": 1,
       "source_id": "fleet-src-job-bank-nov-2026",
       "note": "Area signal only. Postings carry no employer name."
     },
     {
-      "step_id": "step-17",
-      "label": "Search Annacis Island trucking fleets",
-      "kind": "search",
-      "started_at": "2026-12-20T10:22:46-08:00",
-      "finished_at": "2026-12-20T10:22:56-08:00",
-      "outcome": "success",
-      "attempts": 1
-    },
-    {
-      "step_id": "step-18",
-      "label": "Search Tilbury vans and service trucks",
-      "kind": "search",
-      "started_at": "2026-12-20T10:22:56-08:00",
-      "finished_at": "2026-12-20T10:23:06-08:00",
-      "outcome": "success",
-      "attempts": 1
-    },
-    {
-      "step_id": "step-19",
-      "label": "Search Deltaport drayage carriers",
-      "kind": "search",
-      "started_at": "2026-12-20T10:23:06-08:00",
-      "finished_at": "2026-12-20T10:23:16-08:00",
-      "outcome": "success",
-      "attempts": 1,
-      "source_id": "fleet-src-hap-transportation-group"
-    },
-    {
       "step_id": "step-20",
-      "label": "Search Delta plumbing and heating fleets",
+      "label": "Search Annacis Island trucking fleets",
       "kind": "search",
       "started_at": "2026-12-20T10:23:16-08:00",
       "finished_at": "2026-12-20T10:23:26-08:00",
       "outcome": "success",
-      "attempts": 1,
-      "source_id": "fleet-src-pjb-mechanical-team"
+      "attempts": 1
     },
     {
       "step_id": "step-21",
-      "label": "Search Richmond courier fleets",
+      "label": "Search Tilbury vans and service trucks",
       "kind": "search",
       "started_at": "2026-12-20T10:23:26-08:00",
       "finished_at": "2026-12-20T10:23:36-08:00",
       "outcome": "success",
-      "attempts": 1,
-      "source_id": "fleet-src-numode-fleet"
+      "attempts": 1
     },
     {
       "step_id": "step-22",
-      "label": "Search Surrey landscaping fleets",
+      "label": "Search Deltaport drayage carriers",
       "kind": "search",
       "started_at": "2026-12-20T10:23:36-08:00",
       "finished_at": "2026-12-20T10:23:46-08:00",
       "outcome": "success",
       "attempts": 1,
-      "source_id": "fleet-src-atkinson-landscaping"
+      "source_id": "fleet-src-hap-transportation-group"
     },
     {
       "step_id": "step-23",
-      "label": "Search public Holm's Mechanical listings for named fleet customers",
+      "label": "Search Delta plumbing and heating fleets",
       "kind": "search",
       "started_at": "2026-12-20T10:23:46-08:00",
       "finished_at": "2026-12-20T10:23:56-08:00",
+      "outcome": "success",
+      "attempts": 1
+    },
+    {
+      "step_id": "step-24",
+      "label": "Search Richmond courier fleets",
+      "kind": "search",
+      "started_at": "2026-12-20T10:23:56-08:00",
+      "finished_at": "2026-12-20T10:24:06-08:00",
+      "outcome": "success",
+      "attempts": 1
+    },
+    {
+      "step_id": "step-25",
+      "label": "Search Surrey landscaping fleets",
+      "kind": "search",
+      "started_at": "2026-12-20T10:24:06-08:00",
+      "finished_at": "2026-12-20T10:24:16-08:00",
+      "outcome": "success",
+      "attempts": 1
+    },
+    {
+      "step_id": "step-26",
+      "label": "Search public Holm's Mechanical listings for named fleet customers",
+      "kind": "search",
+      "started_at": "2026-12-20T10:24:16-08:00",
+      "finished_at": "2026-12-20T10:24:26-08:00",
       "outcome": "success",
       "attempts": 1,
       "source_id": "fleet-src-holms-review-screen",
       "note": "No named fleet customer found; the flag is an absence finding."
     },
     {
-      "step_id": "step-24",
+      "step_id": "step-27",
       "label": "Geocode shop address",
       "kind": "fetch",
-      "started_at": "2026-12-20T10:23:56-08:00",
-      "finished_at": "2026-12-20T10:24:06-08:00",
-      "outcome": "success",
-      "attempts": 1,
-      "source_id": "fleet-src-openstreetmap-nominatim",
-      "note": "7504 Vantage Place resolved to 49.1400, -123.0068. The brief's approximate 49.1347, -123.0270 is about 2.4 km off."
-    },
-    {
-      "step_id": "step-25",
-      "label": "Geocode 45 candidate addresses (1.1 s between requests)",
-      "kind": "derive",
-      "started_at": "2026-12-20T10:24:06-08:00",
-      "finished_at": "2026-12-20T10:24:16-08:00",
-      "outcome": "success",
-      "attempts": 1,
-      "source_id": "fleet-src-openstreetmap-nominatim",
-      "note": "Street or building level. Some are street centroids, so distances are estimates."
-    },
-    {
-      "step_id": "step-26",
-      "label": "Compute driving estimates (straight line x 1.3) and apply the 25 km radius",
-      "kind": "derive",
-      "started_at": "2026-12-20T10:24:16-08:00",
-      "finished_at": "2026-12-20T10:24:26-08:00",
-      "outcome": "success",
-      "attempts": 1,
-      "note": "Dropped 7 geocoded companies beyond 25 km driving estimate."
-    },
-    {
-      "step_id": "step-27",
-      "label": "Write ledger: sources, evidence, claims, prospects, manifest",
-      "kind": "derive",
       "started_at": "2026-12-20T10:24:26-08:00",
       "finished_at": "2026-12-20T10:24:36-08:00",
       "outcome": "success",
       "attempts": 1,
-      "note": "53 prospects, 375 claims."
+      "source_id": "fleet-src-openstreetmap-nominatim",
+      "note": "7504 Vantage Place resolved to 49.1400, -123.0068. The brief's approximate 49.1347, -123.0270 is about 1.6 km west-southwest of this."
+    },
+    {
+      "step_id": "step-28",
+      "label": "Geocode 51 candidate companies (45 distinct addresses; 44 kept, 7 dropped)",
+      "kind": "derive",
+      "started_at": "2026-12-20T10:24:36-08:00",
+      "finished_at": "2026-12-20T10:24:46-08:00",
+      "outcome": "success",
+      "attempts": 1,
+      "source_id": "fleet-src-openstreetmap-nominatim",
+      "note": "Street or building level. Street centroids are marked weak in the claims."
+    },
+    {
+      "step_id": "step-29",
+      "label": "Compute driving estimates (straight line x 1.3) and apply the 25 km radius",
+      "kind": "derive",
+      "started_at": "2026-12-20T10:24:46-08:00",
+      "finished_at": "2026-12-20T10:24:56-08:00",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "Dropped 7 geocoded companies beyond the 25 km driving estimate."
+    },
+    {
+      "step_id": "step-30",
+      "label": "Derive unit types and fleet ranges from census fields",
+      "kind": "derive",
+      "started_at": "2026-12-20T10:24:56-08:00",
+      "finished_at": "2026-12-20T10:25:06-08:00",
+      "outcome": "success",
+      "attempts": 1,
+      "source_id": "fleet-src-fmcsa-census-bc",
+      "note": "Four carriers have power units above trucks plus buses: kept as medium-confidence ranges."
+    },
+    {
+      "step_id": "step-31",
+      "label": "Write ledger: sources, evidence, claims, prospects, manifest",
+      "kind": "derive",
+      "started_at": "2026-12-20T10:25:06-08:00",
+      "finished_at": "2026-12-20T10:25:16-08:00",
+      "outcome": "success",
+      "attempts": 1
     }
   ]
 }
