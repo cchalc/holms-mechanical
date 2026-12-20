@@ -78,3 +78,21 @@ describe("overviewOf", () => {
     expect(overview.calls.state).toBe("researching")
   })
 })
+
+// The data contract makes a segment's size optional: public data cannot size every segment, and a
+// placeholder number would be a false one. A missing size is shown as "not sized".
+describe("a segment without a size", () => {
+  const unsized = () => {
+    const topic = fixtureTopic()
+    const segments = JSON.parse(topic.files["segments.json"] ?? "[]")
+    delete segments[0].size
+    return { ...topic, files: { ...topic.files, "segments.json": JSON.stringify(segments) } }
+  }
+
+  it.fails("decodes, and the headline says it is not sized", () => {
+    const findings = decodeFindings([unsized()])
+    expect(findings.segments).toHaveLength(1)
+    expect(findings.segments[0]?.size).toBeUndefined()
+    expect(overviewOf(findings).targets.text).toContain("not sized")
+  })
+})
