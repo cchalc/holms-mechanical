@@ -673,7 +673,8 @@
             ? '<span class="badge free">Free</span>'
             : '<span class="badge paid">Paid · when you\'re ready</span>';
         return '<td><button type="button" class="cell ' + p[0] + '" aria-pressed="' + pressed + '" data-seg="' + s.id + '" data-ch="' + c.id + '"' +
-          ' aria-label="' + esc(s.name + ' through ' + c.name + ': ' + STRENGTH[p[0]].label + '. ' + c.cost) + '">' +
+          ' aria-label="' + esc(s.name + ' through ' + c.name + ': ' + STRENGTH[p[0]].label +
+            (p[0] === 'none' ? '.' : '. ' + c.cost)) + '">' +
           '<span>' + STRENGTH[p[0]].label + '</span>' + badge + '</button></td>';
       }).join('') + '</tr>';
     }).join('') + '</tbody>';
