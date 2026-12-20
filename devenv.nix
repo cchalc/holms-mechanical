@@ -14,6 +14,7 @@
   packages = [
     pkgs.just
     pkgs.jq
-    pkgs.python3 # scripts/fizzy_sync.py (stdlib only)
+    pkgs.python3 # scripts/fizzy_sync.py, scripts/fizzy_webhook.py (stdlib only)
+    pkgs.cloudflared # `just fizzy-tunnel`: a public HTTPS URL for the local Fizzy webhook receiver
   ];
 }
