@@ -688,18 +688,51 @@ export type Overview = typeof Overview.Type
 const researching: Headline = { state: "researching", text: "" }
 const counted = (count: number, one: string, many: string): string => (count === 1 ? `1 ${one}` : `${count} ${many}`)
 
-const playsOf = (findings: Findings, segmentId: string): number =>
-  findings.channelPlays.filter((play) => play.segment_id === segmentId).length
+// The plays that back a target: the shop can start them free, and public evidence backs them at least moderately.
+// A paid play is not a free start, and weak evidence does not back a target.
+const backedFreePlays = (findings: Findings, segmentId: string): number =>
+  findings.channelPlays.filter((play) =>
+    play.segment_id === segmentId &&
+    play.cost_tier === "free" &&
+    (play.evidence_strength === "strong" || play.evidence_strength === "moderate")
+  ).length
 
-// The segment with the most channel plays, ties broken by segment id.
-const leadSegment = (findings: Findings): Segment | undefined =>
-  [...findings.segments].sort((a, b) =>
-    playsOf(findings, b.segment_id) - playsOf(findings, a.segment_id) || compareText(a.segment_id, b.segment_id)
-  )[0]
+// The lead segment: the one with the most backed free plays. Segments are read in their segments.json order and a
+// later one replaces the lead only with a strictly higher count, so a tie goes to the segment listed first. No
+// segment with zero backed plays leads, so a target is never named without a play behind it.
+const leadSegment = (findings: Findings): Segment | undefined => {
+  let lead: Segment | undefined
+  let most = 0
+  for (const segment of findings.segments) {
+    const count = backedFreePlays(findings, segment.segment_id)
+    if (count > most) {
+      lead = segment
+      most = count
+    }
+  }
+  return lead
+}
 
-// A segment's size as the views show it. A segment with no public size reads "not sized", never a number.
-export const segmentSize = (segment: Segment): string =>
-  segment.size === undefined ? "not sized" : `${segment.size.min} to ${segment.size.max} ${segment.size.unit}`
+// A count as text with thousands separators: 105976 reads 105,976.
+const countText = (count: number): string => String(count).replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+
+// The head of a size's unit, before its source note or a derived figure: "people in North Delta (2021 Census); about
+// 37,800 households" reads "people in North Delta". A unit with no such note is read whole.
+const unitHead = (unit: string): string => {
+  const head = (unit.split(/\s*[(;]/)[0] ?? "").trim()
+  return head === "" ? unit : head
+}
+
+// A segment's size as the views show it. A size whose min equals its max is one number ("about 105,976 people");
+// a range is two. A segment with no public size reads "not sized", never a number.
+export const segmentSize = (segment: Segment): string => {
+  const size = segment.size
+  if (size === undefined) return "not sized"
+  const unit = unitHead(size.unit)
+  return size.min === size.max
+    ? `about ${countText(size.min)} ${unit}`
+    : `${countText(size.min)} to ${countText(size.max)} ${unit}`
+}
 
 export const overviewOf = (findings: Findings): Overview => {
   // A prospect marked as a likely existing account is left out of the count of prospects.
@@ -712,7 +745,7 @@ export const overviewOf = (findings: Findings): Overview => {
     existingAccounts,
     segments: findings.segments.length === 0 ? null : findings.segments.length,
     plays: findings.channelPlays.length === 0 ? null : findings.channelPlays.length,
-    targets: lead !== undefined && playsOf(findings, lead.segment_id) > 0
+    targets: lead !== undefined
       ? { state: "ready", text: `${lead.name} (${segmentSize(lead)}): ${lead.summary}` }
       : researching,
     // Every prospect a likely existing account is an answer too: there is no open call, and the text says so.

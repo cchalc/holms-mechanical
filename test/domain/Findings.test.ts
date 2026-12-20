@@ -370,11 +370,10 @@ const recordsOf = (segments: ReadonlyArray<Segment>, channelPlays: ReadonlyArray
   channelPlays
 })
 
-// Red tests for #34, item 4: the target is the segment with the most free plays backed by at least moderate
-// evidence, ties going to the earlier segment in segments.json. Each `it.fails` documents today's behaviour and
-// is turned into a plain `it` by the fixing commit.
-describe("the overview's target rule (#34, red)", () => {
-  it.fails("names the segment with the most free plays backed by at least moderate evidence", () => {
+// The target is the segment with the most free plays backed by at least moderate evidence, ties going to the
+// earlier segment in segments.json (#34). A size is one number when its min equals its max.
+describe("the overview's target rule (#34)", () => {
+  it("names the segment with the most free plays backed by at least moderate evidence", () => {
     const overview = overviewOf(recordsOf(
       [segment("paid-heavy", "Paid heavy"), segment("free-first", "Free first"), segment("free-second", "Free second")],
       [
@@ -392,7 +391,7 @@ describe("the overview's target rule (#34, red)", () => {
     expect(overview.targets.text).toContain("Free first")
   })
 
-  it.fails("does not name a target whose only plays are paid or weak", () => {
+  it("does not name a target whose only plays are paid or weak", () => {
     const overview = overviewOf(recordsOf(
       [segment("only-paid", "Only paid")],
       [play("a1", "only-paid", "paid", "strong"), play("a2", "only-paid", "free", "weak")]
@@ -400,7 +399,7 @@ describe("the overview's target rule (#34, red)", () => {
     expect(overview.targets.state).toBe("researching")
   })
 
-  it.fails("formats a size whose min equals its max as one number", () => {
+  it("formats a size whose min equals its max as one number", () => {
     const sized = segment("sized", "Sized", {
       min: 105976,
       max: 105976,
@@ -411,7 +410,7 @@ describe("the overview's target rule (#34, red)", () => {
     expect(segmentSize(sized)).toBe("about 105,976 people living in North Delta")
   })
 
-  it.fails("formats a size range with thousands separators", () => {
+  it("formats a size range with thousands separators", () => {
     const ranged = segment("ranged", "Ranged", { min: 8000, max: 9500, unit: "workers in Tilbury Industrial Park", confidence: "low", claim_ids: [] })
     expect(segmentSize(ranged)).toBe("8,000 to 9,500 workers in Tilbury Industrial Park")
   })
