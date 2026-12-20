@@ -12,7 +12,7 @@
       "finished_at": "2026-12-20T18:40:04Z",
       "outcome": "failure",
       "attempts": 1,
-      "note": "module not found: research/fleet-competitors/sources.jsonl"
+      "note": "ENOENT from readFileSync: research/fleet-competitors/sources.jsonl did not exist yet; timing reconstructed after the run"
     },
     {
       "step_id": "s002",
@@ -21,7 +21,8 @@
       "started_at": "2026-12-20T18:40:05Z",
       "finished_at": "2026-12-20T18:40:10Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s003",
@@ -30,7 +31,8 @@
       "started_at": "2026-12-20T18:40:11Z",
       "finished_at": "2026-12-20T18:40:16Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s004",
@@ -39,7 +41,8 @@
       "started_at": "2026-12-20T18:40:17Z",
       "finished_at": "2026-12-20T18:40:21Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s005",
@@ -50,7 +53,7 @@
       "outcome": "retry",
       "attempts": 2,
       "source_id": "src-fmcsa-census",
-      "note": "Socrata rejected a column name (nbr_power_unit); re-sent without it"
+      "note": "Socrata rejected a column name (nbr_power_unit); re-sent without it; timing reconstructed after the run"
     },
     {
       "step_id": "s006",
@@ -60,7 +63,8 @@
       "finished_at": "2026-12-20T18:40:33Z",
       "outcome": "success",
       "attempts": 1,
-      "source_id": "src-fmcsa-census"
+      "source_id": "src-fmcsa-census",
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s007",
@@ -70,7 +74,8 @@
       "finished_at": "2026-12-20T18:40:39Z",
       "outcome": "success",
       "attempts": 1,
-      "source_id": "src-right-trucks-census"
+      "source_id": "src-right-trucks-census",
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s008",
@@ -81,7 +86,7 @@
       "outcome": "failure",
       "attempts": 1,
       "source_id": "src-cvse-dif-pdf",
-      "note": "Crane returned empty markdown for the PDF"
+      "note": "Crane returned empty markdown for the PDF; timing reconstructed after the run"
     },
     {
       "step_id": "s009",
@@ -92,7 +97,7 @@
       "outcome": "failure",
       "attempts": 1,
       "source_id": "src-cvse-dif-pdf",
-      "note": "Binary PDF returned; text streams compressed and not readable through the tool"
+      "note": "Binary PDF returned; text streams compressed and not readable through the tool; timing reconstructed after the run"
     },
     {
       "step_id": "s010",
@@ -103,7 +108,7 @@
       "outcome": "failure",
       "attempts": 1,
       "source_id": "src-cvse-dif-pdf",
-      "note": "Only the front-page replacement notice decoded; facility table not in readable streams"
+      "note": "Only the front-page replacement notice decoded; facility table not in readable streams; timing reconstructed after the run"
     },
     {
       "step_id": "s011",
@@ -112,7 +117,8 @@
       "started_at": "2026-12-20T18:40:57Z",
       "finished_at": "2026-12-20T18:41:02Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s012",
@@ -121,7 +127,8 @@
       "started_at": "2026-12-20T18:41:03Z",
       "finished_at": "2026-12-20T18:41:07Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s013",
@@ -130,7 +137,8 @@
       "started_at": "2026-12-20T18:41:09Z",
       "finished_at": "2026-12-20T18:41:13Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s014",
@@ -139,7 +147,8 @@
       "started_at": "2026-12-20T18:41:14Z",
       "finished_at": "2026-12-20T18:41:19Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s015",
@@ -148,7 +157,8 @@
       "started_at": "2026-12-20T18:41:20Z",
       "finished_at": "2026-12-20T18:41:25Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s016",
@@ -157,7 +167,9 @@
       "started_at": "2026-12-20T18:41:26Z",
       "finished_at": "2026-12-20T18:41:30Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-atitruckrepair"
     },
     {
       "step_id": "s017",
@@ -166,7 +178,9 @@
       "started_at": "2026-12-20T18:41:32Z",
       "finished_at": "2026-12-20T18:41:36Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-walker-hd"
     },
     {
       "step_id": "s018",
@@ -176,7 +190,8 @@
       "finished_at": "2026-12-20T18:41:42Z",
       "outcome": "failure",
       "attempts": 1,
-      "note": "Crane returned a verification or empty page"
+      "note": "Crane returned a verification or empty page; timing reconstructed after the run",
+      "source_id": "src-triple-s"
     },
     {
       "step_id": "s019",
@@ -185,7 +200,9 @@
       "started_at": "2026-12-20T18:41:43Z",
       "finished_at": "2026-12-20T18:41:48Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-freewaytr"
     },
     {
       "step_id": "s020",
@@ -195,7 +212,7 @@
       "finished_at": "2026-12-20T18:41:53Z",
       "outcome": "failure",
       "attempts": 1,
-      "note": "Crane returned a verification or empty page"
+      "note": "Crane returned a verification or empty page; timing reconstructed after the run"
     },
     {
       "step_id": "s021",
@@ -204,7 +221,9 @@
       "started_at": "2026-12-20T18:41:55Z",
       "finished_at": "2026-12-20T18:41:59Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-sammys"
     },
     {
       "step_id": "s022",
@@ -213,7 +232,8 @@
       "started_at": "2026-12-20T18:42:00Z",
       "finished_at": "2026-12-20T18:42:05Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s023",
@@ -222,7 +242,9 @@
       "started_at": "2026-12-20T18:42:06Z",
       "finished_at": "2026-12-20T18:42:11Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-rigmaster"
     },
     {
       "step_id": "s024",
@@ -231,7 +253,9 @@
       "started_at": "2026-12-20T18:42:12Z",
       "finished_at": "2026-12-20T18:42:16Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-freewayhd"
     },
     {
       "step_id": "s025",
@@ -240,7 +264,9 @@
       "started_at": "2026-12-20T18:42:18Z",
       "finished_at": "2026-12-20T18:42:22Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-nicomekl"
     },
     {
       "step_id": "s026",
@@ -249,7 +275,9 @@
       "started_at": "2026-12-20T18:42:23Z",
       "finished_at": "2026-12-20T18:42:28Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-steelhead"
     },
     {
       "step_id": "s027",
@@ -258,7 +286,9 @@
       "started_at": "2026-12-20T18:42:29Z",
       "finished_at": "2026-12-20T18:42:34Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-road-rangers"
     },
     {
       "step_id": "s028",
@@ -267,7 +297,9 @@
       "started_at": "2026-12-20T18:42:35Z",
       "finished_at": "2026-12-20T18:42:39Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-overland"
     },
     {
       "step_id": "s029",
@@ -276,7 +308,9 @@
       "started_at": "2026-12-20T18:42:41Z",
       "finished_at": "2026-12-20T18:42:45Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-grewal"
     },
     {
       "step_id": "s030",
@@ -285,7 +319,9 @@
       "started_at": "2026-12-20T18:42:46Z",
       "finished_at": "2026-12-20T18:42:51Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-dhillon"
     },
     {
       "step_id": "s031",
@@ -295,7 +331,8 @@
       "finished_at": "2026-12-20T18:42:57Z",
       "outcome": "failure",
       "attempts": 1,
-      "note": "Crane returned a verification or empty page"
+      "note": "Crane returned a verification or empty page; timing reconstructed after the run",
+      "source_id": "src-righttrucks-site"
     },
     {
       "step_id": "s032",
@@ -304,7 +341,9 @@
       "started_at": "2026-12-20T18:42:58Z",
       "finished_at": "2026-12-20T18:43:02Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-north-richmond"
     },
     {
       "step_id": "s033",
@@ -313,7 +352,9 @@
       "started_at": "2026-12-20T18:43:04Z",
       "finished_at": "2026-12-20T18:43:08Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-accurate"
     },
     {
       "step_id": "s034",
@@ -322,7 +363,9 @@
       "started_at": "2026-12-20T18:43:09Z",
       "finished_at": "2026-12-20T18:43:14Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-sealand"
     },
     {
       "step_id": "s035",
@@ -331,7 +374,9 @@
       "started_at": "2026-12-20T18:43:15Z",
       "finished_at": "2026-12-20T18:43:20Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-kdm"
     },
     {
       "step_id": "s036",
@@ -340,7 +385,8 @@
       "started_at": "2026-12-20T18:43:21Z",
       "finished_at": "2026-12-20T18:43:25Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s037",
@@ -349,7 +395,9 @@
       "started_at": "2026-12-20T18:43:27Z",
       "finished_at": "2026-12-20T18:43:31Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-vanaxle"
     },
     {
       "step_id": "s038",
@@ -359,7 +407,7 @@
       "finished_at": "2026-12-20T18:43:37Z",
       "outcome": "failure",
       "attempts": 1,
-      "note": "Crane returned a verification or empty page"
+      "note": "Crane returned a verification or empty page; timing reconstructed after the run"
     },
     {
       "step_id": "s039",
@@ -369,7 +417,8 @@
       "finished_at": "2026-12-20T18:43:43Z",
       "outcome": "failure",
       "attempts": 1,
-      "note": "Crane returned a verification or empty page"
+      "note": "Crane returned a verification or empty page; timing reconstructed after the run",
+      "source_id": "src-cvse-dif-app"
     },
     {
       "step_id": "s040",
@@ -378,7 +427,8 @@
       "started_at": "2026-12-20T18:43:44Z",
       "finished_at": "2026-12-20T18:43:48Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s041",
@@ -387,7 +437,9 @@
       "started_at": "2026-12-20T18:43:50Z",
       "finished_at": "2026-12-20T18:43:54Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-commercial-sutton"
     },
     {
       "step_id": "s042",
@@ -397,7 +449,8 @@
       "finished_at": "2026-12-20T18:44:00Z",
       "outcome": "failure",
       "attempts": 1,
-      "note": "Crane returned a verification or empty page"
+      "note": "Crane returned a verification or empty page; timing reconstructed after the run",
+      "source_id": "src-dealstream"
     },
     {
       "step_id": "s043",
@@ -407,7 +460,7 @@
       "finished_at": "2026-12-20T18:44:06Z",
       "outcome": "failure",
       "attempts": 1,
-      "note": "Crane returned a verification or empty page"
+      "note": "Crane returned a verification or empty page; timing reconstructed after the run"
     },
     {
       "step_id": "s044",
@@ -417,7 +470,8 @@
       "finished_at": "2026-12-20T18:44:11Z",
       "outcome": "failure",
       "attempts": 1,
-      "note": "Crane returned a verification or empty page"
+      "note": "Crane returned a verification or empty page; timing reconstructed after the run",
+      "source_id": "src-triple-s"
     },
     {
       "step_id": "s045",
@@ -426,7 +480,9 @@
       "started_at": "2026-12-20T18:44:13Z",
       "finished_at": "2026-12-20T18:44:17Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-peterbilt"
     },
     {
       "step_id": "s046",
@@ -436,7 +492,7 @@
       "finished_at": "2026-12-20T18:44:23Z",
       "outcome": "failure",
       "attempts": 1,
-      "note": "Crane returned a verification or empty page"
+      "note": "Crane returned a verification or empty page; timing reconstructed after the run"
     },
     {
       "step_id": "s047",
@@ -445,7 +501,9 @@
       "started_at": "2026-12-20T18:44:24Z",
       "finished_at": "2026-12-20T18:44:29Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-velocity"
     },
     {
       "step_id": "s048",
@@ -454,7 +512,9 @@
       "started_at": "2026-12-20T18:44:30Z",
       "finished_at": "2026-12-20T18:44:34Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-truckworld"
     },
     {
       "step_id": "s049",
@@ -463,7 +523,9 @@
       "started_at": "2026-12-20T18:44:36Z",
       "finished_at": "2026-12-20T18:44:40Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-tirecraft"
     },
     {
       "step_id": "s050",
@@ -473,7 +535,8 @@
       "finished_at": "2026-12-20T18:44:46Z",
       "outcome": "failure",
       "attempts": 1,
-      "note": "Crane returned a verification or empty page"
+      "note": "Crane returned a verification or empty page; timing reconstructed after the run",
+      "source_id": "src-dueck"
     },
     {
       "step_id": "s051",
@@ -482,7 +545,8 @@
       "started_at": "2026-12-20T18:44:47Z",
       "finished_at": "2026-12-20T18:44:52Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s052",
@@ -491,7 +555,9 @@
       "started_at": "2026-12-20T18:44:53Z",
       "finished_at": "2026-12-20T18:44:57Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-maxim"
     },
     {
       "step_id": "s053",
@@ -501,7 +567,7 @@
       "finished_at": "2026-12-20T18:45:03Z",
       "outcome": "failure",
       "attempts": 1,
-      "note": "Crane returned a verification or empty page"
+      "note": "Crane returned a verification or empty page; timing reconstructed after the run"
     },
     {
       "step_id": "s054",
@@ -511,7 +577,7 @@
       "finished_at": "2026-12-20T18:45:09Z",
       "outcome": "failure",
       "attempts": 1,
-      "note": "Crane returned a verification or empty page"
+      "note": "Crane returned a verification or empty page; timing reconstructed after the run"
     },
     {
       "step_id": "s055",
@@ -520,7 +586,8 @@
       "started_at": "2026-12-20T18:45:10Z",
       "finished_at": "2026-12-20T18:45:15Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s056",
@@ -530,7 +597,8 @@
       "finished_at": "2026-12-20T18:45:20Z",
       "outcome": "failure",
       "attempts": 1,
-      "note": "Crane returned a verification or empty page"
+      "note": "Crane returned a verification or empty page; timing reconstructed after the run",
+      "source_id": "src-bestpros"
     },
     {
       "step_id": "s057",
@@ -539,7 +607,9 @@
       "started_at": "2026-12-20T18:45:22Z",
       "finished_at": "2026-12-20T18:45:26Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run",
+      "source_id": "src-deltalocal"
     },
     {
       "step_id": "s058",
@@ -549,7 +619,8 @@
       "finished_at": "2026-12-20T18:45:32Z",
       "outcome": "success",
       "attempts": 1,
-      "source_id": "src-triple-s"
+      "source_id": "src-triple-s",
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s059",
@@ -560,7 +631,7 @@
       "outcome": "failure",
       "attempts": 1,
       "source_id": "src-righttrucks-site",
-      "note": "403 Forbidden"
+      "note": "403 Forbidden; timing reconstructed after the run"
     },
     {
       "step_id": "s060",
@@ -571,7 +642,7 @@
       "outcome": "failure",
       "attempts": 1,
       "source_id": "src-cullen",
-      "note": "403 Forbidden"
+      "note": "403 Forbidden; timing reconstructed after the run"
     },
     {
       "step_id": "s061",
@@ -956,7 +1027,8 @@
       "finished_at": "2026-12-20T18:48:57Z",
       "outcome": "success",
       "attempts": 1,
-      "source_id": "src-right-trucks-search"
+      "source_id": "src-right-trucks-search",
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s099",
@@ -966,7 +1038,8 @@
       "finished_at": "2026-12-20T18:49:37Z",
       "outcome": "failure",
       "attempts": 1,
-      "source_id": "src-bestpros"
+      "source_id": "src-bestpros",
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s100",
@@ -976,7 +1049,8 @@
       "finished_at": "2026-12-20T18:50:17Z",
       "outcome": "failure",
       "attempts": 1,
-      "source_id": "src-dealstream"
+      "source_id": "src-dealstream",
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s101",
@@ -985,7 +1059,8 @@
       "started_at": "2026-12-20T18:50:25Z",
       "finished_at": "2026-12-20T18:50:57Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s102",
@@ -995,7 +1070,8 @@
       "finished_at": "2026-12-20T18:51:37Z",
       "outcome": "success",
       "attempts": 1,
-      "source_id": "src-kdm"
+      "source_id": "src-kdm",
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s103",
@@ -1004,7 +1080,8 @@
       "started_at": "2026-12-20T18:51:45Z",
       "finished_at": "2026-12-20T18:52:17Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run"
     },
     {
       "step_id": "s104",
@@ -1013,7 +1090,9 @@
       "started_at": "2026-12-20T18:52:25Z",
       "finished_at": "2026-12-20T18:52:57Z",
       "outcome": "success",
-      "attempts": 1
+      "attempts": 1,
+      "note": "timing reconstructed after the run"
     }
-  ]
+  ],
+  "note": "Timings for s001-s060 and s098-s104 were reconstructed after the run and are not measured. Re-checks made during the independent review (shop sites, excluded sites and re-geocodes) are recorded as evidence with captured_at 2026-12-20, not as steps here."
 }
