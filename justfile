@@ -90,6 +90,32 @@ test-ui time="1m":
       --time-limit={{time}} --output-path bombadil-output/trace.bin --output-path-overwrite \
       "http://localhost:{{port}}/" bombadil/specification.ts
 
+# Bombadil against the static build, as GitHub Pages serves it: dist/ under the Pages base path, and 404.html
+# for any other path (scripts/serve-static.mjs). Builds the prerendered site with BASE_PATH=/holms-mechanical/.
+test-ui-static time="1m":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ ! -f bombadil/specification.ts ]; then echo "test-ui-static: no bombadil/specification.ts yet"; exit 0; fi
+    chrome="${CHROME:-}"
+    if [ -z "$chrome" ]; then
+        chrome=$(find "$HOME/.cache/puppeteer/chrome-headless-shell" -type f -name chrome-headless-shell 2>/dev/null | sort -V | tail -n 1 || true)
+    fi
+    if [ -z "$chrome" ]; then echo "test-ui-static: no chrome-headless-shell found; run 'just browsers' or set CHROME" >&2; exit 3; fi
+    export CHROME="$chrome"
+    BASE_PATH=/holms-mechanical/ just prerender
+    mkdir -p bombadil-output
+    BASE_PATH=/holms-mechanical/ HM_PORT={{port}} node scripts/serve-static.mjs >/dev/null 2>&1 &
+    server=$!
+    trap 'kill $server 2>/dev/null || true' EXIT
+    site="http://localhost:{{port}}/holms-mechanical/"
+    for _ in $(seq 1 50); do curl -fsS "$site" >/dev/null 2>&1 && break; sleep 0.2; done
+    # CI (ubuntu runners restrict the Chrome sandbox) runs without it; it only ever loads this site.
+    sandbox=""
+    if [ -n "${CI:-}" ]; then sandbox="--no-sandbox"; fi
+    pnpm exec bombadil browser test --headless --chrome-variant headless-shell $sandbox --exit-on-violation \
+      --time-limit={{time}} --output-path bombadil-output/static-trace.bin --output-path-overwrite \
+      "$site" bombadil/specification.ts
+
 # Download chrome-headless-shell (the browser `test-ui` drives) into ~/.cache/puppeteer, outside the repo.
 # Used locally and in CI; the Chrome that ships on ubuntu-latest is not used.
 browsers:
