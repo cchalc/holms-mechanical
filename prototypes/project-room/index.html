@@ -899,7 +899,7 @@
           '<h3 id="h-' + i.id + '">' + esc(i.title) + '</h3>' +
           '<p>' + esc(i.pitch) + '</p>' +
           '<p class="src">Source: ' + esc(i.source) + (i.issue ? ' · <a href="' + REPO + '/issues/' + i.issue + '">Issue #' + i.issue + '</a>' : '') + '</p>' +
-          '<fieldset class="seg"><legend>Choice for: ' + esc(i.title) + '</legend><div class="seg-opts">' + radios + '</div></fieldset>' +
+          '<fieldset class="seg"><legend>Your choice<span class="sr-only"> for ' + esc(i.title) + '</span></legend><div class="seg-opts">' + radios + '</div></fieldset>' +
           '<label class="note-label" for="n-' + i.id + '">Note (optional)</label>' +
           '<textarea id="n-' + i.id + '" data-note="' + i.id + '" maxlength="500" rows="2">' + esc(s.n || '') + '</textarea>' +
           '<p class="counter"><span data-count="' + i.id + '">' + ((s.n || '').length) + '</span>/500</p>' +
@@ -921,6 +921,12 @@
     if (t) state.e[id].n = t; else delete state.e[id].n;
     if (!state.e[id] || (!state.e[id].c && !state.e[id].n)) delete state.e[id];
     afterChange(id);
+  }
+  function sameState(a, b) {
+    return INITIATIVES.every(function (i) {
+      var x = a.e[i.id] || {}, y = b.e[i.id] || {};
+      return x.c === y.c && (x.n || '') === (y.n || '');
+    });
   }
   function afterChange(id) {
     saveStored();
@@ -1009,14 +1015,16 @@
       var stored = loadStored();
       var hasStored = !!(stored && Object.keys(stored.e).length);
       if (fromHash && Object.keys(fromHash.e).length) {
-        // A link is held in memory and only written to storage once the user edits.
-        // It never silently replaces choices already saved in this browser.
-        var same = hasStored && JSON.stringify(stored) === JSON.stringify(fromHash);
+        // A link never silently replaces different choices already saved in this browser.
+        var same = hasStored && sameState(stored, fromHash);
         var replace = !hasStored || same || window.confirm(
           'This link holds different choices from the ones saved in this browser. Replace your saved choices with the link\'s choices?');
         if (replace) {
+          // Accepting (or having nothing saved) is the user's go-ahead: save at once,
+          // so leaving Choose and coming back keeps the link's choices.
           state = fromHash;
-          status = 'Loaded your choices from the link. Edits save in this browser.';
+          saveStored();
+          status = 'Loaded your choices from the link and saved them in this browser.';
         } else {
           state = stored;
           status = 'Kept your saved choices. The link was not loaded.';
