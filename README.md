@@ -71,13 +71,14 @@ Run `just` for the full list. CI runs the same recipes.
 | `just dev` | Dev server with hot reload, server rendering included (http://localhost:5173) |
 | `just build` | Production build: client to `dist/`, server bundle to `.vite/server` |
 | `just preview` | Build, then serve it with the production host `scripts/serve.mjs` |
-| `just check` | **The gate:** typecheck, test, test-scripts, test-tear, leak-scan, check-lock |
+| `just check` | **The gate:** typecheck, lint-oracles, test, test-scripts, test-tear, leak-scan, check-lock |
 | `just typecheck` | `tsc --noEmit` |
 | `just test` | vitest: unit, property, Story/Play and oracle tests |
 | `just test-scripts` | Python unittest for `scripts/` (Fizzy mirror, leak scan, decisions page) |
 | `just test-tear` | tear model test of app navigation, run under Bun |
 | `just test-ui` | Bombadil explores the built site in headless Chrome (about a minute) |
-| `just oracles <files>` | TanStack Oracles gap check: do the oracles catch planted bugs? |
+| `just oracles [files]` | TanStack Oracles gap check: do the oracles catch planted bugs? No arguments checks every owned file |
+| `just lint-oracles` | Lints the oracle files and the code they own (`@tanstack/eslint-plugin-oracles`) |
 | `just leak-scan` | Blocks credentials, personal paths, emails, `.env.local` values, private terms |
 | `just check-lock` | Lockfile may only point at registry.npmjs.org |
 | `just stream <type>/<slug>` | New Worktrunk worktree and branch for one piece of work |
@@ -178,7 +179,7 @@ Pick the cheapest layer that can catch the bug. Bug fixes start with a failing t
 | Models | tear model test of app navigation | `test/ui/App.tear.ts` | `just test-tear` |
 | Scripts | Python unittest, offline (no network, no `gh`) | `scripts/test_*.py` | `just test-scripts` |
 | Whole site in a browser | [Bombadil](https://antithesishq.github.io/bombadil/) | `bombadil/specification.ts` | `just test-ui` |
-| Do the tests catch real bugs? | [TanStack Oracles](https://github.com/TanStack/oracles) and its gap check | `test/oracles/` | `just oracles <files>` |
+| Do the tests catch real bugs? | [TanStack Oracles](https://github.com/TanStack/oracles), its lint rules and gap check | `test/oracles/` | `just lint-oracles`, `just oracles` |
 
 - **Bombadil** explores the built site through link clicks, back, forward and reload. It checks
   that every page has a non-empty title and exactly one h1, that the nav is present, and that no
@@ -200,8 +201,8 @@ Pick the cheapest layer that can catch the bug. Bug fixes start with a failing t
 **CI** ([`.github/workflows/check.yml`](.github/workflows/check.yml)) runs on pushes to `main` and on
 every pull request. It has three jobs: `check` (`just setup`, then `just check`, with full history
 for the leak scan), `ui` (`just browsers`, then `just test-ui`) and `whitespace`
-(`git diff --check`). The oracle gap check isn't in CI; run `just oracles` when you change an oracle
-or the code it owns.
+(`git diff --check`). The oracle lint runs inside `just check`; the gap check doesn't, so run `just oracles` when you
+change an oracle or the code it owns.
 
 ## How work flows
 
@@ -272,7 +273,7 @@ scripts/
   decisions_page.py   Builds content/decisions.md from the decision graph
   leak-scan.sh        Blocks private content from reaching this public repo
   fizzy_sync.py       One-way mirror from GitHub issues to the Fizzy board
-test/                 Unit, property, Story/Play, tear model and oracle tests
+test/                 Unit, property, Story/Play, tear model, oracle and research-ledger tests
 bombadil/             Browser properties Bombadil checks while exploring the built site
 .agents/behaviors/    Rules every agent follows (agentbehavior.dev format)
 .claude/              Project skills (Effect v4, marketing), deciduous commands, hooks

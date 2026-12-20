@@ -335,7 +335,7 @@ pause
 
 # ── 9. Verify ─────────────────────────────────────────────────────────────
 stage "Verify: just check"
-say "The gate CI runs: types, tests, script tests, tear model test, leak scan, lockfile."
+say "The gate CI runs: types, oracle lint, tests, script tests, tear model, leak scan, lockfile."
 if have direnv; then run "Run just check" direnv exec . just check; fi
 say ""
 say "Next: just dev (http://localhost:5173), and read README.md and AGENTS.md."

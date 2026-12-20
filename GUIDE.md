@@ -50,6 +50,12 @@ If you read only five pages, read these, in this order:
 | [Voice of the customer](content/user-research-synthesis.md) | What local drivers care about when choosing a shop, with four customer types |
 | [Customer journeys](content/customer-journey.md) | Seven typical services from first contact to follow-up, with the friction points |
 
+### Finding new customers
+
+| Page | What it answers |
+| :---- | :---- |
+| [Fleet universe](content/fleet-universe.md) | Businesses within about 25 km of the shop that run vehicles it can service, with the sources behind each fact |
+
 ### Marketing
 
 | Page | What it answers |
@@ -114,7 +120,7 @@ efforts are grouped under a **map** issue that lists its tasks:
 | :---- | :---- |
 | [#1 Automation roadmap](https://github.com/cchalc/holms-mechanical/issues/1) | Owner questions, the shop-data groundwork, and the first four prototypes |
 | [#9 Marketing kickstart](https://github.com/cchalc/holms-mechanical/issues/9) | Owner sign-off, setup, weekly posts, videos, sign-ups, and the day-30 review |
-| [#40 Customer acquisition](https://github.com/cchalc/holms-mechanical/issues/40) | Why Tilbury drivers would come to the shop, which fleets might switch, and a findings app |
+| [#40 Customer acquisition](https://github.com/cchalc/holms-mechanical/issues/40) | Why Tilbury drivers would come to the shop, which nearby fleets might switch, and a findings app |
 
 The same issues also appear as cards on a **Fizzy board**, for collaborators who prefer a board
 view. GitHub is the record: if the board and an issue disagree, the issue wins.
