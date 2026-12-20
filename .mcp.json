@@ -3,6 +3,10 @@
     "deciduous": {
       "command": "deciduous",
       "args": ["mcp"]
+    },
+    "fizzy": {
+      "type": "http",
+      "url": "https://mcp.fizzy.do/mcp"
     }
   }
 }
