@@ -2,10 +2,8 @@ import { describe, expect, it } from "vitest"
 import { decodeFindings, emptyFindings, overviewOf, topicInputs } from "#domain/Findings"
 import { fixtureTopic } from "./findings-fixture.ts"
 
-// RED first: these assert the behaviour the decoder must have. They are `it.fails` until the decoder
-// lands, so a passing run means each one still fails; the implementation commit turns them into `it`.
 describe("decodeFindings", () => {
-  it.fails("decodes the fixture ledger into one record of each kind", () => {
+  it("decodes the fixture ledger into one record of each kind", () => {
     const findings = decodeFindings([fixtureTopic()])
     expect(findings.topics).toEqual(["fixture"])
     expect(findings.sources).toHaveLength(1)
@@ -18,17 +16,17 @@ describe("decodeFindings", () => {
     expect(findings.manifests).toHaveLength(1)
   })
 
-  it.fails("gives empty findings when no topic is present", () => {
+  it("gives empty findings when no topic is present", () => {
     expect(decodeFindings([])).toEqual(emptyFindings)
   })
 
-  it.fails("names the topic and the file of a file outside the data contract", () => {
+  it("names the topic and the file of a file outside the data contract", () => {
     const topic = fixtureTopic()
     const bad = { ...topic, files: { ...topic.files, "segment.json": "[]" } }
     expect(() => decodeFindings([bad])).toThrow(/fixture\/segment\.json/)
   })
 
-  it.fails("names the file and the claim of a claim reference that does not resolve", () => {
+  it("names the file and the claim of a claim reference that does not resolve", () => {
     const topic = fixtureTopic()
     const bad = {
       ...topic,
@@ -37,7 +35,7 @@ describe("decodeFindings", () => {
     expect(() => decodeFindings([bad])).toThrow(/no-such-claim/)
   })
 
-  it.fails("refuses a claim whose cited source is not registered", () => {
+  it("refuses a claim whose cited source is not registered", () => {
     const topic = fixtureTopic()
     const bad = {
       ...topic,
@@ -51,7 +49,7 @@ describe("decodeFindings", () => {
 })
 
 describe("topicInputs", () => {
-  it.fails("keeps only the topics of the data contract, grouped by topic", () => {
+  it("keeps only the topics of the data contract, grouped by topic", () => {
     const inputs = topicInputs({
       "/research/why-tilbury/segments.json": "[]",
       "/research/industry-operations/claims.jsonl": "",
@@ -63,7 +61,7 @@ describe("topicInputs", () => {
 })
 
 describe("overviewOf", () => {
-  it.fails("counts the fixture's records and answers with the data", () => {
+  it("counts the fixture's records and answers with the data", () => {
     const overview = overviewOf(decodeFindings([fixtureTopic()]))
     expect(overview.prospects).toBe(1)
     expect(overview.segments).toBe(1)
@@ -73,7 +71,7 @@ describe("overviewOf", () => {
     expect(overview.calls.state).toBe("ready")
   })
 
-  it.fails("says research is in progress when there is no data", () => {
+  it("says research is in progress when there is no data", () => {
     const overview = overviewOf(emptyFindings)
     expect(overview).toMatchObject({ prospects: 0, segments: 0, plays: 0 })
     expect(overview.targets.state).toBe("researching")

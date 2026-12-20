@@ -276,23 +276,282 @@ export const emptyFindings: Findings = {
 }
 
 // ---------------------------------------------------------------------------------------------------
-// Functions. Stubs until the decoder lands (issue #26, step 2).
+// Decoding
 // ---------------------------------------------------------------------------------------------------
 
+// Decoding is strict: a key the schema does not name is an error, not dropped.
+const STRICT = { onExcessProperty: "error" } as const
+
+const errorText = (error: unknown): string => (error instanceof Error ? error.message : String(error))
+
+// Every refusal names the topic and the file it came from, so a broken record is easy to find.
+const refuse = (topic: string, file: string, problem: string): never => {
+  throw new Error(`${topic}/${file}: ${problem}`)
+}
+
+const decodeAt = <S extends Schema.Decoder<unknown>>(schema: S, value: unknown, topic: string, file: string): S["Type"] => {
+  try {
+    return Schema.decodeUnknownSync(schema)(value, STRICT)
+  } catch (error) {
+    return refuse(topic, file, errorText(error))
+  }
+}
+
+// One JSON document, or, for a .jsonl file, one value per non-blank line.
+const parseFile = (topic: string, file: string, text: string): ReadonlyArray<unknown> => {
+  const parse = (source: string, where: string): unknown => {
+    try {
+      return JSON.parse(source)
+    } catch {
+      return refuse(topic, file, `is not valid JSON${where}`)
+    }
+  }
+  if (!file.endsWith(".jsonl")) return [parse(text, "")]
+  return text.split("\n").flatMap((line, index) => (line.trim() === "" ? [] : [parse(line, ` on line ${index + 1}`)]))
+}
+
+// A reference from one record to another must name a record of the same topic.
+const citesKnown = (
+  topic: string,
+  file: string,
+  owner: string,
+  kind: string,
+  ids: ReadonlyArray<string>,
+  known: ReadonlySet<string>
+): void => {
+  for (const id of ids) {
+    if (!known.has(id)) refuse(topic, file, `${owner} cites ${kind} "${id}", which is not in this topic`)
+  }
+}
+
+const idsOf = <T>(records: ReadonlyArray<T>, id: (record: T) => string): Set<string> => new Set(records.map(id))
+
+// One topic's records after their own files decode, with the checks that need only that topic.
+interface TopicData {
+  readonly topic: string
+  readonly sources: ReadonlyArray<Source>
+  readonly evidence: ReadonlyArray<Evidence>
+  readonly claims: ReadonlyArray<Claim>
+  readonly manifests: ReadonlyArray<RunManifest>
+  readonly segments: ReadonlyArray<Segment>
+  readonly channelPlays: ReadonlyArray<ChannelPlay>
+  readonly competitors: ReadonlyArray<Competitor>
+  readonly prospects: ReadonlyArray<Prospect>
+  readonly catalogue: ReadonlyArray<CatalogueEntry>
+  readonly signals: ReadonlyArray<Signal>
+  readonly links: ReadonlyArray<Link>
+}
+
+const decodeTopic = (input: TopicInput): TopicData => {
+  const { topic, files } = input
+  for (const file of Object.keys(files)) {
+    const known = LEDGER_FILES.includes(file) || file === MANIFEST_FILE || RECORD_FILES.includes(file)
+    if (!known) refuse(topic, file, "is not a file the data contract names")
+  }
+  for (const [file, text] of Object.entries(files)) {
+    if (EMAIL_ADDRESS.test(text)) refuse(topic, file, "holds an email address; only business addresses may appear")
+  }
+
+  // A file that is absent is an empty list: a topic may hold only some of its records yet.
+  const decodeFile = <S extends Schema.Decoder<unknown>>(file: string, schema: S): ReadonlyArray<S["Type"]> => {
+    const text = files[file]
+    if (text === undefined) return []
+    return parseFile(topic, file, text).map((value) => decodeAt(schema, value, topic, file))
+  }
+  const decodeList = <S extends Schema.Decoder<unknown>>(file: string, schema: S): ReadonlyArray<S["Type"]> =>
+    decodeFile(file, Schema.Array(schema)).flat()
+
+  const sources = decodeFile("sources.jsonl", Source)
+  const evidence = decodeFile("evidence.jsonl", Evidence)
+  const claims = decodeFile("claims.jsonl", Claim)
+  const manifests = decodeFile(MANIFEST_FILE, RunManifest)
+  const segments = decodeList("segments.json", Segment)
+  const channelPlays = decodeList("channel_plays.json", ChannelPlay)
+  const competitors = decodeList("competitors.json", Competitor)
+  const prospects = decodeList("prospects.json", Prospect)
+  const catalogue = decodeList("catalogue.json", CatalogueEntry)
+  const signals = decodeList("signals.json", Signal)
+  const links = decodeList("links.json", Link)
+
+  const sourceIds = idsOf(sources, (item) => item.source_id)
+  const evidenceIds = idsOf(evidence, (item) => item.evidence_id)
+  const claimIds = idsOf(claims, (item) => item.claim_id)
+  const segmentIds = idsOf(segments, (item) => item.segment_id)
+  const catalogueTypes = idsOf(catalogue, (item) => item.type)
+
+  for (const item of evidence) {
+    citesKnown(topic, "evidence.jsonl", `evidence ${item.evidence_id}`, "source", [item.source_id], sourceIds)
+  }
+  for (const claim of claims) {
+    const owner = `claim ${claim.claim_id}`
+    citesKnown(topic, "claims.jsonl", owner, "source", claim.cited_source_ids, sourceIds)
+    citesKnown(topic, "claims.jsonl", owner, "evidence", claim.evidence_ids, evidenceIds)
+  }
+  for (const manifest of manifests) {
+    if (manifest.topic !== topic) refuse(topic, MANIFEST_FILE, `topic is "${manifest.topic}", not "${topic}"`)
+    for (const step of manifest.steps) {
+      if (step.source_id !== undefined) {
+        citesKnown(topic, MANIFEST_FILE, `step ${step.step_id}`, "source", [step.source_id], sourceIds)
+      }
+    }
+  }
+  for (const segment of segments) {
+    const owner = `segment ${segment.segment_id}`
+    if (segment.size.min > segment.size.max) refuse(topic, "segments.json", `${owner} has size.min above size.max`)
+    citesKnown(topic, "segments.json", owner, "claim", segment.size.claim_ids, claimIds)
+    for (const driver of segment.drivers) {
+      citesKnown(topic, "segments.json", owner, "claim", driver.claim_ids, claimIds)
+    }
+  }
+  for (const play of channelPlays) {
+    const owner = `channel play ${play.play_id}`
+    citesKnown(topic, "channel_plays.json", owner, "segment", [play.segment_id], segmentIds)
+    citesKnown(topic, "channel_plays.json", owner, "claim", play.claim_ids, claimIds)
+    if (play.cost_range !== undefined && play.cost_range.min > play.cost_range.max) {
+      refuse(topic, "channel_plays.json", `${owner} has cost_range.min above cost_range.max`)
+    }
+  }
+  for (const competitor of competitors) {
+    const owner = `competitor ${competitor.competitor_id}`
+    citesKnown(topic, "competitors.json", owner, "claim", competitor.claim_ids, claimIds)
+  }
+  for (const prospect of prospects) {
+    const owner = `prospect ${prospect.prospect_id}`
+    if (prospect.fleet_size.min > prospect.fleet_size.max) {
+      refuse(topic, "prospects.json", `${owner} has fleet_size.min above fleet_size.max`)
+    }
+    citesKnown(topic, "prospects.json", owner, "claim", prospect.claim_ids, claimIds)
+  }
+  for (const entry of catalogue) {
+    citesKnown(topic, "catalogue.json", `signal type ${entry.type}`, "source", entry.sources, sourceIds)
+  }
+  for (const signal of signals) {
+    const owner = `signal ${signal.signal_id}`
+    citesKnown(topic, "signals.json", owner, "signal type", [signal.type], catalogueTypes)
+    citesKnown(topic, "signals.json", owner, "claim", signal.claim_ids, claimIds)
+  }
+  for (const link of links) {
+    const owner = `link ${link.prospect_id} to ${link.competitor_id}`
+    citesKnown(topic, "links.json", owner, "claim", link.claim_ids, claimIds)
+  }
+
+  return {
+    topic,
+    sources,
+    evidence,
+    claims,
+    manifests,
+    segments,
+    channelPlays,
+    competitors,
+    prospects,
+    catalogue,
+    signals,
+    links
+  }
+}
+
 // Groups `research/<topic>/<file>` paths (with or without a leading slash) by topic, keeping only the
-// contract topics.
-export const topicInputs = (_files: Readonly<Record<string, string>>): ReadonlyArray<TopicInput> => {
-  throw new Error("not implemented")
+// contract topics. A path of any other shape, or in any other folder, is not part of the site.
+export const topicInputs = (files: Readonly<Record<string, string>>): ReadonlyArray<TopicInput> => {
+  const byTopic = new Map<string, Record<string, string>>()
+  for (const [path, text] of Object.entries(files)) {
+    const parts = path.split("/").filter((part) => part !== "")
+    if (parts.length !== 3 || parts[0] !== "research") continue
+    const topic = parts[1] ?? ""
+    const file = parts[2] ?? ""
+    if (!ContractTopics.includes(topic)) continue
+    byTopic.set(topic, { ...byTopic.get(topic), [file]: text })
+  }
+  return [...byTopic].map(([topic, topicFiles]) => ({ topic, files: topicFiles }))
 }
 
-// Decodes every topic and checks the references between records. Throws an Error naming the topic,
-// the file and the record when anything does not follow the contract.
-export const decodeFindings = (_inputs: ReadonlyArray<TopicInput>): Findings => {
-  throw new Error("not implemented")
+const compareText = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0)
+
+// Decodes every topic, then checks what only the whole dataset can see: an id is unique within its kind,
+// and a record that cites another topic's record names one that exists. Topics are read in name order,
+// so the result does not depend on the order the caller gives them.
+export const decodeFindings = (inputs: ReadonlyArray<TopicInput>): Findings => {
+  const names = inputs.map((input) => input.topic)
+  const repeated = names.find((name, index) => names.indexOf(name) !== index)
+  if (repeated !== undefined) throw new Error(`research: the topic "${repeated}" is given twice`)
+  const topics = [...inputs].sort((a, b) => compareText(a.topic, b.topic)).map(decodeTopic)
+
+  const sources = topics.flatMap((topic) => topic.sources)
+  const evidence = topics.flatMap((topic) => topic.evidence)
+  const claims = topics.flatMap((topic) => topic.claims)
+  const manifests = topics.flatMap((topic) => topic.manifests)
+  const segments = topics.flatMap((topic) => topic.segments)
+  const channelPlays = topics.flatMap((topic) => topic.channelPlays)
+  const competitors = topics.flatMap((topic) => topic.competitors)
+  const prospects = topics.flatMap((topic) => topic.prospects)
+  const catalogue = topics.flatMap((topic) => topic.catalogue)
+  const signals = topics.flatMap((topic) => topic.signals)
+  const links = topics.flatMap((topic) => topic.links)
+
+  const unique = (kind: string, ids: ReadonlyArray<string>): void => {
+    const seen = new Set<string>()
+    for (const id of ids) {
+      if (seen.has(id)) throw new Error(`research: the ${kind} id "${id}" is used by more than one record`)
+      seen.add(id)
+    }
+  }
+  unique("source", sources.map((item) => item.source_id))
+  unique("evidence", evidence.map((item) => item.evidence_id))
+  unique("claim", claims.map((item) => item.claim_id))
+  unique("run", manifests.map((item) => item.run_id))
+  unique("segment", segments.map((item) => item.segment_id))
+  unique("channel play", channelPlays.map((item) => item.play_id))
+  unique("competitor", competitors.map((item) => item.competitor_id))
+  unique("prospect", prospects.map((item) => item.prospect_id))
+  unique("signal", signals.map((item) => item.signal_id))
+  unique("signal type", catalogue.map((item) => item.type))
+
+  const competitorIds = idsOf(competitors, (item) => item.competitor_id)
+  const prospectIds = idsOf(prospects, (item) => item.prospect_id)
+  for (const prospect of prospects) {
+    if (prospect.current_provider !== undefined && !competitorIds.has(prospect.current_provider)) {
+      throw new Error(
+        `research: prospect ${prospect.prospect_id} names the current provider "${prospect.current_provider}", which is not a fleet competitor`
+      )
+    }
+  }
+  for (const signal of signals) {
+    const known = signal.subject.kind === "prospect" ? prospectIds : competitorIds
+    if (!known.has(signal.subject.id)) {
+      throw new Error(
+        `research: signal ${signal.signal_id} is about the ${signal.subject.kind} "${signal.subject.id}", which does not exist`
+      )
+    }
+  }
+  for (const link of links) {
+    if (!prospectIds.has(link.prospect_id) || !competitorIds.has(link.competitor_id)) {
+      throw new Error(`research: link ${link.prospect_id} to ${link.competitor_id} names a record that does not exist`)
+    }
+  }
+
+  return {
+    topics: topics.map((topic) => topic.topic),
+    sources,
+    evidence,
+    claims,
+    manifests,
+    segments,
+    channelPlays,
+    competitors,
+    prospects,
+    catalogue,
+    signals,
+    links
+  }
 }
 
-// The headline on /findings: counts and one answer per question. Pure, and the same for any order of
-// the records.
+// ---------------------------------------------------------------------------------------------------
+// The overview on /findings
+// ---------------------------------------------------------------------------------------------------
+
+// The headline on /findings: counts and one answer per question. A question with no data is
+// "researching"; otherwise its text is drawn from the data. Pure: it depends on the records, not their order.
 export const Headline = Schema.Struct({
   state: Schema.Literals(["researching", "ready"]),
   text: Schema.String
@@ -309,6 +568,36 @@ export const Overview = Schema.Struct({
 })
 export type Overview = typeof Overview.Type
 
-export const overviewOf = (_findings: Findings): Overview => {
-  throw new Error("not implemented")
+const researching: Headline = { state: "researching", text: "" }
+const counted = (count: number, one: string, many: string): string => (count === 1 ? `1 ${one}` : `${count} ${many}`)
+
+// The segment with the most channel plays, ties broken by segment id.
+const leadSegment = (findings: Findings): Segment | undefined => {
+  const playsOf = (segmentId: string): number =>
+    findings.channelPlays.filter((play) => play.segment_id === segmentId).length
+  return [...findings.segments].sort((a, b) =>
+    playsOf(b.segment_id) - playsOf(a.segment_id) || compareText(a.segment_id, b.segment_id)
+  )[0]
+}
+
+export const overviewOf = (findings: Findings): Overview => {
+  // A prospect marked as a likely existing account is left out of the ranking, so it is not counted here.
+  const prospects = findings.prospects.filter((prospect) => !prospect.likely_existing_account).length
+  const existingAccounts = findings.prospects.length - prospects
+  const lead = leadSegment(findings)
+  return {
+    prospects,
+    existingAccounts,
+    segments: findings.segments.length,
+    plays: findings.channelPlays.length,
+    targets: lead === undefined ? researching : { state: "ready", text: `${lead.name}: ${lead.summary}` },
+    calls: prospects === 0
+      ? researching
+      : {
+        state: "ready",
+        text: `${counted(prospects, "business", "businesses")} in the fleet universe ${prospects === 1 ? "is" : "are"} ` +
+          `not a known fleet account. The ranked call list follows the prospect score. ` +
+          `${counted(existingAccounts, "likely existing account", "likely existing accounts")} left out.`
+      }
+  }
 }
