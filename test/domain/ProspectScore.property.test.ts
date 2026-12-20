@@ -214,4 +214,30 @@ describe("prospect score (properties)", () => {
       })
     )
   })
+
+  it("holds the signal part to 40 however many strong signals there are, near a listed competitor or not", async () => {
+    // Strong, current signals saturate the signal part, so the bonus would push it past 40 without the cap.
+    const strongSignals = gen.int(1, 12).map((count) =>
+      Array.from(
+        { length: count },
+        (): ScoringSignal => ({
+          type: "fleet_hiring",
+          event_date: REFERENCE_DATE,
+          strength: 1,
+          base_strength: 1,
+          window_months: 6
+        })
+      )
+    )
+    verified(
+      checkProperty(prospectGen, strongSignals, (prospect, signals) => {
+        const plain = score({ ...prospect, near_listed_competitor: false }, signals, REFERENCE_DATE)
+        const nearby = score({ ...prospect, near_listed_competitor: true }, signals, REFERENCE_DATE)
+        expect(plain.signal <= 40, "signal-capped-plain").toBe(true)
+        expect(nearby.signal <= 40, "signal-capped-nearby").toBe(true)
+        expect(nearby.signal, "signal-saturates-at-the-cap").toBe(40)
+        expect(nearby.fit + nearby.signal + nearby.proximity, "parts-sum-to-total-at-cap").toBe(nearby.total)
+      })
+    )
+  })
 })
