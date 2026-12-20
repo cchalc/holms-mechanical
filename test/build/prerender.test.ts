@@ -76,9 +76,12 @@ describe("prerendered site", () => {
   })
 })
 
-it("prefixes the home page's body links with the base path", async () => {
+it("prefixes the home page's Markdown body links, outside the nav and the listing", async () => {
   const { handler } = await server()
   const html = await (await handler(new Request(`http://localhost${BASE}/`))).text()
-  expect(html).toContain(`href="${BASE}/research-summary"`)
-  expect(html).not.toContain(`href="undefined/`)
+  // The body is the article without its listing: the nav sits outside the article, and the listing repeats every page.
+  const article = /<article\b[^>]*>([\s\S]*?)<\/article>/.exec(html)?.[1] ?? ""
+  const body = article.replace(/<section\b[^>]*class="listing"[^>]*>[\s\S]*?<\/section>/, "")
+  expect(body).toContain(`href="${BASE}/research-summary"`)
+  expect(body).not.toContain(`href="undefined/`)
 })
