@@ -1,0 +1,119 @@
+[
+  {
+    "type": "competitor_closed",
+    "definition": "A fleet competitor in the 33-shop list stops trading (closed, not just moved or renamed). Counted only when a dated public notice or a direct site or directory change shows it.",
+    "sources": [
+      "src-yellowpages-delta-truck-repair"
+    ],
+    "base_strength": 0.9,
+    "window_months": 24,
+    "notes": "Detectable from free public pages only by diffing directory snapshots or reading a closure notice. No snapshot baseline exists yet, so this run counted none. The YellowPages closure marker for Delta Truck Repair (7195 Progress Way) conflicts with the business's own site and has no date, so it is a lead, not a signal. Google Maps business status cannot be stored under its terms, and the Business in Vancouver and tenant rosters are paywalled or unlisted."
+  },
+  {
+    "type": "competitor_sold_or_listed",
+    "definition": "A fleet competitor is listed for sale or sold. A listing is weaker than a completed sale.",
+    "sources": [
+      "src-dealstream",
+      "src-commercial-sutton"
+    ],
+    "base_strength": 0.5,
+    "window_months": 24,
+    "notes": "Detectable from public broker listings. DealStream blocked automated reads and was read through a search summary. A completed sale needs a registry or news source; the BC Registries search is credential-gated."
+  },
+  {
+    "type": "competitor_ownership_change",
+    "definition": "A fleet competitor changes owner or controlling party without a listing, for example a purchase announced in news, a registry filing, or a new owner named on the site.",
+    "sources": [],
+    "base_strength": 0.6,
+    "window_months": 24,
+    "notes": "Not detectable from a free, no-login source in this run. BC Registries business search and its API need an account or fees, and news sources were paywalled or blocked. A Surrey sale found only in search summaries (Coast Truck and Trailer, Q4 2025) is a lead, because that shop is not in the 33."
+  },
+  {
+    "type": "competitor_lost_cvse",
+    "definition": "A fleet competitor loses or has suspended its designated inspection facility (DIF) status for cause.",
+    "sources": [
+      "src-cvse-bulletin-02-2026",
+      "src-cvse-bulletins-page"
+    ],
+    "base_strength": 0.8,
+    "window_months": 24,
+    "notes": "Partly available: CVSE publishes DIFs suspended or cancelled for cause in a bulletin (since 2026-07-07, 36-month list). The bulletin gives names with no city, and none of the 33 matched by name. The province's DIF finder is a JavaScript app that could not be read, so a current DIF status could not be checked for each shop."
+  },
+  {
+    "type": "new_business_or_location",
+    "definition": "A new fleet business or a new depot or site appears in the scope area (Delta, Richmond, Surrey, Tilbury, Annacis).",
+    "sources": [
+      "src-richmond-licence-page",
+      "src-richmond-licence-2026",
+      "src-surrey-business-licences"
+    ],
+    "base_strength": 0.4,
+    "window_months": 6,
+    "notes": "Public, but the usable sources were unreadable in this run: the Richmond monthly licence PDF has no extractable text, and the Surrey Business Licenses dataset page rendered only its title. A Richmond licence report would be the main source once readable."
+  },
+  {
+    "type": "fleet_hiring",
+    "definition": "A prospect posts a driver, fleet manager or transportation manager role, which suggests growth or a need for fleet upkeep.",
+    "sources": [
+      "src-jobbank-kapa",
+      "src-jobbank-hap",
+      "src-jobbank-acme-employer",
+      "src-jobbank-supreme-chain",
+      "src-jobbank-supersonic-employer",
+      "src-jobbank-lenmark-employer"
+    ],
+    "base_strength": 0.3,
+    "window_months": 6,
+    "notes": "Detectable from Job Bank, which is open for these purposes. The monthly Job Bank CSV was not downloaded in this run. Postings were checked by name through search results, and most posting pages returned HTTP 410 when fetched directly, so dates come from search summaries and are marked paraphrase. Indeed and LinkedIn are barred by their terms, and aggregator pages were not counted."
+  },
+  {
+    "type": "in_house_mechanic_role",
+    "definition": "A prospect posts a truck, trailer or fleet mechanic role (a sign it is building an in-house shop), or drops one (a sign it may be outsourcing). Only posted roles are counted in this run.",
+    "sources": [
+      "src-jobbank-acme-employer",
+      "src-jobbank-supersonic-employer"
+    ],
+    "base_strength": 0.4,
+    "window_months": 6,
+    "notes": "Posting is detectable from Job Bank. Dropping a role is not detectable from a single snapshot; it needs repeated postings over time."
+  },
+  {
+    "type": "provider_complaint",
+    "definition": "A public, dated complaint that names a fleet's maintenance provider (a competitor shop) for slow turnaround, missed inspections or poor work.",
+    "sources": [],
+    "base_strength": 0.5,
+    "window_months": 12,
+    "notes": "Not detectable in this run from a free, dated, public source. Google and Yelp reviews are barred by terms, and the public-review aggregators carry no dates for the reviews read. Local news was paywalled or blocked. Reddit threads about LMIA filings are not complaints about a shop. Undated reviews of ATI, Freeway and Walker were noted but not counted."
+  },
+  {
+    "type": "development_or_permit",
+    "definition": "A development, rezoning or permit at or near a prospect's site that signals a new tenant or site.",
+    "sources": [
+      "src-surrey-dev-apps"
+    ],
+    "base_strength": 0.3,
+    "window_months": 6,
+    "notes": "Partly available. Surrey's Development Applications layer is public and free, but has no date field, so no event can be placed in the window. Richmond and Delta council agendas were not checked in this run; Richmond's are PDFs and most could not be read."
+  },
+  {
+    "type": "registry_change",
+    "definition": "A dated change in a provider or prospect's federal or provincial registration: an operating authority suspension or revocation, an amalgamation, or a dissolution.",
+    "sources": [
+      "src-safer-transworld"
+    ],
+    "base_strength": 0.6,
+    "window_months": 24,
+    "notes": "Partly available. FMCSA's SAFER snapshot is public and free for a USDOT number. BC dissolutions and amalgamations are not sourced: the BC Registries API needs a key and an Account ID, and entity search is fee-based. The 24-month window follows the competitor-closure rule; the owner did not set a window for registry changes."
+  },
+  {
+    "type": "prospect_ownership_change",
+    "definition": "A prospect (a fleet in the universe, not a competitor) is bought or merged. The new owner may consolidate its maintenance.",
+    "sources": [
+      "src-mcl-update",
+      "src-sec-mcl-exhibit"
+    ],
+    "base_strength": 0.5,
+    "window_months": 24,
+    "notes": "Added in this run for the MCL McGill acquisition, which the existing types do not cover. The 24-month window matches competitor ownership change. The owner did not set a window for prospects; this is a proposal to confirm, and the MCL case sits inside any window of 6 months or more."
+  }
+]
