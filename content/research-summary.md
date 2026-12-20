@@ -2,7 +2,7 @@
 title: "Research summary: Holm's Mechanical market picture"
 summary: "Start here. What the research found about Holm's Mechanical, its market and its customers, with opportunities ranked into business-process automation and marketing, and the open questions for the next phase."
 date: 2026-12-19
-tags: [summary, index, strategy, holms-mechanical]
+tags: summary, index, strategy, holms-mechanical
 draft: false
 ---
 

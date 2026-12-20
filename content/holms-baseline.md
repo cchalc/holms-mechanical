@@ -2,7 +2,7 @@
 title: "Holm's Mechanical: business baseline"
 summary: "What Holm's Mechanical in Delta, BC offers, how a customer reaches it, and what its website says about where the business is heading. Built from a crawl of holmsmechanical.ca on 2026-12-19."
 date: 2026-12-19
-tags: [baseline, holms-mechanical, delta-bc, auto-repair]
+tags: baseline, holms-mechanical, delta-bc, auto-repair
 draft: false
 ---
 

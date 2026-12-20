@@ -2,7 +2,7 @@
 title: "Social media audit: where Holm's shows up, and where it should"
 summary: "A scored audit of Holm's Mechanical's social and local profiles (Facebook, Instagram, LinkedIn, Google Business Profile, YouTube, TikTok, X, Nextdoor), benchmarked against local competitors, with a verdict per platform and a 30-day plan."
 date: 2026-12-19
-tags: [social-media, audit, marketing, google-business-profile, holms-mechanical]
+tags: social-media, audit, marketing, google-business-profile, holms-mechanical
 draft: false
 ---
 

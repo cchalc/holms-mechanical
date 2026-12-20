@@ -2,7 +2,7 @@
 title: "Competitive landscape: Delta and the South Fraser"
 summary: "Who Holm's Mechanical competes with for Delta, Ladner, Tsawwassen and Tilbury drivers, how they position themselves, and where the open ground is."
 date: 2026-12-19
-tags: [competitive-analysis, positioning, delta-bc, auto-repair, tires]
+tags: competitive-analysis, positioning, delta-bc, auto-repair, tires
 draft: false
 ---
 

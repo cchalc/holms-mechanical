@@ -2,7 +2,7 @@
 title: "Voice of the customer: secondary user research"
 summary: "What Lower Mainland drivers say about choosing and using a repair or tire shop, distilled into themes, jobs-to-be-done, four personas and a plan for talking to real Holm's customers."
 date: 2026-12-19
-tags: [user-research, personas, jobs-to-be-done, reviews, voice-of-customer]
+tags: user-research, personas, jobs-to-be-done, reviews, voice-of-customer
 draft: false
 ---
 

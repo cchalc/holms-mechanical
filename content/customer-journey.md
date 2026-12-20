@@ -2,7 +2,7 @@
 title: "Customer journeys: how typical services flow end to end"
 summary: "The generic repair-shop journey, then seven service flows (tire changeover, check-engine diagnosis, brakes, maintenance, out-of-province inspection, CVSE inspection, fleet account), each with Holm's today, pain points and automation and marketing hooks."
 date: 2026-12-19
-tags: [customer-journey, service-blueprint, automation, operations, holms-mechanical]
+tags: customer-journey, service-blueprint, automation, operations, holms-mechanical
 draft: false
 ---
 
