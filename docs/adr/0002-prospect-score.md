@@ -108,7 +108,7 @@ and likely existing accounts never appear in the ranking.
   the why-now text repeats it.
 - **Tractor-and-trailer carriers rank in the middle.** 30 of the 53 prospects run tractors and
   trailers only. Averaging the vehicle types gives them 8 of 15, where a van or truck fleet gets 13
-  to 15. Their median rank is 25 of 53, yet 13 of the top 15 still include tractors, because distance
+  to 15. Their median rank is 24 of 53, yet 13 of the top 15 still include tractors, because distance
   and CVSE carry most of the score. This is the main place where the owner's view should change the
   result.
 - **Weights are data-backed only where the data is.** Base strengths, windows and evidence strengths
@@ -162,8 +162,8 @@ the ranking. The owner's answer goes into the code and this ADR in one commit.
 - Four catalogue types are marked not available: competitor ownership change, new business or
   location, in-house mechanic role, and provider complaint. They count nothing, and the data holds no
   signal of those types.
-- By vehicle mix: 30 prospects run tractors and trailers only (median rank 25 of 53), 4 run tractors
-  only (median 16), 17 run no tractors (median 43; many are small tow, rental and courier fleets),
+- By vehicle mix: 30 prospects run tractors and trailers only (median rank 24 of 53), 4 run tractors
+  only (median 10.5), 17 run no tractors (median 43; many are small tow, rental and courier fleets),
   and 2 mix tractors with vans or trucks.
 
 ## Limits

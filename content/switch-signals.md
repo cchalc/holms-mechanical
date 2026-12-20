@@ -203,12 +203,14 @@ weight is in one module, `src/domain/ProspectScore.ts`, and the reasons are in
 - **The signal part is small today.** 6 of the 53 have a dated in-window signal (the highest is 8, MCL McGill); another 17 score only the 2-point Newton bonus, which is distance, not a signal; the order is set mostly by fit and distance.
 - **The Newton listing adds 2 points to 20 nearby fleets.** The listing is not confirmed to be the
   same business as the DealStream listing, and its buyer is unknown. Nearby fleets are not customers.
-- **Tractor-heavy fleets rank lower, and the weighting is the owner's call.** 36 of the 53
-  prospects run tractors, and 30 run tractors and trailers only. Their vehicle points average 8 of
-  15, where a van or truck fleet gets 13 to 15. At the same size and CVSE likelihood, a tractor fleet
-  ranks lower. Even so, 13 of the top 15 include tractors, because distance and CVSE carry most of
-  the score. Whether to weight tractors more heavily, or to count only trailers, vans and trucks, is
-  an owner decision (ADR 0002, options 1 to 3).
+- **Tractor fleets score less on vehicle fit, but still fill the top of the list.** 36 of the 53
+  prospects run tractors. Fleets with tractors only (4) have a median rank of 10.5 of 53, and fleets
+  with tractors and trailers only (30) a median of 24. Fleets with no tractors (17) have a median of 43.
+  Tractor-and-trailer fleets average 8 of 15 on vehicle points, where a van or truck fleet gets 13 to
+  15. At the same size and CVSE likelihood, a tractor fleet scores less on fit. Even so, 13 of the top
+  15 include tractors, because distance and CVSE carry most of the score. Whether to weight tractors
+  more heavily, or to count only trailers, vans and trucks, is an owner decision (ADR 0002, options 1
+  to 3).
 - **Openers are drafts.** One is written for every prospect so the data is complete, but only the
   top 15 are shown here. None has been sent.
 - **One proposed window moves a score today.** The 24-month window for a prospect's ownership change

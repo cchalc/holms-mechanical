@@ -134,7 +134,7 @@ describe("the Switch signals page and ADR 0002 state the ranking's numbers", () 
     expect(page).toContain(topSentence(derived()))
   })
 
-  it.fails("titles the tractor point as a fit point, and states the derived medians on the page and in the ADR", () => {
+  it("titles the tractor point as a fit point, and states the derived medians on the page and in the ADR", () => {
     const d = derived()
     expect(page).toContain("**Tractor fleets score less on vehicle fit, but still fill the top of the list.**")
     expect(page).toContain(
