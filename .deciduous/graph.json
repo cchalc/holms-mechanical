@@ -340,6 +340,16 @@
       "to_change_id": "c2e03ff2-3537-497b-aede-f7d5f4a8927a",
       "weight": 1.0
     },
+    "78c2ad4087e436ce0e71": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:16:32.956385-07:00",
+      "edge_id": "78c2ad4087e436ce0e71",
+      "edge_type": "leads_to",
+      "from_change_id": "30493825-8724-43cf-a60f-c9c4028c21b8",
+      "rationale": "shapes the tool roles",
+      "to_change_id": "882e929b-d944-4441-85b7-1dcc2dc36432",
+      "weight": 1.0
+    },
     "7b60380898bb091fc1ca": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:54:23.131321-07:00",
@@ -440,6 +450,16 @@
       "from_change_id": "e371334c-ffc5-436b-b852-09e8cc36c54e",
       "rationale": "Retail ops cluster",
       "to_change_id": "9bf2674d-e59c-48f8-80e6-e182fd54172e",
+      "weight": 1.0
+    },
+    "8cd865bf12514af1fe18": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:16:32.407356-07:00",
+      "edge_id": "8cd865bf12514af1fe18",
+      "edge_type": "leads_to",
+      "from_change_id": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
+      "rationale": "stream 2: strategy pages and drafts",
+      "to_change_id": "5d376cbf-6c63-413d-81de-15a340d1db2d",
       "weight": 1.0
     },
     "9029517ce3676b53cf7e": {
@@ -572,6 +592,16 @@
       "from_change_id": "30493825-8724-43cf-a60f-c9c4028c21b8",
       "rationale": "approach considered",
       "to_change_id": "f7121e9b-809d-46e3-8795-c50920f9bdc5",
+      "weight": 1.0
+    },
+    "c424b6ce7ce31231d39e": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:16:32.649537-07:00",
+      "edge_id": "c424b6ce7ce31231d39e",
+      "edge_type": "leads_to",
+      "from_change_id": "5d376cbf-6c63-413d-81de-15a340d1db2d",
+      "rationale": "result",
+      "to_change_id": "f2139dd3-52ce-4185-9d10-0d974602d9b2",
       "weight": 1.0
     },
     "c635bda9c3889398e7d3": {
@@ -1206,6 +1236,27 @@
       "title": "Added competitive landscape page",
       "updated_at": "2026-12-19T22:14:49.783767-07:00"
     },
+    "5d376cbf-6c63-413d-81de-15a340d1db2d": {
+      "author": "Christopher Chalcraft",
+      "change_id": "5d376cbf-6c63-413d-81de-15a340d1db2d",
+      "created_at": "2026-12-19T23:16:32.311542-07:00",
+      "metadata": {
+        "branch": "main",
+        "commit": "d1f4af774e793f3b1fb5c4b6cadb3e207c0bf590f91c8d081626c6ffba00d350",
+        "confidence": 90,
+        "files": [
+          "content/marketing-plan.md",
+          "content/brand-brief.md",
+          "content/marketing-tools.md",
+          "content/content-calendar.md",
+          "content/first-week-drafts.md"
+        ]
+      },
+      "node_type": "action",
+      "status": "completed",
+      "title": "Add marketing plan, brand brief, tools, January calendar and first-week drafts pages",
+      "updated_at": "2026-12-19T23:16:32.744381-07:00"
+    },
     "613cf011-89bb-470f-9fe0-00d593d0b776": {
       "author": "Christopher Chalcraft",
       "change_id": "613cf011-89bb-470f-9fe0-00d593d0b776",
@@ -1358,6 +1409,19 @@
       "status": "completed",
       "title": "Write research to content/ in this public repo",
       "updated_at": "2026-12-19T22:12:42.335454-07:00"
+    },
+    "882e929b-d944-4441-85b7-1dcc2dc36432": {
+      "author": "Christopher Chalcraft",
+      "change_id": "882e929b-d944-4441-85b7-1dcc2dc36432",
+      "created_at": "2026-12-19T23:16:32.844585-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 85
+      },
+      "node_type": "observation",
+      "status": "completed",
+      "title": "Tool check: Tesseract is desktop-only; Kit free plan has no automations; Buffer free = 3 channels x 10 queued posts; Pomelli free and available in Canada",
+      "updated_at": "2026-12-19T23:16:32.844585-07:00"
     },
     "8868abdb-3d21-470a-98c3-839aa04b91a2": {
       "author": "Christopher Chalcraft",
@@ -1699,6 +1763,19 @@
       "status": "completed",
       "title": "Added customer journey blueprints",
       "updated_at": "2026-12-19T22:32:56.957205-07:00"
+    },
+    "f2139dd3-52ce-4185-9d10-0d974602d9b2": {
+      "author": "Christopher Chalcraft",
+      "change_id": "f2139dd3-52ce-4185-9d10-0d974602d9b2",
+      "created_at": "2026-12-19T23:16:32.517245-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 90
+      },
+      "node_type": "outcome",
+      "status": "completed",
+      "title": "Five pages merged; just check green; Bombadil 1-minute run clean; all 12 internal links resolve",
+      "updated_at": "2026-12-19T23:16:32.517245-07:00"
     },
     "f70d725f-ca40-4d4e-8fb9-c0d45501905f": {
       "author": "Christopher Chalcraft",
