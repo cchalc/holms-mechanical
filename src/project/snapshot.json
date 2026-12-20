@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T20:47:08Z",
+  "generated_at": "2026-12-20T21:05:30Z",
   "github": [
     {
       "closed_at": null,
@@ -740,6 +740,34 @@
       "workstream": "platform"
     },
     {
+      "closed_at": null,
+      "created_at": "2026-12-20T21:00:51Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "needs-triage"
+      ],
+      "merged_at": null,
+      "number": 80,
+      "state": "open",
+      "title": "Oracle: pre-existing gaps in HomePage and isCalendarDate",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T21:00:53Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "needs-triage"
+      ],
+      "merged_at": null,
+      "number": 81,
+      "state": "open",
+      "title": "Oracle: decide a client-side law for App wiring",
+      "workstream": "platform"
+    },
+    {
       "closed_at": "2026-12-20T07:26:33Z",
       "created_at": "2026-12-20T06:49:08Z",
       "kind": "pr",
@@ -1015,13 +1043,13 @@
       "workstream": "research"
     },
     {
-      "closed_at": null,
+      "closed_at": "2026-12-20T21:05:05Z",
       "created_at": "2026-12-20T20:45:22Z",
       "kind": "pr",
       "labels": [],
-      "merged_at": null,
+      "merged_at": "2026-12-20T21:05:05Z",
       "number": 78,
-      "state": "open",
+      "state": "merged",
       "title": "docs(prototype): add project room mock",
       "workstream": "platform"
     },
@@ -1035,6 +1063,17 @@
       "state": "open",
       "title": "feat(pages): prerender the site for GitHub Pages",
       "workstream": "collaboration"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T21:01:32Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": null,
+      "number": 82,
+      "state": "open",
+      "title": "feat(project): add project room data",
+      "workstream": "platform"
     }
   ],
   "graph": {
@@ -1136,36 +1175,6 @@
         "type": "leads_to"
       },
       {
-        "from": "0fc82c27-050d-821e-a8eb-297bd5b6822a",
-        "rationale": "files changed in this turn",
-        "to": "09ac901f-3ad3-84f9-987a-6b53e3f60187",
-        "type": "leads_to"
-      },
-      {
-        "from": "0fc82c27-050d-821e-a8eb-297bd5b6822a",
-        "rationale": "commit made in this turn",
-        "to": "0dd64290-3915-8265-a2ac-60a1f638245c",
-        "type": "leads_to"
-      },
-      {
-        "from": "0fc82c27-050d-821e-a8eb-297bd5b6822a",
-        "rationale": "the assistant's report at the end of the turn",
-        "to": "0de07084-07db-8734-8f60-f4a8f26c6227",
-        "type": "leads_to"
-      },
-      {
-        "from": "0fc82c27-050d-821e-a8eb-297bd5b6822a",
-        "rationale": "commit made in this turn",
-        "to": "89d4f82b-ac0f-8b96-95fb-6e730ee36f5f",
-        "type": "leads_to"
-      },
-      {
-        "from": "0fc82c27-050d-821e-a8eb-297bd5b6822a",
-        "rationale": "files changed in this turn",
-        "to": "c613def3-518a-8b11-91a0-8471ac5855a4",
-        "type": "leads_to"
-      },
-      {
         "from": "0fd0539c-7f17-4ef4-b5d3-47b932a691b1",
         "rationale": "Revisit resolved",
         "to": "5bafc607-7086-425d-b6d7-6b2a1844dc27",
@@ -1175,36 +1184,6 @@
         "from": "11f867ba-d94f-4216-89f1-deb3dab28510",
         "rationale": "harness",
         "to": "a8d7eb1c-1be0-49f4-a99b-ca1e3b5bfda7",
-        "type": "leads_to"
-      },
-      {
-        "from": "13fdf028-73ad-867a-a971-19a728dbd26e",
-        "rationale": "files changed in this turn",
-        "to": "2413cf98-626e-8848-94bd-7da12a3929f0",
-        "type": "leads_to"
-      },
-      {
-        "from": "13fdf028-73ad-867a-a971-19a728dbd26e",
-        "rationale": "commit made in this turn",
-        "to": "70689407-a704-8791-98ab-1c783c01cc36",
-        "type": "leads_to"
-      },
-      {
-        "from": "13fdf028-73ad-867a-a971-19a728dbd26e",
-        "rationale": "commit made in this turn",
-        "to": "7b868ba3-983d-803e-906a-ecc975734f2f",
-        "type": "leads_to"
-      },
-      {
-        "from": "1932af8c-62bd-8aed-974a-eae7ab8b796d",
-        "rationale": "files changed in this turn",
-        "to": "582999a2-0ad2-8467-8f32-ef22368d8069",
-        "type": "leads_to"
-      },
-      {
-        "from": "1932af8c-62bd-8aed-974a-eae7ab8b796d",
-        "rationale": "the assistant's report at the end of the turn",
-        "to": "dd437a11-60c6-89a4-8fb6-37c6a6d4634a",
         "type": "leads_to"
       },
       {
@@ -1319,12 +1298,6 @@
         "from": "30493825-8724-43cf-a60f-c9c4028c21b8",
         "rationale": "approach considered",
         "to": "6c3f723d-74dd-4bc1-8f4a-60b6d96d6477",
-        "type": "leads_to"
-      },
-      {
-        "from": "30493825-8724-43cf-a60f-c9c4028c21b8",
-        "rationale": "prompt 2 of the session",
-        "to": "70e636d4-0452-8f5f-926b-0462ad3d0803",
         "type": "leads_to"
       },
       {
@@ -1484,6 +1457,12 @@
         "type": "leads_to"
       },
       {
+        "from": "4e181d56-9c48-4712-ab2d-21e2131314cc",
+        "rationale": "design mock for the chosen /project app",
+        "to": "6c5d9b4d-8703-47db-bbbd-f17919ba88a5",
+        "type": "leads_to"
+      },
+      {
         "from": "4e622b05-c6f6-4b5f-a5b1-955c37f0cc52",
         "rationale": "user chose content/",
         "to": "26c75667-af42-46fd-abb3-6e04f1d04dd4",
@@ -1604,72 +1583,6 @@
         "type": "rejected"
       },
       {
-        "from": "64ebd162-f0c1-897a-a75f-a8668398e44f",
-        "rationale": "prompt 12 of the session",
-        "to": "0fc82c27-050d-821e-a8eb-297bd5b6822a",
-        "type": "leads_to"
-      },
-      {
-        "from": "64ebd162-f0c1-897a-a75f-a8668398e44f",
-        "rationale": "prompt 11 of the session",
-        "to": "13fdf028-73ad-867a-a971-19a728dbd26e",
-        "type": "leads_to"
-      },
-      {
-        "from": "64ebd162-f0c1-897a-a75f-a8668398e44f",
-        "rationale": "prompt 9 of the session",
-        "to": "1932af8c-62bd-8aed-974a-eae7ab8b796d",
-        "type": "leads_to"
-      },
-      {
-        "from": "64ebd162-f0c1-897a-a75f-a8668398e44f",
-        "rationale": "the assistant's report at the end of the turn",
-        "to": "5e3468b0-adb1-8b37-ba82-378aeb6fe59d",
-        "type": "leads_to"
-      },
-      {
-        "from": "64ebd162-f0c1-897a-a75f-a8668398e44f",
-        "rationale": "prompt 7 of the session",
-        "to": "682b1d4c-4406-8f08-aabf-c2c6655f5117",
-        "type": "leads_to"
-      },
-      {
-        "from": "64ebd162-f0c1-897a-a75f-a8668398e44f",
-        "rationale": "command run in this turn",
-        "to": "c120ad8b-6c3a-8c33-ad13-d8ac92e1d52a",
-        "type": "leads_to"
-      },
-      {
-        "from": "682b1d4c-4406-8f08-aabf-c2c6655f5117",
-        "rationale": "commit made in this turn",
-        "to": "301114f9-a392-8c63-995b-04bb30b8924d",
-        "type": "leads_to"
-      },
-      {
-        "from": "682b1d4c-4406-8f08-aabf-c2c6655f5117",
-        "rationale": "files changed in this turn",
-        "to": "4f85aca3-a126-85c1-b7ce-eb8769c675f6",
-        "type": "leads_to"
-      },
-      {
-        "from": "682b1d4c-4406-8f08-aabf-c2c6655f5117",
-        "rationale": "the assistant's report at the end of the turn",
-        "to": "83492591-2e11-818a-bac2-bea4f37330db",
-        "type": "leads_to"
-      },
-      {
-        "from": "682b1d4c-4406-8f08-aabf-c2c6655f5117",
-        "rationale": "commit made in this turn",
-        "to": "834f5c29-e658-8eb5-9aca-d730278b6357",
-        "type": "leads_to"
-      },
-      {
-        "from": "682b1d4c-4406-8f08-aabf-c2c6655f5117",
-        "rationale": "commit made in this turn",
-        "to": "df69b4ac-8761-88a5-bf80-9c4e7865129e",
-        "type": "leads_to"
-      },
-      {
         "from": "6b001831-1293-4111-b00f-c47d377de220",
         "rationale": "Owner chose wizards for devs and client",
         "to": "02f77258-bc8d-490b-8a77-20bdab6f4163",
@@ -1680,6 +1593,12 @@
         "rationale": "owner: no Spyglass, avoid paid for now",
         "to": "f7256375-311d-4e3c-a07d-30503b6ef065",
         "type": "rejected"
+      },
+      {
+        "from": "6c5d9b4d-8703-47db-bbbd-f17919ba88a5",
+        "rationale": "result",
+        "to": "8658d7e4-7057-4ac2-bef6-0c3c3e884c73",
+        "type": "leads_to"
       },
       {
         "from": "6ea9af4f-0af6-46a3-97b2-a70a38fb93bb",
@@ -2030,12 +1949,6 @@
         "type": "chosen"
       },
       {
-        "from": "df69b4ac-8761-88a5-bf80-9c4e7865129e",
-        "rationale": "command run in this turn",
-        "to": "40a72cd0-fd4e-86f6-a4af-19800cdcc196",
-        "type": "leads_to"
-      },
-      {
         "from": "e1537465-a0d5-41a5-a5d4-6dfa7ee28768",
         "rationale": "Ontology entity-to-table mapping undocumented; maturity unclear",
         "to": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
@@ -2146,22 +2059,6 @@
     ],
     "nodes": [
       {
-        "created_at": "2026-12-20T04:34:14Z",
-        "id": "64ebd162-f0c1-897a-a75f-a8668398e44f",
-        "status": "completed",
-        "title": "holms-mechanical-plumbing-bootstrap",
-        "type": "goal",
-        "workstream": "platform"
-      },
-      {
-        "created_at": "2026-12-20T04:55:50Z",
-        "id": "c120ad8b-6c3a-8c33-ad13-d8ac92e1d52a",
-        "status": "completed",
-        "title": "git commit failed",
-        "type": "outcome",
-        "workstream": "platform"
-      },
-      {
         "created_at": "2026-12-20T05:01:42Z",
         "id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
         "status": "active",
@@ -2232,14 +2129,6 @@
         "status": "pending",
         "title": "Analytics (Python, uv) deferred; recommend a dedicated repo later",
         "type": "decision",
-        "workstream": "platform"
-      },
-      {
-        "created_at": "2026-12-20T05:10:53Z",
-        "id": "5e3468b0-adb1-8b37-ba82-378aeb6fe59d",
-        "status": "completed",
-        "title": "That failed because the ! prompt can't answer worktrunk's interactive question. The listing it…",
-        "type": "outcome",
         "workstream": "platform"
       },
       {
@@ -2343,14 +2232,6 @@
         "workstream": "collaboration"
       },
       {
-        "created_at": "2026-12-20T05:23:21Z",
-        "id": "682b1d4c-4406-8f08-aabf-c2c6655f5117",
-        "status": "completed",
-        "title": "fizzy does not show up",
-        "type": "goal",
-        "workstream": "collaboration"
-      },
-      {
         "created_at": "2026-12-20T05:23:48Z",
         "id": "29a0af1d-f829-4c01-b0aa-34fe1eb8c05e",
         "status": "completed",
@@ -2429,15 +2310,6 @@
         "title": "ai_parse_document needs DBR 17.3+ and region/tier checks; ai_query does not accept PDFs; ai_extract v2.1 gives citations and confidence",
         "type": "observation",
         "workstream": "operations"
-      },
-      {
-        "commit": "28b890b",
-        "created_at": "2026-12-20T05:27:38Z",
-        "id": "834f5c29-e658-8eb5-9aca-d730278b6357",
-        "status": "completed",
-        "title": "Committed: docs(agents): point bombadil at the node host",
-        "type": "action",
-        "workstream": "platform"
       },
       {
         "commit": "3f4fa9f",
@@ -2645,14 +2517,6 @@
         "workstream": "platform"
       },
       {
-        "created_at": "2026-12-20T06:06:53Z",
-        "id": "4f85aca3-a126-85c1-b7ce-eb8769c675f6",
-        "status": "completed",
-        "title": "Write <path> <path>",
-        "type": "action",
-        "workstream": "platform"
-      },
-      {
         "commit": "26e8ed5",
         "created_at": "2026-12-20T06:08:58Z",
         "id": "2d64ad5d-c729-4990-9b0f-a90f29ec6e13",
@@ -2719,68 +2583,10 @@
         "workstream": "platform"
       },
       {
-        "commit": "edd46ac",
-        "created_at": "2026-12-20T06:19:17Z",
-        "id": "301114f9-a392-8c63-995b-04bb30b8924d",
-        "status": "completed",
-        "title": "Committed: feat(bespoke): add --no-comment to fizzy mirror",
-        "type": "action",
-        "workstream": "collaboration"
-      },
-      {
-        "commit": "1e1e13c",
-        "created_at": "2026-12-20T06:19:41Z",
-        "id": "df69b4ac-8761-88a5-bf80-9c4e7865129e",
-        "status": "completed",
-        "title": "Committed: G docs(bespoke): checkpoint the side-project skill",
-        "type": "action",
-        "workstream": "platform"
-      },
-      {
-        "created_at": "2026-12-20T06:20:10Z",
-        "id": "40a72cd0-fd4e-86f6-a4af-19800cdcc196",
-        "status": "completed",
-        "title": "Opened PR #13",
-        "type": "outcome",
-        "workstream": "platform"
-      },
-      {
         "created_at": "2026-12-20T06:20:33Z",
         "id": "595d5fd1-4e69-48e3-afe6-81e785972ab0",
         "status": "completed",
         "title": "side-project skill v0.1.0 in the public skills repo, draft PR stacked on bootstrap-project",
-        "type": "outcome",
-        "workstream": "platform"
-      },
-      {
-        "created_at": "2026-12-20T06:21:01Z",
-        "id": "83492591-2e11-818a-bac2-bea4f37330db",
-        "status": "completed",
-        "title": "The plumbing is done. The skill is in a draft PR,…",
-        "type": "outcome",
-        "workstream": "platform"
-      },
-      {
-        "created_at": "2026-12-20T06:26:08Z",
-        "id": "1932af8c-62bd-8aed-974a-eae7ab8b796d",
-        "status": "completed",
-        "title": "commit early and often. commit push pr always.",
-        "type": "goal",
-        "workstream": "platform"
-      },
-      {
-        "created_at": "2026-12-20T06:26:19Z",
-        "id": "582999a2-0ad2-8467-8f32-ef22368d8069",
-        "status": "completed",
-        "title": "Write <path>",
-        "type": "action",
-        "workstream": "platform"
-      },
-      {
-        "created_at": "2026-12-20T06:27:42Z",
-        "id": "dd437a11-60c6-89a4-8fb6-37c6a6d4634a",
-        "status": "completed",
-        "title": "After a quick look around, here are three spots where a rule would protect what visitors see. You…",
         "type": "outcome",
         "workstream": "platform"
       },
@@ -2839,14 +2645,6 @@
         "title": "Local receiver behind a tunnel, gh CLI for GitHub writes",
         "type": "option",
         "workstream": "collaboration"
-      },
-      {
-        "created_at": "2026-12-20T06:40:13Z",
-        "id": "70e636d4-0452-8f5f-926b-0462ad3d0803",
-        "status": "completed",
-        "title": "well... no spyglass. avoid paid for now.",
-        "type": "goal",
-        "workstream": "platform"
       },
       {
         "created_at": "2026-12-20T06:40:39Z",
@@ -3078,14 +2876,6 @@
         "workstream": "research"
       },
       {
-        "created_at": "2026-12-20T07:22:37Z",
-        "id": "13fdf028-73ad-867a-a971-19a728dbd26e",
-        "status": "completed",
-        "title": "1. yes",
-        "type": "goal",
-        "workstream": "platform"
-      },
-      {
         "created_at": "2026-12-20T07:26:09Z",
         "id": "e6334348-5466-400e-9714-ddcccaeecdf7",
         "status": "completed",
@@ -3094,38 +2884,12 @@
         "workstream": "collaboration"
       },
       {
-        "created_at": "2026-12-20T07:26:12Z",
-        "id": "2413cf98-626e-8848-94bd-7da12a3929f0",
-        "status": "completed",
-        "title": "Write /tmp/hm-readme/README.md",
-        "type": "action",
-        "workstream": "platform"
-      },
-      {
         "created_at": "2026-12-20T07:27:15Z",
         "id": "fd0d7196-e391-41f8-bea2-2e8c9fcc1240",
         "status": "pending",
         "title": "Not-found page stays minimal: \"Page not found\" and a link home (owner, 2026-12-20)",
         "type": "decision",
         "workstream": "collaboration"
-      },
-      {
-        "commit": "8f3491a",
-        "created_at": "2026-12-20T07:30:14Z",
-        "id": "70689407-a704-8791-98ab-1c783c01cc36",
-        "status": "completed",
-        "title": "Committed: G docs(readme): explain research, site and workflow",
-        "type": "action",
-        "workstream": "research"
-      },
-      {
-        "commit": "918f862",
-        "created_at": "2026-12-20T07:35:21Z",
-        "id": "7b868ba3-983d-803e-906a-ecc975734f2f",
-        "status": "completed",
-        "title": "Committed: G fix(scan): skip public npm scopes in the lockfile",
-        "type": "action",
-        "workstream": "platform"
       },
       {
         "created_at": "2026-12-20T07:35:22Z",
@@ -3174,14 +2938,6 @@
         "title": "Merged PR #46: HTML layout mock of the findings views (#27)",
         "type": "action",
         "workstream": "research"
-      },
-      {
-        "created_at": "2026-12-20T19:06:56Z",
-        "id": "0fc82c27-050d-821e-a8eb-297bd5b6822a",
-        "status": "completed",
-        "title": "commit, push, checkpoint, and I will clear the session and start working on more of a user…",
-        "type": "goal",
-        "workstream": "platform"
       },
       {
         "created_at": "2026-12-20T19:07:00Z",
@@ -3246,48 +3002,6 @@
         "title": "GUIDE.md + site home; generated decisions page; dev wizard + client tour; teach left to the owner",
         "type": "decision",
         "workstream": "collaboration"
-      },
-      {
-        "created_at": "2026-12-20T19:08:14Z",
-        "id": "c613def3-518a-8b11-91a0-8471ac5855a4",
-        "status": "completed",
-        "title": "Write <path>",
-        "type": "action",
-        "workstream": "platform"
-      },
-      {
-        "commit": "816b684",
-        "created_at": "2026-12-20T19:08:29Z",
-        "id": "0dd64290-3915-8265-a2ac-60a1f638245c",
-        "status": "completed",
-        "title": "Committed: G chore(graph): record the session decisions",
-        "type": "action",
-        "workstream": "collaboration"
-      },
-      {
-        "commit": "7c2dcdf",
-        "created_at": "2026-12-20T19:09:57Z",
-        "id": "89d4f82b-ac0f-8b96-95fb-6e730ee36f5f",
-        "status": "completed",
-        "title": "Committed: G chore(graph): record the session decisions",
-        "type": "action",
-        "workstream": "collaboration"
-      },
-      {
-        "created_at": "2026-12-20T19:10:40Z",
-        "id": "09ac901f-3ad3-84f9-987a-6b53e3f60187",
-        "status": "completed",
-        "title": "Write <path>",
-        "type": "action",
-        "workstream": "platform"
-      },
-      {
-        "created_at": "2026-12-20T19:11:26Z",
-        "id": "0de07084-07db-8734-8f60-f4a8f26c6227",
-        "status": "completed",
-        "title": "I've pushed the checkpoint branch and opened its PR. Once CI passes I'll merge it, then sync the…",
-        "type": "outcome",
-        "workstream": "platform"
       },
       {
         "created_at": "2026-12-20T19:12:42Z",
@@ -3471,6 +3185,23 @@
         "title": "Merged hotfix PR #77: removed unsourced negative claims about two named prospects",
         "type": "action",
         "workstream": "research"
+      },
+      {
+        "commit": "60cc316",
+        "created_at": "2026-12-20T21:05:30Z",
+        "id": "6c5d9b4d-8703-47db-bbbd-f17919ba88a5",
+        "status": "completed",
+        "title": "Project room design mock merged (PR #78)",
+        "type": "action",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T21:05:30Z",
+        "id": "8658d7e4-7057-4ac2-bef6-0c3c3e884c73",
+        "status": "completed",
+        "title": "Mock merged: five screens in brand, review fixes for share-link persistence",
+        "type": "outcome",
+        "workstream": "marketing"
       }
     ]
   },
