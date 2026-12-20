@@ -131,6 +131,15 @@ export const replayInputOf = (findings: Findings): ReplayInput => ({
   ]
 })
 
+// A step's label with every full URL in it reduced to the URL's host, as a source is. Real labels name their
+// page ("Crane dump of https://..."), and a full locator must not reach the view.
+export const labelOf = (label: string): string =>
+  label.replace(/https?:\/\/\S+/g, (match) => {
+    const trailing = /[.,;:)]*$/.exec(match)?.[0] ?? ""
+    const host = hostOf(match.slice(0, match.length - trailing.length))
+    return `${host === "" ? "a web page" : host}${trailing}`
+  })
+
 const millis = (iso: string): number => Date.parse(iso)
 
 // The scale from real time to replay time: the longest real run that is not reconstructed fits TARGET_MS.
@@ -191,7 +200,7 @@ export const timelineOf = (input: ReplayInput, topic: string): Timeline => {
       return {
         id: `${run.topic}/${run.run_id}/${step.step_id}`,
         topic: run.topic,
-        label: step.label,
+        label: labelOf(step.label),
         kind: step.kind,
         host: sourceId === undefined ? undefined : hosts.get(sourceId),
         sourceId,
