@@ -31,10 +31,15 @@ const routableSlugs = readdirSync(contentDir)
   .map((name) => name.slice(0, -".md".length))
   .sort()
 
-// The site's own links in a document, without the base path: `/` for home, `/<slug>` for a page.
+// The site's own links in a document, without the base path: `/` for home, `/<slug>` for a page. They are the
+// `href` of each anchor, the canonical link (`rel="canonical"`; stylesheets and icons are not pages), and the `src`
+// of each image. Each must be a prerendered path.
 const linkedPaths = (html: string): ReadonlyArray<string> =>
-  [...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)]
-    .map((match) => match[1] ?? "")
+  [
+    ...[...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map((match) => match[1] ?? ""),
+    ...[...html.matchAll(/<link\b[^>]*\brel="canonical"[^>]*\bhref="([^"]*)"/g)].map((match) => match[1] ?? ""),
+    ...[...html.matchAll(/<img\b[^>]*\bsrc="([^"]*)"/g)].map((match) => match[1] ?? "")
+  ]
     .filter((href) => href === `${BASE}/` || href.startsWith(`${BASE}/`))
     .map((href) => href.slice(BASE.length).replace(/(?<=.)\/$/, ""))
 
@@ -69,4 +74,11 @@ describe("prerendered site", () => {
     const missing = [...linked].filter((href) => !prerender.includes(href)).sort()
     expect(missing).toEqual([])
   })
+})
+
+it("prefixes the home page's body links with the base path", async () => {
+  const { handler } = await server()
+  const html = await (await handler(new Request(`http://localhost${BASE}/`))).text()
+  expect(html).toContain(`href="${BASE}/research-summary"`)
+  expect(html).not.toContain(`href="undefined/`)
 })
