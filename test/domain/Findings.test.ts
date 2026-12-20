@@ -421,14 +421,22 @@ describe("the overview's target rule (#34)", () => {
   })
 })
 
-// Strict expected failures (RED): the overview's target line names a tie and gives the lead's size with its source note.
+// The overview's target rule and its tie, and the target line's size with its source note (review).
 describe("the overview's target line (review)", () => {
-  it.fails("names the tied segments when more than one segment leads", () => {
+  it("names the tied segments when more than one segment leads", () => {
     const overview = overviewOf(recordsOf(
-      [segment("a", "Alpha"), segment("b", "Beta")],
+      [segment("a", "Alpha"), segment("b", "Beta"), segment("c", "Gamma")],
       [play("1", "a", "free", "moderate"), play("2", "a", "free", "strong"), play("3", "b", "free", "moderate"), play("4", "b", "free", "moderate")]
     ))
-    expect(overview.targets.text).toContain("tie")
+    expect(overview.targetRule).toContain("the segment with the most free channel plays backed by moderate or strong evidence")
+    expect(overview.targetRule).toContain("(rule to be confirmed by the owner)")
+    expect(overview.targetRule).toContain("Alpha and Beta tie on 2 such plays each; the research lists Alpha first.")
+    expect(overview.targets.text).toContain("Alpha")
+  })
+
+  it("states the rule with no tie when one segment leads", () => {
+    const overview = overviewOf(recordsOf([segment("a", "Alpha"), segment("b", "Beta")], [play("1", "a", "free", "moderate")]))
+    expect(overview.targetRule).not.toContain("tie")
   })
 
   it.fails("gives the lead's size with its confidence and its source note", () => {

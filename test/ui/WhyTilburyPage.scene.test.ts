@@ -69,13 +69,13 @@ describe("WhyTilburyPage", () => {
 // Strict expected failures (RED): the page states its rule and its keyword grouping, links each claim and cost range to
 // its sources, and notes a claim with no registered source.
 describe("WhyTilburyPage sources and rule (review)", () => {
-  it.effect.fails("states the target rule on the why-tilbury page too", () =>
+  it.effect("states the target rule on the why-tilbury page too", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(WhyTilburyPage, { view })
       s.expect(Locator.text("the segment with the most free channel plays backed by moderate or strong evidence")).toExist()
     }))
 
-  it.effect.fails("says that the columns group the channel names by keyword", () =>
+  it.effect("says that the columns group the channel names by keyword", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(WhyTilburyPage, { view })
       s.expect(Locator.text("Columns group the research's channel names by keyword.")).toExist()

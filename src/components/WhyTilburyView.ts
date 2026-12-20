@@ -285,6 +285,7 @@ export const WhyTilburyBody = (h: Html.H<WhyTilburyMsg>, view: View, model: WhyT
       ),
       h.p.class("why-link-note").children(h.a.attr("href", AppRoute.Findings.href()).children("Back to the findings overview")),
       h.h2("Segments"),
+      h.p.class("why-note").children(view.targetRule),
       view.segments.length === 0
         ? h.p.class("findings-researching").children("Research in progress. The segments appear when the data is in.")
         : h.div.class("why-tabs").attr("role", "group").attr("aria-label", "Segments").children(
@@ -298,7 +299,7 @@ export const WhyTilburyBody = (h: Html.H<WhyTilburyMsg>, view: View, model: WhyT
       segment === undefined ? h.span() : SegmentPanel(h, view, segment),
       h.h2("Channel-play matrix"),
       h.p.class("why-note").children(
-        "Each cell is one segment through one channel. Select a cell to read its play. On a small screen, scroll sideways to see every channel."
+        "Each cell is one segment through one channel. Select a cell to read its play. Columns group the research's channel names by keyword. On a small screen, scroll sideways to see every channel."
       ),
       h.ul.class("why-legend").attr("aria-label", "Shading key").children(
         h.li.children(h.span.class("why-legend-swatch").attrs({ style: `background: ${matrixTones.strong.background}; border-color: ${matrixTones.strong.border};`, "aria-hidden": "true" }), "Strong evidence"),

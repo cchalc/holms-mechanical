@@ -67,9 +67,9 @@ describe("FindingsPage", () => {
     }))
 })
 
-// Strict expected failure (RED): the overview states the target rule and that the owner is to confirm it.
+// The overview states the target rule and that the owner is to confirm it.
 describe("FindingsPage target rule (review)", () => {
-  it.effect.fails("states the target rule, and that the owner is to confirm it", () =>
+  it.effect("states the target rule, and that the owner is to confirm it", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(FindingsPage, { overview: withData })
       s.expect(Locator.text("the segment with the most free channel plays backed by moderate or strong evidence")).toExist()

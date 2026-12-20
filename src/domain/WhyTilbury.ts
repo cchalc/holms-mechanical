@@ -1,5 +1,5 @@
 import { Schema } from "effect"
-import { type ChannelPlay, type Claim, countText, type Findings, leadSegment, type Segment, segmentSize, type Source } from "#domain/Findings"
+import { type ChannelPlay, type Claim, countText, type Findings, leadSegment, type Segment, segmentSize, type Source, targetRuleOf } from "#domain/Findings"
 
 // The Why Tilbury view (#34): the segments with their drivers and sources, and the segments-by-channels matrix of
 // channel plays. Pure: it turns the decoded records into the view's data, so the page only draws what it is given.
@@ -144,6 +144,8 @@ export type ChannelView = typeof ChannelView.Type
 export const WhyTilburyView = Schema.Struct({
   // The lead segment, the one the overview names as the target, or null when no play backs one.
   leadId: Schema.NullOr(Schema.String),
+  // The target rule and any tie, as the overview states them.
+  targetRule: Schema.String,
   segments: Schema.Array(SegmentView),
   channels: Schema.Array(ChannelView),
   plays: Schema.Array(PlayView),
@@ -233,7 +235,8 @@ export const whyTilburyOf = (findings: Findings): WhyTilburyView => {
   )
 
   return {
-    leadId: leadSegment(findings)?.segment_id ?? null,
+    leadId: leadSegment(findings)[0]?.segment_id ?? null,
+    targetRule: targetRuleOf(findings),
     segments,
     channels: channels.map((channel) => ({ id: channel.id, name: channel.name })),
     plays,

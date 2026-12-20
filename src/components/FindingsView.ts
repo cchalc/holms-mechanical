@@ -24,6 +24,7 @@ export const findingsCss = `
 .findings-number { background: var(--navy); color: var(--white); padding: 1rem 1.25rem; }
 .findings-number strong { display: block; font-size: 2.25rem; font-weight: 700; }
 .findings-number span { font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.findings-rule { margin: 1rem 0 0; font-size: 0.9rem; }
 .findings-method { margin: 1.5rem 0 0; font-weight: 600; }
 .findings a:focus-visible { outline: 0.25rem solid var(--yellow); outline-offset: 2px; }
 `
@@ -59,6 +60,7 @@ export const FindingsView = <Msg>(h: Html.H<Msg>, overview: Overview) =>
         Answer(h, "Who to target", overview.targets),
         Answer(h, "Which fleets to call", overview.calls)
       ),
+      h.p.class("findings-rule").children(overview.targetRule),
       h.p.class("findings-link").children(
         h.a.attr("href", AppRoute.WhyTilbury.href()).children("Why Tilbury: the segments and the channel-play matrix")
       ),

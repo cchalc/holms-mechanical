@@ -681,6 +681,8 @@ export const Overview = Schema.Struct({
   segments: Schema.NullOr(Count),
   plays: Schema.NullOr(Count),
   targets: Headline,
+  // The rule the target follows, and the tie it may name. Always present, so the rule is shown before any target is.
+  targetRule: Schema.String,
   calls: Headline
 })
 export type Overview = typeof Overview.Type
@@ -697,20 +699,26 @@ const backedFreePlays = (findings: Findings, segmentId: string): number =>
     (play.evidence_strength === "strong" || play.evidence_strength === "moderate")
   ).length
 
-// The lead segment: the one with the most backed free plays. Segments are read in their segments.json order and a
-// later one replaces the lead only with a strictly higher count, so a tie goes to the segment listed first. No
-// segment with zero backed plays leads, so a target is never named without a play behind it.
-export const leadSegment = (findings: Findings): Segment | undefined => {
-  let lead: Segment | undefined
-  let most = 0
-  for (const segment of findings.segments) {
-    const count = backedFreePlays(findings, segment.segment_id)
-    if (count > most) {
-      lead = segment
-      most = count
-    }
-  }
-  return lead
+// The lead segments: those with the most backed free plays, in segments.json order. More than one is a tie. No
+// segment with zero backed plays leads, so a target is never named without a play behind it. The first lead is the
+// target the overview names; the rest are named as tied.
+export const leadSegment = (findings: Findings): ReadonlyArray<Segment> => {
+  const counted = findings.segments.map((segment) => ({ segment, count: backedFreePlays(findings, segment.segment_id) }))
+  const most = Math.max(0, ...counted.map((item) => item.count))
+  return most === 0 ? [] : counted.filter((item) => item.count === most).map((item) => item.segment)
+}
+
+// The rule the target follows, in words, and the tie it may name. The owner is to confirm the rule.
+export const TargetRule =
+  "The target is the segment with the most free channel plays backed by moderate or strong evidence (rule to be confirmed by the owner)."
+const namesOf = (names: ReadonlyArray<string>): string =>
+  names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1] ?? ""}`
+export const targetRuleOf = (findings: Findings): string => {
+  const leads = leadSegment(findings)
+  const first = leads[0]
+  if (first === undefined || leads.length < 2) return TargetRule
+  const count = backedFreePlays(findings, first.segment_id)
+  return `${TargetRule} ${namesOf(leads.map((segment) => segment.name))} tie on ${count} such plays each; the research lists ${first.name} first.`
 }
 
 // A count as text with thousands separators: 105976 reads 105,976.
@@ -738,9 +746,10 @@ export const overviewOf = (findings: Findings): Overview => {
   // A prospect marked as a likely existing account is left out of the count of prospects.
   const open = findings.prospects.filter((prospect) => !prospect.likely_existing_account).length
   const existingAccounts = findings.prospects.length - open
-  const lead = leadSegment(findings)
+  const lead = leadSegment(findings)[0]
   // A target is named only when a channel play supports the segment; a segment with no play is not a target yet.
   return {
+    targetRule: targetRuleOf(findings),
     prospects: findings.prospects.length === 0 ? null : open,
     existingAccounts,
     segments: findings.segments.length === 0 ? null : findings.segments.length,
