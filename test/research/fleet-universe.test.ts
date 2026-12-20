@@ -73,7 +73,7 @@ const AREAS = [
 ]
 
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/
-const PHONE = /(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}/
+const PHONE = /(?<![\d.-])(?:\+?1[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]?\d{3}[ .-]?\d{4}(?![\d.])/
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 const ids = (rows: ReadonlyArray<Record<string, unknown>>, key: string) =>
@@ -144,10 +144,37 @@ describe("fleet universe ledger", () => {
     }
   })
 
-  it("keeps distance within the 25 km radius plus the stated margin", () => {
+  it("keeps the driving estimate within the 25 km radius", () => {
     for (const p of prospects) {
       assert.isAtLeast(p.distance_km, 0, p.prospect_id)
-      assert.isAtMost(p.distance_km, 35, p.prospect_id)
+      assert.isAtMost(p.distance_km, 25, p.prospect_id)
+    }
+  })
+
+  it("backs every prospect's sector with a claim that names it", () => {
+    const byId = new Map(claims.map((c) => [String(c.claim_id), c]))
+    for (const p of prospects) {
+      const text = p.claim_ids.map((id) => String(byId.get(id)?.text ?? "")).join("\n").toLowerCase()
+      assert.include(text, p.sector.toLowerCase(), `${p.prospect_id} sector not backed`)
+    }
+  })
+
+  it("names the area in each prospect's location claim", () => {
+    const byId = new Map(claims.map((c) => [String(c.claim_id), c]))
+    for (const p of prospects) {
+      const loc = p.claim_ids.find((id) => id.endsWith("-location"))
+      assert.isDefined(loc, `${p.prospect_id} has no location claim`)
+      assert.include(String(byId.get(loc ?? "")?.text), p.area, p.prospect_id)
+    }
+  })
+
+  it("uses only the contract enums for support, strength and source type", () => {
+    for (const c of claims) {
+      assert.include(["supported", "partial", "unsupported"], c.support_status, String(c.claim_id))
+      assert.include(["strong", "moderate", "weak"], c.evidence_strength, String(c.claim_id))
+    }
+    for (const s of sources) {
+      assert.include(["web", "dataset", "pdf", "listing"], s.source_type, String(s.source_id))
     }
   })
 
@@ -183,6 +210,13 @@ describe("fleet universe ledger", () => {
       assert.isFalse(Number.isNaN(Date.parse(step.finished_at)), step.step_id)
       if (step.source_id !== undefined) assert.include(ids(sources, "source_id"), step.source_id)
     }
+  })
+
+  it("recognises the common phone formats the contact check relies on", () => {
+    for (const sample of ["(604)555-1234", "6045551234", "+16045551234", "604-555-1234"]) {
+      assert.match(sample, PHONE, sample)
+    }
+    assert.notMatch("coords -122.874007802138 at 49.1508062915", PHONE)
   })
 
   it("keeps personal contact details out of every file in the topic", () => {
