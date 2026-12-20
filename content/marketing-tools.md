@@ -1,6 +1,6 @@
 ---
 title: "Marketing tools: one job each"
-summary: "The AI marketing tools behind the 30-day kickstart: what each one is for, what it costs, whether it works in Canada, and which ones wait for phase 2 or are skipped. Prices checked 2026-12-19."
+summary: "The AI marketing tools behind the 30-day kickstart: what each one is for, its free limits, whether it works in Canada, and the paid tools left out for now. Checked 2026-12-19."
 date: 2026-12-19
 tags: marketing, tools, ai, holms-mechanical
 draft: false
@@ -8,48 +8,43 @@ draft: false
 
 # Marketing tools: one job each
 
-The starting list came from Dave's ["marketing team of zero"](https://davecto.com/resources/marketing-team-of-zero)
-roundup. Its advice for a local service business is Pomelli first, then Buffer, then Tesseract
-for phone video, with one number reviewed at 30 days. Every price and limit below was re-checked
-on the vendor's own page on **2026-12-19**. Prices are in US dollars unless stated. Check them
-again before paying for anything.
+**Rule for now: free tools only.** No paid plans, no paid credits, no ad spend. The kickstart runs
+on the "free five" from Dave's ["marketing team of zero"](https://davecto.com/resources/marketing-team-of-zero)
+roundup, plus two free accounts the shop already has or can open. Every limit below was checked on
+the vendor's own page on **2026-12-19**. If a tool asks for a card, stop and ask the owner.
 
-## Phase 1: the free core
+## The free five
 
-| Tool | Its one job | Cost | Works in Canada? | Watch out for |
+| Tool | Its one job | Free limits | Works in Canada? | Watch out for |
 | :--- | :--- | :--- | :--- | :--- |
 | [Marketing Skills](https://github.com/coreyhaines31/marketingskills) | The **brain**. Drafts and checks every post, script and email against the shop's context file | Free (MIT licence) | n/a (runs in Claude Code) | 12 of its 53 skills are installed in this repo, pinned to one version |
-| Google Business Profile | The **storefront** on Google Maps, where most local customers find a shop | Free | Yes | Fix the hours and facts first. Weekly posts and review replies keep it active |
-| [Pomelli](https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli/) (Google Labs) | **Visuals**. Learns the brand from the website, then makes on-brand post images and short promo clips | Free (a few hundred generations) | Yes | English only. It's an experiment that can change or disappear. Google warns it can alter colours or logos, so check every image |
-| [Buffer](https://buffer.com/pricing) | **Scheduling** to Google Business Profile, Facebook and Instagram | Free: 3 channels, 10 queued posts per channel | No limit found | The free plan fits exactly 3 channels. Analytics for Google aren't on the free plan, so read them in Google itself |
-| [Tesseract](https://tesseract.dev/tools/video-editor) | **Video**. Cuts a 60-second phone clip into a captioned 30-second Reel | Editing is free. AI edits use paid credits | Not confirmed | It's a desktop app (Mac, Windows, Linux), not a phone app, so clips go to a computer first. A different product, Mirage's "Tesseract", is not this one |
-| [Kit](https://kit.com/pricing) | **Retention**. Holds the email list and sends the monthly reminder | Free up to 10,000 subscribers | No limit found | The free plan sends one-off emails (broadcasts) but has **no automated sequences**. That's fine for one monthly email. Automations start at $33/month |
+| [Pomelli](https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli/) (Google Labs) | **Visuals**. Learns the brand from the website, then makes on-brand post images and short promo clips | Free, a few hundred generations | Yes | English only. It's an experiment that can change or disappear. Google warns it can alter colours or logos, so check every image |
+| [Tesseract](https://tesseract.dev/tools/video-editor) | **Video**. Cuts a 60-second phone clip into a captioned 30-second Reel | The editor is free. Its AI edits cost credits, **so don't use them** | Not confirmed | It's a desktop app (Mac, Windows, Linux), so clips go to a computer first. **[check]** whether auto-captions count as an AI edit. If they do, type the captions on the timeline. Mirage's "Tesseract" is a different product |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) (HeyGen) | **One explainer.** Turns a written description into an animated video: a shop intro, or "how our inspection works" | Free, open source (Apache-2.0) | n/a (runs locally) | Needs Node.js 22 and FFmpeg, so it runs on the helper's computer. Make it once, in week 2 or 3. The licence doesn't cover stock music, fonts or footage |
+| [Kit](https://kit.com/pricing) | **Retention**. Holds the email list and sends the monthly reminder | Free up to 10,000 subscribers | No limit found | The free plan has **no automations**, so the welcome checklist goes out as a weekly one-off email to new sign-ups. Don't upgrade |
 
-**Phase 1 costs $0**, apart from staff time and any AI-edit credits in Tesseract.
+## Free accounts that carry the posts
 
-**Kept for one job only:** [HyperFrames](https://github.com/heygen-com/hyperframes) (HeyGen,
-open source, Apache-2.0) turns a written description into an animated video. Use it once, for a
-shop intro or a "how our inspection works" explainer. It needs Node.js 22 and FFmpeg, so it's a
-job for the helper's computer, not the shop's. The licence doesn't cover stock music, fonts or
-footage.
-
-## Phase 2: only if booked jobs moved by 2027-02-03
-
-Add **one at a time**, aimed at whatever worked in phase 1, and give each one its own 30-day
-number.
-
-| Tool | Its one job | Cost (checked 2026-12-19) | When it earns a place |
+| Account | Its one job | Free limits | Watch out for |
 | :--- | :--- | :--- | :--- |
-| [Spyglass](https://spyglass.so/pricing) | See what competing shops and chains advertise on Meta, TikTok and YouTube | $10 the first month, then $20/month (from search results; the pricing page didn't load) | Before running any ads, to avoid copying the chains' offers |
-| [Playad](https://playad.ai/pricing) | Run small local Meta and Google ads to the offer that already works organically | From $39/month, **plus ad spend** | When one post or Reel clearly drove calls, and the owner sets a monthly ad budget |
-| [Frase](https://frase.io/pricing) | Write and update local service pages ("brake repair Delta") for search and AI answers | $69/month, or $55/month billed yearly | After the [blog audit](/blog-content-audit)'s fixes. The 210 near-duplicate city pages come out first |
+| Google Business Profile | The **storefront** on Google Maps, where most local customers find a shop | Free | Fix the hours and facts first. Weekly posts and review replies keep it active |
+| [Buffer](https://buffer.com/pricing) (free plan) | **Scheduling** to Google, Facebook and Instagram | 3 channels, 10 queued posts per channel | That's exactly three channels and about a week and a half of posts. Don't add a fourth channel, because that's the paid plan. Read Google's numbers in Google itself. Buffer isn't strictly needed: the same posts can be scheduled free in Meta Business Suite and Google |
 
-## Skipped
+**Total cost: $0**, apart from staff time.
 
-| Tool | Why not |
-| :--- | :--- |
-| [Gojiberry](https://help.gojiberry.ai/en/articles/12960396-gojiberry-pricing-explained) | LinkedIn lead generation for B2B sales. The fleet lane is real (see the [research summary](/research-summary)), but at this size, outreach to fleet managers in Tilbury works better in person and by email, at no cost. The $99/month is per seat |
-| [VideoDatabase](https://videodatabase.io/pricing) | Hook research for viral video, $79/month with no free plan. The shop's hooks are its own inspections, and a free look at what local shops post covers the rest |
+## Not now: paid tools
+
+These were on the original list. They stay out until the owner decides otherwise, and the free
+core has to show results first.
+
+| Tool | What it would do | Free stand-in for now |
+| :--- | :--- | :--- |
+| Spyglass | Competitor ad research | **[Meta Ad Library](https://www.facebook.com/ads/library/)** (free). Search the local shops and chains once a month and note their offers |
+| Playad | Run paid local ads | None. Post organically, and repeat the post that drove calls |
+| Frase | SEO content for "brake repair Delta" pages | The installed **seo-audit** and **copywriting** skills, working from the [blog audit](/blog-content-audit)'s fixes |
+| VideoDatabase | Viral video hook research | The shop's own inspections are the hooks |
+| Gojiberry | LinkedIn lead generation | One fleet post a month, posted by hand, and in-person visits around Tilbury |
+| Kit Creator, Buffer Essentials, Tesseract credits | Upgrades of the free tools | Stay on the free plans |
 
 ## How the tools connect
 

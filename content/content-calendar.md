@@ -57,6 +57,7 @@ Nothing goes out with a price or term the shop hasn't confirmed.
 | Reel 1 | M+S vs the three-peak mountain snowflake: which marks count on BC highways |
 | Reel 2 | Inside tire storage: where your tires sleep |
 | Reel 3 | All-weather vs winter tires for Delta driving **[tech's honest view]** |
+| Explainer | "How our inspection works": a 45-second animated explainer made once in HyperFrames, pinned on Instagram and Facebook and added to the Google profile's photos |
 
 ### Week 3, Jan 18 – 24: Keep moving
 

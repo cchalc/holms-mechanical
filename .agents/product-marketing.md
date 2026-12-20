@@ -1,6 +1,6 @@
 # Product Marketing Context
 
-**Document version:** v2
+**Document version:** v3
 **Last updated:** 2026-12-19
 
 > This is the shared context every marketing skill in `.claude/skills/` reads before it drafts.
@@ -206,6 +206,7 @@ requests per week, appointments booked. The booking form already captures UTM fi
 *Decisions and tested lessons. Newest first. Keep it to about 20 active entries.*
 | Date | Learning | Evidence | Applies to | Status |
 |------|----------|----------|------------|--------|
+| 2026-12-19 | Free tools only: no paid plans, credits, ads or ad spend. Never recommend an upgrade or a paid tool | Owner decision | All skills, especially ads and social | active |
 | 2026-12-19 | Say "we'll tell you what can wait", not "sorted urgent / soon / later": the sorted report is a recommendation, not today's practice | baseline page vs research ranking | All drafting skills | active |
 | 2026-12-19 | Don't state warranty terms, opening time or prices in copy until the owner confirms them | The site says 24/40 and 36/60; Google says 7:30, the site 7:00 | All drafting skills | active |
 | 2026-12-19 | Lead with the courtesy car and the photo/video inspection, not "premium" | Top review themes; no competitor uses either as a headline | copywriting, social, offers | active |
@@ -213,5 +214,6 @@ requests per week, appointments booked. The booking form already captures UTM fi
 
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
+- v3 (2026-12-19) — Learnings: the owner ruled out paid tools and ad spend for now (no Spyglass, Playad or Frase).
 - v2 (2026-12-19) — Differentiation and Objections: dropped the claim that reports are sorted urgent / soon / later; it is a recommended automation, not current practice.
 - v1 (2026-12-19) — Initial context, drafted from the shop's site and the market research pages.
