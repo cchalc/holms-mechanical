@@ -1,0 +1,102 @@
+# holms-mechanical recipes. Settings come from .env.local (gitignored; names in .env.example).
+# CI calls the same recipes, so run these rather than the underlying tools.
+
+set shell := ["bash", "-euo", "pipefail", "-c"]
+set dotenv-load
+set dotenv-filename := ".env.local"
+set positional-arguments
+
+port := env("HM_PORT", "5173")
+
+# Show the recipes
+default:
+    @just --list
+
+# === DEV ===
+
+# Install dependencies exactly as locked
+setup:
+    pnpm install --frozen-lockfile
+
+# Dev server with hot reload (http://localhost:{{port}})
+dev:
+    pnpm exec vite --port {{port}}
+
+# Production build into dist/
+build:
+    pnpm exec vite build
+
+# Serve the production build (http://localhost:{{port}})
+preview: build
+    pnpm exec vite preview --port {{port}} --strictPort
+
+# Start a stream: a new Worktrunk worktree + branch beside this one (see parallel-streams)
+stream name:
+    wt switch --create "$1" --no-cd
+
+# === CHECKS ===
+
+# Type-check everything (src, test, bombadil, configs)
+typecheck:
+    pnpm exec tsc --noEmit -p tsconfig.json
+
+# Unit, component (Effect UI Story/Scene/Play) and property tests. Offline, no credentials
+test:
+    pnpm exec vitest run --passWithNoTests
+
+# tear model tests (*.tear.ts, *.tear.tsx). Runs under Bun
+test-tear runs="200":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    files=$(git ls-files --cached --others --exclude-standard '*.tear.ts' '*.tear.tsx')
+    if [ -z "$files" ]; then echo "test-tear: no *.tear.ts files yet"; exit 0; fi
+    for f in $files; do pnpm exec tear test "$f" --runs {{runs}}; done
+
+# Bombadil explores the built site in headless Chrome and checks bombadil/specification.ts
+test-ui time="1m":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ ! -f bombadil/specification.ts ]; then echo "test-ui: no bombadil/specification.ts yet"; exit 0; fi
+    pnpm exec vite build
+    pnpm exec vite preview --port {{port}} --strictPort >/dev/null 2>&1 &
+    server=$!
+    trap 'kill $server 2>/dev/null || true' EXIT
+    for _ in $(seq 1 50); do curl -fsS "http://localhost:{{port}}/" >/dev/null 2>&1 && break; sleep 0.2; done
+    pnpm exec bombadil browser test --headless --exit-on-violation --time-limit={{time}} \
+      --output-path bombadil-output --output-path-overwrite "http://localhost:{{port}}/" bombadil/specification.ts
+
+# Download the headless Chrome that Bombadil drives (once per machine; cached outside the repo)
+browsers:
+    pnpm dlx @puppeteer/browsers install chrome-headless-shell@stable --path "$HOME/.cache/puppeteer"
+
+# TanStack Oracles: inject mutants into the given sources and report the ones no test catches
+oracles +sources:
+    pnpm exec oracle-gaps --package . --source "$(IFS=,; echo "$*")"
+
+# Scan tracked files and unpushed commit messages for private content (public repo)
+leak-scan:
+    bash scripts/leak-scan.sh
+
+# Fail if pnpm-lock.yaml points at any registry other than public npm
+check-lock:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    bad=$(grep -hoE 'https?://[^/ "]+' pnpm-lock.yaml | grep -vxE 'https://registry\.npmjs\.org' | sort -u || true)
+    if [ -n "$bad" ]; then echo "check-lock: non-public hosts in pnpm-lock.yaml: $bad" >&2; exit 1; fi
+
+# The gate: run before every commit and merge (the wt pre-merge hook runs it too)
+check: typecheck test test-tear leak-scan check-lock
+
+# === FIZZY MIRROR (needs FIZZY_* in .env.local; see docs/agents/issue-tracker.md) ===
+
+# Verify the Fizzy token, account and board. Read-only
+fizzy-check:
+    python3 scripts/fizzy_sync.py check
+
+# Mirror every open GitHub issue that has no card yet. Never comments on GitHub
+fizzy-sync:
+    python3 scripts/fizzy_sync.py sync --no-comment
+
+# Same as fizzy-sync, printing what would happen and writing nothing
+fizzy-dry:
+    python3 scripts/fizzy_sync.py sync --no-comment --dry-run

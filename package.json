@@ -1,0 +1,35 @@
+{
+  "name": "holms-mechanical",
+  "private": true,
+  "type": "module",
+  "description": "An Effect UI site that renders the project's Markdown content.",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@effect/platform-node": "4.2.1",
+    "effect": "4.2.1"
+  },
+  "devDependencies": {
+    "@anomaly/tear": "0.3.1",
+    "@anomaly/tear-browser": "0.3.1",
+    "@antithesishq/bombadil": "0.8.1",
+    "@effect/vitest": "4.2.1",
+    "@tanstack/oracles": "0.0.7",
+    "@types/node": "22.20.8",
+    "fast-check": "4.11.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  },
+  "imports": {
+    "#*": "./src/*.ts"
+  }
+}
