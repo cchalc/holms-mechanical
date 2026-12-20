@@ -369,9 +369,12 @@ export const decisionChains = (snapshot: Snapshot): ReadonlyArray<DecisionChain>
           rationale: edge.rationale
         }))
       }
-      // No decision edge says it, so the option's own status decides. A rejected option is rejected. A
-      // completed one was chosen only when it leads into a decision. Anything else is still open.
-      if (option.status === "rejected") return [{ option, verdict: "rejected", decision: undefined, rationale: undefined }]
+      // No decision edge says it, so the option's own status decides. A rejected, abandoned or superseded
+      // option is rejected. A completed one was chosen only when it leads into a decision. Anything else
+      // is still open.
+      if (option.status === "rejected" || option.status === "abandoned" || option.status === "superseded") {
+        return [{ option, verdict: "rejected", decision: undefined, rationale: undefined }]
+      }
       const leadsTo = (outgoing.get(option.id) ?? []).find((edge) => edge.type === "leads_to" && decisionIds.has(edge.to))
       if (option.status === "completed" && leadsTo !== undefined) {
         return [{ option, verdict: "chosen", decision: nodes.get(leadsTo.to), rationale: undefined }]
