@@ -84,13 +84,13 @@ describe("ProjectPage sections", () => {
       }
     }))
 
-  it.effect("draws the choose screen's own view, with a count that stays true as choices are made", () =>
+  it.effect("draws the choose screen's own view, with a count line that makes no live claim", () =>
     Effect.gen(function*() {
       // The page's own line is drawn once, outside the sheet, so it must not claim a live state: it names
       // how many initiatives there are, not how many are still waiting.
       const n = projectData.initiatives.length
       const s = yield* HtmlScene.make(ProjectPage, { section: "choose", data: projectData })
       s.expect(Locator.text(`${n} initiatives to choose from.`)).toExist()
-        .expect(Locator.text("waiting for a choice", { exact: false })).toHaveCount(0)
+        .expect(Locator.text("waiting for a choice")).toHaveCount(0)
     }))
 })

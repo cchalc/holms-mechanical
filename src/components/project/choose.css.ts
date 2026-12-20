@@ -29,7 +29,7 @@ export const chooseCss = `
 .project .choose-dialog-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; margin-top: 1rem; }
 .project .choose-dialog-actions .project-button { margin: 0; }
 
-.project .choose-toasts { position: fixed; inset: auto 1rem 1rem auto; margin: 0; padding: 0; border: 0; background: transparent; overflow: visible; z-index: 60; display: grid; gap: .5rem; width: min(24rem, calc(100% - 2rem)); }
+.project .choose-toasts { position: fixed; inset: auto 1rem 1rem auto; margin: 0; padding: 0; border: 0; background: transparent; overflow: visible; display: grid; gap: .5rem; width: min(24rem, calc(100% - 2rem)); }
 .project .choose-toasts:not(:popover-open) { display: none; }
 .project .choose-toast { background: var(--white); color: var(--ink); border: var(--line); box-shadow: 4px 4px 0 var(--navy); padding: .7rem .9rem; }
 .project .choose-toast[data-type="error"] { background: #fde7e7; }
