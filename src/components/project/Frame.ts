@@ -14,8 +14,9 @@ export const headingOf: Readonly<Record<ProjectSection, string>> = {
   choose: "Choose what goes ahead"
 }
 
-// The room's sub-navigation, in order. The overview's link is the room's own path.
-const sections: ReadonlyArray<{ readonly section: ProjectSection; readonly label: string; readonly path: string }> = [
+// The room's sub-navigation, in order. The overview's link is the room's own path. The links are built on each
+// render, not at import: a link printed before the server layer sets its base path carries no base path.
+const sectionsOf = (): ReadonlyArray<{ readonly section: ProjectSection; readonly label: string; readonly path: string }> => [
   { section: "overview", label: "Overview", path: AppRoute.Project.href() },
   { section: "timeline", label: "Timeline", path: AppRoute.ProjectSection.href({ params: { section: "timeline" } }) },
   { section: "workstreams", label: "Workstreams", path: AppRoute.ProjectSection.href({ params: { section: "workstreams" } }) },
@@ -45,7 +46,7 @@ export const Frame = <Msg, C extends View.Children<Msg>>(h: Html.H<Msg>, options
       view: (links) =>
         links.root(h.nav.class("project-subnav").attr("aria-label", "Project room")).children(
           links.list(h.ul).children(
-            sections.map((entry) =>
+            sectionsOf().map((entry) =>
               links.item(h.li.key(entry.section)).children(
                 links.link({ element: h.a.attr("href", entry.path), active: entry.section === options.section })
                   .children(entry.label)
