@@ -13,11 +13,11 @@ We record decisions as we make them: the **goal**, the **options** we weighed, t
 **happened**. This page is generated from that record, so it is complete and current as
 of the date above. Newest goals come first. Linked commits show the exact change.
 
-7 goals, 22 decisions.
+8 goals, 23 decisions.
 
 ## Front doors: technical README + client GUIDE, generated decisions page, onboarding wizards
 
-*Status: in progress.*
+*Status: done.*
 
 **Decisions**
 
@@ -40,6 +40,15 @@ of the date above. Newest goals come first. Linked commits show the exact change
 
 - Gate green (702 vitest, 27 script tests); Bombadil passes; all 23 home links 200; /decisions renders with one h1 ([69068d3](https://github.com/cchalc/holms-mechanical/commit/69068d3))
 
+## holms-mechanical-plumbing-bootstrap
+
+*Status: done.*
+
+**What happened**
+
+- git commit failed
+- That failed because the ! prompt can't answer worktrunk's interactive question. The listing it…
+
 ## Customer acquisition spike: why-Tilbury demand and fleet switch prospects
 
 *Status: planned.*
@@ -53,6 +62,7 @@ of the date above. Newest goals come first. Linked commits show the exact change
   - ✗ Split walk-in demand by segment *Why:* Owner chose four
 - **Amend routes oracle laws for /findings: 200 routes, reserved slug, one nav link, base-path-aware links, 404.html on Pages** (planned)
 - **Newton for-sale listing stays status open and becomes a being-sold switch signal; New Westminster shops out of fleet-competitor scope** (planned)
+- **Posted in-house mechanic roles are context, not switch signals; RED-first via strict expected-failure so every commit passes just check** (planned)
 
 **What we did**
 
@@ -64,6 +74,8 @@ of the date above. Newest goals come first. Linked commits show the exact change
 - Merged PR #44: Fizzy cards for #9-#40 and fizzy\_pat\_ leak-scan pattern (done)
 - Merged PR #46: HTML layout mock of the findings views (#27) (done)
 - Merged PR #47: fleet universe, 53 prospects (#30) (done)
+- Merged PR #48: Why Tilbury segments and channel plays (#28) (done)
+- Merged PR #49: fleet competitors, 33 shops (#29) (done)
 
 **What we learned**
 

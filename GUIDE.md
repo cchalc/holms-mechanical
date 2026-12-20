@@ -55,6 +55,10 @@ If you read only five pages, read these, in this order:
 | Page | What it answers |
 | :---- | :---- |
 | [Fleet universe](content/fleet-universe.md) | Businesses within about 25 km of the shop that run vehicles it can service, with the sources behind each fact |
+| [Switch signals](content/switch-signals.md) | What public information can and can't say about nearby fleets that might change provider |
+
+On the website, a **Findings** page (`/findings`) adds a one-screen overview of this research: the
+key numbers and answers, built from the same sources.
 
 ### Marketing
 

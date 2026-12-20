@@ -87,15 +87,20 @@ Run `just` for the full list. CI runs the same recipes.
 
 ## Architecture
 
-The site is a small Effect UI app. Every Markdown file in `content/` is compiled at build time into
-a page with one canonical URL. Pages are rendered on the server, then hydrated in the browser.
+The site is a small Effect UI app with two sources, both read at build time. Every Markdown file in
+`content/` becomes a page with one canonical URL. The research records in `research/<topic>/`
+(JSON and JSONL) are decoded into the findings overview at `/findings`. Pages are rendered on the
+server, then hydrated in the browser.
 
 ```mermaid
 flowchart LR
   MD["content/*.md<br/>frontmatter + body"] --> MV["MarkdownVite<br/>(vite.config.ts)<br/>validates PageFrontmatter"]
   MV --> CS["src/content/Content.ts<br/>import.meta.glob, eager<br/>pages, listed, findEntry"]
   CS --> APP["src/App.ts<br/>route → page, head, layout"]
-  R["src/routes.ts<br/>/  ·  /:slug  ·  /*"] --> APP
+  RS["research/topic/*.json, *.jsonl"] --> FD["src/domain/Findings.ts<br/>decodeFindings (also run by<br/>vite.config.ts at build start)"]
+  FD --> FS["src/content/Findings.ts<br/>findings, findingsOverview"]
+  FS --> APP
+  R["src/routes.ts<br/>/  ·  /findings  ·  /:slug  ·  /*"] --> APP
   APP --> SSR["src/entry.server.ts<br/>HtmlServerHttp.layerHttp<br/>status 200 / 404"]
   SSR -->|dev| HSV["HtmlServerVite<br/>(just dev)"]
   SSR -->|prod| SRV["scripts/serve.mjs<br/>dist/ assets + handler"]
@@ -108,24 +113,32 @@ flowchart LR
    `PageFrontmatter` in [`src/domain/Page.ts`](src/domain/Page.ts), so a bad page fails the build
    rather than the reader. Directives are rejected (`islands: {}`).
 3. **The content store.** [`src/content/Content.ts`](src/content/Content.ts) loads every page
-   eagerly. It throws on an invalid file name or a missing `index.md`. It exposes `pages`, `listed`
-   (the home-page order), `home` and `findEntry(slug)`.
-4. **Routing.** [`src/routes.ts`](src/routes.ts) declares three routes: Home `/`, Page `/:slug`,
-   and NotFound `/*`. Whether a slug names a page is up to the content store: unknown slugs,
+   eagerly. It throws on an invalid file name, a reserved slug (`findings`, see `ReservedSlugs` in
+   `src/domain/Page.ts`) or a missing `index.md`. It exposes `pages`, `listed` (the home-page order),
+   `home` and `findEntry(slug)`.
+4. **The findings data.** [`src/content/Findings.ts`](src/content/Findings.ts) reads every
+   `research/<topic>/*.json(l)` file as text and decodes it with
+   [`src/domain/Findings.ts`](src/domain/Findings.ts) into `findings` and the `findingsOverview` that
+   [`FindingsPage`](src/pages/FindingsPage.ts) renders through
+   [`FindingsView`](src/components/FindingsView.ts). `vite.config.ts` runs the same decoder when the
+   build starts, so a record that breaks the data contract fails the build. Topics the contract
+   doesn't name are ignored.
+5. **Routing.** [`src/routes.ts`](src/routes.ts) declares four routes: Home `/`, Findings
+   `/findings`, Page `/:slug`, and NotFound `/*`. Whether a slug names a page is up to the content store: unknown slugs,
    drafts and `index` all get the not-found page.
-5. **Rendering.** [`src/App.ts`](src/App.ts) picks the page component
-   ([`src/pages/`](src/pages/): Home, Content, NotFound) inside
+6. **Rendering.** [`src/App.ts`](src/App.ts) picks the page component
+   ([`src/pages/`](src/pages/): Home, Findings, Content, NotFound) inside
    [`Layout`](src/components/Layout.ts). [`MarkdownBody`](src/components/MarkdownBody.ts) renders
    the compiled document, demoting level-1 headings to h2 so each page has exactly one h1. Titles
    follow the pattern "Page · Project notes", and each page declares its canonical URL.
-6. **Serving.** [`src/entry.server.ts`](src/entry.server.ts) wraps the app with
+7. **Serving.** [`src/entry.server.ts`](src/entry.server.ts) wraps the app with
    `HtmlServerHttp.layerHttp` and sets the HTTP status: 404 for unknown slugs, drafts, `index` and
    the catch-all, otherwise 200. In development, `HtmlServerVite` renders each request. In
    production, [`scripts/serve.mjs`](scripts/serve.mjs) serves `/assets/*` from `dist/` with a
    path-containment check and sends everything else to the server bundle.
    [`scripts/request-target.mjs`](scripts/request-target.mjs) escapes malformed `%` sequences so
    they reach the real 404 page.
-7. **Hydration.** [`src/entry.client.ts`](src/entry.client.ts) hydrates `#app` with the same `App`
+8. **Hydration.** [`src/entry.client.ts`](src/entry.client.ts) hydrates `#app` with the same `App`
    and a `BrowserRouter`. Navigation after that runs in the browser.
 
 **Effect UI modules in use:** `effect/ui` (Route, Router, Head, UiSchema) and `effect/ui/html` (Html,
@@ -255,14 +268,16 @@ flowchart LR
 ```text
 content/              Markdown pages, one per file; the file name is the URL slug
   decisions.md        Generated decision log (just decisions); don't edit by hand
-research/             Raw evidence behind the cited research (sources, claims, numbers as JSONL); not rendered
+research/             Evidence behind the cited research (sources, claims, records as JSON/JSONL); decoded into /findings
 src/
-  domain/Page.ts      Frontmatter schema, slugs, tags, drafts, listing order (pure functions)
+  domain/Page.ts      Frontmatter schema, slugs, reserved slugs, tags, drafts, listing order
+  domain/Findings.ts  The research data contract: decodes research/ records into the findings overview
   content/Content.ts  Loads every content/*.md at build time
-  routes.ts           The URLs the site answers: /, /:slug, and the catch-all
+  content/Findings.ts Loads every research/<topic>/*.json(l) at build time
+  routes.ts           The URLs the site answers: /, /findings, /:slug, and the catch-all
   App.ts              Root component: route, head, layout
-  pages/              Home, content page and not-found page
-  components/         Layout and Markdown body
+  pages/              Home, findings, content page and not-found page
+  components/         Layout (nav: Home, Findings, every listed page), Markdown body, findings view
   entry.server.ts     Server rendering and HTTP status (200 or 404)
   entry.client.ts     Hydration in the browser
 scripts/
