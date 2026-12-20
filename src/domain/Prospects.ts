@@ -299,6 +299,62 @@ export const findRow = (board: ProspectBoard, id: string): ProspectRow | undefin
 export const prospectOf = (board: ProspectBoard, id: string): Prospect | undefined =>
   findRow(board, id)?.prospect ?? board.unranked.find((prospect) => prospect.prospect_id === id)
 
+// ---------------------------------------------------------------------------------------------------
+// The filter controls' edits. A control's text becomes a field of the URL's search: an area that the contract
+// names, a whole number up to a bound, or a text. An empty box clears its filter. A value the control cannot
+// take is no change, so a reader typing "1" then "15" keeps the filter that "1" set, and "150" does not clear it.
+// ---------------------------------------------------------------------------------------------------
+
+export type FilterEdit =
+  | { readonly _tag: "ChangedArea"; readonly area: string }
+  | { readonly _tag: "ChangedSector"; readonly sector: string }
+  | { readonly _tag: "ChangedFleet"; readonly fleet: string }
+  | { readonly _tag: "ChangedSignal"; readonly signal: string }
+  | { readonly _tag: "ChangedMinScore"; readonly minScore: string }
+  | { readonly _tag: "ChangedSort"; readonly sort: ProspectSort }
+  | { readonly _tag: "ClearedFilters" }
+
+// The contract's area named by the control's text, or none: "" is the "any area" choice.
+export const areaOf = (text: string): (typeof Areas)[number] | undefined => Areas.find((area) => area === text)
+
+// A whole number of up to three digits and at most `most`, or none. Printing a number and parsing it back
+// gives the number.
+export const wholeNumber = (text: string, most: number): number | undefined => {
+  if (!/^\d{1,3}$/.test(text)) return undefined
+  const value = Number(text)
+  return value <= most ? value : undefined
+}
+
+// The patch to the URL's search that an edit makes, for Router.patchSearch: a field set to undefined is
+// removed, and a field the edit does not name is not in the patch, so the other filters stay as they are.
+// The default sort is left out, because the search's decoding default fills it in.
+export const searchPatchOf = (edit: FilterEdit): Readonly<Record<string, unknown>> => {
+  const number = (field: "fleet" | "minScore", text: string, most: number): Readonly<Record<string, unknown>> => {
+    if (text.trim() === "") return { [field]: undefined }
+    const value = wholeNumber(text, most)
+    return value === undefined ? {} : { [field]: value }
+  }
+  switch (edit._tag) {
+    case "ChangedArea": {
+      if (edit.area === "") return { area: undefined }
+      const area = areaOf(edit.area)
+      return area === undefined ? {} : { area }
+    }
+    case "ChangedSector":
+      return { sector: edit.sector || undefined }
+    case "ChangedFleet":
+      return number("fleet", edit.fleet, 999)
+    case "ChangedSignal":
+      return { signal: edit.signal || undefined }
+    case "ChangedMinScore":
+      return number("minScore", edit.minScore, 100)
+    case "ChangedSort":
+      return { sort: edit.sort === "score" ? undefined : edit.sort }
+    case "ClearedFilters":
+      return { area: undefined, sector: undefined, fleet: undefined, signal: undefined, minScore: undefined, sort: undefined }
+  }
+}
+
 // A signal type's name as a reader sees it: "competitor_closed" reads "competitor closed". The catalogue names
 // its types in snake_case, and a fixture may use hyphens, so both separators read as spaces.
 export const typeLabel = (type: string): string => type.replace(/[-_]/g, " ")

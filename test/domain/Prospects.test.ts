@@ -1,6 +1,19 @@
+import * as fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import { decodeFindings } from "#domain/Findings"
-import { boardOf, isFiltered, matches, unavailableTypes, visibleRows, type ProspectBoard, type ProspectInputs } from "#domain/Prospects"
+import { Areas, decodeFindings } from "#domain/Findings"
+import {
+  areaOf,
+  boardOf,
+  type FilterEdit,
+  isFiltered,
+  matches,
+  searchPatchOf,
+  unavailableTypes,
+  visibleRows,
+  wholeNumber,
+  type ProspectBoard,
+  type ProspectInputs
+} from "#domain/Prospects"
 import { prospectsTopic } from "./prospects-fixture.ts"
 
 // The board is built from the decoded fixture, with the scores the tests choose. Scores are parts that add
@@ -112,5 +125,69 @@ describe("switch signal types the catalogue marks not_available", () => {
     const alpha = board.rows.find((row) => row.prospect.prospect_id === "alpha-hauling")
     expect(alpha?.timeline.map((entry) => entry.signal.type)).not.toContain("in_house_mechanic_role")
     expect(alpha?.topSignal?.signal.type).not.toBe("in_house_mechanic_role")
+  })
+})
+
+describe("filter edits", () => {
+  const fields = (edit: FilterEdit) => Object.keys(searchPatchOf(edit))
+
+  it("changes only its own field, for each control", () => {
+    expect(fields({ _tag: "ChangedArea", area: "Tilbury" })).toEqual(["area"])
+    expect(fields({ _tag: "ChangedSector", sector: "Construction" })).toEqual(["sector"])
+    expect(fields({ _tag: "ChangedFleet", fleet: "12" })).toEqual(["fleet"])
+    expect(fields({ _tag: "ChangedSignal", signal: "hiring" })).toEqual(["signal"])
+    expect(fields({ _tag: "ChangedMinScore", minScore: "50" })).toEqual(["minScore"])
+    expect(fields({ _tag: "ChangedSort", sort: "distance" })).toEqual(["sort"])
+  })
+
+  it("clears its filter on an empty box or the any choice, and keeps the URL short for the default sort", () => {
+    expect(searchPatchOf({ _tag: "ChangedArea", area: "" })).toEqual({ area: undefined })
+    expect(searchPatchOf({ _tag: "ChangedSector", sector: "" })).toEqual({ sector: undefined })
+    expect(searchPatchOf({ _tag: "ChangedFleet", fleet: "  " })).toEqual({ fleet: undefined })
+    expect(searchPatchOf({ _tag: "ChangedSort", sort: "score" })).toEqual({ sort: undefined })
+  })
+
+  it("is no change for a value the control cannot take, so typing does not clear a filter", () => {
+    expect(searchPatchOf({ _tag: "ChangedFleet", fleet: "1000" })).toEqual({})
+    expect(searchPatchOf({ _tag: "ChangedMinScore", minScore: "150" })).toEqual({})
+    expect(searchPatchOf({ _tag: "ChangedMinScore", minScore: "-5" })).toEqual({})
+    expect(searchPatchOf({ _tag: "ChangedMinScore", minScore: "4e1" })).toEqual({})
+    expect(searchPatchOf({ _tag: "ChangedArea", area: "Atlantis" })).toEqual({})
+  })
+
+  it("clears every filter and the sort together", () => {
+    expect(Object.keys(searchPatchOf({ _tag: "ClearedFilters" })).sort()).toEqual(
+      ["area", "fleet", "minScore", "sector", "signal", "sort"]
+    )
+  })
+
+  it("parses a printed whole number back to itself, and rejects one above the bound", () => {
+    fc.assert(
+      fc.property(fc.integer({ min: 0, max: 999 }), (n) => {
+        expect(wholeNumber(String(n), 999)).toBe(n)
+        expect(wholeNumber(String(n), 100) === undefined).toBe(n > 100)
+      })
+    )
+  })
+
+  it("parses every area it prints back to itself, and no other text", () => {
+    fc.assert(
+      fc.property(fc.constantFrom(...Areas), (area) => {
+        expect(areaOf(area)).toBe(area)
+      })
+    )
+    fc.assert(
+      fc.property(fc.string().filter((text) => !(Areas as ReadonlyArray<string>).includes(text)), (text) => {
+        expect(areaOf(text)).toBeUndefined()
+      })
+    )
+  })
+
+  it("rejects text that is not a whole number", () => {
+    fc.assert(
+      fc.property(fc.string().filter((text) => !/^\d{1,3}$/.test(text)), (text) => {
+        expect(wholeNumber(text, 999)).toBeUndefined()
+      })
+    )
   })
 })

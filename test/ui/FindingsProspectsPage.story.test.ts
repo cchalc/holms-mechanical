@@ -52,14 +52,15 @@ describe("ProspectsPage", () => {
       s.resolve(Router.PatchSearch, "navigated")
     }))
 
-  it.effect("reads the minimum score as a whole number from 0 to 100, and an out-of-range one as any", () =>
+  it.effect("reads the minimum score as a whole number from 0 to 100, and ignores an out-of-range one", () =>
     Effect.gen(function*() {
       const s = yield* Story.make(ProspectsPage, { route: list, board })
       s.send(ProspectsMessage.ChangedMinScore({ minScore: "60" })).expectExact(Router.PatchSearch)
       assert.deepStrictEqual(issued(s)?.patch, { minScore: 60 })
       s.resolve(Router.PatchSearch, "navigated")
+      // A value above the bound is ignored, so the filter the reader set is not cleared while typing.
       s.send(ProspectsMessage.ChangedMinScore({ minScore: "150" })).expectExact(Router.PatchSearch)
-      assert.deepStrictEqual(issued(s)?.patch, { minScore: undefined })
+      assert.deepStrictEqual(issued(s)?.patch, {})
       s.resolve(Router.PatchSearch, "navigated")
       s.send(ProspectsMessage.ChangedMinScore({ minScore: "" })).expectExact(Router.PatchSearch)
       assert.deepStrictEqual(issued(s)?.patch, { minScore: undefined })
