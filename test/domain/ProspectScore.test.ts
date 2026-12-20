@@ -119,6 +119,16 @@ describe("draft opener", () => {
       expect(text.toLowerCase()).not.toMatch(/premium|dangerous|before it's too late|cheap/)
     }
   })
+
+  // RED for the availability qualifier: the brand brief says courtesy cars are "subject to availability".
+  it.fails("qualifies every courtesy-car offer as subject to availability, as the brand brief does", () => {
+    for (const opener of [
+      draftOpener(fleet({ vehicle_types: ["vans"], cvse_likelihood: "low" })),
+      draftOpener(fleet({ vehicle_types: ["trailers", "vans"] }))
+    ]) {
+      expect(opener).toMatch(/courtesy cars, subject to availability/)
+    }
+  })
 })
 
 describe("catalogue types that are not available publicly", () => {
