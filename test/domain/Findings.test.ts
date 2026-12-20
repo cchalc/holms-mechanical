@@ -89,7 +89,7 @@ describe("a segment without a size", () => {
     return { ...topic, files: { ...topic.files, "segments.json": JSON.stringify(segments) } }
   }
 
-  it.fails("decodes, and the headline says it is not sized", () => {
+  it("decodes, and the headline says it is not sized", () => {
     const findings = decodeFindings([unsized()])
     expect(findings.segments).toHaveLength(1)
     expect(findings.segments[0]?.size).toBeUndefined()

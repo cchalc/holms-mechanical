@@ -132,13 +132,14 @@ export const Segment = Schema.Struct({
   segment_id: Kebab,
   name: Text,
   summary: Text,
-  size: Schema.Struct({
+  // Optional: public data cannot size every segment, and a placeholder number would be a false one.
+  size: Schema.optionalKey(Schema.Struct({
     min: Count,
     max: Count,
     unit: Text,
     confidence: Confidence,
     claim_ids: Claims
-  }),
+  })),
   drivers: Schema.Array(Schema.Struct({ text: Text, claim_ids: Claims }))
 })
 export type Segment = typeof Segment.Type
@@ -397,8 +398,10 @@ const decodeTopic = (input: TopicInput): TopicData => {
   }
   for (const segment of segments) {
     const owner = `segment ${segment.segment_id}`
-    if (segment.size.min > segment.size.max) refuse(topic, "segments.json", `${owner} has size.min above size.max`)
-    citesKnown(topic, "segments.json", owner, "claim", segment.size.claim_ids, claimIds)
+    if (segment.size !== undefined) {
+      if (segment.size.min > segment.size.max) refuse(topic, "segments.json", `${owner} has size.min above size.max`)
+      citesKnown(topic, "segments.json", owner, "claim", segment.size.claim_ids, claimIds)
+    }
     for (const driver of segment.drivers) {
       citesKnown(topic, "segments.json", owner, "claim", driver.claim_ids, claimIds)
     }
@@ -580,6 +583,10 @@ const leadSegment = (findings: Findings): Segment | undefined => {
   )[0]
 }
 
+// A segment's size as the views show it. A segment with no public size reads "not sized", never a number.
+export const segmentSize = (segment: Segment): string =>
+  segment.size === undefined ? "not sized" : `${segment.size.min} to ${segment.size.max} ${segment.size.unit}`
+
 export const overviewOf = (findings: Findings): Overview => {
   // A prospect marked as a likely existing account is left out of the ranking, so it is not counted here.
   const prospects = findings.prospects.filter((prospect) => !prospect.likely_existing_account).length
@@ -590,7 +597,7 @@ export const overviewOf = (findings: Findings): Overview => {
     existingAccounts,
     segments: findings.segments.length,
     plays: findings.channelPlays.length,
-    targets: lead === undefined ? researching : { state: "ready", text: `${lead.name}: ${lead.summary}` },
+    targets: lead === undefined ? researching : { state: "ready", text: `${lead.name} (${segmentSize(lead)}): ${lead.summary}` },
     calls: prospects === 0
       ? researching
       : {
