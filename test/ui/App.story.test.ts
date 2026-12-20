@@ -16,4 +16,11 @@ describe("App", () => {
       assert.strictEqual(s.model.route._tag, "Page")
       assert.deepStrictEqual(s.model.route.params, { slug: "example" })
     }))
+
+  it.effect("moves the model to the findings overview", () =>
+    Effect.gen(function*() {
+      const s = yield* Story.make(App, { route: AppRoute.Home() })
+      s.send(AppMessage.ChangedRoute({ route: AppRoute.Findings() }))
+      assert.strictEqual(s.model.route._tag, "Findings")
+    }))
 })

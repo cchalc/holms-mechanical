@@ -41,3 +41,14 @@ layer(siteAt("/no-such-page"), { buildPerTest: true })("unknown slug", (it) => {
       yield* play.expect(HtmlLocator.role("heading", { name: "Page not found" })).toExist()
     }))
 })
+
+layer(siteAt("/findings"), { buildPerTest: true })("findings page", (it) => {
+  it.effect("renders the findings overview inside the site frame", () =>
+    Effect.gen(function*() {
+      const play = yield* HtmlPlay.make(App, Router.props(AppRoute))
+      assert.strictEqual(play.root.head().title, "Findings · Project notes")
+      yield* play.expect(HtmlLocator.role("heading", { name: "Findings" })).toExist()
+      // The header nav links the findings page once, and the findings page does not link to itself.
+      yield* play.expect(HtmlLocator.role("link", { name: "Findings" })).toHaveCount(1)
+    }))
+})

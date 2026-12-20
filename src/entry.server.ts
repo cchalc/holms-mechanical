@@ -10,6 +10,7 @@ import { layerHttp } from "effect/ui/html/HtmlServerHttp"
 const status = (route: typeof AppRoute.Type): number =>
   AppRoute.match(route, {
     Home: () => 200,
+    Findings: () => 200,
     Page: ({ params }) => (Content.findEntry(params.slug) === undefined ? 404 : 200),
     NotFound: () => 404
   })

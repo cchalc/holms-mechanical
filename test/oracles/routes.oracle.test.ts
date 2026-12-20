@@ -4,10 +4,12 @@
 // response is computed from the files in `content/` the simple way. A request is a target: a leading
 // slash or two, segments drawn from the real slugs and from the spellings that matter (upper case,
 // percent-encoded, malformed, `index`), an optional trailing slash, and a query.
-// It owns `src/routes.ts`, `src/entry.server.ts`, `src/App.ts`, `src/pages/*`, `Content.findEntry`,
-// `scripts/request-target.mjs`, and the routable predicates in `src/domain/Page.ts`.
+// It owns `src/routes.ts`, `src/entry.server.ts`, `src/App.ts`, `src/pages/*`, `src/components/Layout.ts`,
+// `Content.findEntry`, `scripts/request-target.mjs`, and the routable and reserved-slug predicates in
+// `src/domain/Page.ts`.
 //
-// The rules come from the owner's decisions of 2026-12-19 (recorded below), from the comments in the
+// The rules come from the owner's decisions of 2026-12-19 (recorded below), from the owner's decisions of
+// 2026-12-20 (recorded after them), from the comments in the
 // owned files, from `AGENTS.md`, and from the existing tests that name the same promises. A canonical
 // path is `/<slug>`, and `/` for the home page. Every rendered content page and the home page carries
 // exactly one `<link rel="canonical">` to its canonical path. A spelling that reaches a page but is not
@@ -15,7 +17,7 @@
 // are case-sensitive, so `/EXAMPLE` is not found. `index` is not a page: the home page lives at `/`. A
 // draft has no URL. Every other path renders the not-found page with status 404, its title, and one h1.
 // Every page's document has the title `<title> · Project notes`, the language `en`, and an inline icon,
-// so no request goes to `/favicon.ico`. Its header nav links the home page and each listed page. A page
+// so no request goes to `/favicon.ico`. Its site title links the home page, and its header nav links the home page and each listed page. A page
 // shows its title, then its summary, and its meta description is that summary. Its body renders the
 // Markdown headings and the opening words of its first paragraph. The home page lists each listed page
 // under a `Pages` heading, with its title and summary. Each listed link answers 200 with the page's title.
@@ -45,6 +47,19 @@
 // - Decided under delegation from Christopher Chalcraft (cchalc), 2026-12-19: a page's summary is its
 //   frontmatter `summary`; the summary paragraph and the meta description both show it.
 //
+// Decided by Christopher Chalcraft (cchalc), 2026-12-20:
+// - Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings`, `/findings/why-tilbury`,
+//   `/findings/prospects`, `/findings/prospects/<id>` and `/findings/method` render findings pages with
+//   status 200 and exactly one canonical link each. An unknown prospect id renders the not-found page with
+//   404. This oracle checks `/findings` now; each other route joins the check when its ticket lands.
+// - Decided by Christopher Chalcraft (cchalc), 2026-12-20: "findings" is a reserved slug: no content file
+//   may use it.
+// - Decided by Christopher Chalcraft (cchalc), 2026-12-20: the site header nav gains exactly one link, to
+//   `/findings`.
+// - Decided by Christopher Chalcraft (cchalc), 2026-12-20: under a deploy base path, every canonical, nav
+//   and asset link carries that prefix. This oracle does not drive a base path yet; ticket #31 adds that
+//   check, with the base path it deploys under.
+//
 // Limits: no content file is a draft, so the draft law is checked on the pure predicates
 // (`isRoutable`, `findRoutablePage`), not over HTTP. Dot segments are never generated: the URL parser
 // removes them before a request is sent. The production host (`scripts/serve.mjs`) is not started: the
@@ -68,7 +83,7 @@ import {
   pass,
   type Verdict
 } from "@tanstack/oracles"
-import { findRoutablePage, isRoutable, type Page } from "#domain/Page"
+import { findRoutablePage, isReservedSlug, isRoutable, type Page } from "#domain/Page"
 import { safeTarget } from "../../scripts/request-target.mjs"
 
 // The server entry is loaded inside the driver, not at import: a mutant that breaks its module then
@@ -188,6 +203,8 @@ const ALPHABET: ReadonlyArray<string> = [
   ...new Set([
     ...files.flatMap((file) => [file.slug, file.slug.toUpperCase()]),
     ...ROUTABLE.map((file) => percentFirst(file.slug)),
+    "findings",
+    "FINDINGS",
     "nope",
     "",
     "%zz",
@@ -234,10 +251,11 @@ interface Doc {
   readonly lang: string
   readonly icon: Icon
   readonly nav: ReadonlyArray<string>
+  readonly titleHref: string | null
   readonly listing: Listing | null
 }
 interface Final {
-  readonly kind: "home" | "page" | "not-found"
+  readonly kind: "home" | "page" | "findings" | "not-found"
   readonly status: number
   readonly doc: Doc
 }
@@ -250,7 +268,12 @@ interface Expected {
 const byHref = (a: { readonly href: string }, b: { readonly href: string }): number => (a.href < b.href ? -1 : 1)
 
 const ICON: Icon = { type: "image/svg+xml", inlineSvg: true }
-const NAV: ReadonlyArray<string> = ["/", ...ROUTABLE.map((file) => `/${file.slug}`)].sort()
+// The findings overview is a reserved route that links from the header nav (decided 2026-12-20).
+const FINDINGS_TITLE = pageTitle("Findings")
+const FINDINGS_H1 = "Findings"
+// The site title is the header's anchor to the home page (src/components/Layout.ts).
+const TITLE_HREF = "/"
+const NAV: ReadonlyArray<string> = ["/", "/findings", ...ROUTABLE.map((file) => `/${file.slug}`)].sort()
 const LISTING: Listing = {
   headings: ["Pages"],
   items: ROUTABLE.map((file) => ({ href: `/${file.slug}`, title: file.title, summary: file.summary })).sort(byHref)
@@ -281,7 +304,28 @@ const finalFor = (parts: ReadonlyArray<string>): Final => {
         lang: "en",
         icon: ICON,
         nav: NAV,
+        titleHref: TITLE_HREF,
         listing: LISTING
+      }
+    }
+  }
+  if (parts.length === 1 && decodeSegment(parts[0] ?? "") === "findings") {
+    return {
+      kind: "findings",
+      status: 200,
+      doc: {
+        title: FINDINGS_TITLE,
+        h1: [FINDINGS_H1],
+        canonical: ["/findings"],
+        summary: null,
+        description: null,
+        headings: null,
+        opening: null,
+        lang: "en",
+        icon: ICON,
+        nav: NAV,
+        titleHref: TITLE_HREF,
+        listing: null
       }
     }
   }
@@ -302,6 +346,7 @@ const finalFor = (parts: ReadonlyArray<string>): Final => {
           lang: "en",
           icon: ICON,
           nav: NAV,
+          titleHref: TITLE_HREF,
           listing: null
         }
       }
@@ -321,6 +366,7 @@ const finalFor = (parts: ReadonlyArray<string>): Final => {
       lang: "en",
       icon: ICON,
       nav: NAV,
+      titleHref: TITLE_HREF,
       listing: null
     }
   }
@@ -344,6 +390,7 @@ const expectedFor = (target: string): Expected => {
 const STATES = [
   "home",
   "page",
+  "findings",
   "redirect",
   "query",
   "percent-encoded",
@@ -389,6 +436,7 @@ interface ObservedDoc {
   readonly headings: number
   readonly text: string
   readonly nav: ReadonlyArray<string>
+  readonly titleHref: string | null
   readonly listing: Listing | null
 }
 interface FinalObservation {
@@ -444,6 +492,7 @@ const documentOf = (html: string): ObservedDoc => {
       .map((tag) => attrOf(tag, "content") ?? ""),
     headings: (body.match(/<h[2-6]\b/g) ?? []).length,
     text: bodyText,
+    titleHref: attrOf(/<a\b[^>]*\bclass="site-title"[^>]*>/.exec(html)?.[0] ?? "", "href") ?? null,
     nav: [...(/<nav\b[^>]*>([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? "").matchAll(/<a\b[^>]*>/g)]
       .map((match) => attrOf(match[0], "href") ?? "")
       .sort(),
@@ -544,6 +593,22 @@ const LAW_CASE = "case-sensitive-slugs"
 const LAW_INDEX = "index-is-not-a-page"
 const LAW_DRAFT = "draft-has-no-url"
 const LAW_SAFE_TARGET = "safe-target"
+const LAW_FINDINGS = "findings-route"
+const LAW_RESERVED = "reserved-slug"
+
+// The findings overview: a 200 at its own path, with its title, its one h1 and exactly one canonical link.
+const checkFindingsRoute = (_target: string, trace: ReadonlyArray<Observation>, expected: Expected): Verdict => {
+  const final = finalOf(trace)
+  return noError(LAW_FINDINGS, trace) ??
+    differs("status", LAW_FINDINGS, observed(trace, "status"), 200) ??
+    differs(
+      "final",
+      LAW_FINDINGS,
+      { title: final?.doc?.title ?? null, h1: final?.doc?.h1 ?? null, canonical: final?.doc?.canonical ?? null },
+      { title: FINDINGS_TITLE, h1: [FINDINGS_H1], canonical: expected.final.doc.canonical }
+    ) ??
+    pass
+}
 
 // The canonical link of a routable page (a 200 at its own path).
 const checkCanonicalLink = (_target: string, trace: ReadonlyArray<Observation>, expected: Expected): Verdict =>
@@ -612,9 +677,13 @@ const checkHead = (_target: string, trace: ReadonlyArray<Observation>, expected:
     pass
 }
 
+// The home page and the content pages are the Markdown pages: they have a frontmatter summary and a body.
+// The findings overview and the not-found page are not, so these laws do not judge them.
+const isMarkdownPage = (expected: Expected): boolean => expected.final.kind === "home" || expected.final.kind === "page"
+
 // A page's summary paragraph and its meta description show the summary; a not-found page owes neither.
 const checkSummary = (_target: string, trace: ReadonlyArray<Observation>, expected: Expected): Verdict => {
-  if (expected.final.kind === "not-found") return noError(LAW_SUMMARY, trace) ?? pass
+  if (!isMarkdownPage(expected)) return noError(LAW_SUMMARY, trace) ?? pass
   const doc = docOf(trace)
   return noError(LAW_SUMMARY, trace) ??
     differs("summary", LAW_SUMMARY, doc?.summary ?? null, expected.final.doc.summary) ??
@@ -624,7 +693,7 @@ const checkSummary = (_target: string, trace: ReadonlyArray<Observation>, expect
 
 // The Markdown body renders its headings and the opening words of its first paragraph.
 const checkBody = (_target: string, trace: ReadonlyArray<Observation>, expected: Expected): Verdict => {
-  if (expected.final.kind === "not-found") return noError(LAW_BODY, trace) ?? pass
+  if (!isMarkdownPage(expected)) return noError(LAW_BODY, trace) ?? pass
   const doc = docOf(trace)
   const opening = expected.final.doc.opening ?? ""
   return noError(LAW_BODY, trace) ??
@@ -633,9 +702,12 @@ const checkBody = (_target: string, trace: ReadonlyArray<Observation>, expected:
     pass
 }
 
-// The header nav links the home page and each listed page, once each.
+// The site title links the home page; the header nav links the home page and each listed page, once each.
 const checkNav = (_target: string, trace: ReadonlyArray<Observation>, expected: Expected): Verdict =>
-  noError(LAW_NAV, trace) ?? differs("nav", LAW_NAV, docOf(trace)?.nav ?? null, expected.final.doc.nav) ?? pass
+  noError(LAW_NAV, trace) ??
+  differs("site title link", LAW_NAV, docOf(trace)?.titleHref ?? null, expected.final.doc.titleHref) ??
+  differs("nav", LAW_NAV, docOf(trace)?.nav ?? null, expected.final.doc.nav) ??
+  pass
 
 // The listing on the home page: its heading, and each listed page's title link and summary.
 const checkListing = (_target: string, trace: ReadonlyArray<Observation>, expected: Expected): Verdict => {
@@ -670,6 +742,7 @@ if (page === undefined) throw new Error("unreachable: ROUTABLE is not empty")
 const constructed: ReadonlyArray<ConstructedHistory<Target>> = [
   { name: "home", enters: ["home"], build: (): Target => at([]) },
   { name: "page", enters: ["page"], build: (): Target => at([page.slug]) },
+  { name: "findings", enters: ["findings"], build: (): Target => at(["findings"]) },
   { name: "trailing slash", enters: ["redirect", "page"], build: (): Target => at([page.slug], { trailing: true }) },
   { name: "double slash", enters: ["redirect", "page"], build: (): Target => at([page.slug], { lead: "//" }) },
   { name: "percent-encoded slug", enters: ["percent-encoded", "page"], build: (): Target => at([percentFirst(page.slug)]) },
@@ -752,6 +825,8 @@ oracleProperty<Target, Expected, string>({
     "src/pages/ContentPage.ts",
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
+    "src/pages/FindingsPage.ts",
+    "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
   ]
@@ -788,6 +863,8 @@ oracleProperty<Target, Expected, string>({
     "src/pages/ContentPage.ts",
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
+    "src/pages/FindingsPage.ts",
+    "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
   ]
@@ -824,6 +901,8 @@ oracleProperty<Target, Expected, string>({
     "src/pages/ContentPage.ts",
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
+    "src/pages/FindingsPage.ts",
+    "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
   ]
@@ -860,6 +939,8 @@ oracleProperty<Target, Expected, string>({
     "src/pages/ContentPage.ts",
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
+    "src/pages/FindingsPage.ts",
+    "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
   ]
@@ -896,6 +977,8 @@ oracleProperty<Target, Expected, string>({
     "src/pages/ContentPage.ts",
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
+    "src/pages/FindingsPage.ts",
+    "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
   ]
@@ -932,6 +1015,8 @@ oracleProperty<Target, Expected, string>({
     "src/pages/ContentPage.ts",
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
+    "src/pages/FindingsPage.ts",
+    "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
   ]
@@ -968,6 +1053,8 @@ oracleProperty<Target, Expected, string>({
     "src/pages/ContentPage.ts",
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
+    "src/pages/FindingsPage.ts",
+    "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
   ]
@@ -977,9 +1064,9 @@ oracleProperty<Target, Expected, string>({
   id: "routes/navigation",
   law: {
     statement:
-      "For every response that renders a page, the header nav links the home page and each listed page, once each.",
+      "For every response that renders a page, the site title links the home page, and the header nav links the home page, the findings overview and each listed page, once each.",
     authority:
-      "src/components/Layout.ts: a header with the site title and a nav of pages; test/ui/Site.play.test.ts: the example page is linked from the nav and from the listing.",
+      "src/components/Layout.ts: a header with the site title and a nav of pages, the title an anchor to the home route (a judgement call, not yet an owner decision); test/ui/Site.play.test.ts: the example page is linked from the nav and from the listing. Decided by Christopher Chalcraft (cchalc), 2026-12-20: the site header nav gains exactly one link, to `/findings`.",
     limits: "The nav's order is the listing's law (test/oracle-listing), so the links are compared as a sorted set."
   },
   histories: campaign(40),
@@ -995,6 +1082,12 @@ oracleProperty<Target, Expected, string>({
       law: LAW_NAV,
       history: { constructed: "home" },
       corrupt: (trace) => corruptFinal(trace, (final) => withDoc(final, (doc) => ({ ...doc, nav: [] })))
+    },
+    {
+      name: "site title without its link",
+      law: LAW_NAV,
+      history: { constructed: "home" },
+      corrupt: (trace) => corruptFinal(trace, (final) => withDoc(final, (doc) => ({ ...doc, titleHref: null })))
     }
   ],
   owns: [
@@ -1004,6 +1097,8 @@ oracleProperty<Target, Expected, string>({
     "src/pages/ContentPage.ts",
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
+    "src/pages/FindingsPage.ts",
+    "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
   ]
@@ -1039,6 +1134,8 @@ oracleProperty<Target, Expected, string>({
     "src/pages/ContentPage.ts",
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
+    "src/pages/FindingsPage.ts",
+    "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
   ]
@@ -1074,6 +1171,8 @@ oracleProperty<Target, Expected, string>({
     "src/pages/ContentPage.ts",
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
+    "src/pages/FindingsPage.ts",
+    "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
   ]
@@ -1109,6 +1208,8 @@ oracleProperty<Target, Expected, string>({
     "src/pages/ContentPage.ts",
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
+    "src/pages/FindingsPage.ts",
+    "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
   ]
@@ -1165,6 +1266,8 @@ oracleProperty<Target, ReadonlyArray<{ readonly href: string; readonly status: n
     "src/pages/ContentPage.ts",
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
+    "src/pages/FindingsPage.ts",
+    "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
   ]
@@ -1264,4 +1367,100 @@ oracleProperty<SafeHistory, SafeExpected, string>({
     }
   ],
   owns: ["scripts/request-target.mjs#safeTarget"]
+})
+
+// Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings` renders the findings overview with
+// status 200 and exactly one canonical link. The other findings routes join this check as their tickets land.
+oracleProperty<Target, Expected, string>({
+  id: "routes/findings-route",
+  law: {
+    statement:
+      "For the request `/findings`, the answer is the findings overview with status 200, its title `Findings · Project notes`, one h1 `Findings`, and exactly one canonical link to `/findings`.",
+    authority:
+      "Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings` renders a findings page with status 200 and exactly one canonical link, like every other page of the site.",
+    limits:
+      "Only `/findings` is checked here. `/findings/why-tilbury`, `/findings/prospects`, `/findings/prospects/<id>` and `/findings/method` are added as their tickets land, and each unknown prospect id then answers the not-found page with 404. The overview's numbers and answers are checked by the unit and scene tests, not here."
+  },
+  histories: [at(["findings"])],
+  label: (target) => targetText(target),
+  resolve: (target) => targetText(target),
+  model: (plan) => expectedFor(plan),
+  driver: (plan, observe) => observeResponse(plan, observe),
+  check: checkFindingsRoute,
+  calibrations: [
+    {
+      name: "findings page without its canonical link",
+      law: LAW_FINDINGS,
+      history: { enumerated: 0 },
+      corrupt: (trace) => corruptFinal(trace, (final) => withDoc(final, (doc) => ({ ...doc, canonical: [] })))
+    },
+    {
+      name: "findings page with two canonical links",
+      law: LAW_FINDINGS,
+      history: { enumerated: 0 },
+      corrupt: (trace) =>
+        corruptFinal(trace, (final) => withDoc(final, (doc) => ({ ...doc, canonical: ["/findings", "/findings"] })))
+    },
+    {
+      name: "findings answered as not found",
+      law: LAW_FINDINGS,
+      history: { enumerated: 0 },
+      corrupt: (trace) => corruptCheckpoint(corruptFinal(trace, (final) => ({ ...final, status: 404 })), "status", 404)
+    }
+  ],
+  owns: [
+    "src/routes.ts",
+    "src/entry.server.ts",
+    "src/App.ts",
+    "src/pages/ContentPage.ts",
+    "src/pages/HomePage.ts",
+    "src/pages/NotFoundPage.ts",
+    "src/pages/FindingsPage.ts",
+    "src/components/Layout.ts",
+    "src/content/Content.ts#findEntry",
+    "scripts/request-target.mjs"
+  ]
+})
+
+// Decided by Christopher Chalcraft (cchalc), 2026-12-20: "findings" is a reserved slug, so no content file
+// may use it. A content file with a reserved name fails the build (src/content/Content.ts); this law is
+// checked on the predicate that decides it.
+interface ReservedHistory {
+  readonly slug: string
+}
+oracleProperty<ReservedHistory, boolean, ReservedHistory>({
+  id: "routes/reserved-slug",
+  law: {
+    statement: "For every slug, the reserved-slug test is true exactly for `findings`, the one slug that no content file may use.",
+    authority:
+      "Decided by Christopher Chalcraft (cchalc), 2026-12-20: \"findings\" is a reserved slug: no content file may use it. Slugs are case-sensitive (routes/case-sensitive-slugs), so `Findings` is not reserved by this law.",
+    limits:
+      "The build refusal for a content file named findings.md is in src/content/Content.ts, which reads files with import.meta.glob and so is not driven here; it was checked by hand."
+  },
+  histories: {
+    arbitrary: fc.record({ slug: fc.constantFrom("findings", "Findings", "findings-2", "finding", "index", "a", "") }),
+    runs: 100,
+    fixedSeeds: [1],
+    fixed: [{ name: "reserved slug", history: { slug: "findings" } }]
+  },
+  model: (history) => history.slug === "findings",
+  driver: (history, observe) => {
+    try {
+      observe("error", null)
+      observe("reserved", isReservedSlug(history.slug))
+    } catch (error) {
+      observe("error", errorText(error))
+    }
+  },
+  check: (_plan, trace, expected) =>
+    noError(LAW_RESERVED, trace) ?? differs("reserved", LAW_RESERVED, observed(trace, "reserved"), expected) ?? pass,
+  calibrations: [
+    {
+      name: "reserved slug accepted as a content slug",
+      law: LAW_RESERVED,
+      history: { fixed: "reserved slug" },
+      corrupt: (trace) => corruptCheckpoint(trace, "reserved", false)
+    }
+  ],
+  owns: ["src/domain/Page.ts#isReservedSlug"]
 })

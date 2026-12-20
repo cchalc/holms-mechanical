@@ -1,6 +1,6 @@
 import { Option, Schema } from "effect"
 import { Markdown } from "effect/ui/html"
-import { type Page, PageFrontmatter, pageFromFrontmatter, slugFromFileName, isHome, isRoutable, listedPages } from "#domain/Page"
+import { type Page, PageFrontmatter, pageFromFrontmatter, slugFromFileName, isHome, isReservedSlug, isRoutable, listedPages } from "#domain/Page"
 
 // Every Markdown file in content/, compiled by the markdown plugin in vite.config.ts. The plugin
 // checks each frontmatter block against PageFrontmatter, so a module here is already valid. Eager,
@@ -18,6 +18,9 @@ const toEntry = (path: string, mod: unknown): Entry => {
   const slug = slugFromFileName(path)
   if (Option.isNone(slug)) {
     throw new Error(`content file ${path} must be named in lower case with hyphens, ending in .md`)
+  }
+  if (isReservedSlug(slug.value)) {
+    throw new Error(`content file ${path} uses the reserved slug "${slug.value}": that name is a route of the site`)
   }
   const { default: document, frontmatter } = Schema.decodeUnknownSync(ContentModule)(mod)
   const fields = Schema.decodeUnknownSync(PageFrontmatter)(frontmatter)

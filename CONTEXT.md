@@ -32,3 +32,6 @@ content.
 | **Switch signal** | A dated public event that suggests a fleet may change its maintenance provider. It counts only within its window: 24 months for a fleet competitor closing, being sold or losing CVSE status; 12 months for a complaint; 6 months for hiring, a new tenant or a permit | trigger, intent |
 | **Probable customer** | A prospect that a public mention (a review, case study, sponsorship or vehicle photo) ties to a fleet competitor. Without that mention, the prospect is only a **nearby fleet** | customer of (never stated as fact) |
 | **Prospect score** | A 0–100 rank made of fit, switch signals with recency, and proximity. Each part is shown | lead score |
+| **Research topic** | One folder under `research/` that holds a self-contained ledger and the records of one question, such as `why-tilbury`. Only the topics the data contract names are read | dataset, study |
+| **Ledger** | A research topic's sources, evidence and claims. Every claim cites a registered source, and every record that states a fact cites a claim in its own topic | database, evidence store |
+| **Findings** | The research answers on `/findings`: the two headline answers and the headline numbers, built from the research topics. An answer with no data reads as research in progress | results, report |

@@ -1,0 +1,11 @@
+[
+  {
+    "segment_id": "fixture-segment",
+    "name": "Fixture delivery drivers",
+    "summary": "Drivers of small delivery vans who need a shop that can take the van the same day.",
+    "size": {"min": 40, "max": 90, "unit": "vehicles", "confidence": "low", "claim_ids": ["fixture-claim-1"]},
+    "drivers": [
+      {"text": "A van that is off the road costs the driver a day of work.", "claim_ids": ["fixture-claim-1"]}
+    ]
+  }
+]

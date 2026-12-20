@@ -1,0 +1,12 @@
+[
+  {
+    "play_id": "fixture-play",
+    "segment_id": "fixture-segment",
+    "channel": "Example directory listing",
+    "play": "Keep the shop listing current with the same-day repair promise.",
+    "cost_tier": "free",
+    "evidence_strength": "strong",
+    "claim_ids": ["fixture-claim-1"],
+    "kickstart_issue": 3
+  }
+]
