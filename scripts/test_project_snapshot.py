@@ -181,7 +181,7 @@ class SnapshotTest(unittest.TestCase):
 
     def test_top_level_keys_are_the_contract(self) -> None:
         self.run_script()
-        self.assertEqual(sorted(self.snapshot()), ["generated_at", "github", "graph", "version"])
+        self.assertEqual(sorted(self.snapshot()), ["generated_at", "github", "graph", "source", "version"])
         self.assertEqual(self.snapshot()["version"], 1)
         self.assertEqual(sorted(self.snapshot()["graph"]), ["edges", "nodes"])
 
@@ -190,8 +190,9 @@ class SnapshotTest(unittest.TestCase):
         graph = self.snapshot()["graph"]
         ids = [node["id"] for node in graph["nodes"]]
         self.assertNotIn("ddd", ids)
-        self.assertNotIn("eee", ids)
+        self.assertIn("eee", ids)
         self.assertNotIn(("ccc", "ddd"), [(e["from"], e["to"]) for e in graph["edges"]])
+        self.assertNotIn(("ccc", "eee"), [(e["from"], e["to"]) for e in graph["edges"]])
         self.assertEqual(len(graph["edges"]), 2)
 
     def test_commit_is_kept_only_as_a_short_hash(self) -> None:
