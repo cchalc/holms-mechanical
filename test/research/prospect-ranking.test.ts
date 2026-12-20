@@ -1,20 +1,25 @@
 import { describe, expect, it } from "vitest"
 import * as fs from "node:fs"
 import * as path from "node:path"
-import { rankProspects, REFERENCE_DATE, TOP_OPENERS } from "#domain/ProspectScore"
+import { rankProspects, REFERENCE_DATE } from "#domain/ProspectScore"
 
 // The committed ranking must be the function's output on the committed data. If the score, the
 // weights or the research JSON change, rerun `node scripts/rank-prospects.mts` and commit the result.
-//
-// RED: until ranking.json is committed and the score exists, each check is marked as expected to fail
-// (`expectation` is `it.fails`). Flip it to `it` once ranking.json is generated from the corrected data.
-const expectation = it.fails
+// This test is what stops ranking.json drifting from the score.
 
 const root = path.resolve(import.meta.dirname, "../..")
 const topic = path.join(root, "research", "switch-signals")
 const readJson = <A>(file: string): A => JSON.parse(fs.readFileSync(file, "utf8")) as A
 
-type Committed = ReadonlyArray<{ prospect_id: string; total: number; opener: string | null; why_now: string }>
+type Committed = ReadonlyArray<{
+  prospect_id: string
+  total: number
+  fit: number
+  signal: number
+  proximity: number
+  opener: string
+  why_now: string
+}>
 
 const inputs = () => ({
   prospects: readJson<Parameters<typeof rankProspects>[0]["prospects"]>(
@@ -28,29 +33,32 @@ const inputs = () => ({
 const committedRanking = (): Committed => readJson<Committed>(path.join(topic, "ranking.json"))
 
 describe("research/switch-signals/ranking.json", () => {
-  expectation("equals the function's output on the committed data", () => {
+  it("equals the function's output on the committed data", () => {
     const computed = rankProspects({ ...inputs(), reference_date: REFERENCE_DATE })
     expect(committedRanking()).toStrictEqual(computed)
   })
 
-  expectation("ranks every prospect that is not a likely existing account, and no other", () => {
+  it("ranks every prospect that is not a likely existing account, and no other", () => {
     const { prospects } = inputs()
     const expected = prospects.filter((p) => !p.likely_existing_account).map((p) => p.prospect_id)
     expect(committedRanking().map((row) => row.prospect_id).sort()).toStrictEqual([...expected].sort())
   })
 
-  expectation("gives a draft opener to the top prospects only, and a why-now line to every row", () => {
-    committedRanking().forEach((row, index) => {
+  it("gives every row a why-now line and a draft opener", () => {
+    for (const row of committedRanking()) {
       expect(row.why_now.length, `why-now for ${row.prospect_id}`).toBeGreaterThan(0)
-      if (index < TOP_OPENERS) {
-        expect(row.opener, `opener for ${row.prospect_id}`).toEqual(expect.any(String))
-      } else {
-        expect(row.opener, `no opener below the top ${TOP_OPENERS}`).toBeNull()
-      }
-    })
+      expect(row.opener.length, `opener for ${row.prospect_id}`).toBeGreaterThan(0)
+    }
   })
 
-  expectation("is sorted by total, highest first", () => {
+  it("has whole parts that sum to the total, within 0 to 100", () => {
+    for (const row of committedRanking()) {
+      expect(row.fit + row.signal + row.proximity, `parts of ${row.prospect_id}`).toBe(row.total)
+      expect(row.total >= 0 && row.total <= 100, `total of ${row.prospect_id}`).toBe(true)
+    }
+  })
+
+  it("is sorted by total, highest first", () => {
     const rows = committedRanking()
     for (let i = 1; i < rows.length; i++) {
       expect(rows[i - 1]!.total >= rows[i]!.total, `order at ${i}`).toBe(true)
