@@ -16,6 +16,8 @@ const status = (route: typeof AppRoute.Type): number =>
     FindingsProspects: () => 200,
     FindingsProspect: ({ params }) => (isKnownProspect(findings, params.id) ? 200 : 404),
     Method: () => 200,
+    Project: () => 200,
+    ProjectSection: () => 200,
     Page: ({ params }) => (Content.findEntry(params.slug) === undefined ? 404 : 200),
     NotFound: () => 404
   })
@@ -36,6 +38,11 @@ export const prerender: ReadonlyArray<string> = [
   "/findings/method",
   "/findings/prospects",
   ...prospectBoard.rows.map((row) => `/findings/prospects/${row.prospect.prospect_id}`),
+  "/project",
+  "/project/timeline",
+  "/project/workstreams",
+  "/project/decisions",
+  "/project/choose",
   ...Content.listed.map((page) => `/${page.slug}`),
   "/_missing"
 ]

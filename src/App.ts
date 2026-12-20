@@ -2,12 +2,14 @@ import * as Content from "#content/Content"
 import { findings, findingsOverview, findingsReplay, prospectBoard } from "#content/Findings"
 import { isKnownProspect } from "#domain/Prospects"
 import { Layout, siteTitle } from "#components/Layout"
+import { projectData } from "#content/Project"
 import { ContentPage } from "#pages/ContentPage"
 import { FindingsPage } from "#pages/FindingsPage"
 import { ProspectsPage } from "#pages/FindingsProspectsPage"
 import { MethodPage } from "#pages/MethodPage"
 import { HomePage } from "#pages/HomePage"
 import { NotFoundPage } from "#pages/NotFoundPage"
+import { ProjectPage } from "#pages/ProjectPage"
 import { AppRoute } from "#routes"
 import { Schema } from "effect"
 import { Head, Router, UiSchema } from "effect/ui"
@@ -60,6 +62,12 @@ export const App = Html.component({
               ? ProspectsPage(h, { key: "prospects", props: { route: prospect, board: prospectBoard } })
               : NotFoundPage(h, { key: "not-found" }),
           Method: () => MethodPage(h, { key: "method", props: { replay: findingsReplay } }),
+          Project: () => ProjectPage(h, { key: "project", props: { section: "overview", data: projectData } }),
+          ProjectSection: (room) =>
+            ProjectPage(h, {
+              key: `project-${room.params.section}`,
+              props: { section: room.params.section, data: projectData }
+            }),
           Page: (page) =>
             ContentPage(h, { key: AppRoute.printPath(page), props: { slug: page.params.slug } }),
           NotFound: () => NotFoundPage(h, { key: "not-found" })
