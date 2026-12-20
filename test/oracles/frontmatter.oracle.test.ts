@@ -419,6 +419,21 @@ const STATES: ReadonlyArray<StateDef> = [
     force: (front) => ({ ...front, draft: "True" }),
   },
   {
+    name: "title-blank",
+    enters: (front) => front.title !== null && front.title.trim() === "",
+    force: (front) => ({ ...front, title: "   " }),
+  },
+  {
+    name: "title-padded",
+    enters: (front) => front.title !== null && front.title.trim() !== "" && front.title.trim() !== front.title,
+    force: (front) => ({ ...front, title: " a " }),
+  },
+  {
+    name: "summary-blank",
+    enters: (front) => front.summary !== null && front.summary.trim() === "",
+    force: (front) => ({ ...front, summary: "" }),
+  },
+  {
     name: "date-leap-day",
     enters: (front) => front.date === "2028-02-29",
     force: (front) => ({ ...front, date: "2028-02-29" }),
@@ -590,4 +605,49 @@ oracleProperty<Front, Expected>({
     },
   ],
   owns: ["src/domain/Page.ts#PageFrontmatter", "src/domain/Page.ts#isCalendarDate"],
+})
+
+const TEXT_LAW = "frontmatter-title-and-summary"
+const textStates = ["title-blank", "title-padded", "summary-blank"]
+
+oracleProperty<Front, Expected>({
+  id: TEXT_LAW,
+  law: {
+    statement:
+      "For every `title` and every `summary` in a frontmatter block, the block decodes exactly when that field is present and not blank once the white space at each end is removed, and the decoded field is that text with the white space removed.",
+    authority:
+      "`bombadil/specification.ts`: every page has a non-empty title (`pageTitle.current.length > 0`), and `src/domain/Page.ts` requires both fields. Decided under delegation from Christopher Chalcraft (cchalc), 2026-12-19: a blank title or summary is refused, since an empty `<title>` or `<h1>` is not a page, and the stored text is trimmed.",
+    limits:
+      "White space is what `String.prototype.trim` removes. The grammar draws spaces, tabs, no-break spaces and em spaces, and no line breaks, which a frontmatter line cannot hold. Text is at most six characters.",
+  },
+  histories: {
+    arbitrary: frontArb,
+    states: textStates,
+    runs: 100,
+    fixedSeeds: [1, 2026],
+    constructed: constructedFor(textStates),
+    bases: 5,
+  },
+  model: expectedOf,
+  driver,
+  reached: reachedWithin(textStates),
+  check: (_plan, trace, expected) =>
+    differs("title", TEXT_LAW, observed(trace, "title"), expected.title) ??
+    differs("summary", TEXT_LAW, observed(trace, "summary"), expected.summary) ??
+    pass,
+  calibrations: [
+    {
+      name: "accepts a blank title",
+      law: TEXT_LAW,
+      history: { constructed: "title-blank" },
+      corrupt: (trace) => replaced(trace, "title", { accepted: true, value: "   " }),
+    },
+    {
+      name: "keeps the white space around a title",
+      law: TEXT_LAW,
+      history: { constructed: "title-padded" },
+      corrupt: (trace) => replaced(trace, "title", { accepted: true, value: " a " }),
+    },
+  ],
+  owns: ["src/domain/Page.ts#PageFrontmatter"],
 })

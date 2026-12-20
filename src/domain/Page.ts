@@ -19,9 +19,12 @@ const isCalendarDate = (text: string): boolean => {
 // Flat `key: value` frontmatter. The Markdown plugin checks the block against this struct and hands
 // over strings only, so `draft` is the literal "true" or "false" and `tags` a comma-separated list.
 // A field the struct does not know fails the build.
+// A title or summary is stored trimmed, and a blank one is refused: an empty <title> or <h1> is not a page.
+const Text = Schema.Trim.check(Schema.isNonEmpty())
+
 export const PageFrontmatter = Schema.Struct({
-  title: Schema.String,
-  summary: Schema.String,
+  title: Text,
+  summary: Text,
   // YYYY-MM-DD, so string order is date order, and a real day: 2026-02-30 is not a date.
   date: Schema.optionalKey(
     Schema.String.check(
