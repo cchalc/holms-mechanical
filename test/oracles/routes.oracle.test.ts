@@ -51,8 +51,8 @@
 // - Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings`, `/findings/why-tilbury`,
 //   `/findings/prospects`, `/findings/prospects/<id>` and `/findings/method` render findings pages with
 //   status 200 and exactly one canonical link each. An unknown prospect id renders the not-found page with
-//   404. This oracle checks `/findings` and, under the same decision, `/findings/prospects` and
-//   `/findings/prospects/<id>`; `/findings/why-tilbury` and `/findings/method` join it when their tickets land.
+//   404. This oracle checks `/findings`, `/findings/method` and `/findings/why-tilbury` now (routes/findings-route).
+//   `/findings/prospects` and `/findings/prospects/<id>` are checked by routes/prospects-route and routes/prospect-route.
 // - Decided by Christopher Chalcraft (cchalc), 2026-12-20: "findings" is a reserved slug: no content file
 //   may use it.
 // - Decided by Christopher Chalcraft (cchalc), 2026-12-20: the site header nav gains exactly one link, to
@@ -245,6 +245,8 @@ const ALPHABET: ReadonlyArray<string> = [
     "PROSPECTS",
     "method",
     "METHOD",
+    "why-tilbury",
+    "WHY-TILBURY",
     "project",
     "timeline",
     "choose",
@@ -301,7 +303,7 @@ interface Doc {
   readonly listing: Listing | null
 }
 interface Final {
-  readonly kind: "home" | "page" | "findings" | "prospects" | "prospect" | "method" | "room" | "not-found"
+  readonly kind: "home" | "page" | "findings" | "prospects" | "prospect" | "method" | "why-tilbury" | "room" | "not-found"
   readonly status: number
   readonly doc: Doc
 }
@@ -420,6 +422,25 @@ const finalFor = (parts: ReadonlyArray<string>): Final => {
       }
     }
   }
+  if (parts.length === 2 && decodeSegment(parts[0] ?? "") === "findings" && decodeSegment(parts[1] ?? "") === "why-tilbury") {
+    return {
+      kind: "why-tilbury",
+      status: 200,
+      doc: {
+        title: null,
+        h1: null,
+        canonical: [link("/findings/why-tilbury")],
+        summary: null,
+        description: null,
+        headings: null,
+        opening: null,
+        lang: "en",
+        icon: ICON,
+        nav: NAV,
+        listing: null
+      }
+    }
+  }
   // The ranked prospects list, and one prospect's drawer on the same list. An id with no record is not a page,
   // so it falls through to the not-found answer below.
   if (parts.length === 2 && decodeSegment(parts[0] ?? "") === "findings" && decodeSegment(parts[1] ?? "") === "prospects") {
@@ -527,6 +548,7 @@ const STATES = [
   "findings",
   "prospects",
   "method",
+  "why-tilbury",
   "room",
   "redirect",
   "query",
@@ -745,22 +767,27 @@ const LAW_FINDINGS = "findings-route"
 const LAW_RESERVED = "reserved-slug"
 const LAW_BASE_PATH = "base-path"
 
+const WHY_TILBURY = "/findings/why-tilbury"
 // The findings pages: a 200 at their own path with exactly one canonical link. The overview also has its title and
-// h1. The method page's title and h1 are not judged (an owner question), so only its status and link are.
+// h1. The method page's and the why-tilbury page's title and h1 are not judged (an owner question, and an approval
+// that names none), so only their status and link are. The why-tilbury page's local links stay under the base path.
+const titled = (kind: Final["kind"]): boolean => kind === "findings"
 const checkFindingsRoute = (_target: string, trace: ReadonlyArray<Observation>, expected: Expected): Verdict => {
   const final = finalOf(trace)
   const canonical = final?.doc?.canonical ?? null
-  const method = expected.final.kind === "method"
+  const untitled = !titled(expected.final.kind)
+  const outside = (docOf(trace)?.urls ?? []).filter((url) => isLocalUrl(url) && !underBasePath(url))
   return noError(LAW_FINDINGS, trace) ??
     differs("status", LAW_FINDINGS, observed(trace, "status"), 200) ??
     differs(
       "final",
       LAW_FINDINGS,
-      method ? { canonical } : { title: final?.doc?.title ?? null, h1: final?.doc?.h1 ?? null, canonical },
-      method
+      untitled ? { canonical } : { title: final?.doc?.title ?? null, h1: final?.doc?.h1 ?? null, canonical },
+      untitled
         ? { canonical: expected.final.doc.canonical }
         : { title: FINDINGS_TITLE, h1: [FINDINGS_H1], canonical: expected.final.doc.canonical }
     ) ??
+    (expected.final.kind === "why-tilbury" ? differs("urls", LAW_FINDINGS, outside, []) : undefined) ??
     pass
 }
 
@@ -811,9 +838,9 @@ const checkNotFound = (law: string) =>
 // A page or the home page: its status 200, title, and one h1. A room page: its status 200 and one h1; its
 // title and copy are not judged (see ROOM).
 const checkRoutableDocument = (_target: string, trace: ReadonlyArray<Observation>, expected: Expected): Verdict => {
-  // The method page is not a routable page: its status and link are judged by routes/findings-route, and its title
-  // and h1 are not judged at all (an owner question).
-  if (expected.final.kind === "not-found" || expected.final.kind === "method") {
+  // The method page and the why-tilbury page are not routable pages: their status and link are judged by
+  // routes/findings-route, and their titles and h1s are not judged at all.
+  if (expected.final.kind === "not-found" || expected.final.kind === "method" || expected.final.kind === "why-tilbury") {
     return noError(LAW_ROUTABLE_DOCUMENT, trace) ?? pass
   }
   const final = finalOf(trace)
@@ -913,6 +940,7 @@ const constructed: ReadonlyArray<ConstructedHistory<Target>> = [
   { name: "findings", enters: ["findings"], build: (): Target => at(["findings"]) },
   { name: "prospects", enters: ["prospects"], build: (): Target => at(["findings", "prospects"]) },
   { name: "method", enters: ["method"], build: (): Target => at(["findings", "method"]) },
+  { name: "why-tilbury", enters: ["why-tilbury"], build: (): Target => at(["findings", "why-tilbury"]) },
   { name: "project overview", enters: ["room"], build: (): Target => at(["project"]) },
   { name: "trailing slash", enters: ["redirect", "page"], build: (): Target => at([page.slug], { trailing: true }) },
   { name: "double slash", enters: ["redirect", "page"], build: (): Target => at([page.slug], { lead: "//" }) },
@@ -1573,13 +1601,13 @@ oracleProperty<Target, Expected, string>({
   id: "routes/findings-route",
   law: {
     statement:
-      "For the request `/findings`, the answer is the findings overview with status 200, its title `Findings · Project notes`, one h1 `Findings`, and exactly one canonical link to `/findings`. For the request `/findings/method`, the answer is the method page with status 200 and exactly one canonical link to `/findings/method`.",
+      "For the request `/findings`, the answer is the findings overview with status 200, its title `Findings · Project notes`, one h1 `Findings`, and exactly one canonical link to `/findings`. For the request `/findings/method`, the answer is the method page with status 200 and exactly one canonical link to `/findings/method`. For the request `/findings/why-tilbury`, the answer is the why-tilbury page with status 200 and exactly one canonical link to `/findings/why-tilbury`, and under a base path its local canonical, nav and asset links begin with the base path.",
     authority:
-      "Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings` renders a findings page with status 200 and exactly one canonical link, like every other page of the site. The method page is `/findings/method`, under the same decision (ticket #33). The owner's approval covers the status and the one canonical link; it does not name the method page's title or h1.",
+      "Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings` renders a findings page with status 200 and exactly one canonical link, like every other page of the site. The method page is `/findings/method`, under the same decision (ticket #33). The owner's approval covers the status and the one canonical link; it does not name the method page's title or h1. Approved by Christopher Chalcraft (cchalc), 2026-12-20, for #34: `/findings/why-tilbury` returns 200 with one canonical link, and base-path law (4) applies to its links; the approval names no title or h1.",
     limits:
-      "This law has two pinned histories, `/findings` and `/findings/method`. The findings route is also a generated target in the other route laws, which check its status, head and nav. The prospects routes are checked by routes/prospects-route and routes/prospect-route, and `/findings/why-tilbury` is added as its ticket lands. The method page's title and h1 are not judged: owner question. The overview's numbers and answers are checked by the unit and scene tests, not here. The replay's cards and counts are checked by the unit, scene and play tests, not here.",
+      "This law has three pinned histories, `/findings`, `/findings/method` and `/findings/why-tilbury`. The findings route is also a generated target in the other route laws, which check its status, head and nav. The prospects routes are checked by routes/prospects-route and routes/prospect-route, not here. The method page's title and h1 are not judged: owner question. The why-tilbury page's title and h1 are not judged: the approval names none. The overview's numbers and answers, and the why-tilbury view's content, are checked by the unit and scene tests, not here. The replay's cards and counts are checked by the unit, scene and play tests, not here.",
   },
-  histories: [at(["findings"]), at(["findings", "method"])],
+  histories: [at(["findings"]), at(["findings", "method"]), at(["findings", "why-tilbury"])],
   label: (target) => targetText(target),
   resolve: (target) => targetText(target),
   model: (plan) => expectedFor(plan),
@@ -1616,7 +1644,50 @@ oracleProperty<Target, Expected, string>({
       law: LAW_FINDINGS,
       history: { enumerated: 1 },
       corrupt: (trace) => corruptCheckpoint(corruptFinal(trace, (final) => ({ ...final, status: 404 })), "status", 404)
-    }
+    },
+
+    {
+      name: "why-tilbury page without its canonical link",
+      law: LAW_FINDINGS,
+      history: { enumerated: 2 },
+      corrupt: (trace) => corruptFinal(trace, (final) => withDoc(final, (doc) => ({ ...doc, canonical: [] })))
+    },
+    {
+      name: "why-tilbury page with two canonical links",
+      law: LAW_FINDINGS,
+      history: { enumerated: 2 },
+      corrupt: (trace) =>
+        corruptFinal(trace, (final) => withDoc(final, (doc) => ({ ...doc, canonical: [link(WHY_TILBURY), link(WHY_TILBURY)] })))
+    },
+    {
+      name: "why-tilbury answered as not found",
+      law: LAW_FINDINGS,
+      history: { enumerated: 2 },
+      corrupt: (trace) => corruptCheckpoint(corruptFinal(trace, (final) => ({ ...final, status: 404 })), "status", 404)
+    },
+    ...(BASE === ""
+      ? []
+      : [
+        {
+          name: "why-tilbury link without the base path",
+          law: LAW_FINDINGS,
+          history: { enumerated: 2 },
+          corrupt: (trace: ReadonlyArray<Observation>) =>
+            corruptFinal(trace, (final) =>
+              withDoc(final, (doc) => ({ ...doc, urls: doc.urls.map((url) => (url === link(WHY_TILBURY) ? WHY_TILBURY : url)) }))
+            )
+        },
+        {
+          name: "why-tilbury link with a relative spelling",
+          law: LAW_FINDINGS,
+          history: { enumerated: 2 },
+          corrupt: (trace: ReadonlyArray<Observation>) =>
+            corruptFinal(trace, (final) =>
+              withDoc(final, (doc) => ({ ...doc, urls: doc.urls.map((url) => (url === link(WHY_TILBURY) ? WHY_TILBURY.slice(1) : url)) }))
+            )
+        }
+      ])
+
   ],
   owns: [
     "src/routes.ts",
@@ -1628,6 +1699,7 @@ oracleProperty<Target, Expected, string>({
     "src/pages/FindingsPage.ts",
     "src/pages/FindingsProspectsPage.ts",
     "src/pages/MethodPage.ts",
+    "src/pages/WhyTilburyPage.ts",
     "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"

@@ -59,4 +59,20 @@ describe("FindingsPage", () => {
       const s = yield* HtmlScene.make(FindingsPage, { overview: unsized() })
       s.expect(Locator.text("not sized")).toExist()
     }))
+
+  it.effect("links to the Why Tilbury view", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(FindingsPage, { overview: withData })
+      s.expect(HtmlLocator.role("link", { name: "Why Tilbury: the segments and the channel-play matrix" })).toExist()
+    }))
+})
+
+// The overview states the target rule and that the owner is to confirm it.
+describe("FindingsPage target rule (review)", () => {
+  it.effect("states the target rule, and that the owner is to confirm it", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(FindingsPage, { overview: withData })
+      s.expect(Locator.text("the segment with the most free channel plays backed by moderate or strong evidence")).toExist()
+        .expect(Locator.text("(rule to be confirmed by the owner)")).toExist()
+    }))
 })

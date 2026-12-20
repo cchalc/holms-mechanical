@@ -1,5 +1,5 @@
 import * as Content from "#content/Content"
-import { findings, findingsOverview, findingsReplay, prospectBoard } from "#content/Findings"
+import { findings, findingsOverview, findingsReplay, prospectBoard, whyTilbury } from "#content/Findings"
 import { isKnownProspect } from "#domain/Prospects"
 import { Layout, siteTitle } from "#components/Layout"
 import { projectData } from "#content/Project"
@@ -9,6 +9,7 @@ import { ProspectsPage } from "#pages/FindingsProspectsPage"
 import { MethodPage } from "#pages/MethodPage"
 import { HomePage } from "#pages/HomePage"
 import { NotFoundPage } from "#pages/NotFoundPage"
+import { WhyTilburyPage } from "#pages/WhyTilburyPage"
 import { ProjectPage } from "#pages/ProjectPage"
 import { AppRoute } from "#routes"
 import { Schema } from "effect"
@@ -54,6 +55,7 @@ export const App = Html.component({
         AppRoute.match(route, {
           Home: () => HomePage(h, { key: "home" }),
           Findings: () => FindingsPage(h, { key: "findings", props: { overview: findingsOverview } }),
+          WhyTilbury: () => WhyTilburyPage(h, { key: "why-tilbury", props: { view: whyTilbury } }),
           // The list and the drawer share one page, keyed alike.
           FindingsProspects: (prospects) =>
             ProspectsPage(h, { key: "prospects", props: { route: prospects, board: prospectBoard } }),

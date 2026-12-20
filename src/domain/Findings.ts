@@ -674,6 +674,10 @@ export const Headline = Schema.Struct({
 })
 export type Headline = typeof Headline.Type
 
+// A source as a link: its title and the URL it opens.
+export const SourceLink = Schema.Struct({ title: Schema.String, url: Schema.String })
+export type SourceLink = typeof SourceLink.Type
+
 export const Overview = Schema.Struct({
   // Null when the topic that the figure counts has no records: a figure with no data is not a zero finding.
   prospects: Schema.NullOr(Count),
@@ -681,6 +685,11 @@ export const Overview = Schema.Struct({
   segments: Schema.NullOr(Count),
   plays: Schema.NullOr(Count),
   targets: Headline,
+  // The rule the target follows, and the tie it may name. Always present, so the rule is shown before any target is.
+  targetRule: Schema.String,
+  // The sources the target's size cites, and whether a sized target has none registered.
+  targetSources: Schema.Array(SourceLink),
+  targetUnsourced: Schema.Boolean,
   calls: Headline
 })
 export type Overview = typeof Overview.Type
@@ -688,32 +697,102 @@ export type Overview = typeof Overview.Type
 const researching: Headline = { state: "researching", text: "" }
 const counted = (count: number, one: string, many: string): string => (count === 1 ? `1 ${one}` : `${count} ${many}`)
 
-const playsOf = (findings: Findings, segmentId: string): number =>
-  findings.channelPlays.filter((play) => play.segment_id === segmentId).length
+// The plays that back a target: the shop can start them free, and public evidence backs them at least moderately.
+// A paid play is not a free start, and weak evidence does not back a target.
+const backedFreePlays = (findings: Findings, segmentId: string): number =>
+  findings.channelPlays.filter((play) =>
+    play.segment_id === segmentId &&
+    play.cost_tier === "free" &&
+    (play.evidence_strength === "strong" || play.evidence_strength === "moderate")
+  ).length
 
-// The segment with the most channel plays, ties broken by segment id.
-const leadSegment = (findings: Findings): Segment | undefined =>
-  [...findings.segments].sort((a, b) =>
-    playsOf(findings, b.segment_id) - playsOf(findings, a.segment_id) || compareText(a.segment_id, b.segment_id)
-  )[0]
+// The lead segments: those with the most backed free plays, in segments.json order. More than one is a tie. No
+// segment with zero backed plays leads, so a target is never named without a play behind it. The first lead is the
+// target the overview names; the rest are named as tied.
+export const leadSegment = (findings: Findings): ReadonlyArray<Segment> => {
+  const counted = findings.segments.map((segment) => ({ segment, count: backedFreePlays(findings, segment.segment_id) }))
+  const most = Math.max(0, ...counted.map((item) => item.count))
+  return most === 0 ? [] : counted.filter((item) => item.count === most).map((item) => item.segment)
+}
 
-// A segment's size as the views show it. A segment with no public size reads "not sized", never a number.
-export const segmentSize = (segment: Segment): string =>
-  segment.size === undefined ? "not sized" : `${segment.size.min} to ${segment.size.max} ${segment.size.unit}`
+// The rule the target follows, in words, and the tie it may name. The owner is to confirm the rule.
+export const TargetRule =
+  "The target is the segment with the most free channel plays backed by moderate or strong evidence (rule to be confirmed by the owner)."
+const namesOf = (names: ReadonlyArray<string>): string =>
+  names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1] ?? ""}`
+export const targetRuleOf = (findings: Findings): string => {
+  const leads = leadSegment(findings)
+  const first = leads[0]
+  if (first === undefined || leads.length < 2) return TargetRule
+  const count = backedFreePlays(findings, first.segment_id)
+  return `${TargetRule} ${namesOf(leads.map((segment) => segment.name))} tie on ${count} such plays each; the research lists ${first.name} first.`
+}
+
+// A count as text with thousands separators: 105976 reads 105,976.
+export const countText = (count: number): string => String(count).replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+
+// The head of a size's unit, before its source note or a derived figure: "people in North Delta (2021 Census); about
+// 37,800 households" reads "people in North Delta". A unit with no such note is read whole.
+const unitHead = (unit: string): string => {
+  const head = (unit.split(/\s*[(;]/)[0] ?? "").trim()
+  return head === "" ? unit : head
+}
+
+// A segment's size as the views show it. A size whose min equals its max is one number ("about 105,976 people");
+// a range is two. A segment with no public size reads "not sized", never a number.
+export const segmentSize = (segment: Segment): string => {
+  const size = segment.size
+  if (size === undefined) return "not sized"
+  const unit = unitHead(size.unit)
+  return size.min === size.max
+    ? `about ${countText(size.min)} ${unit}`
+    : `${countText(size.min)} to ${countText(size.max)} ${unit}`
+}
+
+// The sources a set of claims cites, each once, in the order the claims list them.
+export const sourceLinksOf = (findings: Findings, claimIds: ReadonlyArray<string>): ReadonlyArray<SourceLink> => {
+  const seen = new Set<string>()
+  const links: Array<SourceLink> = []
+  for (const claimId of claimIds) {
+    for (const claim of findings.claims.filter((item) => item.claim_id === claimId)) {
+      for (const sourceId of claim.cited_source_ids) {
+        const source = findings.sources.find((item) => item.source_id === sourceId)
+        if (source === undefined || seen.has(sourceId)) continue
+        seen.add(sourceId)
+        links.push({ title: source.title, url: source.canonical_locator })
+      }
+    }
+  }
+  return links
+}
+
+// A size's note as the target line words it: its confidence, then the notes in its unit's parentheses, such as
+// "low confidence; c. 2021, Delta Chamber count". The unit's head is not repeated here; segmentSize gives it.
+export const sizeNoteOf = (size: NonNullable<Segment["size"]>): string => {
+  const notes = [...size.unit.matchAll(/\(([^)]*)\)/g)].map((match) => match[1] ?? "")
+  return [`${size.confidence} confidence`, ...notes].join("; ")
+}
 
 export const overviewOf = (findings: Findings): Overview => {
   // A prospect marked as a likely existing account is left out of the count of prospects.
   const open = findings.prospects.filter((prospect) => !prospect.likely_existing_account).length
   const existingAccounts = findings.prospects.length - open
-  const lead = leadSegment(findings)
+  const lead = leadSegment(findings)[0]
+  const targetSources = lead?.size === undefined ? [] : sourceLinksOf(findings, lead.size.claim_ids)
   // A target is named only when a channel play supports the segment; a segment with no play is not a target yet.
   return {
+    targetRule: targetRuleOf(findings),
+    targetSources,
+    targetUnsourced: lead?.size !== undefined && targetSources.length === 0,
     prospects: findings.prospects.length === 0 ? null : open,
     existingAccounts,
     segments: findings.segments.length === 0 ? null : findings.segments.length,
     plays: findings.channelPlays.length === 0 ? null : findings.channelPlays.length,
-    targets: lead !== undefined && playsOf(findings, lead.segment_id) > 0
-      ? { state: "ready", text: `${lead.name} (${segmentSize(lead)}): ${lead.summary}` }
+    targets: lead !== undefined
+      ? {
+        state: "ready",
+        text: `${lead.name} (${segmentSize(lead)}${lead.size === undefined ? "" : `; ${sizeNoteOf(lead.size)}`}): ${lead.summary}`
+      }
       : researching,
     // Every prospect a likely existing account is an answer too: there is no open call, and the text says so.
     // The count of likely existing accounts stays in the data (`existingAccounts`), not in this public text.

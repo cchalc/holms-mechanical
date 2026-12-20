@@ -13,6 +13,7 @@ const status = (route: typeof AppRoute.Type): number =>
   AppRoute.match(route, {
     Home: () => 200,
     Findings: () => 200,
+    WhyTilbury: () => 200,
     FindingsProspects: () => 200,
     FindingsProspect: ({ params }) => (isKnownProspect(findings, params.id) ? 200 : 404),
     Method: () => 200,
@@ -35,6 +36,7 @@ export const serverLayer = (base: string) => layerHttp(App, { routes: AppRoute, 
 export const prerender: ReadonlyArray<string> = [
   "/",
   "/findings",
+  "/findings/why-tilbury",
   "/findings/method",
   "/findings/prospects",
   ...prospectBoard.rows.map((row) => `/findings/prospects/${row.prospect.prospect_id}`),

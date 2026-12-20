@@ -53,6 +53,15 @@ layer(siteAt("/findings"), { buildPerTest: true })("findings page", (it) => {
     }))
 })
 
+// The Why Tilbury view (#34): the route answers with the channel-play matrix inside the site frame.
+layer(siteAt("/findings/why-tilbury"), { buildPerTest: true })("why tilbury page", (it) => {
+  it.effect("renders the channel-play matrix inside the site frame", () =>
+    Effect.gen(function*() {
+      const play = yield* HtmlPlay.make(App, Router.props(AppRoute))
+      yield* play.expect(HtmlLocator.role("heading", { name: "Channel-play matrix" })).toExist()
+    }))
+})
+
 layer(siteAt("/findings/prospects"), { buildPerTest: true })("prospects page", (it) => {
   it.effect("renders the ranked prospects inside the site frame", () =>
     Effect.gen(function*() {
