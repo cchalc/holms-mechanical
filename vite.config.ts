@@ -1,12 +1,13 @@
+/// <reference types="vitest/config" />
 import { readdirSync, readFileSync, existsSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { plugin as htmlServer } from "effect/ui/html/HtmlServerVite"
 import { markdown } from "effect/ui/html/MarkdownVite"
-import type { Plugin } from "vite"
-import { defineConfig } from "vitest/config"
+import { defineConfig, type Plugin } from "vite"
 import { decodeFindings, topicInputs } from "./src/domain/Findings.ts"
 import { PageFrontmatter } from "./src/domain/Page.ts"
+import { sitePathOf } from "./scripts/base-path.mjs"
 
 // The site is server rendered. `vite` renders each request through the server entry. `vite build`
 // writes the client assets to dist/ and the server bundle to .vite/server, which scripts/serve.mjs
@@ -43,7 +44,7 @@ const findingsData: Plugin = {
 // tests), or "/name" for a project site, such as GitHub Pages at /holms-mechanical/. Vite's `base` is the
 // same path with a trailing slash. Vitest forces Vite's `base` to "/", so the tests read the path from
 // `test.provide` instead (see test/oracles/routes.oracle.test.ts).
-const sitePath = (process.env.BASE_PATH ?? "/").replace(/^\/+|\/+$/g, "")
+const sitePath = sitePathOf(process.env.BASE_PATH)
 
 export default defineConfig({
   base: sitePath === "" ? "/" : `/${sitePath}/`,

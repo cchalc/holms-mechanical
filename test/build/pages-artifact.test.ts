@@ -63,7 +63,7 @@ describe("the static server", () => {
 })
 
 describe("the base path check", () => {
-  it.fails("refuses a BASE_PATH that is not a plain path", async () => {
+  it("refuses a BASE_PATH that is not a plain path", async () => {
     const base = await load("../../scripts/base-path.mjs")
     expect(() => base.sitePathOf("/a//b")).toThrow()
     expect(() => base.sitePathOf("/../x")).toThrow()
