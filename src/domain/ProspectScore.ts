@@ -1,7 +1,17 @@
-// The prospect score (#37). Stub: the signatures the tests are written against. The implementation
-// replaces every body. The tests that use this stub are marked as expected to fail until then.
+// The prospect score (#37): a whole-number rank from 0 to 100 for one prospect. It is a pure
+// function of the prospect, its scoring signals and a reference date, and it has three parts that
+// are each shown with their reasons:
+//
+//   fit (0 to 40): does the work Holm's does match the fleet?
+//   signal (0 to 40): dated public events that suggest a switch, decayed over each type's window.
+//   proximity (0 to 20): how far the prospect is from the shop.
+//
+// Every number the score uses is in WEIGHTS below. docs/adr/0002-prospect-score.md explains them in
+// words, and the fit weighting is an owner decision. The score says what a prospect looks like on
+// paper. It does not know that a fleet is shopping for a shop.
 
-// The date the committed ranking is computed on.
+// The date the committed ranking is computed on. Scores move with the calendar, so the ranking
+// is always computed on this date and re-run when it changes.
 export const REFERENCE_DATE = "2026-12-20"
 
 // How many top prospects get a draft opener.
@@ -13,17 +23,41 @@ export const WEIGHTS = {
     fleetSizeMax: 15,
     vehicleTypeMax: 15,
     cvseMax: 10,
-    lowConfidenceFleetCap: 8
+    // The fleet size is the midpoint of the estimated range. Small fleets get a little less, because
+    // a fleet account needs a dedicated manager and a steady stream of units. Very large fleets get
+    // less, because they often run their own shops.
+    fleetSizeBands: [
+      { below: 5, points: 6 },
+      { below: 30, points: 15 },
+      { below: 60, points: 12 },
+      { below: 120, points: 8 },
+      { below: Infinity, points: 4 }
+    ],
+    // A size estimate with low confidence can earn at most this many fleet-size points.
+    lowConfidenceFleetCap: 8,
+    // CVSE (BC commercial vehicle safety) inspection likelihood, from the research.
+    cvsePoints: { high: 10, medium: 5, low: 0 }
   },
   signal: {
     max: 40,
+    // Added to the signal part when the prospect is near a competitor that is listed for sale.
+    // It comes from distance alone, so it is kept small.
     nearbyListedBonus: 2
   },
   proximity: {
-    max: 20
+    max: 20,
+    // A prospect within a band's distance (km) gets its points. Beyond the last band, zero.
+    bands: [
+      { withinKm: 2, points: 20 },
+      { withinKm: 5, points: 15 },
+      { withinKm: 10, points: 10 },
+      { withinKm: 15, points: 6 },
+      { withinKm: 25, points: 3 }
+    ]
   }
 } as const
 
+// A prospect as the research records it. The score reads only these fields.
 export interface ProspectInput {
   readonly prospect_id: string
   readonly name: string
@@ -34,9 +68,11 @@ export interface ProspectInput {
   readonly vehicle_types: ReadonlyArray<string>
   readonly cvse_likelihood: string
   readonly likely_existing_account: boolean
+  // Set by the ranking from a nearby_fleet link to a competitor that has an in-window listing.
   readonly near_listed_competitor?: boolean
 }
 
+// A signal the score can use: its type's catalogue values joined to the signal itself.
 export interface ScoringSignal {
   readonly type: string
   readonly event_date: string
@@ -45,6 +81,7 @@ export interface ScoringSignal {
   readonly window_months: number
 }
 
+// A signal as the research records it (research/switch-signals/signals.json).
 export interface SwitchSignal {
   readonly signal_id: string
   readonly type: string
@@ -94,16 +131,260 @@ export interface RankInput {
   readonly reference_date: string
 }
 
-const notImplemented = (name: string): never => {
-  throw new Error(`ProspectScore.${name} is not implemented yet`)
+// Vehicle types, matched in order. The first rule that matches a type gives its fit. The points
+// say how well Holm's can serve that kind of unit (see the ADR for why).
+const VEHICLE_RULES: ReadonlyArray<{ readonly match: RegExp; readonly name: string; readonly points: number }> = [
+  { match: /tow|recover/i, name: "tow or recovery units", points: 8 },
+  { match: /rental/i, name: "rental units", points: 8 },
+  { match: /bus|coach/i, name: "buses", points: 3 },
+  { match: /van/i, name: "vans", points: 15 },
+  { match: /tractor/i, name: "tractors", points: 4 },
+  { match: /trailer/i, name: "trailers", points: 12 },
+  { match: /truck|straight|5-ton/i, name: "medium trucks", points: 13 }
+]
+const UNSTATED_VEHICLE = { name: "types not stated", points: 5 }
+
+export const vehicleCategory = (type: string): { readonly name: string; readonly points: number } =>
+  VEHICLE_RULES.find((rule) => rule.match.test(type)) ?? UNSTATED_VEHICLE
+
+const DAY_MS = 86_400_000
+const DAYS_PER_MONTH = 365.25 / 12
+
+const daysBetween = (from: string, to: string): number =>
+  (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY_MS
+
+const TYPE_LABEL: Readonly<Record<string, string>> = {
+  fleet_hiring: "Fleet hiring",
+  in_house_mechanic_role: "Mechanic role posted",
+  prospect_ownership_change: "Ownership change",
+  provider_complaint: "Complaint about a provider",
+  new_business_or_location: "New business or site",
+  development_or_permit: "Development or permit",
+  registry_change: "Registry change",
+  competitor_closed: "Competitor closed",
+  competitor_sold_or_listed: "Competitor listed for sale",
+  competitor_ownership_change: "Competitor changed owner",
+  competitor_lost_cvse: "Competitor lost CVSE status"
 }
 
+const labelOf = (type: string): string => TYPE_LABEL[type] ?? type
+
+// The recency decay. A signal counts from its event date to the end of its window. It is worth
+// its full value on the day it happens and nothing at the end of the window. Events after the
+// reference date have not happened yet, so they do not count.
+export interface SignalValue {
+  readonly ageDays: number
+  readonly windowDays: number
+  readonly inWindow: boolean
+  readonly recency: number
+  readonly value: number
+}
+
+export const signalValue = (signal: ScoringSignal, referenceDate: string): SignalValue => {
+  const ageDays = daysBetween(signal.event_date, referenceDate)
+  const windowDays = signal.window_months * DAYS_PER_MONTH
+  const inWindow = ageDays >= 0 && ageDays < windowDays
+  const recency = inWindow ? 1 - ageDays / windowDays : 0
+  const value = inWindow ? signal.base_strength * signal.strength * recency : 0
+  return { ageDays, windowDays, inWindow, recency, value }
+}
+
+const round3 = (n: number): string => n.toFixed(3)
+
+interface Evaluation extends ScoreResult {
+  readonly strongest: { readonly signal: ScoringSignal; readonly value: number } | undefined
+}
+
+const evaluate = (
+  prospect: ProspectInput,
+  signals: ReadonlyArray<ScoringSignal>,
+  referenceDate: string
+): Evaluation => {
+  const reasons: Array<string> = []
+
+  // fit
+  const { fleet_size: size } = prospect
+  const midpoint = (size.min + size.max) / 2
+  const band = WEIGHTS.fit.fleetSizeBands.find((b) => midpoint < b.below)
+  let fleetPoints = band?.points ?? 0
+  const capped = size.confidence === "low" && fleetPoints > WEIGHTS.fit.lowConfidenceFleetCap
+  if (capped) fleetPoints = WEIGHTS.fit.lowConfidenceFleetCap
+  const sizeText = size.min === size.max ? `${size.min}` : `${size.min} to ${size.max}`
+  reasons.push(
+    `Fleet of ${sizeText} (${size.confidence} confidence): ${fleetPoints} of ${WEIGHTS.fit.fleetSizeMax} fleet-size points` +
+      (capped ? `, capped because the size is a low-confidence estimate.` : `.`)
+  )
+
+  const categories = prospect.vehicle_types.map(vehicleCategory)
+  const pool = categories.length > 0 ? categories : [UNSTATED_VEHICLE]
+  const vehicleAverage = pool.reduce((sum, c) => sum + c.points, 0) / pool.length
+  const vehiclePoints = Math.round(vehicleAverage)
+  const names = pool.map((c) => `${c.name} (${c.points})`).join(", ")
+  const tractorsPresent = pool.some((c) => c.name === "tractors")
+  reasons.push(
+    `Vehicle types: ${names}. ${vehiclePoints} of ${WEIGHTS.fit.vehicleTypeMax} points, the average of each type's fit.` +
+      (tractorsPresent
+        ? ` Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.`
+        : ``)
+  )
+
+  const cvsePoints = WEIGHTS.fit.cvsePoints[prospect.cvse_likelihood as keyof typeof WEIGHTS.fit.cvsePoints] ?? 0
+  reasons.push(`CVSE inspection likelihood ${prospect.cvse_likelihood}: ${cvsePoints} of ${WEIGHTS.fit.cvseMax} points.`)
+
+  const fit = fleetPoints + vehiclePoints + cvsePoints
+
+  // signal: each in-window signal adds a share of what is left, so repeat signals never sum past the cap
+  let remaining = 1
+  let strongest: { signal: ScoringSignal; value: number } | undefined
+  for (const signal of signals) {
+    const v = signalValue(signal, referenceDate)
+    const label = labelOf(signal.type)
+    if (!v.inWindow) {
+      const reason = v.ageDays < 0
+        ? `${label} on ${signal.event_date} is after the reference date and does not count.`
+        : `${label} on ${signal.event_date} is outside its ${signal.window_months}-month window: counts 0.`
+      reasons.push(reason)
+      continue
+    }
+    remaining *= 1 - v.value
+    if (strongest === undefined || v.value > strongest.value) strongest = { signal, value: v.value }
+    reasons.push(
+      `${label} on ${signal.event_date}, ${Math.round(v.ageDays)} of ${Math.round(v.windowDays)} window days: ` +
+        `base ${signal.base_strength} x evidence ${signal.strength} x recency ${v.recency.toFixed(2)} = ${round3(v.value)}.`
+    )
+  }
+  const combined = Math.round(WEIGHTS.signal.max * (1 - remaining))
+  const bonus = prospect.near_listed_competitor === true ? WEIGHTS.signal.nearbyListedBonus : 0
+  const signal = Math.min(WEIGHTS.signal.max, combined + bonus)
+  reasons.push(
+    `Signals combined: ${combined} of ${WEIGHTS.signal.max} points.` +
+      (bonus > 0
+        ? ` Near a competitor that is listed for sale: +${bonus} points. This is proximity only, a fleet close to a listed shop, not evidence that it is a customer.`
+        : ``)
+  )
+
+  // proximity
+  const km = prospect.distance_km
+  const proximity = WEIGHTS.proximity.bands.find((b) => km <= b.withinKm)?.points ?? 0
+  reasons.push(`${km} km from the shop: ${proximity} of ${WEIGHTS.proximity.max} points.`)
+
+  return { total: fit + signal + proximity, fit, signal, proximity, reasons, strongest }
+}
+
+// The score of one prospect. The three parts are whole numbers, their maxima are in WEIGHTS, and
+// they add to the total.
 export const score = (
-  _prospect: ProspectInput,
-  _signals: ReadonlyArray<ScoringSignal>,
-  _referenceDate: string
-): ScoreResult => notImplemented("score")
+  prospect: ProspectInput,
+  signals: ReadonlyArray<ScoringSignal>,
+  referenceDate: string
+): ScoreResult => {
+  const { total, fit, signal, proximity, reasons } = evaluate(prospect, signals, referenceDate)
+  return { total, fit, signal, proximity, reasons }
+}
 
-export const draftOpener = (_prospect: ProspectInput): string => notImplemented("draftOpener")
+// The draft opener. It is a draft for the owner to read and edit. It is never sent. It uses plain
+// words, no dashes and no scare words, and leads with the CVSE calendar, or with the courtesy car
+// when the fleet runs vans or medium trucks and CVSE does not fit.
+export const draftOpener = (prospect: ProspectInput): string => {
+  const names = new Set(prospect.vehicle_types.map((type) => vehicleCategory(type).name))
+  const cvseFits =
+    prospect.cvse_likelihood === "high" &&
+    (names.has("trailers") || names.has("medium trucks") || names.has("tractors"))
+  const vansOrMedium = names.has("vans") || names.has("medium trucks")
+  const lead = cvseFits
+    ? "We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together."
+    : vansOrMedium
+      ? "We service Ford Transit and Sprinter vans, and we keep courtesy cars so drivers are not stuck while a unit is in."
+      : "We service trailers, light trucks and vans, and we do CVSE inspections."
+  const courtesy =
+    cvseFits && vansOrMedium ? " We also keep courtesy cars, so a driver can keep working while a unit is in." : ""
+  return `Hi ${prospect.name} team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. ${lead}${courtesy} Would a short call this week suit you? Reply and we will send the details.`
+}
 
-export const rankProspects = (_input: RankInput): ReadonlyArray<RankedProspect> => notImplemented("rankProspects")
+const whyNow = (prospect: ProspectInput, evaluation: Evaluation, referenceDate: string): string => {
+  const nearby = prospect.near_listed_competitor === true ? " It is also near a competitor listed for sale (proximity only)." : ""
+  const strongest = evaluation.strongest
+  if (strongest !== undefined) {
+    const { signal } = strongest
+    const days = Math.round(daysBetween(signal.event_date, referenceDate))
+    const when = `on ${signal.event_date}, ${days} days before the reference date`
+    const phrase = (() => {
+      switch (signal.type) {
+        case "fleet_hiring":
+          return `Posted a fleet role ${when}. Hiring shows growth or restaffing, not a decision to change shop.`
+        case "in_house_mechanic_role":
+          return `Posted a mechanic role ${when}. It may be building its own shop, so it may not outsource.`
+        case "prospect_ownership_change":
+          return `Changed hands ${when}. A new owner may consolidate its maintenance.`
+        case "new_business_or_location":
+        case "development_or_permit":
+          return `A new site or permit nearby ${when}. That can mean a new tenant.`
+        case "provider_complaint":
+          return `A public complaint about its provider ${when}.`
+        default:
+          return `${labelOf(signal.type)} ${when}.`
+      }
+    })()
+    return phrase + nearby
+  }
+  const km = prospect.distance_km
+  return `No dated signal in its window. Fit ${evaluation.fit} of ${WEIGHTS.fit.max} and ${km} km away.${nearby}`
+}
+
+// Ranks the prospects that are not likely existing accounts, highest total first. A tie goes to
+// the nearer prospect, then to the id. Each row carries its parts, its reasons, a why-now line, and
+// for the top prospects a draft opener.
+export const rankProspects = (input: RankInput): ReadonlyArray<RankedProspect> => {
+  const catalogue = new Map(input.catalogue.map((entry) => [entry.type, entry]))
+  const toScoring = (signal: SwitchSignal): ScoringSignal => {
+    const entry = catalogue.get(signal.type)
+    if (entry === undefined) throw new Error(`no catalogue entry for signal type ${signal.type}`)
+    return {
+      type: signal.type,
+      event_date: signal.event_date,
+      strength: signal.strength,
+      base_strength: entry.base_strength,
+      window_months: entry.window_months
+    }
+  }
+
+  const listedCompetitors = new Set(
+    input.signals
+      .filter((s) => s.subject.kind === "competitor" && s.type === "competitor_sold_or_listed")
+      .filter((s) => signalValue(toScoring(s), input.reference_date).inWindow)
+      .map((s) => s.subject.id)
+  )
+  const nearListed = (prospectId: string): boolean =>
+    input.links.some(
+      (link) =>
+        link.prospect_id === prospectId && link.kind === "nearby_fleet" && listedCompetitors.has(link.competitor_id)
+    )
+
+  const scored = input.prospects
+    .filter((prospect) => !prospect.likely_existing_account)
+    .map((prospect) => {
+      const withNearby: ProspectInput = { ...prospect, near_listed_competitor: nearListed(prospect.prospect_id) }
+      const signals = input.signals
+        .filter((s) => s.subject.kind === "prospect" && s.subject.id === prospect.prospect_id)
+        .map(toScoring)
+      return { prospect: withNearby, evaluation: evaluate(withNearby, signals, input.reference_date) }
+    })
+
+  scored.sort(
+    (a, b) =>
+      b.evaluation.total - a.evaluation.total ||
+      a.prospect.distance_km - b.prospect.distance_km ||
+      (a.prospect.prospect_id < b.prospect.prospect_id ? -1 : a.prospect.prospect_id > b.prospect.prospect_id ? 1 : 0)
+  )
+
+  return scored.map(({ prospect, evaluation }, index) => ({
+    prospect_id: prospect.prospect_id,
+    total: evaluation.total,
+    fit: evaluation.fit,
+    signal: evaluation.signal,
+    proximity: evaluation.proximity,
+    why_now: whyNow(prospect, evaluation, input.reference_date),
+    opener: index < TOP_OPENERS ? draftOpener(prospect) : null,
+    reasons: evaluation.reasons
+  }))
+}

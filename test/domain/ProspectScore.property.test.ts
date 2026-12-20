@@ -13,9 +13,6 @@ import {
 // alphabets are small on purpose, so edges such as the window boundary, ties and a zero distance
 // come up often; tear shrinks any failure to a minimal case.
 //
-// RED: until the score exists, each check is marked as expected to fail (`expectation` is
-// `it.fails`). The implementing commit changes the one line below to `it`.
-const expectation = it.fails
 
 const DAYS_PER_MONTH = 365.25 / 12
 
@@ -95,7 +92,7 @@ const prospectGen = gen
   )
 
 describe("prospect score (properties)", () => {
-  expectation("the total stays within 0 to 100", async () => {
+  it("the total stays within 0 to 100", async () => {
     verified(
       checkProperty(prospectGen, gen.array(signalGen, { maxLength: 6 }), (prospect, signals) => {
         const result = score(prospect, signals, REFERENCE_DATE)
@@ -104,7 +101,7 @@ describe("prospect score (properties)", () => {
     )
   })
 
-  expectation("adding an in-window signal never lowers the score", async () => {
+  it("adding an in-window signal never lowers the score", async () => {
     verified(
       checkProperty(prospectGen, gen.array(signalGen, { maxLength: 4 }), inWindowGen, (prospect, signals, extra) => {
         const before = score(prospect, signals, REFERENCE_DATE)
@@ -115,7 +112,7 @@ describe("prospect score (properties)", () => {
     )
   })
 
-  expectation("a newer signal of the same type scores at least as high as an older one", async () => {
+  it("a newer signal of the same type scores at least as high as an older one", async () => {
     verified(
       checkProperty(inWindowGen, gen.int(0, 999), gen.int(0, 999), prospectGen, (template, a, b, prospect) => {
         // Both ages are in the window, then ordered: the smaller age is the newer event.
@@ -134,7 +131,7 @@ describe("prospect score (properties)", () => {
     )
   })
 
-  expectation("a closer prospect scores at least as high as an identical farther one", async () => {
+  it("a closer prospect scores at least as high as an identical farther one", async () => {
     verified(
       checkProperty(
         prospectGen,
@@ -151,7 +148,7 @@ describe("prospect score (properties)", () => {
     )
   })
 
-  expectation("the parts are whole numbers within their maxima and sum to the total", async () => {
+  it("the parts are whole numbers within their maxima and sum to the total", async () => {
     verified(
       checkProperty(prospectGen, gen.array(signalGen, { maxLength: 6 }), (prospect, signals) => {
         const result = score(prospect, signals, REFERENCE_DATE)
@@ -166,7 +163,7 @@ describe("prospect score (properties)", () => {
     )
   })
 
-  expectation("an expired signal contributes nothing to any part", async () => {
+  it("an expired signal contributes nothing to any part", async () => {
     verified(
       checkProperty(
         prospectGen,
@@ -191,7 +188,7 @@ describe("prospect score (properties)", () => {
     )
   })
 
-  expectation("likely existing accounts never appear in the ranking, and every other prospect does", async () => {
+  it("likely existing accounts never appear in the ranking, and every other prospect does", async () => {
     verified(
       checkProperty(gen.array(prospectGen, { maxLength: 6 }), (generated) => {
         const prospects = generated.map((p, i) => ({ ...p, prospect_id: `p-${i}` }))
