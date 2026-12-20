@@ -126,11 +126,15 @@ describe("area map points", () => {
         .expect(Locator.text("Tilbury")).toExist()
     }))
 
-  it.effect("says a fleet competitor listed for sale is unconfirmed, on the map and in its name", () =>
+  // The key is the reader's text for the listing: the map's badge is short (see the counts test), and the points'
+  // names are not read, since they sit in an aria-hidden list.
+  it.effect("says a fleet competitor listed for sale is unconfirmed, in the key with its name", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(ProspectsPage, { route: list, board: boardOf(decodeFindings([withListing()])) })
-      s.expect(Locator.text("Listed for sale (unconfirmed)")).toExist()
-        .expect(Locator.attr("aria-label", /Listed for sale \(unconfirmed\)/)).toExist()
+      s.expect(Locator.inside(
+        Locator.className("area-map-legend"),
+        Locator.text("Newton listing (name not published), Surrey, Listed for sale (unconfirmed)")
+      )).toExist()
     }))
 
   // Counts on the committed board, which the fixture does not cover: the one Newton badge, all seven areas and
@@ -186,7 +190,7 @@ describe("area map points", () => {
     }))
 
   // The points sit in an aria-hidden list, so a label on one is not read by anyone: names live on the table.
-  it.effect.fails("keeps labels off the aria-hidden points, where no reader reaches them", () =>
+  it.effect("keeps labels off the aria-hidden points, where no reader reaches them", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(ProspectsPage, { route: list, board })
       s.expect(Locator.inside(Locator.attr("aria-hidden", "true"), Locator.attr("aria-label"))).toHaveCount(0)

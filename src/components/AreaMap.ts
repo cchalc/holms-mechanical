@@ -79,15 +79,9 @@ const mapBadgeOf = (competitor: MapCompetitor): string | undefined => {
   return badgeOf(competitor)
 }
 
-// A competitor's name for a screen reader and the key: its name, area, and the status and listing the badge shows.
+// A competitor's name for the key: its name, area, and the status and listing the badge shows.
 export const competitorText = (competitor: MapCompetitor): string =>
   [`${competitor.name}, ${competitor.area}`, badgeOf(competitor)]
-    .filter((part): part is string => part !== undefined)
-    .join(", ")
-
-// A prospect's point is named for the business, its area, and its score when it has one.
-const prospectText = (row: ProspectRow): string =>
-  [`${row.prospect.name}, ${row.prospect.area}`, row.score === undefined ? undefined : `score ${row.score.total}`]
     .filter((part): part is string => part !== undefined)
     .join(", ")
 
@@ -202,18 +196,14 @@ export const AreaMap = <M>(
               .attr("href", AppRoute.FindingsProspect.href({ params: { id: row.prospect.prospect_id }, search: props.search }))
               .attr("data-prospect", row.prospect.prospect_id)
               .attr("tabindex", "-1")
-              .attr("aria-hidden", "true")
-              .attr("aria-label", prospectText(row))
           )
         ),
         board.competitors.map((competitor) =>
           h.li.key(`competitor-point-${competitor.competitor_id}`)
             .attr("style", place(projection.project(competitor.location)))
-            .children(h.span.class("area-map-competitor-point").attr("aria-label", competitorText(competitor)))
+            .children(h.span.class("area-map-competitor-point"))
         ),
-        h.li.key("shop-point").attr("style", place(shop)).children(
-          h.span.class("area-map-shop-point").attr("aria-label", "Holm's Mechanical, the shop")
-        )
+        h.li.key("shop-point").attr("style", place(shop)).children(h.span.class("area-map-shop-point"))
       )
     ),
     h.ul.class("area-map-legend").attr("aria-label", "Map key").children(
