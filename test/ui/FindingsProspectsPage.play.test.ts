@@ -41,10 +41,20 @@ layer(siteAt("/findings/prospects?area=Tilbury&sort=distance"), { buildPerTest: 
 })
 
 layer(siteAt("/findings/prospects"), { buildPerTest: true })("an out-of-range filter", (it) => {
-  it.effect.fails("says the typed value is not applied, and keeps the applied filter in the control", () =>
+  it.effect("says the typed value is not applied, and clears the note once a value is applied", () =>
     Effect.gen(function*() {
       const play = yield* HtmlPlay.make(ProspectsPage, { route: yield* Router.currentRoute(ProspectsRoute), board })
-      yield* play.change(HtmlLocator.role("spinbutton", { name: "Fleet size, at least" }), "1000")
+      const fleet = HtmlLocator.role("spinbutton", { name: "Fleet size, at least" })
+      yield* play.type(fleet, "1000")
       yield* play.expect(Locator.text("Not applied: enter a whole number from 0 to 999.")).toExist()
+      yield* play.type(fleet, "12")
+      yield* play.expect(Locator.text("Not applied")).toHaveCount(0)
+    }))
+
+  it.effect("says a minimum score above 100 is not applied", () =>
+    Effect.gen(function*() {
+      const play = yield* HtmlPlay.make(ProspectsPage, { route: yield* Router.currentRoute(ProspectsRoute), board })
+      yield* play.type(HtmlLocator.role("spinbutton", { name: "Minimum score" }), "150")
+      yield* play.expect(Locator.text("Not applied: enter a whole number from 0 to 100.")).toExist()
     }))
 })

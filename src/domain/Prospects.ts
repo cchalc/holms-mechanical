@@ -298,6 +298,10 @@ export const prospectOf = (board: ProspectBoard, id: string): Prospect | undefin
 // take is no change, so a reader typing "1" then "15" keeps the filter that "1" set, and "150" does not clear it.
 // ---------------------------------------------------------------------------------------------------
 
+// The number filters: the one a typed value was not applied to, for the page to say so.
+export const NotApplied = Schema.Literals(["fleet", "minScore"])
+export type NotApplied = typeof NotApplied.Type
+
 export type FilterEdit =
   | { readonly _tag: "ChangedArea"; readonly area: string }
   | { readonly _tag: "ChangedSector"; readonly sector: string }

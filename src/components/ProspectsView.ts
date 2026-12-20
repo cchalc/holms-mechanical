@@ -5,6 +5,7 @@ import {
   ProspectSort,
   findRow,
   isFiltered,
+  type NotApplied,
   prospectOf,
   typeLabel,
   visibleRows
@@ -107,7 +108,7 @@ const optionsWith = (values: ReadonlyArray<string>, current: string | undefined)
   current === undefined || current === "" || values.includes(current) ? values : [...values, current]
 
 // The filter controls: each one writes its part of the URL's search through the page's messages.
-const Controls = (h: H, board: ProspectBoard, search: ProspectSearch) =>
+const Controls = (h: H, board: ProspectBoard, search: ProspectSearch, notApplied: NotApplied | null) =>
   h.section.attr("aria-label", "Filter and sort prospects").class("prospects-controls").children(
     h.label.children(
       "Area",
@@ -126,6 +127,7 @@ const Controls = (h: H, board: ProspectBoard, search: ProspectSearch) =>
     h.label.children(
       "Fleet size, at least",
       h.input.attrs({ type: "number", min: "0", step: "1", inputmode: "numeric" })
+        .attr("aria-invalid", notApplied === "fleet" ? "true" : "false")
         .value(search.fleet === undefined ? "" : String(search.fleet))
         .on("input", ({ value }) => ProspectsMessage.ChangedFleet({ fleet: value }))
     ),
@@ -141,6 +143,7 @@ const Controls = (h: H, board: ProspectBoard, search: ProspectSearch) =>
     h.label.children(
       "Minimum score",
       h.input.attrs({ type: "number", min: "0", max: "100", step: "1", inputmode: "numeric" })
+        .attr("aria-invalid", notApplied === "minScore" ? "true" : "false")
         .value(search.minScore === undefined ? "" : String(search.minScore))
         .on("input", ({ value }) => ProspectsMessage.ChangedMinScore({ minScore: value }))
     ),
@@ -329,7 +332,10 @@ const Drawer = (h: H, open: { readonly name: string; readonly body: ReturnType<t
   })
 
 // The page's title and body: the band, the lede, the filters, the table and the drawer.
-export const ProspectsView = (h: H, props: { readonly route: ProspectsRoute; readonly board: ProspectBoard }) => {
+export const ProspectsView = (
+  h: H,
+  props: { readonly route: ProspectsRoute; readonly board: ProspectBoard; readonly notApplied: NotApplied | null }
+) => {
   const search = props.route.search
   const rows = visibleRows(props.board, search)
   const drawerRow = props.route._tag === "FindingsProspect" ? findRow(props.board, props.route.params.id) : undefined
@@ -351,7 +357,14 @@ export const ProspectsView = (h: H, props: { readonly route: ProspectsRoute; rea
             : "Every prospect on record is a likely existing account, so none is ranked."
         )
         : h.div.children(
-          Controls(h, props.board, search),
+          Controls(h, props.board, search, props.notApplied),
+          props.notApplied === null
+            ? undefined
+            : h.p.class("prospects-note").attr("role", "status").children(
+              props.notApplied === "fleet"
+                ? "Not applied: enter a whole number from 0 to 999."
+                : "Not applied: enter a whole number from 0 to 100."
+            ),
           !props.board.scored
             ? h.p.class("prospects-note").children("Scores are pending. The list is ranked by fleet size, then distance.")
             : pending > 0
