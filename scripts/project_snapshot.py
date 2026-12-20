@@ -49,7 +49,7 @@ GH_PR_FIELDS = "number,title,state,labels,createdAt,closedAt,mergedAt"
 WORKSTREAMS = ("research", "marketing", "operations", "platform", "collaboration")
 NODE_TYPES = ("goal", "option", "decision", "action", "outcome", "observation", "revisit")
 NODE_STATUSES = ("pending", "active", "completed", "rejected", "superseded", "abandoned")
-EDGE_TYPES = ("leads_to", "chosen", "rejected", "enables")
+EDGE_TYPES = ("leads_to", "chosen", "rejected", "enables", "blocks", "requires", "took_from")
 GITHUB_STATES = {"OPEN": "open", "CLOSED": "closed", "MERGED": "merged"}
 
 # A personal path: an absolute path under a users folder, up to the next space or closing bracket.
@@ -95,8 +95,23 @@ def workstream_of(title: str, branch: str) -> str:
     return "platform"
 
 
+def from_transcript(metadata: dict[str, Any]) -> bool:
+    """True for a node `deciduous transcript import` derived: its title is a prompt or a reply, word for word."""
+    evidence = metadata.get("evidence")
+    return isinstance(evidence, dict) and evidence.get("source") == "transcript"
+
+
+def echoes_prompt(title: str, metadata: dict[str, Any]) -> bool:
+    """True when the title is, or starts with, the node's own stored prompt (its first 40 characters)."""
+    head = " ".join(str(metadata.get("prompt") or "").split())[:40].lower()
+    return bool(head) and title.lower().startswith(head)
+
+
 def graph_nodes_and_edges(raw: dict[str, Any]) -> tuple[list[dict], list[dict], list[str]]:
-    """The live nodes and edges, projected to the whitelist, plus every timestamp they carry."""
+    """The live nodes and edges, projected to the whitelist, plus every timestamp they carry.
+
+    Nodes derived from a session transcript are left out, with their edges: their text is what was said.
+    """
     live = {cid: node for cid, node in (raw.get("nodes") or {}).items() if not node.get("deleted_at")}
     stamps: list[str] = []
     nodes: list[dict] = []
@@ -107,12 +122,16 @@ def graph_nodes_and_edges(raw: dict[str, Any]) -> tuple[list[dict], list[dict], 
             raise ValueError(f"node {key} has an unknown type: {node_type!r}")
         if status not in NODE_STATUSES:
             raise ValueError(f"node {key} has an unknown status: {status!r}")
+        metadata = node.get("metadata") or {}
+        if from_transcript(metadata):
+            continue
+        title = scrub(node.get("title") or "") or "Untitled"
+        if echoes_prompt(title, metadata):
+            continue
         created = utc_instant(node.get("created_at") or node.get("updated_at") or EPOCH)
         stamps.append(created)
         if node.get("updated_at"):
             stamps.append(utc_instant(node["updated_at"]))
-        title = scrub(node.get("title") or "") or "Untitled"
-        metadata = node.get("metadata") or {}
         branch = str(metadata.get("branch") or "")
         projected: dict[str, Any] = {
             "id": str(node.get("change_id") or key),
@@ -138,7 +157,8 @@ def graph_nodes_and_edges(raw: dict[str, Any]) -> tuple[list[dict], list[dict], 
             continue
         edge_type = edge.get("edge_type", "")
         if edge_type not in EDGE_TYPES:
-            raise ValueError(f"edge {source} -> {target} has an unknown type: {edge_type!r}")
+            print(f"warning: skipped edge {source} -> {target}: unknown type {edge_type!r}", file=sys.stderr)
+            continue
         projected = {"from": source, "to": target, "type": edge_type}
         rationale = scrub(edge.get("rationale") or "")
         if rationale:
