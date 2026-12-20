@@ -1,6 +1,251 @@
 {
-  "edges": {},
-  "nodes": {},
+  "edges": {
+    "0b9ba9fad14e53b85622": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:03:21.868777-07:00",
+      "edge_id": "0b9ba9fad14e53b85622",
+      "edge_type": "leads_to",
+      "from_change_id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+      "rationale": "option",
+      "to_change_id": "a97bfd83-e5ec-4e8b-bc89-1ea831df1869",
+      "weight": 1.0
+    },
+    "2529a4aef82818da9c63": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:03:21.965654-07:00",
+      "edge_id": "2529a4aef82818da9c63",
+      "edge_type": "leads_to",
+      "from_change_id": "bad905ca-4904-485c-8887-73f05d9b1163",
+      "rationale": "chosen",
+      "to_change_id": "99a3ffd0-9444-4109-a771-61c6231d8bc7",
+      "weight": 1.0
+    },
+    "2937b1bb05a37af2a6c4": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:03:22.374290-07:00",
+      "edge_id": "2937b1bb05a37af2a6c4",
+      "edge_type": "leads_to",
+      "from_change_id": "c2e03ff2-3537-497b-aede-f7d5f4a8927a",
+      "rationale": "implemented",
+      "to_change_id": "04ac3d8d-7f3f-4efa-bda9-29e61d734e8f",
+      "weight": 1.0
+    },
+    "3c74579055ecc0bd9c0b": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:03:22.187659-07:00",
+      "edge_id": "3c74579055ecc0bd9c0b",
+      "edge_type": "leads_to",
+      "from_change_id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+      "rationale": "deps",
+      "to_change_id": "4e0d37d5-6fa6-4265-a29e-a61d743daa78",
+      "weight": 1.0
+    },
+    "3eefb75b6f5db6710466": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:03:03.503733-07:00",
+      "edge_id": "3eefb75b6f5db6710466",
+      "edge_type": "leads_to",
+      "from_change_id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+      "rationale": "option",
+      "to_change_id": "bad905ca-4904-485c-8887-73f05d9b1163",
+      "weight": 1.0
+    },
+    "73f28b3735c77e9695cc": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:03:22.051714-07:00",
+      "edge_id": "73f28b3735c77e9695cc",
+      "edge_type": "leads_to",
+      "from_change_id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+      "rationale": "vcs",
+      "to_change_id": "c2e03ff2-3537-497b-aede-f7d5f4a8927a",
+      "weight": 1.0
+    },
+    "7bf7da1cf9795535c2e9": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:03:22.276415-07:00",
+      "edge_id": "7bf7da1cf9795535c2e9",
+      "edge_type": "leads_to",
+      "from_change_id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+      "rationale": "tracker",
+      "to_change_id": "799bb3d3-b0cc-4ee3-849c-53a958a9ff7c",
+      "weight": 1.0
+    },
+    "9029517ce3676b53cf7e": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:03:22.451345-07:00",
+      "edge_id": "9029517ce3676b53cf7e",
+      "edge_type": "leads_to",
+      "from_change_id": "4e0d37d5-6fa6-4265-a29e-a61d743daa78",
+      "rationale": "implemented",
+      "to_change_id": "04ac3d8d-7f3f-4efa-bda9-29e61d734e8f",
+      "weight": 1.0
+    },
+    "f2ab362ee6c0cba3658b": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:02:09.306126-07:00",
+      "edge_id": "f2ab362ee6c0cba3658b",
+      "edge_type": "leads_to",
+      "from_change_id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+      "rationale": "setup",
+      "to_change_id": "f70d725f-ca40-4d4e-8fb9-c0d45501905f",
+      "weight": 1.0
+    },
+    "f54020e5096198082974": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:03:22.525866-07:00",
+      "edge_id": "f54020e5096198082974",
+      "edge_type": "leads_to",
+      "from_change_id": "799bb3d3-b0cc-4ee3-849c-53a958a9ff7c",
+      "rationale": "implemented",
+      "to_change_id": "04ac3d8d-7f3f-4efa-bda9-29e61d734e8f",
+      "weight": 1.0
+    },
+    "fc5ff5238e25c9d6ead8": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:03:22.596403-07:00",
+      "edge_id": "fc5ff5238e25c9d6ead8",
+      "edge_type": "leads_to",
+      "from_change_id": "99a3ffd0-9444-4109-a771-61c6231d8bc7",
+      "rationale": "implemented",
+      "to_change_id": "04ac3d8d-7f3f-4efa-bda9-29e61d734e8f",
+      "weight": 1.0
+    }
+  },
+  "nodes": {
+    "04ac3d8d-7f3f-4efa-bda9-29e61d734e8f": {
+      "author": "Christopher Chalcraft",
+      "change_id": "04ac3d8d-7f3f-4efa-bda9-29e61d734e8f",
+      "created_at": "2026-12-19T22:01:43.705932-07:00",
+      "metadata": {
+        "branch": "main",
+        "commit": "21cb560aebf0036e6d361939dbee9524346d25f906300e2c56a2fabeee5dda5d",
+        "confidence": 90
+      },
+      "node_type": "action",
+      "status": "completed",
+      "title": "Foundation: devenv/direnv, agent guide and behaviors, toolchain and gate, CI and tracker docs",
+      "updated_at": "2026-12-19T22:03:31.744154-07:00"
+    },
+    "4e0d37d5-6fa6-4265-a29e-a61d743daa78": {
+      "author": "Christopher Chalcraft",
+      "change_id": "4e0d37d5-6fa6-4265-a29e-a61d743daa78",
+      "created_at": "2026-12-19T22:01:43.414820-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 85
+      },
+      "node_type": "decision",
+      "status": "pending",
+      "title": "Pin all dev deps up front on main so parallel streams never fight over pnpm-lock.yaml",
+      "updated_at": "2026-12-19T22:01:43.414820-07:00"
+    },
+    "799bb3d3-b0cc-4ee3-849c-53a958a9ff7c": {
+      "author": "Christopher Chalcraft",
+      "change_id": "799bb3d3-b0cc-4ee3-849c-53a958a9ff7c",
+      "created_at": "2026-12-19T22:01:43.508227-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 85
+      },
+      "node_type": "decision",
+      "status": "pending",
+      "title": "Fizzy: hosted MCP plus one-way mirror that never comments on GitHub (public repo)",
+      "updated_at": "2026-12-19T22:01:43.508227-07:00"
+    },
+    "7f0330f5-8bda-4f47-bf36-8490e9d34dd5": {
+      "author": "Christopher Chalcraft",
+      "change_id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+      "created_at": "2026-12-19T22:01:42.879202-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 90,
+        "prompt": "Owner: use Effect to build an HTML view of the content we create; jj + worktrunk streams with subagents, commit early and often; direnv + devenv; mimic chief-of-staff (AGENTS/CLAUDE.md, behaviors, deciduous, justfile); GitHub issues plus a Fizzy board; heavy testing (tear, Bombadil, TanStack Oracles); try Smithers in a sandbox; capture the setup as a versioned generic skill."
+      },
+      "node_type": "goal",
+      "status": "active",
+      "title": "Set up project plumbing so content work can start in parallel",
+      "updated_at": "2026-12-19T22:03:31.818644-07:00"
+    },
+    "99a3ffd0-9444-4109-a771-61c6231d8bc7": {
+      "author": "Christopher Chalcraft",
+      "change_id": "99a3ffd0-9444-4109-a771-61c6231d8bc7",
+      "created_at": "2026-12-19T22:01:43.237433-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 80
+      },
+      "node_type": "decision",
+      "status": "completed",
+      "title": "Use Effect UI; Foldkit is its predecessor and gets only critical fixes",
+      "updated_at": "2026-12-19T22:03:31.668791-07:00"
+    },
+    "a97bfd83-e5ec-4e8b-bc89-1ea831df1869": {
+      "author": "Christopher Chalcraft",
+      "change_id": "a97bfd83-e5ec-4e8b-bc89-1ea831df1869",
+      "created_at": "2026-12-19T22:01:43.129185-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 40
+      },
+      "node_type": "option",
+      "status": "rejected",
+      "title": "Foldkit 0.x",
+      "updated_at": "2026-12-19T22:03:11.885134-07:00"
+    },
+    "bad905ca-4904-485c-8887-73f05d9b1163": {
+      "author": "Christopher Chalcraft",
+      "change_id": "bad905ca-4904-485c-8887-73f05d9b1163",
+      "created_at": "2026-12-19T22:01:42.969262-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 80
+      },
+      "node_type": "option",
+      "status": "completed",
+      "title": "Effect UI (effect/ui in effect 4.2) with Vite SSR + MarkdownVite",
+      "updated_at": "2026-12-19T22:03:31.593279-07:00"
+    },
+    "c2e03ff2-3537-497b-aede-f7d5f4a8927a": {
+      "author": "Christopher Chalcraft",
+      "change_id": "c2e03ff2-3537-497b-aede-f7d5f4a8927a",
+      "created_at": "2026-12-19T22:01:43.327140-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 85
+      },
+      "node_type": "decision",
+      "status": "pending",
+      "title": "jj colocated in primary only; Worktrunk git worktrees per stream (wt has no jj workspace support)",
+      "updated_at": "2026-12-19T22:01:43.327140-07:00"
+    },
+    "ddd4d183-a40e-4722-b06b-9ef11f123993": {
+      "author": "Christopher Chalcraft",
+      "change_id": "ddd4d183-a40e-4722-b06b-9ef11f123993",
+      "created_at": "2026-12-19T22:01:43.601020-07:00",
+      "deleted_at": "2026-12-19T22:02:09.157066-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 70
+      },
+      "node_type": "decision",
+      "status": "pending",
+      "title": "[redacted]",
+      "updated_at": "2026-12-19T22:01:43.601020-07:00"
+    },
+    "f70d725f-ca40-4d4e-8fb9-c0d45501905f": {
+      "author": "Christopher Chalcraft",
+      "change_id": "f70d725f-ca40-4d4e-8fb9-c0d45501905f",
+      "created_at": "2026-12-19T22:02:09.229575-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 70
+      },
+      "node_type": "decision",
+      "status": "pending",
+      "title": "Analytics (Python, uv) deferred; recommend a dedicated repo later",
+      "updated_at": "2026-12-19T22:02:09.229575-07:00"
+    }
+  },
   "tags": {},
   "themes": {},
   "version": 1

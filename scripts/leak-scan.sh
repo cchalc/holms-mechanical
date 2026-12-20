@@ -131,6 +131,7 @@ if [ -n "$env_file" ]; then
     case "$key" in ''|\#*|HM_PORT|HM_LEAK_TERMS_REQUIRED) continue ;; esac
     value="${value%%#*}"; value="${value//\"/}"; value="${value//\'/}"
     value="$(printf '%s' "$value" | sed -E 's/^[[:space:]]+|[[:space:]]+$//g')"
+    [ -n "$value" ] || continue  # empty values: nothing to scan (and bash 3.2 + set -u)
     IFS=':' read -r -a parts <<< "$value"
     for part in "${parts[@]}"; do
       [ ${#part} -ge 8 ] || continue
