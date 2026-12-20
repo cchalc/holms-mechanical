@@ -1,0 +1,140 @@
+[
+  {
+    "segment_id": "tilbury-workers",
+    "name": "Tilbury and nearby industrial workers and commuters",
+    "summary": "People who work in Tilbury Industrial Park and nearby Annacis Island and Deltaport, who could drop a car on the way in. The shop's loaner and key-drop offer answers the ride problem directly, but only for those who drive to work. The size is the workforce of one park, not the number who would bring a car.",
+    "size": {
+      "min": 8000,
+      "max": 8000,
+      "unit": "workers in Tilbury Industrial Park (c. 2021, Delta Chamber count)",
+      "confidence": "low",
+      "claim_ids": ["clm-tilbury-300-8000", "clm-tilbury-annacis-major-industrial"]
+    },
+    "drivers": [
+      {
+        "text": "Drop on the way in. Deltaport's day shifts start at 7:00 a.m., and the shop opens at 7:00 on weekdays. A worker who must be on shift on time can only drop a car before opening if the shop offers a key drop or early valet.",
+        "claim_ids": ["clm-deltaport-day-shift-0700", "clm-holms-hours-7"]
+      },
+      {
+        "text": "A loaner removes the ride problem. 54% of Canadian owners name a loaner or shuttle as a convenience factor, and transit to Tilbury is thin: 73 stops, only 13 with shelters.",
+        "claim_ids": ["clm-survey-loaner-54", "clm-tilbury-transit-thin"]
+      },
+      {
+        "text": "Location decides for most owners. 62% of owners in the 2023 survey cite location as a deciding factor, close to price and recommendations at 66%.",
+        "claim_ids": ["clm-survey-drivers-2023"]
+      },
+      {
+        "text": "Shifts do not all start at 7:00. One Annacis employer posts night shifts from 2 p.m. to midnight, so an 8:00 to 5:30 counter cannot serve every shift; after-hours key drop is what reaches them.",
+        "claim_ids": ["clm-annacis-night-shift", "clm-holms-hours-7"]
+      },
+      {
+        "text": "Transit is getting better from January 2027 (Route 640 to Tilbury). Inference: this may shrink the group that must drive in over time, so the loaner matters more for the drivers who remain.",
+        "claim_ids": ["clm-route-640-jan-2027"]
+      }
+    ]
+  },
+  {
+    "segment_id": "south-delta-households",
+    "name": "Households in Ladner, Tsawwassen and North Delta",
+    "summary": "Family and long-tenure households in South Delta, the core of the existing customer base. They choose on trust, recommendations and price, and they read reviews before they call.",
+    "size": {
+      "min": 105976,
+      "max": 105976,
+      "unit": "people living in North Delta, Ladner and Tsawwassen (2021 Census); about 37,800 households at the city's 2.8-person average (derived)",
+      "confidence": "medium",
+      "claim_ids": ["clm-south-delta-counts", "clm-delta-pop-2021", "clm-avg-household-size"]
+    },
+    "drivers": [
+      {
+        "text": "Recommendation and price come first. 66% cite recommendations and 66% price as deciding factors, and independents are seen as the price choice.",
+        "claim_ids": ["clm-survey-drivers-2023", "clm-desrosiers-2026-trust"]
+      },
+      {
+        "text": "Reviews are read by nearly everyone, and the bar is high: 31% will only use a business rated 4.5 stars or more.",
+        "claim_ids": ["clm-brightlocal-97-read", "clm-brightlocal-45-star-filter"]
+      },
+      {
+        "text": "Trust is built by explanation. 66% say staff explaining how work affects reliability would raise their trust, and 64% say planning help for short-, medium- and long-term work would.",
+        "claim_ids": ["clm-survey-trust-staff"]
+      },
+      {
+        "text": "Trust in the quality of work is among the leading reasons for choosing a provider in the 2026 DesRosiers study, which found independents drew the largest share for the most recent oil change.",
+        "claim_ids": ["clm-desrosiers-2026-trust"]
+      }
+    ]
+  },
+  {
+    "segment_id": "corridor-commuters",
+    "name": "Highway 17 and South Fraser Perimeter Road commuters",
+    "summary": "Drivers on the main road corridor through Delta who pass Tilbury on the way to or from work. They find a shop by searching while driving, so the listing and the sign matter more than a storefront.",
+    "size": {
+      "min": 29000,
+      "max": 29000,
+      "unit": "vehicles a day on the South Fraser Perimeter Road near 80th Street, Delta (2018 count)",
+      "confidence": "low",
+      "claim_ids": ["clm-sfpr-29000", "clm-hwy17-commuter-route"]
+    },
+    "drivers": [
+      {
+        "text": "Most Delta residents work outside the city (69%), and Highway 17 is the main commuter route from Ladner and Tsawwassen. A shop on that route is on the way for some workers. Inference: the direction of travel is not measured here.",
+        "claim_ids": ["clm-delta-commute-out-69", "clm-hwy17-commuter-route"]
+      },
+      {
+        "text": "The road is busy. About 29,000 vehicles a day were counted on the SFPR near 80th Street in 2018, and a Highway 17 station near Tsawwassen exists for an up-to-date count.",
+        "claim_ids": ["clm-sfpr-29000", "clm-hwy17-count-station"]
+      },
+      {
+        "text": "They search while driving. Over half of mobile searchers in a 2017 Google study called the provider from the results, so a clear call button on the listing is the route to a booking.",
+        "claim_ids": ["clm-drivers-search-online"]
+      }
+    ]
+  },
+  {
+    "segment_id": "rv-diesel-hard-to-serve",
+    "name": "RV, diesel and hard-to-serve owners",
+    "summary": "Owners of motorhomes, diesel pickups and other vehicles that many shops turn away. Few local shops take them, so they travel and wait. No public count of this group in Delta was found, so the size is not estimated.",
+    "size": {
+      "min": 0,
+      "max": 0,
+      "unit": "not sized: no public count of these owners in Delta or Lower Mainland was found",
+      "confidence": "low",
+      "claim_ids": ["clm-national-rv-only"]
+    },
+    "drivers": [
+      {
+        "text": "Few shops can take them. Only 6% of campgrounds in a 2019 national survey had an RV repair shop on site, so owners travel to get work done.",
+        "claim_ids": ["clm-arvc-6pct-onsite-rv"]
+      },
+      {
+        "text": "Waits are long. Work orders delayed by out-of-stock parts averaged 54.3 days in 2024, so a shop that can take the job now has a clear advantage.",
+        "claim_ids": ["clm-ids-rv-waits"]
+      }
+    ]
+  },
+  {
+    "segment_id": "newcomers-to-bc",
+    "name": "Newcomers to BC with an out-of-province vehicle",
+    "summary": "People who have moved to B.C. and need to register a vehicle from another province or country. They have a deadline and a specific inspection to pass, so they search for it.",
+    "size": {
+      "min": 36300,
+      "max": 36370,
+      "unit": "new permanent residents a year, Metro Vancouver (all of them, not only Delta or those with a vehicle to register)",
+      "confidence": "medium",
+      "claim_ids": ["clm-bc-pr-2025", "clm-bc-arrivals-q3-2026"]
+    },
+    "drivers": [
+      {
+        "text": "An inspection is usually required before the car can be registered. Most vehicles from outside B.C. need a passed inspection report from a designated B.C. facility.",
+        "claim_ids": ["clm-icbc-pre-reg-inspection", "clm-icbc-nwp-exemption"]
+      },
+      {
+        "text": "There is a 30-day deadline. A new resident has 30 days after arriving to register, license and insure a vehicle, so the search is time-bound and urgent.",
+        "claim_ids": ["clm-icbc-30-days"]
+      },
+      {
+        "text": "Commercial vehicles have no window at all. They must be registered, licensed and insured immediately, which makes a newcomer's trade vehicle urgent.",
+        "claim_ids": ["clm-icbc-commercial-immediate"]
+      }
+    ]
+  }
+]

@@ -1,0 +1,199 @@
+[
+  {
+    "play_id": "p-tilbury-key-drop-hours",
+    "segment_id": "tilbury-workers",
+    "channel": "Shop hours and key drop",
+    "play": "Offer a key drop or early valet slot before 7:00 for day-shift workers, and say so on the listing and in one Reel. Fix the 7:00 versus 7:30 opening first, because the two conflict across listings.",
+    "cost_tier": "free",
+    "evidence_strength": "moderate",
+    "claim_ids": ["clm-deltaport-day-shift-0700", "clm-holms-hours-7", "clm-survey-loaner-54"],
+    "kickstart_issue": 13
+  },
+  {
+    "play_id": "p-tilbury-gbp-listing",
+    "segment_id": "tilbury-workers",
+    "channel": "Google Business Profile (listing, posts, call button)",
+    "play": "Keep hours and services accurate, use a verified call button, and post weekly 'drop it on your way in' updates aimed at Tilbury firms. Google has moved Q&A into Maps answers, so do not rely on Q&A.",
+    "cost_tier": "free",
+    "evidence_strength": "moderate",
+    "claim_ids": ["clm-gbp-posts-content", "clm-gbp-qa-moved", "clm-holms-hours-7"],
+    "kickstart_issue": 12
+  },
+  {
+    "play_id": "p-tilbury-employer-perk",
+    "segment_id": "tilbury-workers",
+    "channel": "Employer partnership",
+    "play": "Offer three to five Tilbury employers a staff car-care rate or priority loaner slot, approached through their HR or office manager. Not in the kickstart, so it needs the owner's decision. The cost is discount margin, not media spend. Check tax treatment with an adviser: the examples found are US programs.",
+    "cost_tier": "free",
+    "evidence_strength": "weak",
+    "claim_ids": ["clm-employer-discount-examples", "clm-tilbury-300-8000"]
+  },
+  {
+    "play_id": "p-tilbury-meta-geo",
+    "segment_id": "tilbury-workers",
+    "channel": "Meta ads (Facebook and Instagram), radius around Tilbury",
+    "play": "A radius ad around Vantage Pl with a drop-off message. Cost range derived: 10,000 impressions at C$15 to C$30 per 1,000 is C$150 to C$300 for one test. Paid: for when the owner is ready. Competitor ads were not visible in the Ad Library this run.",
+    "cost_tier": "paid",
+    "cost_range": {"min": 150, "max": 300, "currency": "CAD", "period": "one-off"},
+    "evidence_strength": "weak",
+    "claim_ids": ["clm-meta-radius-targeting", "clm-meta-cpm-service", "clm-adlib-not-retrieved"]
+  },
+  {
+    "play_id": "p-tilbury-google-search",
+    "segment_id": "tilbury-workers",
+    "channel": "Google Search ads",
+    "play": "Search ads on 'car repair near me' and Tilbury or Delta terms. Local Services Ads are not offered for auto repair in Canada, so search ads are the paid route. Cost range derived from a C$2 to C$6 click estimate and about 50 clicks a month. Paid: for when the owner is ready.",
+    "cost_tier": "paid",
+    "cost_range": {"min": 100, "max": 300, "currency": "CAD", "period": "month"},
+    "evidence_strength": "weak",
+    "claim_ids": ["clm-lsa-auto-not-listed", "clm-google-cpc-auto-ca"]
+  },
+  {
+    "play_id": "p-south-reviews",
+    "segment_id": "south-delta-households",
+    "channel": "Google reviews (review requests)",
+    "play": "Ask for a review the day after each pickup, with a link, as the kickstart's routine says (#12). The 4.5-star bar is the one to keep in view, and reviews should be answered within a week.",
+    "cost_tier": "free",
+    "evidence_strength": "moderate",
+    "claim_ids": ["clm-brightlocal-97-read", "clm-brightlocal-45-star-filter", "clm-brightlocal-20-reviews"],
+    "kickstart_issue": 12
+  },
+  {
+    "play_id": "p-south-posts",
+    "segment_id": "south-delta-households",
+    "channel": "Google and Facebook posts (weekly)",
+    "play": "Run the three weekly posts in the calendar. The trust post should explain what the work does to reliability, because staff explanation is the trust lever in the survey.",
+    "cost_tier": "free",
+    "evidence_strength": "moderate",
+    "claim_ids": ["clm-survey-trust-staff", "clm-survey-drivers-2023", "clm-gbp-posts-content"],
+    "kickstart_issue": 12
+  },
+  {
+    "play_id": "p-south-nextdoor-page",
+    "segment_id": "south-delta-households",
+    "channel": "Nextdoor business page",
+    "play": "Claim the free business page and answer neighbourhood recommendation requests in Ladner and Tsawwassen. Recommendations are the second-largest deciding factor. Not in the kickstart.",
+    "cost_tier": "free",
+    "evidence_strength": "weak",
+    "claim_ids": ["clm-survey-drivers-2023", "clm-nextdoor-selfserve-ca"]
+  },
+  {
+    "play_id": "p-south-nextdoor-ads",
+    "segment_id": "south-delta-households",
+    "channel": "Nextdoor ads",
+    "play": "A small test ad in Ladner and Tsawwassen. Cost range derived: 10,000 impressions at $6 to $16 CPM (a generic benchmark, not Nextdoor's own rate). Paid: for when the owner is ready.",
+    "cost_tier": "paid",
+    "cost_range": {"min": 60, "max": 160, "currency": "CAD", "period": "one-off"},
+    "evidence_strength": "weak",
+    "claim_ids": ["clm-nextdoor-cpm-generic", "clm-nextdoor-selfserve-ca"]
+  },
+  {
+    "play_id": "p-south-canada-post",
+    "segment_id": "south-delta-households",
+    "channel": "Canada Post Neighbourhood Mail",
+    "play": "A postal drop of about 2,000 pieces to South Delta postal walks. Postage only, before print and add-ons, at 18.7 to 20.7 cents each. Check the September 2025 delivery disruption before planning. Paid: for when the owner is ready.",
+    "cost_tier": "paid",
+    "cost_range": {"min": 374, "max": 414, "currency": "CAD", "period": "one-off"},
+    "evidence_strength": "weak",
+    "claim_ids": ["clm-nm-rate-18-7", "clm-nm-pricing-by-quote", "clm-nm-delivery-disruption"]
+  },
+  {
+    "play_id": "p-south-radio",
+    "segment_id": "south-delta-households",
+    "channel": "Local radio",
+    "play": "30-second spots on a Lower Mainland station, with a South of Fraser reach request. Cost range from a rate card: 20 spots a week at C$70 to C$90, for four weeks. Radio is Metro-wide, so the fit for Delta alone is weak. Paid: for when the owner is ready.",
+    "cost_tier": "paid",
+    "cost_range": {"min": 5600, "max": 7200, "currency": "CAD", "period": "month"},
+    "evidence_strength": "weak",
+    "claim_ids": ["clm-radio-vancouver-estimate", "clm-fairchild-rates"]
+  },
+  {
+    "play_id": "p-corridor-gbp-search",
+    "segment_id": "corridor-commuters",
+    "channel": "Google search while driving (listing with call button)",
+    "play": "Name Highway 17, Tsawwassen and Ladner in the listing's service text, and keep a verified call button. Free, and part of the kickstart's GBP routine (#12).",
+    "cost_tier": "free",
+    "evidence_strength": "weak",
+    "claim_ids": ["clm-drivers-search-online", "clm-hwy17-commuter-route"],
+    "kickstart_issue": 12
+  },
+  {
+    "play_id": "p-corridor-sign",
+    "segment_id": "corridor-commuters",
+    "channel": "Signage and wayfinding",
+    "play": "A readable sign at the Vantage Pl entrance and wayfinding from the Tilbury roads. No sign cost is sourced here, so get two quotes before deciding. Pull the Highway 17 count near Tsawwassen first. Paid: for when the owner is ready.",
+    "cost_tier": "paid",
+    "evidence_strength": "weak",
+    "claim_ids": ["clm-sfpr-29000", "clm-hwy17-count-station"]
+  },
+  {
+    "play_id": "p-corridor-meta",
+    "segment_id": "corridor-commuters",
+    "channel": "Meta ads, radius around Ladner and Tsawwassen",
+    "play": "Meta targets by place, not by road, so the corridor is reached through the towns the commuters live in. Cost range derived as for the Tilbury test (10,000 impressions at C$15 to C$30 per 1,000). Paid: for when the owner is ready.",
+    "cost_tier": "paid",
+    "cost_range": {"min": 150, "max": 300, "currency": "CAD", "period": "one-off"},
+    "evidence_strength": "weak",
+    "claim_ids": ["clm-meta-radius-targeting", "clm-meta-cpm-service"]
+  },
+  {
+    "play_id": "p-rv-listing",
+    "segment_id": "rv-diesel-hard-to-serve",
+    "channel": "Google Business Profile categories and a motorhome and diesel page",
+    "play": "Add RV and diesel services to the listing, and a dedicated page that says yes to big vehicles. Owners search the shop by vehicle type, and the waits elsewhere are long (kickstart #12).",
+    "cost_tier": "free",
+    "evidence_strength": "weak",
+    "claim_ids": ["clm-arvc-6pct-onsite-rv", "clm-ids-rv-waits"],
+    "kickstart_issue": 12
+  },
+  {
+    "play_id": "p-rv-video",
+    "segment_id": "rv-diesel-hard-to-serve",
+    "channel": "Reels and short video",
+    "play": "Film one motorhome or diesel job in the big bay with the customer's OK, as one of the three weekly Reels (kickstart #13). No public source tests whether video moves this segment, so treat it as a test.",
+    "cost_tier": "free",
+    "evidence_strength": "weak",
+    "claim_ids": ["clm-national-rv-only"],
+    "kickstart_issue": 13
+  },
+  {
+    "play_id": "p-rv-search-ads",
+    "segment_id": "rv-diesel-hard-to-serve",
+    "channel": "Google Search ads",
+    "play": "Search ads on motorhome and diesel repair terms in the Lower Mainland. Cost range derived from a C$2 to C$6 click estimate and about 50 clicks a month. Paid: for when the owner is ready.",
+    "cost_tier": "paid",
+    "cost_range": {"min": 100, "max": 300, "currency": "CAD", "period": "month"},
+    "evidence_strength": "weak",
+    "claim_ids": ["clm-google-cpc-auto-ca", "clm-arvc-6pct-onsite-rv"]
+  },
+  {
+    "play_id": "p-newcomer-explainer",
+    "segment_id": "newcomers-to-bc",
+    "channel": "Website page and Reel: out-of-province inspection explainer",
+    "play": "One page and one Reel: what to bring, the 30-day window, when a BC inspection is needed, and the price stated up front. This is the kickstart's explainer (#13). The price must be confirmed before it is published.",
+    "cost_tier": "free",
+    "evidence_strength": "strong",
+    "claim_ids": ["clm-icbc-pre-reg-inspection", "clm-icbc-nwp-exemption", "clm-icbc-30-days"],
+    "kickstart_issue": 13
+  },
+  {
+    "play_id": "p-newcomer-checklist",
+    "segment_id": "newcomers-to-bc",
+    "channel": "Email list (counter sign-ups)",
+    "play": "Send the winter checklist and the inspection reminder to counter sign-ups, with the 30-day window as the hook (kickstart #14). The free plan has no automations, so send one-off emails.",
+    "cost_tier": "free",
+    "evidence_strength": "moderate",
+    "claim_ids": ["clm-icbc-30-days", "clm-bc-pr-2025"],
+    "kickstart_issue": 14
+  },
+  {
+    "play_id": "p-newcomer-search",
+    "segment_id": "newcomers-to-bc",
+    "channel": "Google Search ads",
+    "play": "Search ads on 'BC out of province vehicle inspection' and similar terms, when ready. Cost range derived from a C$2 to C$6 click estimate and about 50 clicks a month. Newcomers search for the deadline, so the terms are known.",
+    "cost_tier": "paid",
+    "cost_range": {"min": 100, "max": 300, "currency": "CAD", "period": "month"},
+    "evidence_strength": "weak",
+    "claim_ids": ["clm-icbc-pre-reg-inspection", "clm-google-cpc-auto-ca"]
+  }
+]
