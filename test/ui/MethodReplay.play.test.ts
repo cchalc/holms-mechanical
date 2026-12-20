@@ -1,5 +1,5 @@
 import { MethodReplay } from "#components/MethodReplay"
-import { it, layer } from "@effect/vitest"
+import { layer } from "@effect/vitest"
 import { Effect, Layer } from "effect"
 import { TestClock } from "effect/testing"
 import { HtmlLocator, HtmlPlay, TestMediaQueries } from "effect/ui/html/testing"
