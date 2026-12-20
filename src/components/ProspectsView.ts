@@ -302,8 +302,8 @@ const DrawerBody = (h: H, row: ProspectRow, asOf: string | undefined) =>
     Block(h, "Sources", SourceList(h, row.sources))
   )
 
-// The drawer is a modal dialog the route opens: the table behind it is inert, Escape asks to close, and
-// focus returns to the link that opened it. Closing asks the page to go back to the list.
+// The drawer is a modal dialog the route opens: Escape asks to close, and closing asks the page to go back to
+// the list. Where focus goes after a close is not verified here.
 const Drawer = (h: H, open: { readonly name: string; readonly body: ReturnType<typeof DrawerBody> } | undefined) =>
   Dialog(h, {
     props: { open: open !== undefined },
