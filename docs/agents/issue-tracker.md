@@ -62,6 +62,31 @@ public.
   the owner signs in with `/mcp`. The owner picks **Read only** or **Read and write** at sign-in.
   Card text follows the public-repo-hygiene behavior too.
 
+### Choices sync (client choices to cards)
+
+`scripts/choices_to_fizzy.py` turns a client's choice sheet from the Project room into cards on the
+same board. The sheet comes in as the JSON export, a share link, or a bare `v1.` code. Only
+`.fizzy-choices.json` (id-only) is written, and only by a real run.
+
+- Proceed and Discuss create a card for each initiative that has none, or update the card that
+  exists: title, description, and tags, so it has exactly one of `choice-proceed` / `choice-discuss`
+  plus `project-room`. A changed note adds one comment.
+- Not now tags an existing card `choice-not-now` and comments "Client marked Not now" once. With no
+  card, it does nothing and says so.
+- Nothing moves a card between columns, closes a card, or writes to GitHub.
+- The defaults stand until the owner decides the semantics in #64.
+
+Recipes (both read `FIZZY_*` from `.env.local`):
+
+```bash
+just choices-dry <file-or-link>    # read-only: the plan, nothing written, no map write
+just choices-sync <file-or-link>   # writes to the shared board: owner's OK only, passes --yes
+```
+
+Dry-run works offline with no token; with a token it may read the board to show tag changes.
+`choices-sync` is a board write, so it runs only with the owner's OK for that specific sheet
+(see `.agents/behaviors/human-only-gates`).
+
 ### Fizzy CLI (collaborators and agents)
 
 The official `fizzy` CLI (basecamp/fizzy-cli) works against the same board from a shell. Install it
