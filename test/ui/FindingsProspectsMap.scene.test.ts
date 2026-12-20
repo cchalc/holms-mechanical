@@ -1,3 +1,5 @@
+import { prospectBoard } from "#content/Findings"
+import { projectionOf } from "#domain/AreaMap"
 import { decodeFindings, type TopicInput } from "#domain/Findings"
 import { boardOf, type ProspectInputs, visibleRows } from "#domain/Prospects"
 import { ProspectsPage } from "#pages/FindingsProspectsPage"
@@ -6,6 +8,7 @@ import { describe, it } from "@effect/vitest"
 import { Effect } from "effect"
 import { HtmlScene } from "effect/ui/html/testing"
 import { Locator } from "effect/ui/testing"
+import { expect } from "vitest"
 import { prospectsTopic } from "../domain/prospects-fixture.ts"
 
 // The map's points and the table's rows are one list: a point is plotted for each row the filters keep, and a
@@ -122,6 +125,27 @@ describe("area map points", () => {
       const s = yield* HtmlScene.make(ProspectsPage, { route: list, board: boardOf(decodeFindings([withListing()])) })
       s.expect(Locator.text("Listed for sale (unconfirmed)")).toExist()
         .expect(Locator.attr("aria-label", /Listed for sale \(unconfirmed\)/)).toExist()
+    }))
+})
+
+// The frame is the whole board, so a filter moves no point: a kept prospect sits where the whole board's projection
+// puts its location (#36). The circles carry the position as cx and cy.
+describe("area map frame under a filter", () => {
+  it.effect("places a kept prospect where the whole board's projection puts it", () =>
+    Effect.gen(function*() {
+      const search = { sort: "score" as const, fleet: 10 }
+      const s = yield* HtmlScene.make(ProspectsPage, { route: AppRoute.FindingsProspects({ search }), board: prospectBoard })
+      const frame = [
+        ...prospectBoard.rows.map((row) => row.prospect.location),
+        ...prospectBoard.competitors.map((competitor) => competitor.location)
+      ]
+      const projection = projectionOf(frame)
+      const kept = visibleRows(prospectBoard, search)
+      expect(kept.length).toBeGreaterThan(0)
+      for (const row of kept) {
+        const at = projection.project(row.prospect.location)
+        s.expect(Locator.and(Locator.attr("cx", at.x.toFixed(2)), Locator.attr("cy", at.y.toFixed(2)))).toExist()
+      }
     }))
 })
 
