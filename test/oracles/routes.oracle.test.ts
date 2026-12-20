@@ -449,8 +449,9 @@ interface ObservedDoc {
   readonly text: string
   readonly nav: ReadonlyArray<string>
   readonly titleHref: string | null
-  // Every URL a tag outside the article names in its `href` or `src`, as written: the head's canonical link, icon and
-  // scripts, and the header's site title and nav. The article (the body and the home listing) is not in it.
+  // Every URL a tag outside the article and the scripts names in its `href` or `src`, as written: the head's canonical
+  // link and icon, and the header's site title and nav. The article (the body and the home listing) is not in it, and
+  // neither are the scripts: the dev document's scripts are not production URLs, and the built ones are checked on dist.
   readonly urls: ReadonlyArray<string>
   readonly listing: Listing | null
 }
@@ -508,7 +509,10 @@ const documentOf = (html: string): ObservedDoc => {
     headings: (body.match(/<h[2-6]\b/g) ?? []).length,
     text: bodyText,
     titleHref: attrOf(/<a\b[^>]*\bclass="site-title"[^>]*>/.exec(html)?.[0] ?? "", "href") ?? null,
-    urls: [...html.replace(/<article\b[\s\S]*?<\/article>/g, "").matchAll(/<[a-z][^>]*>/gi)].flatMap((match) =>
+    urls: [...html
+      .replace(/<article\b[\s\S]*?<\/article>/g, "")
+      .replace(/<script\b[\s\S]*?<\/script>/gi, "")
+      .matchAll(/<[a-z][^>]*>/gi)].flatMap((match) =>
       ["href", "src"].flatMap((name) => attrOf(match[0], name) ?? [])
     ),
     nav: [...(/<nav\b[^>]*>([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? "").matchAll(/<a\b[^>]*>/g)]
@@ -1251,13 +1255,16 @@ oracleProperty<Target, ReadonlyArray<{ readonly href: string; readonly status: n
   driver: async (_plan, observe) => {
     try {
       const home = await requestOnce(link("/"))
+      // Every href the listing names, as written. The model rejects any that it does not expect, so none is dropped.
       const hrefs = [...new Set(
         [...(await home.text()).matchAll(/<section\b[^>]*class="listing"[^>]*>([\s\S]*?)<\/section>/g)]
           .flatMap((section) => [...(section[1] ?? "").matchAll(/<a\b[^>]*>/g)].map((match) => attrOf(match[0], "href") ?? ""))
-      )].filter((href) => href.startsWith(`${BASE}/`) && /^[^/?#]+$/.test(href.slice(BASE.length + 1))).sort()
+      )].sort()
       const links = []
       for (const href of hrefs) {
-        const response = await requestOnce(href)
+        // A browser resolves a listing href against the home page's URL, so the driver requests it the same way.
+        const url = new URL(href, `http://localhost${link("/")}`)
+        const response = await requestOnce(`${url.pathname}${url.search}`)
         links.push({ href, status: response.status, title: documentOf(await response.text()).title })
       }
       observe("error", null)
@@ -1277,6 +1284,16 @@ oracleProperty<Target, ReadonlyArray<{ readonly href: string; readonly status: n
       history: { enumerated: 0 },
       corrupt: (trace) =>
         corruptCheckpoint(trace, "links", (observed(trace, "links") as ReadonlyArray<unknown>).slice(1))
+    },
+    {
+      name: "a listing link the model does not expect",
+      law: LAW_LISTED_LINKS,
+      history: { enumerated: 0 },
+      corrupt: (trace) =>
+        corruptCheckpoint(trace, "links", [
+          ...(observed(trace, "links") as ReadonlyArray<unknown>),
+          { href: "/unlisted-extra", status: 200, title: null }
+        ])
     }
   ],
   owns: [
@@ -1447,22 +1464,17 @@ oracleProperty<Target, Expected, string>({
 // protocol-relative (`//host`), not a fragment and not empty. Every chrome link the router prints is absolute,
 // so a relative spelling of one is a defect and is judged here. Under no base path the prefix is empty, so the law
 // holds of every local URL and has no calibration there; its calibration is under `BASE_PATH`.
-// Vitest renders the dev document, which names the dev server's client and the client entry's module: exactly
-// these two URLs, which the built document does not have (its assets carry the base path, and `just test-ui-static`
-// and `just check-pages` judge them).
-const DEV_ONLY_URLS: ReadonlyArray<string> = ["/@vite/client", "/src/entry.client.ts"]
-const isLocalUrl = (url: string): boolean =>
-  url !== "" && !/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(url) && !DEV_ONLY_URLS.includes(url)
+const isLocalUrl = (url: string): boolean => url !== "" && !/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(url)
 const underBasePath = (url: string): boolean => url.startsWith(`${BASE}/`)
 oracleProperty<Target, Expected, string>({
   id: "routes/base-path",
   law: {
     statement:
-      "Under a deploy base path (BASE_PATH set), for every response that renders a page, every local canonical, nav and asset link in its document begins with the base path followed by `/`: the canonical link, the header's site title and nav links, and the `href` or `src` of each icon, script and stylesheet.",
+      "Under a deploy base path (BASE_PATH set), for every response that renders a page, every local canonical link, nav link and icon or stylesheet link in its document begins with the base path followed by `/`.",
     authority:
       "Decided by Christopher Chalcraft (cchalc), 2026-12-20: under a deploy base path, every canonical, nav and asset link carries that prefix. The base path is `BASE_PATH`, set by the GitHub Pages build (`/holms-mechanical/`).",
     limits:
-      "Judged under a base path only: at the root the prefix is empty and every local URL passes. The home page's own URL is `<base>/`. The Markdown body's links and the home listing's links are not judged here: the body is out of this law's scope (open question L1, whether to extend it), the build check `scripts/check-pages.mjs` judges the body's root-relative links on the built site, and the listing's links are followed by routes/listed-links. The default export is `serverLayer(import.meta.env.BASE_URL)`, and vitest forces `BASE_URL` to `/`, so this file judges the base-path layer it builds itself, not the default export: the static build gate covers the default export under the Pages base. The dev document's own two URLs are not site URLs, and are excluded by name."
+      "Judged under a base path only: at the root the prefix is empty and every local URL passes. The home page's own URL is `<base>/`. Not judged here: the Markdown body's links (open question L1, whether to extend the law to them; `scripts/check-pages.mjs` judges their root-relative links on the built site); the home listing's links (followed by routes/listed-links); and the `<script>` elements. Vitest renders only the dev document, whose scripts name the dev client and the client entry, so the scripts of the production document are judged on `dist/` by `scripts/check-pages.mjs` and `just test-ui-static`. The default export is `serverLayer(import.meta.env.BASE_URL)`, and vitest forces `BASE_URL` to `/`, so this file judges the base-path layer it builds itself, not the default export; the static build gate covers that under the Pages base."
   },
   histories: campaign(40),
   label: (target) => targetText(target),
