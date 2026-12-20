@@ -33,6 +33,11 @@ prerender:
     pnpm exec vite build
     test -f dist/index.html && test -f dist/404.html && test -f dist/.nojekyll
 
+# The build check on dist/, the artifact Pages publishes: every local URL carries BASE_PATH, and the files Pages
+# needs are present. It reads the built HTML, so it covers the Markdown body's links that routes/base-path does not.
+check-pages:
+    BASE_PATH="${BASE_PATH:-/holms-mechanical/}" node scripts/check-pages.mjs dist
+
 # Serve the production build with the server-rendering host (http://localhost:{{port}})
 preview: build
     NODE_ENV=production HM_PORT={{port}} node scripts/serve.mjs

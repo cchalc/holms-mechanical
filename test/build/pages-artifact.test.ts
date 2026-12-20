@@ -19,19 +19,19 @@ const distOf = (files: Readonly<Record<string, string>>): string => {
 const load = (path: string): Promise<Record<string, any>> => import(/* @vite-ignore */ path)
 
 describe("the Pages artifact gate", () => {
-  it.fails("refuses a built page that links outside the base path", async () => {
+  it("refuses a built page that links outside the base path", async () => {
     const gate = await load("../../scripts/check-pages.mjs")
     const dist = distOf({ "index.html": `<a href="/research">r</a>`, "404.html": "x", ".nojekyll": "" })
     expect(gate.problemsIn(dist, "/holms-mechanical")).not.toEqual([])
   })
 
-  it.fails("refuses an artifact without 404.html or .nojekyll", async () => {
+  it("refuses an artifact without 404.html or .nojekyll", async () => {
     const gate = await load("../../scripts/check-pages.mjs")
     const dist = distOf({ "index.html": `<a href="/holms-mechanical/">h</a>` })
     expect(gate.problemsIn(dist, "/holms-mechanical")).toHaveLength(2)
   })
 
-  it.fails("passes an artifact whose local URLs all carry the base path", async () => {
+  it("passes an artifact whose local URLs all carry the base path", async () => {
     const gate = await load("../../scripts/check-pages.mjs")
     const dist = distOf({
       "index.html": `<link rel="canonical" href="/holms-mechanical/"><a href="/holms-mechanical/x">x</a>`,
