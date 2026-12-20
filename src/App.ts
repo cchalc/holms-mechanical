@@ -1,11 +1,13 @@
 import * as Content from "#content/Content"
 import { findingsOverview, findingsReplay } from "#content/Findings"
 import { Layout, siteTitle } from "#components/Layout"
+import { projectData } from "#content/Project"
 import { ContentPage } from "#pages/ContentPage"
 import { FindingsPage } from "#pages/FindingsPage"
 import { MethodPage } from "#pages/MethodPage"
 import { HomePage } from "#pages/HomePage"
 import { NotFoundPage } from "#pages/NotFoundPage"
+import { ProjectPage } from "#pages/ProjectPage"
 import { AppRoute } from "#routes"
 import { Schema } from "effect"
 import { Head, Router, UiSchema } from "effect/ui"
@@ -51,6 +53,12 @@ export const App = Html.component({
           Home: () => HomePage(h, { key: "home" }),
           Findings: () => FindingsPage(h, { key: "findings", props: { overview: findingsOverview } }),
           Method: () => MethodPage(h, { key: "method", props: { replay: findingsReplay } }),
+          Project: () => ProjectPage(h, { key: "project", props: { section: "overview", data: projectData } }),
+          ProjectSection: (room) =>
+            ProjectPage(h, {
+              key: `project-${room.params.section}`,
+              props: { section: room.params.section, data: projectData }
+            }),
           Page: (page) =>
             ContentPage(h, { key: AppRoute.printPath(page), props: { slug: page.params.slug } }),
           NotFound: () => NotFoundPage(h, { key: "not-found" })

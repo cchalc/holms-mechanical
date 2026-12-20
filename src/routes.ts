@@ -1,3 +1,4 @@
+import { RoomSections } from "#domain/Project"
 import { Schema } from "effect"
 import { Route } from "effect/ui"
 
@@ -6,10 +7,17 @@ import { Route } from "effect/ui"
 // `/findings` is the findings overview, a reserved slug that no content file may use (src/domain/Page.ts).
 // `/findings/method` is the replay of the research run.
 // `/*` is the catch-all, which the router needs so every URL parses.
+// The Project room (`/project`) and its four sections. The section is a literal union, so an unknown
+// section (`/project/nope`) matches no route and falls through to the not-found catch-all. `project` is a
+// reserved slug (src/domain/Page.ts), so no content file answers under it.
+const RoomSection = Schema.Literals(RoomSections)
+
 export const AppRoute = Route.union({
   Home: Route.make("/"),
   Findings: Route.make("/findings"),
   Method: Route.make("/findings/method"),
+  Project: Route.make("/project"),
+  ProjectSection: Route.make("/project/:section", { params: { section: RoomSection } }),
   Page: Route.make("/:slug", { params: { slug: Schema.String } }),
   NotFound: Route.make("/*")
 })

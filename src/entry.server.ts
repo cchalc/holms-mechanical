@@ -12,6 +12,8 @@ const status = (route: typeof AppRoute.Type): number =>
     Home: () => 200,
     Findings: () => 200,
     Method: () => 200,
+    Project: () => 200,
+    ProjectSection: () => 200,
     Page: ({ params }) => (Content.findEntry(params.slug) === undefined ? 404 : 200),
     NotFound: () => 404
   })
@@ -29,6 +31,11 @@ export const prerender: ReadonlyArray<string> = [
   "/",
   "/findings",
   "/findings/method",
+  "/project",
+  "/project/timeline",
+  "/project/workstreams",
+  "/project/decisions",
+  "/project/choose",
   ...Content.listed.map((page) => `/${page.slug}`),
   "/_missing"
 ]

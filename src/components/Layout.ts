@@ -19,6 +19,7 @@ export const Layout = <Msg, C extends View.Children<Msg>>(h: Html.H<Msg>, option
         h.ul.class("nav-list").children(
           h.li.key("home").children(h.a.attr("href", AppRoute.Home.href()).children("Home")),
           h.li.key("findings").children(h.a.attr("href", AppRoute.Findings.href()).children("Findings")),
+          h.li.key("project").children(h.a.attr("href", AppRoute.Project.href()).children("Project room")),
           options.listed.map((page) =>
             h.li.key(page.slug).children(
               h.a.attr("href", AppRoute.Page.href({ params: { slug: page.slug } })).children(page.title)
