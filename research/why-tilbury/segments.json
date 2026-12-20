@@ -109,9 +109,9 @@
     "name": "Newcomers to BC with an out-of-province vehicle",
     "summary": "People who have moved to B.C. and need to register a vehicle from another province or country. They have a deadline and a specific inspection to pass, so they search for it.",
     "size": {
-      "min": 36300,
-      "max": 36370,
-      "unit": "new permanent residents a year, Metro Vancouver (all of them, not only Delta or those with a vehicle to register)",
+      "min": 36335,
+      "max": 36335,
+      "unit": "new permanent residents settling in Vancouver in 2025, a secondary source (all of them, not only Delta or those with a vehicle to register)",
       "confidence": "medium",
       "claim_ids": ["clm-bc-pr-2025", "clm-bc-arrivals-q3-2026"]
     },

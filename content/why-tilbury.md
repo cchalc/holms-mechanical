@@ -51,8 +51,7 @@ the ledger.
    is a search with a clock on it. A plain explainer answers a need, rather than interrupting
    someone who is not looking.
 4. **The paid route is search, not local services ads.** Google's Canadian help page lists no
-   auto repair category, and its Verified badge is unavailable for auto. So the paid budget for
-   "near me" terms goes to standard search ads, at roughly C$2 to C$6 a click (agency
+   auto repair category. So the paid budget for "near me" terms goes to standard search ads, at roughly C$2 to C$6 a click (agency
    estimates, directional). Competitors' ads could not be read from the public Meta Ad Library in
    this run, so the paid plan cannot yet be checked against what drivers already see.
 5. **Tilbury is a drive-in place, so the road is part of the marketing.** Transit reaches 73 stops
@@ -118,7 +117,7 @@ are the people in the group, and the share who would bring a car is not measured
 
 ### 5. Newcomers to BC with a vehicle from elsewhere
 
-- **Size:** about 36,300 to 36,370 new permanent residents a year in Metro Vancouver (2025, all of
+- **Size:** about 36,335 new permanent residents in Vancouver in 2025 (a secondary source; all of
   them, not only the ones with a vehicle to register). British Columbia admitted about 50,640 in
   2025. Confidence medium. Only a share has a car from outside B.C.
 - **Why they would choose Holm's:** the inspection. Vehicles from outside B.C. generally need a
