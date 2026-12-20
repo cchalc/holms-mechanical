@@ -30,6 +30,7 @@ interface Catalogue {
   readonly sources: ReadonlyArray<string>
   readonly base_strength: number
   readonly window_months: number
+  readonly availability?: string
   readonly notes?: string
 }
 
@@ -129,6 +130,13 @@ const haversineKm = (a: { lat: number; lon: number }, b: { lat: number; lon: num
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLon / 2) ** 2
   return 2 * r * Math.asin(Math.min(1, Math.sqrt(h)))
 }
+
+// The probable-customer guard, applied to one link. Inline fixtures call it directly, so the branch
+// is exercised whether or not the ledger holds a probable customer yet.
+const probableCustomerProblem = (link: Link): string | undefined =>
+  link.kind === "probable_customer" && link.basis === "proximity"
+    ? `${link.prospect_id} probable_customer on proximity alone`
+    : undefined
 
 describe("switch-signal ledger", () => {
   it("is not empty: sources, evidence, claims, catalogue and signals all have rows", () => {
@@ -318,5 +326,54 @@ describe("switch-signal ledger", () => {
       assert.notMatch(text, EMAIL, `email in ${path.basename(file)}`)
       assert.notMatch(text, PHONE, `phone number in ${path.basename(file)}`)
     }
+  })
+
+  // Strict expected failures: each marks a review finding that the ledger does not yet meet. The
+  // fixing commit removes the `.fails` and the test must then pass.
+  it.fails("rejects a probable customer whose basis names no public mention", () => {
+    const fixture: Link = {
+      prospect_id: "fp-fixture",
+      competitor_id: "fc-fixture",
+      kind: "probable_customer",
+      basis: "same dispatch yard",
+      confidence: "low",
+      claim_ids: ["claim-fixture"],
+    }
+    assert.isDefined(probableCustomerProblem(fixture))
+  })
+
+  it.fails("gives every catalogue type an availability", () => {
+    for (const entry of catalogue) {
+      assert.include(["detected", "partial", "not_available"], String(entry.availability), entry.type)
+    }
+  })
+
+  it.fails("keeps a posted mechanic role out of the signals", () => {
+    assert.strictEqual(signals.filter((s) => s.type === "in_house_mechanic_role").length, 0)
+  })
+
+  it.fails("grades every Job Bank claim weak, since it rests on search summaries", () => {
+    for (const claim of claims) {
+      const cited = claim.cited_source_ids as ReadonlyArray<string>
+      if (cited.some((id) => id.startsWith("src-jobbank-"))) {
+        assert.strictEqual(claim.evidence_strength, "weak", String(claim.claim_id))
+      }
+    }
+  })
+
+  it.fails("cites evidence rows for every distance claim", () => {
+    for (const claim of claims) {
+      if (!String(claim.text).startsWith("Straight-line distance")) continue
+      assert.isAtLeast((claim.evidence_ids as ReadonlyArray<string>).length, 1, String(claim.claim_id))
+    }
+  })
+
+  it.fails("cites the read listing price for the listed-for-sale claim", () => {
+    const claim = claims.find((c) => c.claim_id === "claim-newton-truck-trailer-listing-for-sale")
+    assert.include(claim?.evidence_ids as ReadonlyArray<string>, "ev-112")
+  })
+
+  it.fails("limits registry_change to a fleet competitor's registration change", () => {
+    assert.match(String(catalogue.find((c) => c.type === "registry_change")?.definition), /fleet competitor/)
   })
 })
