@@ -15,8 +15,8 @@ import {
 } from "#domain/ChoiceSheet"
 
 const initiatives = [
-  { id: "mkt-reels", area: "marketing", title: "Reels from real inspections", pitch: "Show the work.", effort: "M", source: "content-calendar" },
-  { id: "ops-cvse-board", area: "operations", title: "CVSE compliance calendar", pitch: "Due dates per unit.", effort: "M", source: "use-cases-fleet" }
+  { id: "mkt-reels", area: "marketing", title: "Reels from real inspections", pitch: "Show the work.", tier: 1, source: "content-calendar" },
+  { id: "ops-cvse-board", area: "operations", title: "CVSE compliance calendar", pitch: "Due dates per unit.", tier: 1, source: "use-cases-fleet" }
 ] as const
 
 describe("ChoiceSheet operations", () => {
