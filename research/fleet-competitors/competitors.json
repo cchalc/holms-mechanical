@@ -275,8 +275,8 @@
     "area": "Richmond",
     "address": "150-15100 River Road, Richmond, BC",
     "location": {
-      "lat": 49.197223,
-      "lon": -123.125753
+      "lat": 49.202923,
+      "lon": -123.057667
     },
     "services": [
       "trailer repair",
@@ -346,8 +346,8 @@
     "area": "Richmond",
     "address": "15500 River Road, Unit 190, Richmond, BC",
     "location": {
-      "lat": 49.197223,
-      "lon": -123.125753
+      "lat": 49.202923,
+      "lon": -123.057667
     },
     "services": [
       "truck and trailer repair (name only; services not read)"
@@ -416,8 +416,8 @@
     "area": "Surrey",
     "address": "19548 96th Avenue, Surrey, BC",
     "location": {
-      "lat": 49.177005,
-      "lon": -122.700956
+      "lat": 49.176944,
+      "lon": -122.69005
     },
     "services": [
       "heavy-duty truck repair",
@@ -634,8 +634,8 @@
     "area": "Surrey",
     "address": "7928 128 Street, Surrey, BC",
     "location": {
-      "lat": 49.162677,
-      "lon": -122.867992
+      "lat": 49.150551,
+      "lon": -122.868076
     },
     "services": [
       "mobile truck and trailer repair, 24/7 (per directory listing)"
