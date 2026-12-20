@@ -23,6 +23,23 @@ jobs:
       - uses: extractions/setup-just@v4
       - run: just setup
       - run: just check
+  # Bombadil explores the built site in headless Chrome (`just test-ui`, not part of `just check`).
+  # The browser is chrome-headless-shell from `just browsers`, the same as on a developer machine.
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: extractions/setup-just@v4
+      - run: just setup
+      - run: just browsers
+      - run: just test-ui
   whitespace:
     runs-on: ubuntu-latest
     steps:
