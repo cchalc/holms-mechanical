@@ -872,13 +872,18 @@
     });
     return c;
   }
+  var lastPills = '';
   function renderSummary() {
     var c = counts();
-    $('summary-pills').innerHTML =
+    var html =
       '<span class="pill y">Proceed ' + c.p + '</span>' +
       '<span class="pill">Not now ' + c.n + '</span>' +
       '<span class="pill">Discuss ' + c.d + '</span>' +
       '<span class="pill">No choice yet ' + c.none + '</span>';
+    // Re-render only when a count changes, so the aria-live region is not re-announced on every keystroke.
+    if (html === lastPills) return;
+    lastPills = html;
+    $('summary-pills').innerHTML = html;
   }
   function renderChoices() {
     var groups = ['marketing', 'operations'].map(function (area) {
@@ -894,7 +899,7 @@
           '<h3 id="h-' + i.id + '">' + esc(i.title) + '</h3>' +
           '<p>' + esc(i.pitch) + '</p>' +
           '<p class="src">Source: ' + esc(i.source) + (i.issue ? ' · <a href="' + REPO + '/issues/' + i.issue + '">Issue #' + i.issue + '</a>' : '') + '</p>' +
-          '<fieldset class="seg"><legend>Your choice</legend><div class="seg-opts">' + radios + '</div></fieldset>' +
+          '<fieldset class="seg"><legend>Choice for: ' + esc(i.title) + '</legend><div class="seg-opts">' + radios + '</div></fieldset>' +
           '<label class="note-label" for="n-' + i.id + '">Note (optional)</label>' +
           '<textarea id="n-' + i.id + '" data-note="' + i.id + '" maxlength="500" rows="2">' + esc(s.n || '') + '</textarea>' +
           '<p class="counter"><span data-count="' + i.id + '">' + ((s.n || '').length) + '</span>/500</p>' +
@@ -1101,6 +1106,8 @@
     }
   });
 
+  // A file:// page would put a local path into the link, so the share link is offered over http(s) only.
+  if (location.protocol === 'file:') $('btn-copy').hidden = true;
   $('btn-copy').addEventListener('click', function () {
     copyText(shareUrl()).then(function () { toast('Link copied. Anyone with it sees your choices.'); },
       function () { toast('Copy failed. The link is in the address bar.'); });
