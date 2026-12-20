@@ -603,24 +603,23 @@
 
   // Initiatives taken from content/marketing-plan.md and content/automation-roadmap.md
   var INITIATIVES = [
-    { id: 'mkt-owner-signoff', area: 'marketing', title: 'Owner sign-off on the facts and launch week', pitch: 'Confirm the opening time, warranty terms and unit number before any post repeats them.', effort: 'S', source: 'Marketing kickstart: questions for the owner', issue: 10 },
-    { id: 'mkt-week0', area: 'marketing', title: 'Week 0 setup: baseline, profiles and free tools', pitch: 'Record the baseline numbers, make the listings agree, and connect scheduling, email and visuals before the first post.', effort: 'S', source: 'Marketing kickstart: week 0', issue: 11 },
-    { id: 'mkt-get-found', area: 'marketing', title: 'Weekly posts and a review request', pitch: 'Three posts a week, each with one offer, one trust point or one review. Ask for a review the day after pickup.', effort: 'S', source: 'Marketing kickstart: the system, step 2', issue: 12 },
-    { id: 'mkt-reels', area: 'marketing', title: 'Three short Reels a week and one explainer', pitch: 'Phone video of real inspections, with the customer\'s OK, and faces and plates blurred. Proof, not slogans.', effort: 'M', source: 'Content calendar', issue: 13 },
-    { id: 'mkt-keep', area: 'marketing', title: 'Counter sign-ups and a monthly email', pitch: 'A sign-up card at the counter and on invoices, then one reminder a month to people who opted in.', effort: 'S', source: 'Marketing kickstart: step 4', issue: 14 },
-    { id: 'mkt-winter-offer', area: 'marketing', title: 'January offer idea (no price set)', pitch: 'A winter check or a battery test, if the shop wants one. No price is set, and none goes out until the owner sets it.', effort: 'S', source: 'Marketing kickstart: owner questions', issue: null },
-    { id: 'ops-t0-dms', area: 'operations', title: 'Find the shop system and schedule an export', pitch: 'Every automation needs repair-order data. Identify the system the shop runs and plan a scheduled export.', effort: 'M', source: 'Automation roadmap: Tier 0', issue: 3 },
-    { id: 'ops-cvse', area: 'operations', title: 'CVSE compliance board', pitch: 'Inspection due dates for each fleet unit, from BC\'s intervals, so fleets hear about inspections before they are late.', effort: 'M', source: 'Automation roadmap: Tier 1', issue: 5 },
-    { id: 'ops-due-soon', area: 'operations', title: 'Due-soon service board', pitch: 'Each fleet unit\'s next service, worked out from its own rate of kilometres per day, so the shop calls before it is due.', effort: 'M', source: 'Automation roadmap: Tier 1', issue: 6 },
-    { id: 'ops-declined', area: 'operations', title: 'Declined-work pipeline', pitch: 'Declined repair-order lines, aged and valued, with a follow-up status for each one.', effort: 'S', source: 'Automation roadmap: Tier 1', issue: 7 },
-    { id: 'ops-invoice', area: 'operations', title: 'Supplier invoice margin check', pitch: 'Match supplier parts to repair-order lines and flag any part that was never billed.', effort: 'M', source: 'Automation roadmap: Tier 1', issue: 8 },
-    { id: 'ops-questions', area: 'operations', title: 'Answer the seven roadmap questions', pitch: 'The answers decide which use cases go first. One conversation with the owner covers them all.', effort: 'S', source: 'Automation roadmap: questions', issue: 2 },
-    { id: 'ops-fleet-portal', area: 'operations', title: 'Read-only fleet portal', pitch: 'Each fleet sees its units, what is due, and its open estimates and invoices. It only reads data.', effort: 'L', source: 'Automation roadmap: Tier 2', issue: null },
-    { id: 'ops-tire-storage', area: 'operations', title: 'Tire storage rack tracker', pitch: 'A tag, a rack and a slot for each stored set, with a pickup reminder. Keeps the storage offer on track.', effort: 'S', source: 'Automation roadmap: Tier 2', issue: null },
-    { id: 'ops-warranty', area: 'operations', title: 'Warranty recovery tracker', pitch: 'Worth building only if the shop files parts-warranty claims with suppliers today. Confirm that first.', effort: 'M', source: 'Automation roadmap: Tier 2', issue: null }
+    { id: 'mkt-owner-signoff', area: 'marketing', title: 'Owner sign-off on the facts and launch week', pitch: 'Confirm the opening time, warranty terms and unit number before any post repeats them.', source: 'Marketing kickstart: questions for the owner', issue: 10 },
+    { id: 'mkt-week0', area: 'marketing', title: 'Week 0 setup: baseline, profiles and free tools', pitch: 'Record the baseline numbers, make the listings agree, and connect scheduling, email and visuals before the first post.', source: 'Marketing kickstart: week 0', issue: 11 },
+    { id: 'mkt-get-found', area: 'marketing', title: 'Weekly posts and a review request', pitch: 'Three posts a week, each with one offer, one trust point or one review. Ask for a review the day after pickup.', source: 'Marketing kickstart: the system, step 2', issue: 12 },
+    { id: 'mkt-reels', area: 'marketing', title: 'Three short Reels a week and one explainer', pitch: 'Phone video of real inspections, with the customer\'s OK, and faces and plates blurred. Proof, not slogans.', source: 'Content calendar', issue: 13 },
+    { id: 'mkt-keep', area: 'marketing', title: 'Counter sign-ups and a monthly email', pitch: 'A sign-up card at the counter and on invoices, then one reminder a month to people who opted in.', source: 'Marketing kickstart: step 4', issue: 14 },
+    { id: 'mkt-winter-offer', area: 'marketing', title: 'January offer idea (no price set)', pitch: 'A winter check or a battery test, if the shop wants one. No price is set, and none goes out until the owner sets it.', source: 'Marketing kickstart: owner questions', issue: null },
+    { id: 'ops-t0-dms', area: 'operations', title: 'Find the shop system and schedule an export', pitch: 'Every automation needs repair-order data. Identify the system the shop runs and plan a scheduled export.', source: 'Automation roadmap: Tier 0', issue: 3 },
+    { id: 'ops-cvse', area: 'operations', title: 'CVSE compliance board', pitch: 'Inspection due dates for each fleet unit, from BC\'s intervals, so fleets hear about inspections before they are late.', source: 'Automation roadmap: Tier 1', issue: 5 },
+    { id: 'ops-due-soon', area: 'operations', title: 'Due-soon service board', pitch: 'Each fleet unit\'s next service, worked out from its own rate of kilometres per day, so the shop calls before it is due.', source: 'Automation roadmap: Tier 1', issue: 6 },
+    { id: 'ops-declined', area: 'operations', title: 'Declined-work pipeline', pitch: 'Declined repair-order lines, aged and valued, with a follow-up status for each one.', source: 'Automation roadmap: Tier 1', issue: 7 },
+    { id: 'ops-invoice', area: 'operations', title: 'Supplier invoice margin check', pitch: 'Match supplier parts to repair-order lines and flag any part that was never billed.', source: 'Automation roadmap: Tier 1', issue: 8 },
+    { id: 'ops-questions', area: 'operations', title: 'Answer the seven roadmap questions', pitch: 'The answers decide which use cases go first. One conversation with the owner covers them all.', source: 'Automation roadmap: questions', issue: 2 },
+    { id: 'ops-fleet-portal', area: 'operations', title: 'Read-only fleet portal', pitch: 'Each fleet sees its units, what is due, and its open estimates and invoices. It only reads data.', source: 'Automation roadmap: Tier 2', issue: null },
+    { id: 'ops-tire-storage', area: 'operations', title: 'Tire storage rack tracker', pitch: 'A tag, a rack and a slot for each stored set, with a pickup reminder. Keeps the storage offer on track.', source: 'Automation roadmap: Tier 2', issue: null },
+    { id: 'ops-warranty', area: 'operations', title: 'Warranty recovery tracker', pitch: 'Worth building only if the shop files parts-warranty claims with suppliers today. Confirm that first.', source: 'Automation roadmap: Tier 2', issue: null }
   ];
   var AREA_NAME = { marketing: 'Marketing', operations: 'Operations and automation' };
-  var EFFORT_NAME = { S: 'small', M: 'medium', L: 'large' };
   var CHOICE_NAME = { p: 'Proceed', n: 'Not now', d: 'Discuss' };
   var CHOICE_KEY = { proceed: 'p', 'not-now': 'n', discuss: 'd' };
   var CHOICE_SLUG = { p: 'proceed', n: 'not-now', d: 'discuss' };
@@ -891,7 +890,7 @@
           return '<label><input type="radio" name="' + name + '" value="' + CHOICE_SLUG[code] + '"' + (s.c === code ? ' checked' : '') + '><span>' + CHOICE_NAME[code] + '</span></label>';
         }).join('');
         return '<article class="init" data-id="' + i.id + '" data-choice="' + (s.c ? CHOICE_SLUG[s.c] : 'none') + '" aria-labelledby="h-' + i.id + '">' +
-          '<p class="meta"><span class="badge">' + esc(AREA_NAME[i.area]) + '</span><span>Effort: ' + EFFORT_NAME[i.effort] + '</span></p>' +
+          '<p class="meta"><span class="badge">' + esc(AREA_NAME[i.area]) + '</span></p>' +
           '<h3 id="h-' + i.id + '">' + esc(i.title) + '</h3>' +
           '<p>' + esc(i.pitch) + '</p>' +
           '<p class="src">Source: ' + esc(i.source) + (i.issue ? ' · <a href="' + REPO + '/issues/' + i.issue + '">Issue #' + i.issue + '</a>' : '') + '</p>' +
