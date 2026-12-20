@@ -315,11 +315,35 @@ class Board:
 # --- reading the sheet -------------------------------------------------------------
 
 
+# A sheet is {"version", "entries": {id: {"choice", "note"}}}: three levels. Anything much deeper is not
+# a sheet. The depth is checked explicitly, because whether json.loads raises RecursionError on deep
+# input depends on the Python version (3.14 parses it).
+MAX_DEPTH = 8
+
+
 def _parse_json(text: str):
     try:
-        return json.loads(text, parse_constant=_reject_constant)
+        data = json.loads(text, parse_constant=_reject_constant)
     except (ValueError, RecursionError):
         raise Fail("the sheet is not valid JSON") from None
+    if _depth(data) > MAX_DEPTH:
+        raise Fail("the sheet is nested too deeply to be a choice sheet")
+    return data
+
+
+def _depth(value) -> int:
+    """Nesting depth of parsed JSON, without recursion."""
+    deepest, stack = 0, [(value, 1)]
+    while stack:
+        node, level = stack.pop()
+        deepest = max(deepest, level)
+        if level > MAX_DEPTH:
+            return level
+        if isinstance(node, dict):
+            stack.extend((child, level + 1) for child in node.values())
+        elif isinstance(node, list):
+            stack.extend((child, level + 1) for child in node)
+    return deepest
 
 
 def _reject_constant(name: str):
