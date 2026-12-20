@@ -48,9 +48,15 @@ import { safeTarget } from "../../scripts/request-target.mjs"
 // The server entry is loaded inside the driver, not at import: a mutant that breaks its module then
 // fails a test, instead of failing the whole file to load.
 type WebHandler = (request: Request) => Promise<Response>
-let served: Promise<{ readonly handler: WebHandler; readonly dispose: () => Promise<void> }> | undefined
+interface Served {
+  readonly handler: WebHandler
+  readonly dispose: () => Promise<void>
+}
+let served: Promise<Served> | undefined
 const webHandler = () => {
-  served ??= import("#entry.server").then(({ default: entry }) => HttpRouter.toWebHandler(entry, { disableLogger: true }))
+  served ??= import("#entry.server").then(
+    ({ default: entry }) => HttpRouter.toWebHandler(entry, { disableLogger: true }) as unknown as Served
+  )
   return served
 }
 afterAll(async () => {
@@ -86,8 +92,9 @@ const UNKNOWN: ReadonlyArray<string> = [
   "/project/nope/timeline"
 ]
 
-// Slugs that the reserved-name law judges: the room's own name, its spellings, and two other names.
-const SLUGS: ReadonlyArray<string> = ["project", "Project", "projects", "findings"]
+// Slugs that the reserved-name law judges: the room's own name, its spellings and near-misses. The other
+// reserved names (findings) are the routes oracle's law, so they are not judged here.
+const SLUGS: ReadonlyArray<string> = ["project", "Project", "projects", "project-room"]
 
 // ---------------------------------------------------------------------------------------------------
 // The model: what each path owes. A room path owes a 200 with its canonical link and h1. Any other path
@@ -204,7 +211,7 @@ oracleProperty<string, Owed>({
       corrupt: (trace) => corrupt(trace, "status", 404)
     }
   ],
-  owns: ["src/routes.ts", "src/entry.server.ts", "src/App.ts", "src/components/Layout.ts", "scripts/request-target.mjs"]
+  owns: ["src/routes.ts", "src/entry.server.ts", "src/App.ts", "src/pages/ProjectPage.ts", "src/components/Layout.ts", "scripts/request-target.mjs"]
 })
 
 oracleProperty<string, Owed>({
@@ -235,7 +242,7 @@ oracleProperty<string, Owed>({
       corrupt: (trace) => corrupt(trace, "canonical", ["/project/choose", "/project/choose"])
     }
   ],
-  owns: ["src/routes.ts", "src/entry.server.ts", "src/App.ts", "src/components/Layout.ts", "scripts/request-target.mjs"]
+  owns: ["src/routes.ts", "src/entry.server.ts", "src/App.ts", "src/pages/ProjectPage.ts", "src/components/Layout.ts", "scripts/request-target.mjs"]
 })
 
 oracleProperty<string, Owed>({
@@ -260,7 +267,7 @@ oracleProperty<string, Owed>({
       corrupt: (trace) => corrupt(trace, "h1", ["Keep moving. See everything.", "Keep moving. See everything."])
     }
   ],
-  owns: ["src/routes.ts", "src/entry.server.ts", "src/App.ts", "src/components/Layout.ts", "scripts/request-target.mjs"]
+  owns: ["src/routes.ts", "src/entry.server.ts", "src/App.ts", "src/pages/ProjectPage.ts", "src/components/Layout.ts", "scripts/request-target.mjs"]
 })
 
 oracleProperty<string, Owed>({
@@ -287,7 +294,7 @@ oracleProperty<string, Owed>({
       corrupt: (trace) => corrupt(trace, "nav", (observed(trace, "nav") as ReadonlyArray<string>).filter((href) => href !== "/project"))
     }
   ],
-  owns: ["src/routes.ts", "src/entry.server.ts", "src/App.ts", "src/components/Layout.ts", "scripts/request-target.mjs"]
+  owns: ["src/routes.ts", "src/entry.server.ts", "src/App.ts", "src/pages/ProjectPage.ts", "src/components/Layout.ts", "scripts/request-target.mjs"]
 })
 
 oracleProperty<string, Owed>({
@@ -312,7 +319,7 @@ oracleProperty<string, Owed>({
       corrupt: (trace) => corrupt(trace, "status", 200)
     }
   ],
-  owns: ["src/routes.ts", "src/entry.server.ts", "src/App.ts", "src/components/Layout.ts", "scripts/request-target.mjs"]
+  owns: ["src/routes.ts", "src/entry.server.ts", "src/App.ts", "src/pages/ProjectPage.ts", "src/components/Layout.ts", "scripts/request-target.mjs"]
 })
 
 // Decision by Christopher Chalcraft (cchalc), 2026-12-20: "project" is a reserved slug, so no content file
