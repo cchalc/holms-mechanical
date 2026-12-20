@@ -241,6 +241,93 @@ class SnapshotTest(unittest.TestCase):
         self.assertFalse(self.out.exists())
 
 
+class TranscriptAndEdgeTest(unittest.TestCase):
+    """Prompts and replies the transcript import derived must never reach the snapshot."""
+
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp(prefix="project-snapshot-transcript-"))
+        self.graph = self.tmp / "graph.json"
+        self.github = self.tmp / "github.json"
+        self.out = self.tmp / "snapshot.json"
+        self.github.write_text(json.dumps(github_fixture()), encoding="utf-8")
+        self.raw = graph_fixture()
+
+    def run_script(self) -> tuple[int, str]:
+        self.graph.write_text(json.dumps(self.raw), encoding="utf-8")
+        errors = StringIO()
+        with redirect_stdout(StringIO()), redirect_stderr(errors):
+            code = ps.main(["--graph", str(self.graph), "--github-json", str(self.github), "--out", str(self.out)])
+        return code, errors.getvalue()
+
+    def snapshot(self) -> dict:
+        return json.loads(self.out.read_text(encoding="utf-8"))
+
+    def test_transcript_derived_node_is_skipped_with_its_edges(self) -> None:
+        self.raw["nodes"]["tr1"] = {
+            "change_id": "tr1",
+            "node_type": "goal",
+            "title": "1. yes",
+            "status": "completed",
+            "created_at": "2026-12-19T22:10:00Z",
+            "metadata": {"evidence": {"source": "transcript"}},
+        }
+        self.raw["edges"]["etr"] = {"edge_id": "etr", "from_change_id": "aaa", "to_change_id": "tr1", "edge_type": "leads_to", "created_at": "2026-12-19T22:11:00Z"}
+        code, _ = self.run_script()
+        self.assertEqual(code, 0)
+        ids = [node["id"] for node in self.snapshot()["graph"]["nodes"]]
+        self.assertNotIn("tr1", ids)
+        self.assertNotIn("1. yes", self.out.read_text(encoding="utf-8"))
+        self.assertNotIn("tr1", [edge["to"] for edge in self.snapshot()["graph"]["edges"]])
+
+    def test_node_titled_with_its_own_prompt_is_skipped(self) -> None:
+        prompt = "Commit early and often. Commit push PR always, then keep going on the next item"
+        self.raw["nodes"]["pr1"] = {
+            "change_id": "pr1",
+            "node_type": "goal",
+            "title": "Commit early and often. Commit push PR always.",
+            "status": "completed",
+            "created_at": "2026-12-19T22:12:00Z",
+            "metadata": {"prompt": prompt},
+        }
+        self.raw["nodes"]["keep"] = {
+            "change_id": "keep",
+            "node_type": "goal",
+            "title": "Own words about the market",
+            "status": "completed",
+            "created_at": "2026-12-19T22:13:00Z",
+            "metadata": {"prompt": prompt},
+        }
+        self.run_script()
+        ids = [node["id"] for node in self.snapshot()["graph"]["nodes"]]
+        self.assertNotIn("pr1", ids)
+        self.assertIn("keep", ids)
+
+    def test_unknown_edge_type_is_skipped_with_a_warning(self) -> None:
+        self.raw["edges"]["emy"] = {"edge_id": "emy", "from_change_id": "aaa", "to_change_id": "bbb", "edge_type": "mystery", "created_at": "2026-12-19T22:14:00Z"}
+        code, errors = self.run_script()
+        self.assertEqual(code, 0)
+        self.assertIn("mystery", errors)
+        self.assertNotIn("mystery", self.out.read_text(encoding="utf-8"))
+
+    def test_blocks_requires_and_took_from_edges_are_kept(self) -> None:
+        for number, edge_type in enumerate(("blocks", "requires", "took_from"), start=1):
+            self.raw["edges"][f"x{number}"] = {"edge_id": f"x{number}", "from_change_id": "bbb", "to_change_id": "ccc", "edge_type": edge_type, "created_at": "2026-12-19T22:20:00Z"}
+        code, _ = self.run_script()
+        self.assertEqual(code, 0)
+        types = {edge["type"] for edge in self.snapshot()["graph"]["edges"]}
+        self.assertTrue({"blocks", "requires", "took_from"} <= types)
+
+    def test_projected_items_carry_only_whitelisted_keys(self) -> None:
+        self.run_script()
+        snapshot = self.snapshot()
+        for node in snapshot["graph"]["nodes"]:
+            self.assertLessEqual(set(node), {"id", "type", "title", "status", "created_at", "workstream", "commit"})
+        for edge in snapshot["graph"]["edges"]:
+            self.assertLessEqual(set(edge), {"from", "to", "type", "rationale"})
+        for item in snapshot["github"]:
+            self.assertLessEqual(set(item), {"number", "kind", "title", "state", "labels", "workstream", "created_at", "closed_at", "merged_at"})
+
+
 class ScrubTest(unittest.TestCase):
     def test_scrub_removes_personal_paths_and_addresses(self) -> None:
         text = ps.scrub(f"see {USERS_ROOT}{SEP}a.md and {HOME_ROOT} then {MAIL}")
