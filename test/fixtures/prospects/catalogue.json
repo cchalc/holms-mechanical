@@ -1,0 +1,5 @@
+[
+  {"type": "competitor_closed", "definition": "A fleet competitor closed, was sold, or lost its CVSE facility", "sources": ["ps-news"], "base_strength": 0.9, "window_months": 24},
+  {"type": "hiring", "definition": "A fleet prospect is hiring for a vehicle or mechanic role", "sources": ["ps-news"], "base_strength": 0.5, "window_months": 6},
+  {"type": "complaint", "definition": "A public complaint about a fleet service", "sources": ["ps-news"], "base_strength": 0.6, "window_months": 12}
+]

@@ -1,0 +1,4 @@
+[
+  {"prospect_id": "alpha-hauling", "competitor_id": "beta-fleet-services", "kind": "probable_customer", "basis": "A public review names it as a customer", "confidence": "medium", "claim_ids": ["pc-customer-link"]},
+  {"prospect_id": "bravo-construction", "competitor_id": "gamma-truck-repair", "kind": "nearby_fleet", "basis": "Same area, with no public mention of a customer tie", "confidence": "low", "claim_ids": ["pc-construction-fleet"]}
+]
