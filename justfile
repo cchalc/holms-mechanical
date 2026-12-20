@@ -86,9 +86,22 @@ test-ui time="1m":
 browsers:
     pnpm dlx @puppeteer/browsers install chrome-headless-shell@stable --path "$HOME/.cache/puppeteer"
 
-# TanStack Oracles: inject mutants into the given sources and report the ones no test catches
-oracles +sources:
-    pnpm exec oracle-gaps --package . --source "$(IFS=,; echo "$*")"
+# Every production file an oracle owns (src/content/Content.ts is left out: the gap check's
+# instrumenter breaks import.meta.glob; reported upstream in the feedback log).
+oracle_sources := "src/domain/Page.ts,src/routes.ts,src/entry.server.ts,src/App.ts,src/pages/ContentPage.ts,src/pages/HomePage.ts,src/pages/NotFoundPage.ts,scripts/request-target.mjs"
+
+# TanStack Oracles gap check: run the oracles, mutate the owned code, report each change no law notices.
+# With no arguments it checks every owned file; pass files to narrow it, extra flags after `--`.
+oracles *sources:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    src="{{oracle_sources}}"
+    if [ "$#" -gt 0 ]; then src="$(IFS=,; echo "$*")"; fi
+    pnpm exec oracle-gaps --package . --source "$src"
+
+# Lint the oracle files and the production code they own (@tanstack/eslint-plugin-oracles)
+lint-oracles:
+    pnpm exec eslint --max-warnings 0 test/oracles src scripts/request-target.mjs
 
 # Scan tracked files and unpushed commit messages for private content (public repo)
 leak-scan:
@@ -102,7 +115,7 @@ check-lock:
     if [ -n "$bad" ]; then echo "check-lock: non-public hosts in pnpm-lock.yaml: $bad" >&2; exit 1; fi
 
 # The gate: run before every commit and merge (the wt pre-merge hook runs it too)
-check: typecheck test test-scripts test-tear leak-scan check-lock
+check: typecheck lint-oracles test test-scripts test-tear leak-scan check-lock
 
 # === FIZZY MIRROR (needs FIZZY_* in .env.local; see docs/agents/issue-tracker.md) ===
 

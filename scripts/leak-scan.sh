@@ -15,11 +15,16 @@ cd "$(dirname "$0")/.."
 fail=0
 self='scripts/leak-scan.sh'
 
-# scan <label> <E|F|Fi> <pattern> [allow]
+# Public npm package scopes whose names contain a private term as a substring. Skipped only on
+# pnpm-lock.yaml lines that name a package in one of these scopes; the term still fails anywhere else.
+public_lock_scopes='@isaacs/'
+
+# scan <label> <E|F|Fi> <pattern> [allow] [lock-scopes]
 # One line per match (-o), so the allowlist judges a match, not a whole line. allow is an ERE that
-# must match the whole matched text. git grep: 0 = match, 1 = none, 2+ = error (stops the scan).
+# must match the whole matched text. lock-scopes is a fixed string: a pnpm-lock.yaml line that
+# names a package in that scope is skipped. git grep: 0 = match, 1 = none, 2+ = error (stops the scan).
 scan() {
-  local label="$1" mode="$2" pattern="$3" allow="${4:-}" out rc=0
+  local label="$1" mode="$2" pattern="$3" allow="${4:-}" scopes="${5:-}" out rc=0
   local -a flags=(-nIo -E)
   case "$mode" in F) flags=(-nIo -F) ;; Fi) flags=(-nIo -F -i) ;; esac
   out=$(git grep "${flags[@]}" --untracked --exclude-standard -e "$pattern" -- . ":!$self") || rc=$?
@@ -30,6 +35,12 @@ scan() {
   esac
   if [ -n "$allow" ]; then
     out=$(printf '%s\n' "$out" | grep -vE ":($allow)\$" || true)
+  fi
+  if [ -n "$scopes" ] && [ -n "$out" ]; then
+    out=$(printf '%s\n' "$out" | while IFS=: read -r file line rest; do
+      if [ "$file" = pnpm-lock.yaml ] && sed -n "${line}p" "$file" | grep -qF -e "$scopes"; then continue; fi
+      printf '%s:%s:%s\n' "$file" "$line" "$rest"
+    done)
   fi
   if [ -n "$out" ]; then
     printf '%s\n' "$out"
@@ -113,7 +124,7 @@ if [ -n "$terms_file" ]; then
     term="${term%%#*}"
     term="$(printf '%s' "$term" | sed -E 's/^[[:space:]]+|[[:space:]]+$//g')"
     [ -n "$term" ] || continue
-    scan "private term from .leak-terms.local" Fi "$term"
+    scan "private term from .leak-terms.local" Fi "$term" "" "$public_lock_scopes"
     scan_paths "private term from .leak-terms.local" -Fi "$term"
     scan_messages "private term from .leak-terms.local" -Fi "$term"
   done < "$terms_file"
