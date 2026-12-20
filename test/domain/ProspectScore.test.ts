@@ -120,8 +120,7 @@ describe("draft opener", () => {
     }
   })
 
-  // RED for the availability qualifier: the brand brief says courtesy cars are "subject to availability".
-  it.fails("qualifies every courtesy-car offer as subject to availability, as the brand brief does", () => {
+  it("qualifies every courtesy-car offer as subject to availability, as the brand brief does", () => {
     for (const opener of [
       draftOpener(fleet({ vehicle_types: ["vans"], cvse_likelihood: "low" })),
       draftOpener(fleet({ vehicle_types: ["trailers", "vans"] }))

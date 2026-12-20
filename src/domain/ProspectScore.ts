@@ -279,8 +279,9 @@ export const score = (
 }
 
 // The draft opener. It is a draft for the owner to read and edit. It is never sent. It uses plain
-// words, no dashes and no scare words, and leads with the CVSE calendar, or with the courtesy car
-// when the fleet runs vans or medium trucks and CVSE does not fit.
+// words, no dashes and no scare words. It leads with the CVSE calendar where CVSE fits, and
+// otherwise with the van and medium-truck service. A fleet that runs vans or medium trucks is also
+// offered a courtesy car, worded as the brand brief words it: "subject to availability".
 export const draftOpener = (prospect: ProspectInput): string => {
   const names = new Set(prospect.vehicle_types.map((type) => vehicleCategory(type).name))
   const cvseFits =
@@ -290,11 +291,12 @@ export const draftOpener = (prospect: ProspectInput): string => {
   const lead = cvseFits
     ? "We do CVSE inspections for trailers and trucks, and we can put your renewal dates on one calendar so the units come in together."
     : vansOrMedium
-      ? "We service Ford Transit and Sprinter vans, and we keep courtesy cars so drivers are not stuck while a unit is in."
+      ? "We service vans and medium trucks, Ford Transit and Sprinter vans included."
       : "We service trailers, light trucks and vans, and we do CVSE inspections."
-  const courtesy =
-    cvseFits && vansOrMedium ? " We also keep courtesy cars, so a driver can keep working while a unit is in." : ""
-  return `Hi ${prospect.name} team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. ${lead}${courtesy} Would a short call this week suit you? Reply and we will send the details.`
+  const courtesy = vansOrMedium
+    ? " We also have courtesy cars, subject to availability, so a driver can keep working while a unit is in."
+    : ""
+  return `Hi ${prospect.name} team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. ${lead}${courtesy} Would a short call this week suit you?`
 }
 
 const whyNow = (prospect: ProspectInput, evaluation: Evaluation, referenceDate: string): string => {
