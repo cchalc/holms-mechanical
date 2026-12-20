@@ -420,3 +420,23 @@ describe("the overview's target rule (#34)", () => {
     expect(overview.targets.state).toBe("researching")
   })
 })
+
+// Strict expected failures (RED): the overview's target line names a tie and gives the lead's size with its source note.
+describe("the overview's target line (review)", () => {
+  it.fails("names the tied segments when more than one segment leads", () => {
+    const overview = overviewOf(recordsOf(
+      [segment("a", "Alpha"), segment("b", "Beta")],
+      [play("1", "a", "free", "moderate"), play("2", "a", "free", "strong"), play("3", "b", "free", "moderate"), play("4", "b", "free", "moderate")]
+    ))
+    expect(overview.targets.text).toContain("tie")
+  })
+
+  it.fails("gives the lead's size with its confidence and its source note", () => {
+    const overview = overviewOf(recordsOf(
+      [segment("t", "Tilbury", { min: 8000, max: 8000, unit: "workers in Tilbury Industrial Park (c. 2021, Delta Chamber count)", confidence: "low", claim_ids: [] })],
+      [play("1", "t", "free", "moderate")]
+    ))
+    expect(overview.targets.text).toContain("low confidence")
+    expect(overview.targets.text).toContain("Delta Chamber count")
+  })
+})

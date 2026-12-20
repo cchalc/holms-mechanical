@@ -40,7 +40,7 @@ export const whyTilburyFixture = (): WhyTilburyView => {
         cost_tier: "paid",
         cost_range: { min: 150, max: 260, currency: "CAD", period: "one-off" },
         evidence_strength: "weak",
-        claim_ids: ["c-meta"]
+        claim_ids: ["c-meta", "c-bare"]
       },
       {
         play_id: "rv-video",
@@ -55,7 +55,8 @@ export const whyTilburyFixture = (): WhyTilburyView => {
     claims: [
       { claim_id: "c-size", text: "About 8,000 workers.", cited_source_ids: ["s1"], evidence_ids: [], support_status: "partial", evidence_strength: "weak" },
       { claim_id: "c-drop", text: "Deltaport starts at 7:00.", cited_source_ids: ["s1", "s2"], evidence_ids: [], support_status: "supported", evidence_strength: "moderate" },
-      { claim_id: "c-meta", text: "CPM is C$15 to C$26.", cited_source_ids: ["s2"], evidence_ids: [], support_status: "supported", evidence_strength: "weak" }
+      { claim_id: "c-meta", text: "CPM is C$15 to C$26.", cited_source_ids: ["s2"], evidence_ids: [], support_status: "supported", evidence_strength: "weak" },
+      { claim_id: "c-bare", text: "A claim with no registered source.", cited_source_ids: [], evidence_ids: [], support_status: "unsupported", evidence_strength: "weak" }
     ],
     sources: [
       { source_id: "s1", canonical_locator: "https://example.test/city-report", title: "City report", source_type: "web", accessed_at: "2026-12-20" },

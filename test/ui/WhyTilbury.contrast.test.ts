@@ -19,4 +19,9 @@ describe("why tilbury tones", () => {
   it("computes WCAG contrast: black on white is 21 to 1", () => {
     expect(contrastRatio("#000000", "#ffffff")).toBeCloseTo(21, 5)
   })
+
+  // Strict expected failure (RED): an empty cell's border is an edge a reader must see, so it meets 3:1 (WCAG non-text).
+  it.fails("gives the empty cell border 3 to 1 against the cell", () => {
+    expect(contrastRatio(matrixTones.none.border, matrixTones.none.background)).toBeGreaterThanOrEqual(3)
+  })
 })

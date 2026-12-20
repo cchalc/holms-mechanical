@@ -66,3 +66,13 @@ describe("FindingsPage", () => {
       s.expect(HtmlLocator.role("link", { name: "Why Tilbury: the segments and the channel-play matrix" })).toExist()
     }))
 })
+
+// Strict expected failure (RED): the overview states the target rule and that the owner is to confirm it.
+describe("FindingsPage target rule (review)", () => {
+  it.effect.fails("states the target rule, and that the owner is to confirm it", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(FindingsPage, { overview: withData })
+      s.expect(Locator.text("the segment with the most free channel plays backed by moderate or strong evidence")).toExist()
+        .expect(Locator.text("(rule to be confirmed by the owner)")).toExist()
+    }))
+})

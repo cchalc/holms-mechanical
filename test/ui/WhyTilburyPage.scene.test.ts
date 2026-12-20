@@ -65,3 +65,40 @@ describe("WhyTilburyPage", () => {
         .expect(Locator.text("Not in the kickstart yet")).toExist()
     }))
 })
+
+// Strict expected failures (RED): the page states its rule and its keyword grouping, links each claim and cost range to
+// its sources, and notes a claim with no registered source.
+describe("WhyTilburyPage sources and rule (review)", () => {
+  it.effect.fails("states the target rule on the why-tilbury page too", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(WhyTilburyPage, { view })
+      s.expect(Locator.text("the segment with the most free channel plays backed by moderate or strong evidence")).toExist()
+    }))
+
+  it.effect.fails("says that the columns group the channel names by keyword", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(WhyTilburyPage, { view })
+      s.expect(Locator.text("Columns group the research's channel names by keyword.")).toExist()
+    }))
+
+  it.effect.fails("links the selected segment's size to the sources its claims cite", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(WhyTilburyPage, { view })
+      // The size cites the city report, and so does the first driver: two links.
+      s.expect(HtmlLocator.role("link", { name: "City report (opens in a new tab)" })).toHaveCount(2)
+    }))
+
+  it.effect.fails("says when a claim has no registered source", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(WhyTilburyPage, { view })
+      s.click(cell("Tilbury workers through Meta and Nextdoor ads: Weak evidence, Paid: when you're ready"))
+        .expect(Locator.text("No source is registered for this claim.")).toExist()
+    }))
+
+  it.effect.fails("links a cost range to the sources its claims rest on", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(WhyTilburyPage, { view })
+      s.click(cell("Tilbury workers through Meta and Nextdoor ads: Weak evidence, Paid: when you're ready"))
+        .expect(Locator.text("The cost range rests on these sources:")).toExist()
+    }))
+})

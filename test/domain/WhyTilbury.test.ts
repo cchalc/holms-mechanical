@@ -165,3 +165,14 @@ describe("whyTilburyOf", () => {
     expect(whyTilburyOf(emptyFindings)).toMatchObject({ leadId: null, segments: [], plays: [], cells: [] })
   })
 })
+
+// Strict expected failures (RED): the keyword patterns file two committed channels under columns they do not belong to.
+describe("channel keywords (review)", () => {
+  it.fails("does not file a search-while-driving listing under Google listing and reviews", () => {
+    expect(channelOf(play("p", "s", "Google search while driving (listing with call button)", "free", "weak")).id).not.toBe("google-listing")
+  })
+
+  it.fails("does not file a website page and reel under Facebook, Instagram and Reels", () => {
+    expect(channelOf(play("p", "s", "Website page and Reel: out-of-province inspection explainer", "free", "strong")).id).not.toBe("social")
+  })
+})
