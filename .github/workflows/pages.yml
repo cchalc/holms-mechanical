@@ -1,0 +1,51 @@
+name: pages
+# Prerenders the site and deploys it to GitHub Pages. The build job runs the same gate as check.yml
+# (`just check`) first, so nothing is deployed from a failing commit. The site is a project site, so
+# it is built under BASE_PATH=/holms-mechanical/ (see docs/adr/0001-github-pages-prerender.md).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push waits for the one running rather than cancelling it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the leak scan reads unpushed commit messages
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: oven-sh/setup-bun@v2 # tear model tests run under Bun
+      - uses: extractions/setup-just@v4
+      - run: just setup
+      - run: just check
+      - run: BASE_PATH=/holms-mechanical/ just prerender
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
