@@ -83,7 +83,8 @@ fi
 
 # 1. Credentials: cloud, VCS, chat and model-provider tokens, OAuth tokens, private keys.
 cred='AKIA[0-9A-Z]{16}|gh[pousr]_[0-9A-Za-z]{30,}|github_pat_[0-9A-Za-z_]{40,}|xox[abprs]-[0-9A-Za-z-]{10,}'
-cred="$cred"'|sk-(ant-)?[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35}|ya29\.[0-9A-Za-z_-]+|dapi[0-9a-f]{32}'
+# An sk- key starts a token: "sk-" right after a letter or digit is a hyphenated word ("mask-…").
+cred="$cred"'|(^|[^A-Za-z0-9])sk-(ant-)?[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35}|ya29\.[0-9A-Za-z_-]+|dapi[0-9a-f]{32}'
 cred="$cred"'|"refresh_token"[[:space:]]*:|BEGIN [A-Z ]*PRIVATE KEY'
 scan "possible credential" E "$cred"
 scan_messages "possible credential" -E "$cred"
