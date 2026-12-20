@@ -1,5 +1,5 @@
 import type { RunManifest, RunStep } from "#domain/Findings"
-import { type Card, cardViewsAt, type ReplayInput, tallyAt, timelineOf } from "#domain/Replay"
+import { cardViewsAt, isReconstructedStep, type ReplayInput, TARGET_MS, tallyAt, timelineOf } from "#domain/Replay"
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
 
@@ -178,36 +178,32 @@ describe("replay timeline properties", () => {
   it("draws every measured step at its real start and duration, on one scale", () => {
     fc.assert(fc.property(manifestsArb, fc.constantFrom(...TOPICS), (manifests, topic) => {
       const timeline = timelineOf(ledgerFor(manifests), topic)
-      const real = new Map<string, { start: number; finish: number }>()
-      for (const run of manifests) {
-        for (const step of run.steps) {
-          real.set(`${run.topic}/${run.run_id}/${step.step_id}`, {
-            start: Date.parse(step.started_at),
-            finish: Date.parse(step.finished_at)
-          })
-        }
-      }
-      const measured = timeline.cards.filter((card) => !card.reconstructed)
-      const runOf = (id: string) => id.slice(0, id.lastIndexOf("/"))
+      const runs = manifests.filter((run) => topic === "all" || run.topic === topic)
+      // The stated scale: the longest measured span of a run (first measured start to last measured finish) fits TARGET_MS.
+      const measuredOf = (run: RunManifest) => run.steps.filter((step) => !isReconstructedStep(run, step))
+      const spans = runs.map((run) => {
+        const measured = measuredOf(run)
+        if (measured.length === 0) return 0
+        return Math.max(...measured.map((step) => Date.parse(step.finished_at))) -
+          Math.min(...measured.map((step) => Date.parse(step.started_at)))
+      }).filter((span) => span > 0)
+      const scale = spans.length === 0 ? 1 : TARGET_MS / Math.max(...spans)
       // A run's measured steps are placed from its first measured start.
-      const origin = new Map<string, number>()
-      for (const card of measured) {
-        const start = real.get(card.id)!.start
-        origin.set(runOf(card.id), Math.min(origin.get(runOf(card.id)) ?? Infinity, start))
-      }
-      // The scale is read off the longest measured step, which carries the least rounding.
-      const longest = measured.reduce<{ card: Card; span: number } | undefined>((best, card) => {
-        const { start, finish } = real.get(card.id)!
-        const span = finish - start
-        return best === undefined || span > best.span ? { card, span } : best
-      }, undefined)
-      if (longest === undefined || longest.span <= 0) return
-      const scale = (longest.card.endMs - longest.card.startMs) / longest.span
-      // Each drawn edge is rounded to the millisecond, and the scale is read off a rounded span: two ms of slack.
-      for (const card of measured) {
-        const { start, finish } = real.get(card.id)!
-        expect(Math.abs((card.endMs - card.startMs) - scale * (finish - start))).toBeLessThanOrEqual(2)
-        expect(Math.abs(card.startMs - scale * (start - origin.get(runOf(card.id))!))).toBeLessThanOrEqual(2)
+      const runKey = (run: RunManifest) => `${run.topic}/${run.run_id}`
+      const origin = new Map(runs.map((run) => [
+        runKey(run),
+        Math.min(...measuredOf(run).map((step) => Date.parse(step.started_at)), Infinity)
+      ]))
+      const byId = new Map<string, { run: RunManifest; step: RunStep }>()
+      for (const run of runs) for (const step of run.steps) byId.set(`${runKey(run)}/${step.step_id}`, { run, step })
+      for (const card of timeline.cards) {
+        const entry = byId.get(card.id)!
+        if (card.reconstructed) continue
+        const start = Date.parse(entry.step.started_at)
+        const finish = Date.parse(entry.step.finished_at)
+        // Each drawn edge is rounded to the millisecond: one ms of slack per edge.
+        expect(Math.abs((card.endMs - card.startMs) - scale * (finish - start))).toBeLessThanOrEqual(1)
+        expect(Math.abs(card.startMs - scale * (start - origin.get(runKey(entry.run))!))).toBeLessThanOrEqual(1)
       }
     }))
   })
