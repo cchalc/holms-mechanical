@@ -168,6 +168,12 @@ decisions:
 decisions-dry:
     python3 scripts/decisions_page.py --dry-run --graph "$(git worktree list --porcelain | sed -n '1s/^worktree //p')/.deciduous/graph.json"
 
+# === PROJECT ROOM DATA (src/project/snapshot.json, committed; CI only reads it) ===
+
+# Regenerate src/project/snapshot.json from the primary checkout's decision graph and GitHub (gh)
+project-data:
+    python3 scripts/project_snapshot.py --graph "$(git worktree list --porcelain | sed -n '1s/^worktree //p')/.deciduous/graph.json" --out src/project/snapshot.json
+
 # === FIZZY MIRROR (needs FIZZY_* in .env.local; see docs/agents/issue-tracker.md) ===
 
 # Verify the Fizzy token, account and board. Read-only

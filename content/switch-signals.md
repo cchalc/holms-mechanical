@@ -131,9 +131,8 @@ its basis.
 - **Expired or out-of-window items.** An Acme mechanic posting dated 2026-05-15 is outside the
   six-month window. Earlier 2026 items are also outside it: LMIA approvals for Wagon Transport in
   Q1 2026, and a driver posting for Ancor Transport reported in March 2026.
-- **Not a catalogue type.** Gulzar Transport's 2025 regulatory complaint concerns owner-operators'
-  pay, not a maintenance provider, so it is not counted as a provider complaint. Supersonic
-  Transport's April 2025 grounding is a safety action and outside six months.
+- **Not a catalogue type.** Two 2025 items about prospects concern pay or a regulator, not a
+  maintenance provider, and fall outside every window. Neither is counted.
 - **Not counted for lack of a dated, free source.** An Atlantic Truck Lines posting dated 2026-10-27
   came from a job aggregator, not Job Bank, so it is not counted. A Nijjar Trucking posting from
   "August 2026" and an Acme assistant transportation manager posting from "November 2026" have

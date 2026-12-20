@@ -17,7 +17,7 @@
 // are case-sensitive, so `/EXAMPLE` is not found. `index` is not a page: the home page lives at `/`. A
 // draft has no URL. Every other path renders the not-found page with status 404, its title, and one h1.
 // Every page's document has the title `<title> · Project notes`, the language `en`, and an inline icon,
-// so no request goes to `/favicon.ico`. Its site title links the home page, and its header nav links the home page and each listed page. A page
+// so no request goes to `/favicon.ico`. Its header nav links the home page and each listed page. A page
 // shows its title, then its summary, and its meta description is that summary. Its body renders the
 // Markdown headings and the opening words of its first paragraph. The home page lists each listed page
 // under a `Pages` heading, with its title and summary. Each listed link answers 200 with the page's title.
@@ -51,7 +51,8 @@
 // - Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings`, `/findings/why-tilbury`,
 //   `/findings/prospects`, `/findings/prospects/<id>` and `/findings/method` render findings pages with
 //   status 200 and exactly one canonical link each. An unknown prospect id renders the not-found page with
-//   404. This oracle checks `/findings` now; each other route joins the check when its ticket lands.
+//   404. This oracle checks `/findings` now. `/findings/why-tilbury` joins the check when #34 lands,
+//   `/findings/prospects` and `/findings/prospects/<id>` when #32 lands, and `/findings/method` when #33 lands.
 // - Decided by Christopher Chalcraft (cchalc), 2026-12-20: "findings" is a reserved slug: no content file
 //   may use it.
 // - Decided by Christopher Chalcraft (cchalc), 2026-12-20: the site header nav gains exactly one link, to
@@ -66,10 +67,11 @@
 // (`isRoutable`, `findRoutablePage`), not over HTTP. Dot segments are never generated: the URL parser
 // removes them before a request is sent. The production host (`scripts/serve.mjs`) is not started: the
 // driver applies the same `safeTarget` function the host applies, and the host's wiring is checked by
-// hand. The Vite dev server is not driven. Not covered here, and named for their own spots: the
-// not-found page's copy and home link (a design question for the owner); the empty listing, which this
-// content cannot reach; client-side navigation and component metadata in `src/App.ts` (test/ui Story and
-// Bombadil); and `key`s, which change no server HTML (hydration, a browser concern).
+// hand. The Vite dev server is not driven. Not covered here: the not-found page's copy and home link (a
+// design question for the owner); the empty listing, which this content cannot reach; and `key`s, which
+// change no server HTML (hydration, a browser concern). Open gaps, not closed by these limits: client-side
+// navigation and component metadata in `src/App.ts`. No law here judges them, and test/ui Story and
+// Bombadil do not close them. The owner decides between a client-side law and recorded open gaps (#81).
 
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
@@ -261,7 +263,6 @@ interface Doc {
   readonly lang: string
   readonly icon: Icon
   readonly nav: ReadonlyArray<string>
-  readonly titleHref: string | null
   readonly listing: Listing | null
 }
 interface Final {
@@ -281,8 +282,6 @@ const ICON: Icon = { type: "image/svg+xml", inlineSvg: true }
 // The findings overview is a reserved route that links from the header nav (decided 2026-12-20).
 const FINDINGS_TITLE = pageTitle("Findings")
 const FINDINGS_H1 = "Findings"
-// The site title is the header's anchor to the home page (src/components/Layout.ts).
-const TITLE_HREF = link("/")
 const NAV: ReadonlyArray<string> = [link("/"), link("/findings"), ...ROUTABLE.map((file) => link(`/${file.slug}`))].sort()
 const LISTING: Listing = {
   headings: ["Pages"],
@@ -314,7 +313,6 @@ const finalFor = (parts: ReadonlyArray<string>): Final => {
         lang: "en",
         icon: ICON,
         nav: NAV,
-        titleHref: TITLE_HREF,
         listing: LISTING
       }
     }
@@ -334,7 +332,6 @@ const finalFor = (parts: ReadonlyArray<string>): Final => {
         lang: "en",
         icon: ICON,
         nav: NAV,
-        titleHref: TITLE_HREF,
         listing: null
       }
     }
@@ -356,7 +353,6 @@ const finalFor = (parts: ReadonlyArray<string>): Final => {
           lang: "en",
           icon: ICON,
           nav: NAV,
-          titleHref: TITLE_HREF,
           listing: null
         }
       }
@@ -376,7 +372,6 @@ const finalFor = (parts: ReadonlyArray<string>): Final => {
       lang: "en",
       icon: ICON,
       nav: NAV,
-      titleHref: TITLE_HREF,
       listing: null
     }
   }
@@ -726,10 +721,9 @@ const checkBody = (_target: string, trace: ReadonlyArray<Observation>, expected:
     pass
 }
 
-// The site title links the home page; the header nav links the home page and each listed page, once each.
+// The header nav links the home page and each listed page, once each.
 const checkNav = (_target: string, trace: ReadonlyArray<Observation>, expected: Expected): Verdict =>
   noError(LAW_NAV, trace) ??
-  differs("site title link", LAW_NAV, docOf(trace)?.titleHref ?? null, expected.final.doc.titleHref) ??
   differs("nav", LAW_NAV, docOf(trace)?.nav ?? null, expected.final.doc.nav) ??
   pass
 
@@ -1088,10 +1082,11 @@ oracleProperty<Target, Expected, string>({
   id: "routes/navigation",
   law: {
     statement:
-      "For every response that renders a page, the site title links the home page, and the header nav links the home page, the findings overview and each listed page, once each.",
+      "For every response that renders a page, the header nav links the home page, the findings overview and each listed page, once each.",
     authority:
-      "src/components/Layout.ts: a header with the site title and a nav of pages, the title an anchor to the home route (a judgement call, not yet an owner decision); test/ui/Site.play.test.ts: the example page is linked from the nav and from the listing. Decided by Christopher Chalcraft (cchalc), 2026-12-20: the site header nav gains exactly one link, to `/findings`.",
-    limits: "The nav's order is the listing's law (test/oracle-listing), so the links are compared as a sorted set."
+      "src/components/Layout.ts: a header with the site title and a nav of pages; test/ui/Site.play.test.ts: the example page is linked from the nav and from the listing. Decided by Christopher Chalcraft (cchalc), 2026-12-20: the site header nav gains exactly one link, to `/findings`.",
+    limits:
+      "The nav's order is the listing's law (test/oracle-listing), so the links are compared as a sorted set. Open question for the owner: the title anchor's href is observed, not adopted. The site title's link target is not decided, so no law compares it."
   },
   histories: campaign(40),
   label: (target) => targetText(target),
@@ -1106,12 +1101,6 @@ oracleProperty<Target, Expected, string>({
       law: LAW_NAV,
       history: { constructed: "home" },
       corrupt: (trace) => corruptFinal(trace, (final) => withDoc(final, (doc) => ({ ...doc, nav: [] })))
-    },
-    {
-      name: "site title without its link",
-      law: LAW_NAV,
-      history: { constructed: "home" },
-      corrupt: (trace) => corruptFinal(trace, (final) => withDoc(final, (doc) => ({ ...doc, titleHref: null })))
     }
   ],
   owns: [
@@ -1416,7 +1405,7 @@ oracleProperty<Target, Expected, string>({
     authority:
       "Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings` renders a findings page with status 200 and exactly one canonical link, like every other page of the site.",
     limits:
-      "Only `/findings` is checked here. `/findings/why-tilbury`, `/findings/prospects`, `/findings/prospects/<id>` and `/findings/method` are added as their tickets land, and each unknown prospect id then answers the not-found page with 404. The overview's numbers and answers are checked by the unit and scene tests, not here."
+      "This law has one pinned history, `/findings`. The findings route is also a generated target in the other route laws, which check its status, head and nav. The other findings routes are enforced as each route's PR lands (#75, #76, #34): `/findings/why-tilbury`, `/findings/prospects`, `/findings/prospects/<id>` (where an unknown prospect id answers the not-found page with 404), and `/findings/method`. Until a route's PR lands, this law does not check it. The overview's numbers and answers are checked by the unit and scene tests, not here."
   },
   histories: [at(["findings"])],
   label: (target) => targetText(target),
@@ -1536,7 +1525,7 @@ oracleProperty<ReservedHistory, boolean, ReservedHistory>({
     authority:
       "Decided by Christopher Chalcraft (cchalc), 2026-12-20: \"findings\" is a reserved slug: no content file may use it. Slugs are case-sensitive (routes/case-sensitive-slugs), so `Findings` is not reserved by this law.",
     limits:
-      "The build refusal for a content file named findings.md is in src/content/Content.ts, which reads files with import.meta.glob and so is not driven here; it was checked by hand."
+      "The model restates the predicate's one name, so this law checks only that the predicate names exactly that slug. The guard against a content file is the loader's check, `toEntry` in src/content/Content.ts, which reads files with import.meta.glob and so is not driven here. test/content/Content.test.ts drives `toEntry` on a fixture module: a file named findings throws the reserved-slug message, and no file is written into content/."
   },
   histories: {
     arbitrary: fc.record({ slug: fc.constantFrom("findings", "Findings", "findings-2", "finding", "index", "a", "") }),
