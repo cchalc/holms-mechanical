@@ -3,7 +3,8 @@ import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { plugin as htmlServer } from "effect/ui/html/HtmlServerVite"
 import { markdown } from "effect/ui/html/MarkdownVite"
-import { defineConfig, type Plugin } from "vite"
+import type { Plugin } from "vite"
+import { defineConfig } from "vitest/config"
 import { decodeFindings, topicInputs } from "./src/domain/Findings.ts"
 import { PageFrontmatter } from "./src/domain/Page.ts"
 
@@ -38,7 +39,15 @@ const findingsData: Plugin = {
   }
 }
 
+// The URL path the site is served under, from BASE_PATH: "" at the root (local dev, preview and the
+// tests), or "/name" for a project site, such as GitHub Pages at /holms-mechanical/. Vite's `base` is the
+// same path with a trailing slash. Vitest forces Vite's `base` to "/", so the tests read the path from
+// `test.provide` instead (see test/oracles/routes.oracle.test.ts).
+const sitePath = (process.env.BASE_PATH ?? "/").replace(/^\/+|\/+$/g, "")
+
 export default defineConfig({
+  base: sitePath === "" ? "/" : `/${sitePath}/`,
+  test: { provide: { basePath: sitePath === "" ? "" : `/${sitePath}` } },
   plugins: [
     htmlServer({ entry: "/src/entry.server.ts", serverOutDir: ".vite/server" }),
     markdown({ islands: {}, inlineIslands: {}, frontmatter: PageFrontmatter }),

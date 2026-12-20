@@ -40,9 +40,11 @@ stream name:
 typecheck:
     pnpm exec tsc --noEmit -p tsconfig.json
 
-# Unit, component (Effect UI Story/Scene/Play) and property tests. Offline, no credentials
+# Unit, component (Effect UI Story/Scene/Play) and property tests. Offline, no credentials. The
+# base-path cases run again under the GitHub Pages base path (see routes.oracle.test.ts).
 test:
     pnpm exec vitest run --passWithNoTests
+    BASE_PATH=/holms-mechanical/ pnpm exec vitest run test/oracles/routes.oracle.test.ts test/build
 
 # Offline unit tests for scripts/fizzy_sync.py (stdlib unittest; no network, no gh)
 test-scripts:

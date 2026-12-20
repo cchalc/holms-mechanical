@@ -12,7 +12,7 @@ const state = stateElement === null ? {} : JSON.parse(stateElement.textContent ?
 
 // Adopts the server's DOM. Props are read from the URL the server rendered.
 const Main = HtmlHydrate.hydrate(App, Router.props(AppRoute), container, state).pipe(
-  Layer.provide(BrowserRouter.layer({ routes: AppRoute }))
+  Layer.provide(BrowserRouter.layer({ routes: AppRoute, base: import.meta.env.BASE_URL }))
 )
 
 Layer.launch(Main).pipe(Effect.runFork)

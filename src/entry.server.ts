@@ -15,6 +15,10 @@ const status = (route: typeof AppRoute.Type): number =>
     NotFound: () => 404
   })
 
-// The default export is the page handler: the Vite plugin serves it in dev, and scripts/serve.mjs
-// serves it in production. Pages are rendered per request, so none is prerendered.
-export default layerHttp(App, { routes: AppRoute, document, status })
+// The page handler for a base path: the routes, and the links they print, carry it. The default export is
+// the build's own, with the base path Vite gives it. The routes oracle builds the same layer under the base
+// path its tests use, because Vitest runs every module at the root.
+export const serverLayer = (base: string) => layerHttp(App, { routes: AppRoute, document, status, base })
+
+// The Vite plugin serves the default export in dev, and scripts/serve.mjs serves it in production.
+export default serverLayer(import.meta.env.BASE_URL)
