@@ -468,14 +468,25 @@ const decodeTopic = (input: TopicInput): TopicData => {
 
 // Groups `research/<topic>/<file>` paths (with or without a leading slash) by topic, keeping only the
 // contract topics. A path of any other shape, or in any other folder, is not part of the site.
+// A folder name with its case, underscores and spaces folded to hyphens: "Why_Tilbury" becomes "why-tilbury".
+const foldName = (name: string): string => name.trim().toLowerCase().replace(/[\s_]+/g, "-")
+
+// Hidden files (the Finder's .DS_Store, say) are not research and are left out.
 export const topicInputs = (files: Readonly<Record<string, string>>): ReadonlyArray<TopicInput> => {
   const byTopic = new Map<string, Record<string, string>>()
   for (const [path, text] of Object.entries(files)) {
     const parts = path.split("/").filter((part) => part !== "")
-    if (parts.length !== 3 || parts[0] !== "research") continue
+    if (parts[0] !== "research") continue
+    if (parts.length > 3) throw new Error(`${path} is nested under a topic folder; nested files are not part of the data contract`)
+    if (parts.length < 3) throw new Error(`${path} sits directly under research/; only topic folders may`)
     const topic = parts[1] ?? ""
     const file = parts[2] ?? ""
-    if (!ContractTopics.includes(topic)) continue
+    if (file.startsWith(".")) continue
+    if (!ContractTopics.includes(topic)) {
+      const near = ContractTopics.find((name) => foldName(topic) === name)
+      if (near !== undefined) throw new Error(`research/${topic} is not the contract topic; rename the folder to research/${near}`)
+      continue
+    }
     byTopic.set(topic, { ...byTopic.get(topic), [file]: text })
   }
   return [...byTopic].map(([topic, topicFiles]) => ({ topic, files: topicFiles }))

@@ -121,6 +121,29 @@ describe("decodeFindings", () => {
   })
 })
 
+describe("misnamed research", () => {
+  // A folder that is a contract topic spelt another way is refused, not left out as an unrelated topic.
+  it.each(["why_tilbury", "Why-Tilbury", "fleet_universe"])("refuses the topic folder %s", (folder) => {
+    expect(() => topicInputs({ [`research/${folder}/segments.json`]: "[]" })).toThrow(folder)
+  })
+
+  it("refuses a file nested under a topic folder", () => {
+    expect(() => topicInputs({ "research/why-tilbury/archive/segments.json": "[]" })).toThrow(/nested/)
+  })
+
+  it("refuses a file directly under research/", () => {
+    expect(() => topicInputs({ "research/notes.md": "x" })).toThrow(/notes\.md/)
+  })
+
+  it.each(["prospects.jsn", "claims.JSONL", "claims.jsonl.bak"])("refuses %s under a contract topic", (file) => {
+    expect(() => decodeFindings(topicInputs({ [`research/fleet-universe/${file}`]: "[]" }))).toThrow(file)
+  })
+
+  it("still leaves out a topic that is not near a contract topic", () => {
+    expect(topicInputs({ "research/industry-operations/claims.jsonl": "" })).toEqual([])
+  })
+})
+
 describe("topicInputs", () => {
   it("keeps only the topics of the data contract, grouped by topic", () => {
     const inputs = topicInputs({
