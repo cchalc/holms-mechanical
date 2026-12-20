@@ -104,7 +104,7 @@ describe("evidence and cost words", () => {
   })
 
   // A cost range whose low and high are the same amount is one amount (#38), as a fleet size is.
-  it.fails("writes a cost range of one amount as that amount", () => {
+  it("writes a cost range of one amount as that amount", () => {
     expect(costRangeText({ min: 150, max: 150, currency: "CAD", period: "one-off" })).toBe("C$150, one-off")
   })
 })

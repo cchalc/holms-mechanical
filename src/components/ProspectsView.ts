@@ -88,7 +88,11 @@ const pointsText = (points: number): string => `${points} ${points === 1 ? "poin
 // A part's width in the score bar: its share of the three parts.
 const barWidth = (points: number, parts: number): string => (parts === 0 ? "0" : ((points / parts) * 100).toFixed(2))
 
-const fleetText = (row: ProspectRow): string => `${row.prospect.fleet_size.min} to ${row.prospect.fleet_size.max}`
+// A fleet of one size is one number ("24"), and a range is two ("5 to 9").
+const fleetText = (row: ProspectRow): string =>
+  row.prospect.fleet_size.min === row.prospect.fleet_size.max
+    ? `${row.prospect.fleet_size.min}`
+    : `${row.prospect.fleet_size.min} to ${row.prospect.fleet_size.max}`
 const scoreCell = (row: ProspectRow): string => (row.score === undefined ? "score pending" : String(row.score.total))
 // "None on record" only when the prospect has no signal at all; a signal outside its window is on record.
 const topSignalCell = (row: ProspectRow): string =>

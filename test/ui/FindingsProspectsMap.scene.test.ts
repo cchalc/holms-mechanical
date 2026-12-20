@@ -126,7 +126,7 @@ describe("area map points", () => {
 })
 
 describe("fleet size on one number", () => {
-  it.effect.fails("shows a fleet of one size as one number in the table and the drawer", () =>
+  it.effect("shows a fleet of one size as one number in the table and the drawer", () =>
     Effect.gen(function*() {
       const oneSize = boardOf(decodeFindings([withOneFleetSize()]))
       const s = yield* HtmlScene.make(ProspectsPage, { route: drawerOf("alpha-hauling"), board: oneSize })
