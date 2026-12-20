@@ -63,12 +63,20 @@ const diamond = (point: Point): string => {
   return vertices.map(([x, y]) => `${fixed(x)},${fixed(y)}`).join(" ")
 }
 
-// The badge drawn under a competitor that is closed, changed or sold, or listed for sale. Unconfirmed when a claim
-// behind the listing is not supported, and the badge says so.
+// A competitor's badge in full, for the key: listed for sale, or closed, changed or sold. Unconfirmed when a claim
+// behind the listing is not supported, and the badge says so. Undefined for an open competitor with no listing.
 const badgeOf = (competitor: MapCompetitor): string | undefined => {
   if (competitor.listing === "unconfirmed") return "Listed for sale (unconfirmed)"
   if (competitor.listing === "confirmed") return "Listed for sale"
   return competitor.status === "open" ? undefined : competitor.status.charAt(0).toUpperCase() + competitor.status.slice(1)
+}
+
+// The same badge in the map's short form, which fits between the markers: "For sale (unconfirmed)" (#93). The map
+// labels a badge with this; the key keeps badgeOf's full wording.
+const mapBadgeOf = (competitor: MapCompetitor): string | undefined => {
+  if (competitor.listing === "unconfirmed") return "For sale (unconfirmed)"
+  if (competitor.listing === "confirmed") return "For sale"
+  return badgeOf(competitor)
 }
 
 // A competitor's name for a screen reader and the key: its name, area, and the status and listing the badge shows.
@@ -112,7 +120,7 @@ export const AreaMap = <M>(
   const badged = board.competitors.filter((competitor) => badgeOf(competitor) !== undefined)
   const requests: ReadonlyArray<LabelRequest> = [
     { text: "Holm's Mechanical", at: SHOP },
-    ...badged.map((competitor) => ({ text: badgeOf(competitor) ?? "", at: competitor.location })),
+    ...badged.map((competitor) => ({ text: mapBadgeOf(competitor) ?? "", at: competitor.location })),
     ...areaRequestsOf([
       ...board.rows.map((row) => ({ area: row.prospect.area, location: row.prospect.location })),
       ...board.competitors.map((competitor) => ({ area: competitor.area, location: competitor.location }))

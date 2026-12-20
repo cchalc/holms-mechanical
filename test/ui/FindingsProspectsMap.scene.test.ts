@@ -135,7 +135,7 @@ describe("area map points", () => {
 
   // Counts on the committed board, which the fixture does not cover: the one Newton badge, all seven areas and
   // the shop's label. Locator.text matches a substring, so a count is what shows each label is drawn (#93 review).
-  it.effect.fails("labels every badge, every area and the shop on the committed board", () =>
+  it.effect("labels every badge, every area and the shop on the committed board", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(ProspectsPage, { route: list, board: prospectBoard })
       s.expect(Locator.className("area-map-badge")).toHaveCount(badgedOn(prospectBoard).length)
