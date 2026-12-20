@@ -713,22 +713,6 @@
     ]
   },
   {
-    "prospect_id": "fp-atkinson-landscaping",
-    "total": 29,
-    "fit": 26,
-    "signal": 0,
-    "proximity": 3,
-    "why_now": "No dated signal in its window. Fit 26 of 40 and 24.8 km away.",
-    "opener": "Hi Atkinson Landscaping team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We service vans and medium trucks, Ford Transit and Sprinter vans included. We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in. Would a short call this week suit you?",
-    "reasons": [
-      "Fleet of 5 to 15 (low confidence): 8 of 15 fleet-size points, capped because the size is a low-confidence estimate.",
-      "Vehicle types: medium trucks (13). 13 of 15 points, the average of each type's fit.",
-      "CVSE inspection likelihood medium: 5 of 10 points.",
-      "Signals combined: 0 of 40 points.",
-      "24.8 km from the shop: 3 of 20 points."
-    ]
-  },
-  {
     "prospect_id": "fp-rev-courier-services",
     "total": 28,
     "fit": 23,
