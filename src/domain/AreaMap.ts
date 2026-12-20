@@ -66,6 +66,8 @@ export interface PlottedPoint {
 }
 
 export interface MapLayout {
+  // The projection the rings and points were placed with, so the view places its labels and shop on the same one.
+  readonly projection: Projection
   readonly rings: ReadonlyArray<{ readonly km: number; readonly path: string }>
   readonly points: ReadonlyArray<{ readonly id: string; readonly at: Point }>
 }
@@ -243,6 +245,7 @@ export const placeLabels = (
 export const mapLayoutOf = (frame: ReadonlyArray<LatLon>, plotted: ReadonlyArray<PlottedPoint>): MapLayout => {
   const projection = projectionOf(frame)
   return {
+    projection,
     rings: RING_KM.map((km) => ({
       km,
       path: `${ringPoints(projection, km).map((point, index) =>

@@ -7,8 +7,7 @@ import {
   SHOP,
   areaRequestsOf,
   mapLayoutOf,
-  placeLabels,
-  projectionOf
+  placeLabels
 } from "#domain/AreaMap"
 import type { MapCompetitor, ProspectBoard, ProspectRow, ProspectSearch } from "#domain/Prospects"
 import { AppRoute } from "#routes"
@@ -105,8 +104,8 @@ export const AreaMap = <M>(
   const { board } = props
   // The frame: every point on the board, filtered or not, so the positions and the rings never move.
   const frame = [...board.rows.map((row) => row.prospect.location), ...board.competitors.map((c) => c.location)]
-  const projection = projectionOf(frame)
   const layout = mapLayoutOf(frame, props.rows.map((row) => ({ id: row.prospect.prospect_id, location: row.prospect.location })))
+  const { projection } = layout
   const { width, height } = projection.viewport
   const place = (point: Point): string => `left: ${percent(point.x / width)}%; top: ${percent(point.y / height)}%`
   const shop = projection.project(SHOP)

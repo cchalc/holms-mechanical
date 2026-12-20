@@ -187,7 +187,7 @@ describe("area map geometry (calibration)", () => {
   })
 
   // The view takes its projection from the layout, so the shop, the labels and the points share one scale (#93).
-  it.fails("mapLayoutOf returns the projection it built, so the view takes that same one", () => {
+  it("mapLayoutOf returns the projection it built, so the view takes that same one", () => {
     const frame = [{ lat: 49.2, lon: -122.9 }]
     const projection: unknown = Reflect.get(mapLayoutOf(frame, []), "projection")
     expect(projection).toBeDefined()
