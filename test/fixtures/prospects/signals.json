@@ -2,5 +2,6 @@
   {"signal_id": "sig-competitor-closed", "type": "competitor_closed", "subject": {"kind": "competitor", "id": "gamma-truck-repair"}, "event_date": "2026-09-15", "observed_at": "2026-12-19", "strength": 0.9, "claim_ids": ["pc-competitor-closed"]},
   {"signal_id": "sig-alpha-hiring", "type": "hiring", "subject": {"kind": "prospect", "id": "alpha-hauling"}, "event_date": "2026-11-20", "observed_at": "2026-12-19", "strength": 0.4, "claim_ids": ["pc-hauling-fleet"]},
   {"signal_id": "sig-bravo-hiring", "type": "hiring", "subject": {"kind": "prospect", "id": "bravo-construction"}, "event_date": "2026-10-02", "observed_at": "2026-12-19", "strength": 0.5, "claim_ids": ["pc-construction-hiring"]},
-  {"signal_id": "sig-bravo-complaint", "type": "complaint", "subject": {"kind": "prospect", "id": "bravo-construction"}, "event_date": "2025-01-10", "observed_at": "2026-12-19", "strength": 0.8, "claim_ids": ["pc-construction-complaint"]}
+  {"signal_id": "sig-bravo-complaint", "type": "complaint", "subject": {"kind": "prospect", "id": "bravo-construction"}, "event_date": "2025-01-10", "observed_at": "2026-12-19", "strength": 0.8, "claim_ids": ["pc-construction-complaint"]},
+  {"signal_id": "sig-alpha-mechanic", "type": "in_house_mechanic_role", "subject": {"kind": "prospect", "id": "alpha-hauling"}, "event_date": "2026-12-01", "observed_at": "2026-12-19", "strength": 0.7, "claim_ids": ["pc-hauling-fleet"]}
 ]

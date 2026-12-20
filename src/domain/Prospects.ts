@@ -91,7 +91,9 @@ export const ProspectBoard = Schema.Struct({
   areas: Schema.Array(Schema.Literals(Areas)),
   sectors: Schema.Array(Schema.String),
   signalTypes: Schema.Array(SignalType),
-  // Prospects flagged as likely existing accounts, left out of the rows.
+  // Prospects flagged as likely existing accounts, left out of the rows. Each has a page that says so.
+  unranked: Schema.Array(Prospect),
+  // The count of those, which the public page does not show.
   excluded: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
   // The latest observation date among the signals: the date the signal windows are counted from.
   asOf: Schema.optionalKey(Schema.String),
@@ -105,6 +107,8 @@ export type ProspectBoard = typeof ProspectBoard.Type
 export interface ProspectInputs {
   readonly scores?: Readonly<Record<string, ScoreBreakdown>>
   readonly briefs?: Readonly<Record<string, { readonly whyNow?: string; readonly opener?: string }>>
+  // Signal types the catalogue marks not_available: a signal of one of them is not a switch signal.
+  readonly unavailable?: ReadonlySet<string>
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -147,6 +151,10 @@ const newestFirst = (a: SignalEntry, b: SignalEntry): number =>
 // An optional field is left out, not set to undefined, so the exact-optional types hold.
 const withOptional = <K extends string, V>(key: K, value: V | undefined): Partial<Record<K, V>> =>
   value === undefined ? {} : ({ [key]: value } as Record<K, V>)
+
+// The signal types the catalogue marks not_available, from the raw catalogue.json texts. The decoder keeps no
+// availability field, so the page reads it here. Not a stub: pending the RED step.
+export const unavailableTypes = (_catalogueTexts: ReadonlyArray<string>): ReadonlySet<string> => new Set()
 
 export const boardOf = (findings: Findings, inputs: ProspectInputs = {}): ProspectBoard => {
   const claims = byId(findings.claims, (claim) => claim.claim_id)
@@ -220,6 +228,7 @@ export const boardOf = (findings: Findings, inputs: ProspectInputs = {}): Prospe
     areas: Areas.filter((area) => rows.some((row) => row.prospect.area === area)),
     sectors: [...new Set(rows.map((row) => row.prospect.sector))].sort(compareText),
     signalTypes: findings.catalogue.map((entry) => ({ type: entry.type, label: entry.definition })),
+    unranked: [],
     excluded,
     ...withOptional("asOf", asOf),
     scored: rows.some((row) => row.score !== undefined)

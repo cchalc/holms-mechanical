@@ -173,24 +173,21 @@ if (ROUTABLE.length === 0) throw new Error("the routes oracle needs at least one
 const routableBySlug = (slug: string | undefined): ContentFile | undefined =>
   slug === undefined ? undefined : ROUTABLE.find((file) => file.slug === slug)
 
-// The ranked prospects, read from research/fleet-universe/prospects.json the simple way: a prospect flagged
-// as a likely existing account is not ranked, so its id has no page. Empty until the research is on this branch.
-interface RankedProspect {
+// The prospects the research names, read from research/fleet-universe/prospects.json the simple way: every
+// record, a prospect flagged as a likely existing account included, so an id with a record is known and an id
+// without one is unknown. The file is required: a missing file fails the load, as an empty content tree does,
+// so the prospect laws cannot pass on nothing.
+interface KnownProspect {
   readonly id: string
   readonly name: string
 }
 const prospectsFile = join(fileURLToPath(new URL("../..", import.meta.url)), "research", "fleet-universe", "prospects.json")
-const RANKED: ReadonlyArray<RankedProspect> = existsSync(prospectsFile)
-  ? (JSON.parse(readFileSync(prospectsFile, "utf8")) as ReadonlyArray<{
-    readonly prospect_id: string
-    readonly name: string
-    readonly likely_existing_account: boolean
-  }>)
-    .filter((prospect) => !prospect.likely_existing_account)
-    .map((prospect) => ({ id: prospect.prospect_id, name: prospect.name }))
-  : []
-const rankedById = (id: string | undefined): RankedProspect | undefined =>
-  id === undefined ? undefined : RANKED.find((prospect) => prospect.id === id)
+if (!existsSync(prospectsFile)) throw new Error("the routes oracle needs research/fleet-universe/prospects.json")
+const KNOWN: ReadonlyArray<KnownProspect> = (
+  JSON.parse(readFileSync(prospectsFile, "utf8")) as ReadonlyArray<{ readonly prospect_id: string; readonly name: string }>
+).map((prospect) => ({ id: prospect.prospect_id, name: prospect.name }))
+const knownById = (id: string | undefined): KnownProspect | undefined =>
+  id === undefined ? undefined : KNOWN.find((prospect) => prospect.id === id)
 
 // The percent-encoding of a slug's first character, such as `%65xample`: a valid spelling of the page.
 const percentFirst = (slug: string): string =>
@@ -351,8 +348,8 @@ const finalFor = (parts: ReadonlyArray<string>): Final => {
       }
     }
   }
-  // The ranked prospects list, and one prospect's drawer on the same list. An id the ranking does not list is
-  // not a page, so it falls through to the not-found answer below.
+  // The ranked prospects list, and one prospect's drawer on the same list. An id with no record is not a page,
+  // so it falls through to the not-found answer below.
   if (parts.length === 2 && decodeSegment(parts[0] ?? "") === "findings" && decodeSegment(parts[1] ?? "") === "prospects") {
     return {
       kind: "prospects",
@@ -374,7 +371,7 @@ const finalFor = (parts: ReadonlyArray<string>): Final => {
     }
   }
   if (parts.length === 3 && decodeSegment(parts[0] ?? "") === "findings" && decodeSegment(parts[1] ?? "") === "prospects") {
-    const prospect = rankedById(decodeSegment(parts[2] ?? ""))
+    const prospect = knownById(decodeSegment(parts[2] ?? ""))
     if (prospect !== undefined) {
       return {
         kind: "prospect",
@@ -1614,10 +1611,10 @@ oracleProperty<Target, Expected, string>({
   ]
 })
 
-// The histories: each ranked prospect by its id, in plain and percent-encoded spelling, then an unknown id
+// The histories: each known prospect by its id, in plain and percent-encoded spelling, then an unknown id
 // with and without a trailing slash.
 const PROSPECT_HISTORIES: ReadonlyArray<Target> = [
-  ...RANKED.flatMap((prospect) => [
+  ...KNOWN.flatMap((prospect) => [
     at(["findings", "prospects", prospect.id]),
     at(["findings", "prospects", percentFirst(prospect.id)])
   ]),
@@ -1630,11 +1627,11 @@ oracleProperty<Target, Expected, string>({
   id: "routes/prospect-route",
   law: {
     statement:
-      "For every ranked prospect's id, the request `/findings/prospects/<id>` answers with status 200 and exactly one canonical link to that path; for an id the ranking does not list, the answer is the not-found page with status 404.",
+      "For every prospect id the research names, the request `/findings/prospects/<id>` answers with status 200 and exactly one canonical link to that path; for an unknown id (one with no record), the answer is the not-found page with status 404.",
     authority:
       "Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings/prospects/<id>` renders a findings page with status 200 and exactly one canonical link, and an unknown prospect id renders the not-found page with status 404.",
     limits:
-      "A prospect flagged as a likely existing account is left out of the ranking, so its id is answered as unknown. The owner has not decided that case; it is a limit until they do. The 200 answers are checked only for ids in research/fleet-universe, which is empty on a branch without that research, so those histories are absent there."
+      "A prospect flagged as a likely existing account has a record, so it is answered as known and is not ranked. No record in research/fleet-universe is flagged yet, so no history reaches that case over HTTP; it is checked by the domain tests with a fixture that flags one. The owner has not decided whether such a page may be public; the public count of them is hidden until they do."
   },
   histories: PROSPECT_HISTORIES,
   label: (target) => targetText(target),
@@ -1652,11 +1649,11 @@ oracleProperty<Target, Expected, string>({
       history: { enumerated: UNKNOWN_PROSPECT_AT },
       corrupt: (trace) => corruptCheckpoint(corruptFinal(trace, (final) => ({ ...final, status: 200 })), "status", 200)
     },
-    ...(RANKED.length === 0
+    ...(KNOWN.length === 0
       ? []
       : [
         {
-          name: "ranked prospect page without its canonical link",
+          name: "prospect page without its canonical link",
           law: LAW_PROSPECT,
           history: { enumerated: 0 },
           corrupt: (trace: ReadonlyArray<Observation>) =>

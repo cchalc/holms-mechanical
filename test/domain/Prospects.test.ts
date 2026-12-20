@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { decodeFindings } from "#domain/Findings"
-import { boardOf, isFiltered, matches, visibleRows, type ProspectBoard, type ProspectInputs } from "#domain/Prospects"
+import { boardOf, isFiltered, matches, unavailableTypes, visibleRows, type ProspectBoard, type ProspectInputs } from "#domain/Prospects"
 import { prospectsTopic } from "./prospects-fixture.ts"
 
 // The board is built from the decoded fixture, with the scores the tests choose. Scores are parts that add
@@ -87,5 +87,22 @@ describe("visibleRows", () => {
   it("treats an empty sector or signal as any", () => {
     expect(isFiltered({ sort: "score", sector: "" })).toBe(false)
     expect(matches({ sort: "score", signal: "" })(unscored().rows[0]!)).toBe(true)
+  })
+})
+
+describe("the prospects the ranking leaves out", () => {
+  it.fails("lists a likely existing account as unranked, so its page can say why it has no row", () => {
+    expect(unscored().unranked.map((prospect) => prospect.prospect_id)).toEqual(["echo-existing"])
+  })
+})
+
+describe("switch signal types the catalogue marks not_available", () => {
+  it.fails("counts no signal of such a type on the timeline or as the top signal", () => {
+    // The decoder refuses an availability field, so the raw catalogue says it here, as the page's raw read does.
+    const raw = JSON.stringify([{ type: "in_house_mechanic_role", availability: "not_available" }])
+    const board = boardOf(decodeFindings([prospectsTopic()]), { unavailable: unavailableTypes([raw]) })
+    const alpha = board.rows.find((row) => row.prospect.prospect_id === "alpha-hauling")
+    expect(alpha?.timeline.map((entry) => entry.signal.type)).not.toContain("in_house_mechanic_role")
+    expect(alpha?.topSignal?.signal.type).not.toBe("in_house_mechanic_role")
   })
 })
