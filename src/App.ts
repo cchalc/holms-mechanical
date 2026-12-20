@@ -50,8 +50,7 @@ export const App = Html.component({
         AppRoute.match(route, {
           Home: () => HomePage(h, { key: "home" }),
           Findings: () => FindingsPage(h, { key: "findings", props: { overview: findingsOverview } }),
-          // The list and the drawer share one page, keyed alike, so the list stays put behind the drawer and
-          // the drawer's focus returns to the row that opened it.
+          // The list and the drawer share one page, keyed alike.
           FindingsProspects: (prospects) =>
             ProspectsPage(h, { key: "prospects", props: { route: prospects, board: prospectBoard } }),
           FindingsProspect: (prospect) =>
