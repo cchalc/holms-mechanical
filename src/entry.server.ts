@@ -28,6 +28,7 @@ export const serverLayer = (base: string) => layerHttp(App, { routes: AppRoute, 
 export const prerender: ReadonlyArray<string> = [
   "/",
   "/findings",
+  "/findings/method",
   ...Content.listed.map((page) => `/${page.slug}`),
   "/_missing"
 ]
