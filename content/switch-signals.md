@@ -114,15 +114,15 @@ the real distance by road will differ. These 20 prospects are within 5 km. Each 
 | Wagon Transport | North Delta | 4.05 |
 | Atlantic Truck Lines | Surrey | 4.22 |
 
-No probable-customer link was found. Nothing public ties any of the 53 prospects to a named
+No probable-customer link was found. Nothing public ties any of the 52 prospects to a named
 competitor (no review, case study, sponsorship or vehicle photo). Reviews of ATI, Freeway and
 Walker were read; they name no prospect. If one appears, it becomes a `probable_customer` link with
 its basis.
 
 ## The ranked list: which nearby fleets to call first
 
-Each of the 53 prospects in the fleet universe is scored as of 2026-12-20. None is marked as an
-existing account, so all 53 are ranked. The top 15 are below, with the parts of each score, a
+Each of the 52 prospects in the fleet universe is scored as of 2026-12-20. None is marked as an
+existing account, so all 52 are ranked. The top 15 are below, with the parts of each score, a
 reason to call now, and a draft opener. The full list, one row per prospect, is in
 `research/switch-signals/ranking.json`. An opener is a draft for the owner to read and edit. None
 has been sent to anyone.
@@ -200,12 +200,12 @@ weight is in one module, `src/domain/ProspectScore.ts`, and the reasons are in
 
 - **Hiring shows growth, not a decision to shop around.** A posted driver or fleet manager role
   means a fleet is growing or restaffing. It is a reason to call. It is not evidence of a switch.
-- **The signal part is small today.** 6 of the 53 have a dated in-window signal (the highest is 8, MCL McGill); another 17 score only the 2-point Newton bonus, which is distance, not a signal; the order is set mostly by fit and distance.
+- **The signal part is small today.** 6 of the 52 have a dated in-window signal (the highest is 8, MCL McGill); another 17 score only the 2-point Newton bonus, which is distance, not a signal; the order is set mostly by fit and distance.
 - **The Newton listing adds 2 points to 20 nearby fleets.** The listing is not confirmed to be the
   same business as the DealStream listing, and its buyer is unknown. Nearby fleets are not customers.
-- **Tractor fleets score less on vehicle fit, but still fill the top of the list.** 36 of the 53
-  prospects run tractors. Fleets with tractors only (4) have a median rank of 10.5 of 53, and fleets
-  with tractors and trailers only (30) a median of 24. Fleets with no tractors (17) have a median of 43.
+- **Tractor fleets score less on vehicle fit, but still fill the top of the list.** 36 of the 52
+  prospects run tractors. Fleets with tractors only (4) have a median rank of 10.5 of 52, and fleets
+  with tractors and trailers only (30) a median of 24. Fleets with no tractors (16) have a median of 41.5.
   Tractor-and-trailer fleets average 8 of 15 on vehicle points, where a van or truck fleet gets 13 to
   15. At the same size and CVSE likelihood, a tractor fleet scores less on fit. Even so, 13 of the top
   15 include tractors, because distance and CVSE carry most of the score. Whether to weight tractors
@@ -219,8 +219,8 @@ weight is in one module, `src/domain/ProspectScore.ts`, and the reasons are in
 
 ## What was checked and not counted
 
-- **Prospect checks.** All 53 prospects in the fleet universe were checked for public news,
-  expansion, acquisition and complaints: 52 by a search of their own name, and Stryder Motorfreight
+- **Prospect checks.** All 52 prospects in the fleet universe were checked for public news,
+  expansion, acquisition and complaints: 51 by a search of their own name, and Stryder Motorfreight
   from the Pillars-Stryder search results (a derivation, step 030). Five carriers got a second,
   Job Bank-restricted hiring search.
   Every check is a step in the run manifest, with its outcome.

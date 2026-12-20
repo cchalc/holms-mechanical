@@ -1703,37 +1703,5 @@
       "cl-atlantic-truck-lines-cvse",
       "cl-atlantic-truck-lines-existing-screen"
     ]
-  },
-  {
-    "prospect_id": "fp-atkinson-landscaping",
-    "name": "Atkinson Landscaping",
-    "area": "Surrey",
-    "sector": "Landscaping and snow services",
-    "address": "5833 Angus Place, Surrey, BC",
-    "location": {
-      "lat": 49.1085,
-      "lon": -122.749
-    },
-    "distance_km": 24.8,
-    "fleet_size": {
-      "min": 5,
-      "max": 15,
-      "confidence": "low"
-    },
-    "vehicle_types": [
-      "trucks"
-    ],
-    "cvse_likelihood": "medium",
-    "likely_existing_account": false,
-    "claim_ids": [
-      "cl-atkinson-landscaping-identity",
-      "cl-atkinson-landscaping-location",
-      "cl-atkinson-landscaping-distance",
-      "cl-atkinson-landscaping-sector",
-      "cl-atkinson-landscaping-fleet",
-      "cl-atkinson-landscaping-vehicles",
-      "cl-atkinson-landscaping-cvse",
-      "cl-atkinson-landscaping-existing-screen"
-    ]
   }
 ]
