@@ -103,6 +103,16 @@ describe("replay layout", () => {
   })
 })
 
+describe("card labels", () => {
+  // Real steps name their page in the label ("Crane dump of https://..."). A full locator never reaches the view.
+  it.fails("reduces a full URL in a step's label to its host", () => {
+    const first = richRun().steps[0]
+    const labelled = { ...richRun(), steps: [{ ...first!, label: "Crane dump of https://www.example.org/listing?x=1" }] }
+    const timeline = timelineOf({ ...methodInput(), manifests: [labelled] }, "fixture")
+    expect(timeline.cards[0]?.label).toBe("Crane dump of example.org")
+  })
+})
+
 describe("cardViewsAt", () => {
   it("shows a card queued before its start, running from its start, and final once finished", () => {
     const timeline = timelineOf(methodInput(), "fixture")
