@@ -197,3 +197,9 @@ choices-dry file:
 # Writes cards to the shared Fizzy board. Runs only with the owner's OK for that sheet
 choices-sync file:
     python3 scripts/choices_to_fizzy.py --yes "$1"
+
+# === PROJECT ROOM (client tour of the Project room; see docs/deck/project-room.md) ===
+
+# Guided tour of the Project room for a client or the owner: opens each screen and shows how to send choices
+project-tour:
+    bash scripts/project-tour.sh
