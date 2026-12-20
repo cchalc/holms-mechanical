@@ -94,9 +94,12 @@ const fleetText = (row: ProspectRow): string =>
     ? `${row.prospect.fleet_size.min}`
     : `${row.prospect.fleet_size.min} to ${row.prospect.fleet_size.max}`
 const scoreCell = (row: ProspectRow): string => (row.score === undefined ? "score pending" : String(row.score.total))
-// "None on record" only when the prospect has no signal at all; a signal outside its window is on record.
+// "None on record" only when the prospect has no signal at all; a signal outside its window is on record. The
+// points from a nearby listing are said in words, so the cell does not read as no signal (#36).
 const topSignalCell = (row: ProspectRow): string =>
-  row.topSignal !== undefined
+  row.signalNote !== undefined
+    ? row.signalNote
+    : row.topSignal !== undefined
     ? `${typeLabel(row.topSignal.signal.type)}, ${row.topSignal.signal.event_date}`
     : row.timeline.length === 0
     ? "None on record"
@@ -259,8 +262,12 @@ const DrawerBody = (h: H, row: ProspectRow, asOf: string | undefined) =>
       h,
       "Switch signals",
       asOfNote(h, asOf),
+      // The points from a nearby listing say so in place of "none on record", which would contradict them (#36).
+      row.signalNote === undefined ? undefined : h.p.children(row.signalNote),
       row.timeline.length === 0
-        ? h.p.children("No switch signals on record for this prospect yet.")
+        ? row.signalNote === undefined
+          ? h.p.children("No switch signals on record for this prospect yet.")
+          : undefined
         : h.ol.class("prospects-timeline").children(
           row.timeline.map((entry) =>
             h.li.key(entry.signal.signal_id).children(

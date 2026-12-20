@@ -136,7 +136,7 @@ describe("fleet size on one number", () => {
 })
 
 describe("signal points from a nearby listing", () => {
-  it.effect.fails("says the signal points come from a nearby listing when no dated signal counts", () =>
+  it.effect("says the signal points come from a nearby listing when no dated signal counts", () =>
     Effect.gen(function*() {
       const scores: NonNullable<ProspectInputs["scores"]> = {
         "delta-works-yard": { total: 30, fit: 25, signal: 2, proximity: 3 }

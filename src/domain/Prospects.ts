@@ -76,6 +76,9 @@ export const ProspectRow = Schema.Struct({
   timeline: Schema.Array(SignalEntry),
   // The strongest signal inside its window, the newest on a tie.
   topSignal: Schema.optionalKey(SignalEntry),
+  // Set when the prospect's signal points come from a nearby competitor's listing, and no dated signal counts: the
+  // line that says so, in place of "no switch signals on record" (#36).
+  signalNote: Schema.optionalKey(Schema.String),
   sources: Schema.Array(Source),
   // Set by the later "why now" and draft opener work (#36); absent until then.
   whyNow: Schema.optionalKey(Schema.String),
@@ -85,8 +88,22 @@ export type ProspectRow = typeof ProspectRow.Type
 
 export const SignalType = Schema.Struct({ type: Schema.String, label: Schema.String })
 
+// A fleet competitor on the area map, with its status and, when a listing for sale counts, whether the listing is
+// confirmed (every claim behind it is supported) or not.
+export const MapCompetitor = Schema.Struct({
+  competitor_id: Schema.String,
+  name: Schema.String,
+  area: Schema.Literals(Areas),
+  location: Schema.Struct({ lat: Schema.Number, lon: Schema.Number }),
+  status: Schema.Literals(["open", "closed", "sold", "changed"]),
+  listing: Schema.optionalKey(Schema.Literals(["confirmed", "unconfirmed"]))
+})
+export type MapCompetitor = typeof MapCompetitor.Type
+
 export const ProspectBoard = Schema.Struct({
   rows: Schema.Array(ProspectRow),
+  // Every fleet competitor the research lists, for the area map. The map does not filter them.
+  competitors: Schema.Array(MapCompetitor),
   // The areas and sectors the rows hold, for the filter options. Areas keep the contract's order.
   areas: Schema.Array(Schema.Literals(Areas)),
   sectors: Schema.Array(Schema.String),
@@ -168,6 +185,20 @@ const newestFirst = (a: SignalEntry, b: SignalEntry): number =>
 const withOptional = <K extends string, V>(key: K, value: V | undefined): Partial<Record<K, V>> =>
   value === undefined ? {} : ({ [key]: value } as Record<K, V>)
 
+// The catalogue's switch-signal type for a competitor listed or sold (research/switch-signals/catalogue.json).
+const LISTING_TYPE = "competitor_sold_or_listed"
+
+// The line for a prospect whose signal points are the nearby-listing bonus: "No dated signal; 2 points for being near
+// a competitor that may be listed for sale (unconfirmed)", with the reason's wording (ranking.json). Undefined when
+// the prospect has no points, or no listing it is near.
+const signalNoteOf = (points: number, nearListings: ReadonlyArray<"confirmed" | "unconfirmed">): string | undefined => {
+  if (points === 0 || nearListings.length === 0) return undefined
+  const counted = `${points} ${points === 1 ? "point" : "points"}`
+  return nearListings.includes("unconfirmed")
+    ? `No dated signal; ${counted} for being near a competitor that may be listed for sale (unconfirmed)`
+    : `No dated signal; ${counted} for being near a competitor listed for sale`
+}
+
 export const boardOf = (findings: Findings, inputs: ProspectInputs = {}): ProspectBoard => {
   const claims = byId(findings.claims, (claim) => claim.claim_id)
   const sources = byId(findings.sources, (source) => source.source_id)
@@ -177,6 +208,17 @@ export const boardOf = (findings: Findings, inputs: ProspectInputs = {}): Prospe
   // A signal type the catalogue marks not_available is context, not a switch signal (the data contract's
   // amendment 2), so the board leaves its signals out.
   const unavailable = new Set(findings.catalogue.filter((entry) => entry.availability === "not_available").map((entry) => entry.type))
+
+  // A competitor a dated listing for sale counts against, inside its window. Confirmed only when every claim behind
+  // the listing is supported; an unconfirmed listing wins over a confirmed one for the same competitor.
+  const listings = new Map<string, "confirmed" | "unconfirmed">()
+  for (const signal of findings.signals) {
+    if (signal.subject.kind !== "competitor" || signal.type !== LISTING_TYPE) continue
+    if (!inWindowOn(signal, catalogue.get(signal.type)?.window_months, asOf)) continue
+    const confirmed = signal.claim_ids.every((id) => claims.get(id)?.support_status === "supported")
+    const prior = listings.get(signal.subject.id)
+    listings.set(signal.subject.id, !confirmed || prior === "unconfirmed" ? "unconfirmed" : "confirmed")
+  }
 
   // A claim's sources, each once, in the order the claims cite them.
   const sourcesOf = (claimIds: ReadonlyArray<string>): ReadonlyArray<Source> => {
@@ -220,19 +262,26 @@ export const boardOf = (findings: Findings, inputs: ProspectInputs = {}): Prospe
     const score = inputs.scores?.[prospect.prospect_id]
     const brief = inputs.briefs?.[prospect.prospect_id]
     const provider = prospect.current_provider === undefined ? undefined : competitors.get(prospect.current_provider)?.name
+    const links = findings.links.filter((link) => link.prospect_id === prospect.prospect_id)
+    // The listings this prospect is near, when the points for signals are not from a dated signal: no signal in its
+    // window means the signal points can only be the nearby-listing bonus the ranking gives.
+    const nearListings = links.flatMap((link) => {
+      const listing = link.kind === "nearby_fleet" ? listings.get(link.competitor_id) : undefined
+      return listing === undefined ? [] : [listing]
+    })
+    const signalNote = topSignal === undefined ? signalNoteOf(score?.signal ?? 0, nearListings) : undefined
     rows.push({
       prospect,
       ...withOptional("provider", provider),
-      links: findings.links
-        .filter((link) => link.prospect_id === prospect.prospect_id)
-        .map((link) => ({
-          kind: link.kind,
-          competitor: competitors.get(link.competitor_id)?.name ?? link.competitor_id,
-          basis: link.basis
-        })),
+      links: links.map((link) => ({
+        kind: link.kind,
+        competitor: competitors.get(link.competitor_id)?.name ?? link.competitor_id,
+        basis: link.basis
+      })),
       ...withOptional("score", score),
       timeline,
       ...withOptional("topSignal", topSignal),
+      ...withOptional("signalNote", signalNote),
       sources: sourcesOf(prospect.claim_ids),
       ...withOptional("whyNow", brief?.whyNow),
       ...withOptional("opener", brief?.opener)
@@ -241,6 +290,17 @@ export const boardOf = (findings: Findings, inputs: ProspectInputs = {}): Prospe
 
   return {
     rows,
+    competitors: findings.competitors.map((competitor) => {
+      const listing = listings.get(competitor.competitor_id)
+      return {
+        competitor_id: competitor.competitor_id,
+        name: competitor.name,
+        area: competitor.area,
+        location: competitor.location,
+        status: competitor.status,
+        ...withOptional("listing", listing)
+      }
+    }),
     areas: Areas.filter((area) => rows.some((row) => row.prospect.area === area)),
     sectors: [...new Set(rows.map((row) => row.prospect.sector))].sort(compareText),
     signalTypes: findings.catalogue
