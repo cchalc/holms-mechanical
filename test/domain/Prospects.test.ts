@@ -151,26 +151,6 @@ describe("filter edits", () => {
     )
   })
 
-  it("parses every area it prints back to itself, and no other text", () => {
-    fc.assert(
-      fc.property(fc.constantFrom(...Areas), (area) => {
-        expect(areaOf(area)).toBe(area)
-      })
-    )
-    fc.assert(
-      fc.property(fc.string().filter((text) => !(Areas as ReadonlyArray<string>).includes(text)), (text) => {
-        expect(areaOf(text)).toBeUndefined()
-      })
-    )
-  })
-
-  it("rejects text that is not a whole number", () => {
-    fc.assert(
-      fc.property(fc.string().filter((text) => !/^\d{1,3}$/.test(text)), (text) => {
-        expect(wholeNumber(text, 999)).toBeUndefined()
-      })
-    )
-  })
 })
 
 // Topics with one file of the prospects fixture replaced, so a test changes one fact and keeps the rest.
@@ -248,6 +228,46 @@ describe("the catalogue's availability", () => {
     const alpha = board.rows.find((row) => row.prospect.prospect_id === "alpha-hauling")
     expect(alpha?.timeline.map((entry) => entry.signal.type)).not.toContain("in_house_mechanic_role")
     expect(board.signalTypes.map((signal) => signal.type)).not.toContain("in_house_mechanic_role")
+  })
+  // The checks below use their own predicates, not the code's regex or lookup: a digit is a character between
+  // "0" and "9", and an area is matched by exact equality with a name the contract lists.
+  const isDigit = (c: string): boolean => c >= "0" && c <= "9"
+  const isDigitText = (text: string): boolean => text.length >= 1 && text.length <= 3 && [...text].every(isDigit)
+
+  it("parses a digit string within the bound to its number, and none above it", () => {
+    fc.assert(
+      fc.property(fc.stringMatching(/^[0-9]{1,3}$/), fc.constantFrom(100, 999), (text, most) => {
+        const value = Number(text)
+        expect(wholeNumber(text, most)).toBe(value <= most ? value : undefined)
+      })
+    )
+  })
+
+  it("rejects any text with a character that is not a digit, and parses every other", () => {
+    fc.assert(
+      fc.property(fc.oneof(fc.string(), fc.stringMatching(/^[0-9 eE+.-]{0,5}$/)), (text) => {
+        const result = wholeNumber(text, 999)
+        if (isDigitText(text)) {
+          expect(result).toBe(Number(text))
+        } else {
+          expect(result).toBeUndefined()
+        }
+      })
+    )
+  })
+
+  it("parses an area name exactly, and no area with a character added before or after it", () => {
+    fc.assert(
+      fc.property(
+        fc.constantFrom(...Areas),
+        fc.constantFrom(" ", "x", "\t", "s"),
+        (area, extra) => {
+          expect(areaOf(area)).toBe(area)
+          expect(areaOf(`${area}${extra}`)).toBeUndefined()
+          expect(areaOf(`${extra}${area}`)).toBeUndefined()
+        }
+      )
+    )
   })
 })
 
