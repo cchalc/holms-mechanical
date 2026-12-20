@@ -139,10 +139,14 @@ describe("parseTags (properties)", () => {
   )
 
   propTest(
-    "reads back a list of clean tags unchanged",
-    property(gen.array(gen.constantFrom("a", "bb", "c-d"), { maxLength: 3 }), (tags) => {
-      expect(parseTags(tags.join(", ")), "clean-tags-round-trip").toStrictEqual(tags)
-    })
+    "reads back a list of clean, distinct tags unchanged",
+    // A repeated tag is dropped, so the generated list has each tag once, in the order drawn.
+    property(
+      gen.array(gen.constantFrom("a", "bb", "c-d"), { maxLength: 3 }).map((tags) => [...new Set(tags)]),
+      (tags) => {
+        expect(parseTags(tags.join(", ")), "clean-tags-round-trip").toStrictEqual(tags)
+      }
+    )
   )
 })
 

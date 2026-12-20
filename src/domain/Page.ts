@@ -54,10 +54,19 @@ export const slugFromFileName = (path: string): Option.Option<string> => {
   return slug === undefined ? Option.none() : Option.some(slug)
 }
 
-export const parseTags = (raw: string | undefined): ReadonlyArray<string> =>
-  raw === undefined
-    ? []
-    : raw.split(",").map((tag) => tag.trim()).filter((tag) => tag.length > 0)
+// Comma-separated, trimmed, empty entries dropped, a repeat kept at its first place only and
+// case-sensitive. Eight files in content/ write the list as YAML flow syntax, `[a, b]`, so one pair
+// of surrounding brackets is removed first.
+export const parseTags = (raw: string | undefined): ReadonlyArray<string> => {
+  if (raw === undefined) return []
+  const list = raw.trim().replace(/^\[(.*)\]$/s, "$1")
+  const tags: Array<string> = []
+  for (const part of list.split(",")) {
+    const tag = part.trim()
+    if (tag.length > 0 && !tags.includes(tag)) tags.push(tag)
+  }
+  return tags
+}
 
 export const pageFromFrontmatter = (slug: string, frontmatter: PageFrontmatter): Page => ({
   slug,

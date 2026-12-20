@@ -434,6 +434,27 @@ const STATES: ReadonlyArray<StateDef> = [
     force: (front) => ({ ...front, summary: "" }),
   },
   {
+    name: "tags-duplicate",
+    enters: (front) => {
+      const entries = entriesOf(front.tags)
+      return new Set(entries).size !== entries.length
+    },
+    force: (front) => ({ ...front, tags: "a, a" }),
+  },
+  {
+    name: "tags-bracketed",
+    enters: (front) => front.tags !== null && front.tags.trim().startsWith("[") && front.tags.trim().endsWith("]"),
+    force: (front) => ({ ...front, tags: "[a, b]" }),
+  },
+  {
+    name: "tags-case-variant",
+    enters: (front) => {
+      const tags = modelTags(front.tags)
+      return tags.some((tag) => tags.some((other) => other !== tag && other.toLowerCase() === tag.toLowerCase()))
+    },
+    force: (front) => ({ ...front, tags: "A, a" }),
+  },
+  {
     name: "date-leap-day",
     enters: (front) => front.date === "2028-02-29",
     force: (front) => ({ ...front, date: "2028-02-29" }),
@@ -650,4 +671,51 @@ oracleProperty<Front, Expected>({
     },
   ],
   owns: ["src/domain/Page.ts#PageFrontmatter"],
+})
+
+const TAGS_LAW = "frontmatter-tags"
+const tagStates = ["tags-duplicate", "tags-bracketed", "tags-case-variant"]
+
+// The entries of a tag list, split and trimmed with the empty ones dropped, and no more: the wrong
+// answer that the calibrations feed in (repeats kept, brackets kept).
+const entriesOf = (raw: Field): ReadonlyArray<string> =>
+  raw === null ? [] : raw.split(",").map((tag) => tag.trim()).filter((tag) => tag !== "")
+
+oracleProperty<Front, Expected>({
+  id: TAGS_LAW,
+  law: {
+    statement:
+      "For every tags string, `parseTags` returns the comma-separated entries of the string, each trimmed, with the empty entries dropped and each repeated entry kept at its first place only, in the order written and case-sensitively; a value that begins with `[` and ends with `]` has those two brackets removed first.",
+    authority:
+      "`src/domain/Page.ts` comment: `tags` is a comma-separated list; `test/domain/Page.test.ts`: \"splits on commas, trims and drops empty entries\". Decided under delegation from Christopher Chalcraft (cchalc), 2026-12-19: a repeated tag is kept once, at its first place; tags are case-sensitive, with no folding (`SEO` and `seo` are two tags). Also decided under delegation, 2026-12-19: one pair of surrounding square brackets is the YAML flow form that eight files in `content/` write (`tags: [seo, content]`), so it is removed, not read as part of the first and last tag.",
+    limits:
+      "Tags are drawn from the same short alphabet as the other fields, so a tag is at most six characters. Brackets are removed only as a surrounding pair; a bracket inside a tag is text. Nothing on the site displays tags yet.",
+  },
+  histories: {
+    arbitrary: frontArb,
+    states: tagStates,
+    runs: 100,
+    fixedSeeds: [1, 2026],
+    constructed: constructedFor(tagStates),
+    bases: 5,
+  },
+  model: expectedOf,
+  driver,
+  reached: reachedWithin(tagStates),
+  check: (_plan, trace, expected) => differs("tags", TAGS_LAW, observed(trace, "tags"), expected.tags) ?? pass,
+  calibrations: [
+    {
+      name: "keeps a repeated tag",
+      law: TAGS_LAW,
+      history: { constructed: "tags-duplicate" },
+      corrupt: (trace, plan) => replaced(trace, "tags", entriesOf(plan.tags)),
+    },
+    {
+      name: "keeps the brackets around a tag list",
+      law: TAGS_LAW,
+      history: { constructed: "tags-bracketed" },
+      corrupt: (trace, plan) => replaced(trace, "tags", entriesOf(plan.tags)),
+    },
+  ],
+  owns: ["src/domain/Page.ts#parseTags"],
 })
