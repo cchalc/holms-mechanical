@@ -586,10 +586,11 @@ export const Headline = Schema.Struct({
 export type Headline = typeof Headline.Type
 
 export const Overview = Schema.Struct({
-  prospects: Count,
+  // Null when the topic that the figure counts has no records: a figure with no data is not a zero finding.
+  prospects: Schema.NullOr(Count),
   existingAccounts: Count,
-  segments: Count,
-  plays: Count,
+  segments: Schema.NullOr(Count),
+  plays: Schema.NullOr(Count),
   targets: Headline,
   calls: Headline
 })
@@ -598,37 +599,41 @@ export type Overview = typeof Overview.Type
 const researching: Headline = { state: "researching", text: "" }
 const counted = (count: number, one: string, many: string): string => (count === 1 ? `1 ${one}` : `${count} ${many}`)
 
+const playsOf = (findings: Findings, segmentId: string): number =>
+  findings.channelPlays.filter((play) => play.segment_id === segmentId).length
+
 // The segment with the most channel plays, ties broken by segment id.
-const leadSegment = (findings: Findings): Segment | undefined => {
-  const playsOf = (segmentId: string): number =>
-    findings.channelPlays.filter((play) => play.segment_id === segmentId).length
-  return [...findings.segments].sort((a, b) =>
-    playsOf(b.segment_id) - playsOf(a.segment_id) || compareText(a.segment_id, b.segment_id)
+const leadSegment = (findings: Findings): Segment | undefined =>
+  [...findings.segments].sort((a, b) =>
+    playsOf(findings, b.segment_id) - playsOf(findings, a.segment_id) || compareText(a.segment_id, b.segment_id)
   )[0]
-}
 
 // A segment's size as the views show it. A segment with no public size reads "not sized", never a number.
 export const segmentSize = (segment: Segment): string =>
   segment.size === undefined ? "not sized" : `${segment.size.min} to ${segment.size.max} ${segment.size.unit}`
 
 export const overviewOf = (findings: Findings): Overview => {
-  // A prospect marked as a likely existing account is left out of the ranking, so it is not counted here.
-  const prospects = findings.prospects.filter((prospect) => !prospect.likely_existing_account).length
-  const existingAccounts = findings.prospects.length - prospects
+  // A prospect marked as a likely existing account is left out of the count of prospects.
+  const open = findings.prospects.filter((prospect) => !prospect.likely_existing_account).length
+  const existingAccounts = findings.prospects.length - open
   const lead = leadSegment(findings)
+  // A target is named only when a channel play supports the segment; a segment with no play is not a target yet.
   return {
-    prospects,
+    prospects: findings.prospects.length === 0 ? null : open,
     existingAccounts,
-    segments: findings.segments.length,
-    plays: findings.channelPlays.length,
-    targets: lead === undefined ? researching : { state: "ready", text: `${lead.name} (${segmentSize(lead)}): ${lead.summary}` },
-    calls: prospects === 0
+    segments: findings.segments.length === 0 ? null : findings.segments.length,
+    plays: findings.channelPlays.length === 0 ? null : findings.channelPlays.length,
+    targets: lead !== undefined && playsOf(findings, lead.segment_id) > 0
+      ? { state: "ready", text: `${lead.name} (${segmentSize(lead)}): ${lead.summary}` }
+      : researching,
+    calls: open === 0
       ? researching
       : {
         state: "ready",
-        text: `${counted(prospects, "business", "businesses")} in the fleet universe ${prospects === 1 ? "is" : "are"} ` +
-          `not a known fleet account. The ranked call list follows the prospect score. ` +
-          `${counted(existingAccounts, "likely existing account", "likely existing accounts")} left out.`
+        text: `${counted(open, "prospect", "prospects")} in the fleet universe ${open === 1 ? "is" : "are"} not a likely existing account.` +
+          (existingAccounts === 0
+            ? ""
+            : ` ${counted(existingAccounts, "likely existing account", "likely existing accounts")} ${existingAccounts === 1 ? "is" : "are"} left out of this count.`)
       }
   }
 }

@@ -2,6 +2,12 @@ import { describe, expect, it } from "vitest"
 import { decodeFindings, emptyFindings, overviewOf, type TopicInput, topicInputs } from "#domain/Findings"
 import { fixtureTopic } from "./findings-fixture.ts"
 
+// The fixture topic with one of its files replaced.
+const withFile = (name: string, text: string) => {
+  const topic = fixtureTopic()
+  return { ...topic, files: { ...topic.files, [name]: text } }
+}
+
 describe("decodeFindings", () => {
   it("decodes the fixture ledger into one record of each kind", () => {
     const findings = decodeFindings([fixtureTopic()])
@@ -140,9 +146,31 @@ describe("overviewOf", () => {
 
   it("says research is in progress when there is no data", () => {
     const overview = overviewOf(emptyFindings)
-    expect(overview).toMatchObject({ prospects: 0, segments: 0, plays: 0 })
+    // A figure with no records is null, not zero: zero would read as a finding.
+    expect(overview).toMatchObject({ prospects: null, segments: null, plays: null })
     expect(overview.targets.state).toBe("researching")
     expect(overview.calls.state).toBe("researching")
+  })
+
+  it("does not call a target ready when no channel play supports it", () => {
+    const overview = overviewOf(decodeFindings([withFile("channel_plays.json", "[]")]))
+    expect(overview.plays).toBeNull()
+    expect(overview.targets.state).toBe("researching")
+  })
+
+  it("does not promise a ranked call list the data does not yet hold", () => {
+    const overview = overviewOf(decodeFindings([fixtureTopic()]))
+    expect(overview.calls.text).not.toContain("ranked")
+    expect(overview.calls.text).not.toContain("follows the prospect score")
+  })
+
+  it("says in plain words which prospects the count leaves out", () => {
+    const prospect = JSON.parse(fixtureTopic().files["prospects.json"] ?? "[]")[0]
+    const existing = { ...prospect, prospect_id: "existing-account", likely_existing_account: true }
+    const overview = overviewOf(decodeFindings([withFile("prospects.json", JSON.stringify([prospect, existing]))]))
+    expect(overview.calls.text).toBe(
+      "1 prospect in the fleet universe is not a likely existing account. 1 likely existing account is left out of this count."
+    )
   })
 })
 

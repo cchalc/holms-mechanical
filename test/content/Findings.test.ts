@@ -13,8 +13,10 @@ describe("findings loader", () => {
   })
 
   it("gives an overview with a count for each headline number", () => {
-    assert.strictEqual(findingsOverview.prospects, findings.prospects.filter((item) => !item.likely_existing_account).length)
-    assert.strictEqual(findingsOverview.segments, findings.segments.length)
-    assert.strictEqual(findingsOverview.plays, findings.channelPlays.length)
+    // A figure with no records behind it is null, not zero.
+    const counted = (count: number) => (count === 0 ? null : count)
+    assert.strictEqual(findingsOverview.prospects, counted(findings.prospects.filter((item) => !item.likely_existing_account).length))
+    assert.strictEqual(findingsOverview.segments, counted(findings.segments.length))
+    assert.strictEqual(findingsOverview.plays, counted(findings.channelPlays.length))
   })
 })
