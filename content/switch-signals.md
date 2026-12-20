@@ -46,7 +46,7 @@ registry_change (24 months) and in_house_mechanic_role (6 months, as for hiring)
 | in_house_mechanic_role | A prospect posts (or drops) a mechanic role | 6 mo | Job Bank postings. Drops need repeat snapshots, so none counted. |
 | provider_complaint | A dated public complaint names a maintenance provider | 12 mo | Not detectable free and dated. Google and Yelp are barred by their terms; local news was paywalled or blocked. Undated reviews of ATI, Freeway and Walker were not counted. |
 | development_or_permit | A development or permit near a prospect | 6 mo | Surrey Development Applications has no date field, so it cannot be placed in a window. Richmond and Delta council agendas were not read. |
-| registry_change | A dated change to a provider's registration | 24 mo | FMCSA SAFER (free for a USDOT number). BC dissolutions and amalgamations are credential-gated and not sourced. |
+| registry_change | A fleet competitor's registration change: operating authority suspended or revoked, amalgamation, or dissolution | 24 mo | FMCSA SAFER (free for a USDOT number). BC dissolutions and amalgamations are credential-gated and not sourced. |
 | prospect_ownership_change | A prospect is bought or merged | 24 mo | Company updates and SEC filings. Added this run; the window is a proposal for the owner to confirm. |
 
 ## The signals found

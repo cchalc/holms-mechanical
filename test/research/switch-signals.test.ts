@@ -424,7 +424,7 @@ describe("switch-signal ledger", () => {
     assert.include(claim?.evidence_ids as ReadonlyArray<string>, "ev-112")
   })
 
-  it.fails("limits registry_change to a fleet competitor's registration change", () => {
+  it("limits registry_change to a fleet competitor's registration change", () => {
     assert.match(String(catalogue.find((c) => c.type === "registry_change")?.definition), /fleet competitor/)
   })
 })

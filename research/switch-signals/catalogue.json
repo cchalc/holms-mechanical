@@ -97,7 +97,7 @@
   },
   {
     "type": "registry_change",
-    "definition": "A dated change in a provider or prospect's federal or provincial registration: an operating authority suspension or revocation, an amalgamation, or a dissolution.",
+    "definition": "A fleet competitor's registration change, dated from a public registry: an operating authority suspension or revocation, an amalgamation, or a dissolution.",
     "sources": [
       "src-safer-transworld"
     ],
