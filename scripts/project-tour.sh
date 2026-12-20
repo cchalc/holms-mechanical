@@ -254,7 +254,7 @@ pause "Press Enter once you have copied the link or downloaded the file"
 ask CHOICES_FILE "Path to the downloaded choices file (Enter to skip):"
 if [[ -n "$CHOICES_FILE" ]]; then
   say "The owner can check the file before anything changes, with this command:"
-  printf '\n    just choices-dry %s\n\n' "$CHOICES_FILE"
+  printf '\n    just choices-dry %q\n\n' "$CHOICES_FILE"
   note "This is a dry run. It prints what would change and writes nothing."
 else
   note "Skipped. The owner can still open the share link."

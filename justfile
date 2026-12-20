@@ -200,6 +200,6 @@ choices-sync file:
 
 # === PROJECT ROOM (client tour of the Project room; see docs/deck/project-room.md) ===
 
-# Guided tour of the Project room for a client or the owner: opens each screen and records the choices step
+# Guided tour of the Project room for a client or the owner: opens each screen and shows how to send choices
 project-tour:
     bash scripts/project-tour.sh

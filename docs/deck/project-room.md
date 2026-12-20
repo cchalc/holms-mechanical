@@ -50,7 +50,7 @@ photo and video inspections are the strongest facts we have, and most of the pla
 ## Slide 3: What we researched
 
 On slide:
-- Eight research pages, one summary to start from
+- Seven research pages and a summary to start from
 - 70 public sources behind the industry report, with the quotes kept on file
 - 16 keyword blog posts and 210 near-duplicate city pages audited on the website
 - Social channels checked: Instagram quiet since August 2025, no video
@@ -69,9 +69,9 @@ audit found the proof content (inspection video, loaner fleet) is not shown anyw
 On slide:
 - Drivers link independents with price and dealers with expertise. The shop's job is to prove it
 - No Delta competitor advertises a loaner fleet. Reviews mention the courtesy car most
-- Five walk-in groups, each with one worry and one message
+- Five customer groups, each with one worry and one message
 - Fleet is the least-contested growth lane: 300+ businesses in Tilbury, and CVIP inspections run on 6 and 12 month cycles
-- 53 fleet prospects scored so far; 36 are trucking, so fit must weigh the vehicles the shop serves
+- 53 fleet prospects found so far; 36 are trucking, so fit must weigh the vehicles the shop serves
 
 Speaker notes:
 The walk-in groups are families and long-time customers in Ladner, Tsawwassen and North Delta
