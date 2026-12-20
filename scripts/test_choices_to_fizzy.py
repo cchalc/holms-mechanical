@@ -758,6 +758,34 @@ class DeliveryTests(RealApiTestCase):
         self.assertEqual(code, 0)
         self.assertEqual(len(router.posts("/taggings")), 3)
 
+    def test_non_json_success_on_create_says_the_card_may_already_exist(self) -> None:
+        router = Router(post_script=[FakeResponse(201, {"Location": f"/{ACCOUNT}/cards/101"}, b"<html>ok</html>")])
+        with mock.patch("urllib.request.urlopen", router):
+            code = self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}})])
+        self.assertEqual(code, 1)
+        self.assertEqual(len(router.posts("/cards")), 1)
+        self.assertIn("may already exist", self.err.getvalue())
+
+    def test_a_success_without_the_header_stops_trusting_kept_keys(self) -> None:
+        # The GET says keys are kept; the first toggle succeeds without the header, so the second
+        # toggle's 502 must not be resent.
+        self.write_map({DISCUSS_ID: {"card_number": 42, "note_sha": ""}})
+        router = Router(post_script=[None, 502], tags=(), honored=True)
+        with mock.patch("urllib.request.urlopen", router):
+            code = self.sync_main([self.sheet_file({DISCUSS_ID: {"choice": "discuss"}})])
+        self.assertEqual(code, 1)
+        self.assertEqual(len(router.posts("/taggings")), 2)
+        self.assertIn("check card 42", self.err.getvalue())
+
+    def test_a_map_write_failure_after_create_names_the_card(self) -> None:
+        router = Router()
+        with mock.patch("urllib.request.urlopen", router), \
+                mock.patch.object(cf, "save_map", side_effect=OSError("disk full")):
+            code = self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}})])
+        self.assertEqual(code, 1)
+        self.assertIn("card 101", self.err.getvalue())
+        self.assertIn(PROCEED_ID, self.err.getvalue())
+
     def test_timeout_on_create_says_the_card_may_already_exist(self) -> None:
         router = Router(post_script=[urllib.error.URLError("timed out")])
         with mock.patch("urllib.request.urlopen", router):
