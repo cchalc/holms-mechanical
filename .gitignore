@@ -5,7 +5,6 @@
 .env.*.local
 .envrc.local
 .leak-terms.local
-.fizzy-map.json
 
 # Dev environment
 .devenv/
