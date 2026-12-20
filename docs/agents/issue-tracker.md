@@ -55,7 +55,40 @@ public.
 - `just fizzy-dry`, then `just fizzy-sync`: create one card per open issue that has no card yet.
   Both pass `--no-comment`. `fizzy-sync` writes to a shared board, so it runs only with the
   owner's OK (see `.agents/behaviors/human-only-gates`).
-- `.fizzy-map.json` maps issue numbers to card numbers so re-runs do not duplicate cards. Never
-  delete it to force a re-sync.
+- `.fizzy-map.json` maps issue numbers to card numbers so re-runs do not duplicate cards. It is
+  committed: it holds only `{"<issue>": {"card_number": N}}`, with no ids, URLs or account data.
+  Never delete it to force a re-sync, and never add URLs or ids to it.
 - Agents read and update cards through the hosted Fizzy MCP server (`fizzy` in `.mcp.json`), after
-  the owner signs in with `/mcp`. Card text follows the public-repo-hygiene behavior too.
+  the owner signs in with `/mcp`. The owner picks **Read only** or **Read and write** at sign-in.
+  Card text follows the public-repo-hygiene behavior too.
+
+### Fizzy CLI (collaborators and agents)
+
+The official `fizzy` CLI (basecamp/fizzy-cli) works against the same board from a shell. Install it
+with its installer, which puts the binary in `~/.local/bin`, verifies a SHA256 checksum, and uses
+no Homebrew. Download the script, read it, then run it:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/basecamp/fizzy-cli/master/scripts/install.sh -o "$(mktemp -d)/install.sh"
+# read the file, then: bash <that file>
+fizzy --version
+```
+
+Token mapping: the CLI reads `FIZZY_TOKEN`, but this repo names the owner's token `FIZZY_API_TOKEN`
+in `.env.local`. Pass it under the CLI's name, and never on the command line:
+
+```bash
+set -a; source .env.local; set +a          # loads FIZZY_API_TOKEN and FIZZY_BOARD
+export FIZZY_TOKEN="$FIZZY_API_TOKEN"
+fizzy doctor                               # health check: token, connectivity, board access
+fizzy board show "$FIZZY_BOARD"            # read the board
+fizzy card list --board "$FIZZY_BOARD" --json
+fizzy card list --board "$FIZZY_BOARD" --search "billing" --json
+fizzy card show <card-number>              # a card is addressed by its number
+fizzy comment list --card <card-number>
+```
+
+Writes to the shared board follow the human-only gate: `fizzy card create`, `card update`,
+`card close` and `comment create` run only with the owner's OK for that specific action. Do not run
+`fizzy setup` or `fizzy auth login TOKEN` in an agent session; those store credentials. Use the
+env var above instead. Ids come from `.env.local` at run time and are never written into this file.
