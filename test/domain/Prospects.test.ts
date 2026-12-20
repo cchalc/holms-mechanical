@@ -8,7 +8,6 @@ import {
   isFiltered,
   matches,
   searchPatchOf,
-  unavailableTypes,
   visibleRows,
   wholeNumber,
   type ProspectBoard,
@@ -106,25 +105,6 @@ describe("visibleRows", () => {
 describe("the prospects the ranking leaves out", () => {
   it("lists a likely existing account as unranked, so its page can say why it has no row", () => {
     expect(unscored().unranked.map((prospect) => prospect.prospect_id)).toEqual(["echo-existing"])
-  })
-})
-
-describe("switch signal types the catalogue marks not_available", () => {
-  it("reads the not_available types from the raw catalogue", () => {
-    expect([...unavailableTypes([JSON.stringify([
-      { type: "hiring", availability: "detected" },
-      { type: "in_house_mechanic_role", availability: "not_available" },
-      { type: "complaint" }
-    ])])]).toEqual(["in_house_mechanic_role"])
-  })
-
-  it("counts no signal of such a type on the timeline or as the top signal", () => {
-    // The decoder refuses an availability field, so the raw catalogue says it here, as the page's raw read does.
-    const raw = JSON.stringify([{ type: "in_house_mechanic_role", availability: "not_available" }])
-    const board = boardOf(decodeFindings([prospectsTopic()]), { unavailable: unavailableTypes([raw]) })
-    const alpha = board.rows.find((row) => row.prospect.prospect_id === "alpha-hauling")
-    expect(alpha?.timeline.map((entry) => entry.signal.type)).not.toContain("in_house_mechanic_role")
-    expect(alpha?.topSignal?.signal.type).not.toBe("in_house_mechanic_role")
   })
 })
 
@@ -253,7 +233,7 @@ describe("the signal window's end", () => {
 })
 
 describe("the catalogue's availability", () => {
-  it.fails("drops the signals of a type the decoded catalogue marks not_available, with no raw read", () => {
+  it("drops the signals of a type the decoded catalogue marks not_available, with no raw read", () => {
     const catalogue = fixtureFile("catalogue.json").map((entry) =>
       entry.type === "in_house_mechanic_role" ? { ...entry, availability: "not_available" } : entry
     )

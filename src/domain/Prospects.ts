@@ -107,8 +107,6 @@ export type ProspectBoard = typeof ProspectBoard.Type
 export interface ProspectInputs {
   readonly scores?: Readonly<Record<string, ScoreBreakdown>>
   readonly briefs?: Readonly<Record<string, { readonly whyNow?: string; readonly opener?: string }>>
-  // Signal types the catalogue marks not_available: a signal of one of them is not a switch signal.
-  readonly unavailable?: ReadonlySet<string>
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -152,25 +150,15 @@ const newestFirst = (a: SignalEntry, b: SignalEntry): number =>
 const withOptional = <K extends string, V>(key: K, value: V | undefined): Partial<Record<K, V>> =>
   value === undefined ? {} : ({ [key]: value } as Record<K, V>)
 
-// The signal types the catalogue marks not_available, from the raw catalogue.json texts. The decoder keeps no
-// availability field, so the page reads it here. Such a type is context, not a switch signal (the data
-// contract's amendment 2), so the board leaves its signals out.
-export const unavailableTypes = (catalogueTexts: ReadonlyArray<string>): ReadonlySet<string> =>
-  new Set(
-    catalogueTexts.flatMap((text) =>
-      (JSON.parse(text) as ReadonlyArray<{ readonly type: string; readonly availability?: string }>)
-        .filter((entry) => entry.availability === "not_available")
-        .map((entry) => entry.type)
-    )
-  )
-
 export const boardOf = (findings: Findings, inputs: ProspectInputs = {}): ProspectBoard => {
   const claims = byId(findings.claims, (claim) => claim.claim_id)
   const sources = byId(findings.sources, (source) => source.source_id)
   const competitors = byId(findings.competitors, (competitor) => competitor.competitor_id)
   const catalogue = byId(findings.catalogue, (entry) => entry.type)
   const asOf = latest(findings.signals.map((signal) => signal.observed_at))
-  const unavailable = inputs.unavailable ?? new Set<string>()
+  // A signal type the catalogue marks not_available is context, not a switch signal (the data contract's
+  // amendment 2), so the board leaves its signals out.
+  const unavailable = new Set(findings.catalogue.filter((entry) => entry.availability === "not_available").map((entry) => entry.type))
 
   // A claim's sources, each once, in the order the claims cite them.
   const sourcesOf = (claimIds: ReadonlyArray<string>): ReadonlyArray<Source> => {
