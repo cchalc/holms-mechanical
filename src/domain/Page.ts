@@ -53,16 +53,29 @@ export const isHome = (page: Page): boolean => page.slug === HomeSlug
 // A page has its own URL unless it is a draft or the home file.
 export const isRoutable = (page: Page): boolean => !page.draft && !isHome(page)
 
-// Dated pages first, newest first. Undated pages follow, by title. Returns a new array.
-export const newestFirst = (pages: ReadonlyArray<Page>): ReadonlyArray<Page> =>
-  [...pages].sort((a, b) => {
-    if (a.date !== b.date) {
-      if (a.date === undefined) return 1
-      if (b.date === undefined) return -1
-      return a.date < b.date ? 1 : -1
-    }
-    return a.title.localeCompare(b.title)
-  })
+// Dated pages first, newest first. Undated pages follow. Within one date, and among undated pages,
+// titles compare by UTF-16 code units after ASCII capitals are lower-cased; equal titles then compare
+// by their raw text, and by slug. No locale or ICU version takes part, so every runtime lists the
+// same pages in the same order, and no two distinct pages compare equal. Returns a new array.
+// Three-way comparison in UTF-16 code-unit order: -1, 0 or 1.
+const compareText = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0)
+
+const foldAsciiCapitals = (text: string): string => text.replace(/[A-Z]+/g, (run) => run.toLowerCase())
+
+const byTitleThenSlug = (a: Page, b: Page): number =>
+  compareText(foldAsciiCapitals(a.title), foldAsciiCapitals(b.title)) ||
+  compareText(a.title, b.title) ||
+  compareText(a.slug, b.slug)
+
+// Dates are YYYY-MM-DD, so their string order is date order: a later date sorts first.
+const byDateThenTitle = (a: Page, b: Page): number => {
+  if (a.date === b.date) return byTitleThenSlug(a, b)
+  if (a.date === undefined) return 1
+  if (b.date === undefined) return -1
+  return compareText(b.date, a.date)
+}
+
+export const newestFirst = (pages: ReadonlyArray<Page>): ReadonlyArray<Page> => [...pages].sort(byDateThenTitle)
 
 // What the home page lists: routable pages, newest first.
 export const listedPages = (pages: ReadonlyArray<Page>): ReadonlyArray<Page> =>
