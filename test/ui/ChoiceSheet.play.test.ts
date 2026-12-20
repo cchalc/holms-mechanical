@@ -161,7 +161,8 @@ describe("choose screen", () => {
           yield* play.click(radio("mkt-reels", "Proceed"))
           const router = yield* Router.Router
           const proceed = Sheet.set(Sheet.empty(), "mkt-reels", "proceed")
-          assert.strictEqual(router.location().url, `/holms-mechanical${CHOOSE}#${Sheet.encode(proceed)}`)
+          assert.strictEqual(router.location().url, `/holms-mechanical${CHOOSE}`)
+          assert.strictEqual(router.location().hash, `#${Sheet.encode(proceed)}`)
           assert.strictEqual(router.location().route._tag, "ProjectSection")
           yield* play.click(button("Copy share link"))
           assert.strictEqual(ctx.copied[0]?.path, `/holms-mechanical${CHOOSE}`)
