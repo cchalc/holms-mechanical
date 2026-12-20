@@ -1,5 +1,39 @@
 {
   "edges": {
+    "0048d6bbfde1d05da71d": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:00:36.026140-07:00",
+      "edge_id": "0048d6bbfde1d05da71d",
+      "edge_type": "rejected",
+      "from_change_id": "f7121e9b-809d-46e3-8795-c50920f9bdc5",
+      "rationale": "owner chose public",
+      "to_change_id": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
+      "weight": 1.0
+    },
+    "054074aece7650ad7719": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:23:49.573286-07:00",
+      "deleted_at": "2026-12-19T22:52:55.910416-07:00",
+      "deleted_with": "e371334c-ffc5-436b-b852-09e8cc36c54e@2026-12-19T22:52:55.910416-07:00",
+      "edge_id": "054074aece7650ad7719",
+      "edge_type": "leads_to",
+      "from_change_id": "e371334c-ffc5-436b-b852-09e8cc36c54e",
+      "rationale": "Considered",
+      "to_change_id": "b28e8331-8c44-4ef9-a7e3-99704a967443",
+      "weight": 1.0
+    },
+    "087801a96ffa316f5f93": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:23:50.874777-07:00",
+      "deleted_at": "2026-12-19T22:52:55.913223-07:00",
+      "deleted_with": "e371334c-ffc5-436b-b852-09e8cc36c54e@2026-12-19T22:52:55.913223-07:00",
+      "edge_id": "087801a96ffa316f5f93",
+      "edge_type": "leads_to",
+      "from_change_id": "e371334c-ffc5-436b-b852-09e8cc36c54e",
+      "rationale": "Research finding",
+      "to_change_id": "975610fc-6640-47fe-aab3-f87c7b3a774d",
+      "weight": 1.0
+    },
     "0b9ba9fad14e53b85622": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:03:21.868777-07:00",
@@ -8,6 +42,38 @@
       "from_change_id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
       "rationale": "option",
       "to_change_id": "a97bfd83-e5ec-4e8b-bc89-1ea831df1869",
+      "weight": 1.0
+    },
+    "13813c454f6626d5c908": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:23:48.875232-07:00",
+      "deleted_at": "2026-12-19T22:52:55.907582-07:00",
+      "deleted_with": "e371334c-ffc5-436b-b852-09e8cc36c54e@2026-12-19T22:52:55.907582-07:00",
+      "edge_id": "13813c454f6626d5c908",
+      "edge_type": "leads_to",
+      "from_change_id": "e371334c-ffc5-436b-b852-09e8cc36c54e",
+      "rationale": "Fleet use-case cluster",
+      "to_change_id": "43bc38b4-1f68-430a-9575-b23e3b021e73",
+      "weight": 1.0
+    },
+    "13b3bdeaff06087c42bb": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:23:50.152430-07:00",
+      "edge_id": "13b3bdeaff06087c42bb",
+      "edge_type": "chosen",
+      "from_change_id": "43bc38b4-1f68-430a-9575-b23e3b021e73",
+      "rationale": "Rule-based, data likely exists, recurring revenue",
+      "to_change_id": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+      "weight": 1.0
+    },
+    "20882e9a7542253fe07e": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:54:23.470546-07:00",
+      "edge_id": "20882e9a7542253fe07e",
+      "edge_type": "leads_to",
+      "from_change_id": "3e9f7c7f-72b5-4e6d-81a8-ae6ab0d1c501",
+      "rationale": "harness",
+      "to_change_id": "dd51e8a1-d01b-401d-91e6-b202c71352ab",
       "weight": 1.0
     },
     "2529a4aef82818da9c63": {
@@ -30,6 +96,26 @@
       "to_change_id": "04ac3d8d-7f3f-4efa-bda9-29e61d734e8f",
       "weight": 1.0
     },
+    "29b4f213a2ce9b5cf088": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:52:55.322059-07:00",
+      "edge_id": "29b4f213a2ce9b5cf088",
+      "edge_type": "leads_to",
+      "from_change_id": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+      "rationale": "Re-parented from retitled goal",
+      "to_change_id": "b28e8331-8c44-4ef9-a7e3-99704a967443",
+      "weight": 1.0
+    },
+    "3758c35b6c48e159cb63": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:55:41.869628-07:00",
+      "edge_id": "3758c35b6c48e159cb63",
+      "edge_type": "leads_to",
+      "from_change_id": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+      "rationale": "Implements prioritised portfolio",
+      "to_change_id": "8d6a3931-c34b-496e-9e45-c4c8b036bdc4",
+      "weight": 1.0
+    },
     "3c74579055ecc0bd9c0b": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:03:22.187659-07:00",
@@ -50,6 +136,50 @@
       "to_change_id": "bad905ca-4904-485c-8887-73f05d9b1163",
       "weight": 1.0
     },
+    "442db62a2dcb189204e9": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:23:51.244663-07:00",
+      "deleted_at": "2026-12-19T22:52:55.914990-07:00",
+      "deleted_with": "e371334c-ffc5-436b-b852-09e8cc36c54e@2026-12-19T22:52:55.914990-07:00",
+      "edge_id": "442db62a2dcb189204e9",
+      "edge_type": "leads_to",
+      "from_change_id": "e371334c-ffc5-436b-b852-09e8cc36c54e",
+      "rationale": "Research finding",
+      "to_change_id": "49af1cae-5ad3-4ccc-abe3-3cea4c90c3b2",
+      "weight": 1.0
+    },
+    "48747660c0dd0602b6ae": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:52:55.002972-07:00",
+      "edge_id": "48747660c0dd0602b6ae",
+      "edge_type": "leads_to",
+      "from_change_id": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+      "rationale": "Re-parented from retitled goal",
+      "to_change_id": "43bc38b4-1f68-430a-9575-b23e3b021e73",
+      "weight": 1.0
+    },
+    "48988976667db2080ea9": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:23:50.518465-07:00",
+      "edge_id": "48988976667db2080ea9",
+      "edge_type": "rejected",
+      "from_change_id": "6ea9af4f-0af6-46a3-97b2-a70a38fb93bb",
+      "rationale": "Likely solved by existing DMS / TireConnect",
+      "to_change_id": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+      "weight": 1.0
+    },
+    "4963dd733f7265ac9c6d": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:23:51.059104-07:00",
+      "deleted_at": "2026-12-19T22:52:55.914101-07:00",
+      "deleted_with": "e371334c-ffc5-436b-b852-09e8cc36c54e@2026-12-19T22:52:55.914101-07:00",
+      "edge_id": "4963dd733f7265ac9c6d",
+      "edge_type": "leads_to",
+      "from_change_id": "e371334c-ffc5-436b-b852-09e8cc36c54e",
+      "rationale": "Research finding",
+      "to_change_id": "6bb4077b-e978-43cf-9cf9-b86d23c32e7b",
+      "weight": 1.0
+    },
     "4fe204889b23986a2449": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:19:46.835273-07:00",
@@ -58,6 +188,46 @@
       "from_change_id": "799bb3d3-b0cc-4ee3-849c-53a958a9ff7c",
       "rationale": "merged",
       "to_change_id": "96c91d06-6f28-42d5-b76a-bfd52f8497b4",
+      "weight": 1.0
+    },
+    "5048416aa52abd56b4c6": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:00:36.182254-07:00",
+      "edge_id": "5048416aa52abd56b4c6",
+      "edge_type": "enables",
+      "from_change_id": "8d6a3931-c34b-496e-9e45-c4c8b036bdc4",
+      "rationale": "Unblocked the merge gate",
+      "to_change_id": "8868abdb-3d21-470a-98c3-839aa04b91a2",
+      "weight": 1.0
+    },
+    "576407bdcaf817bda2b2": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:52:55.612397-07:00",
+      "edge_id": "576407bdcaf817bda2b2",
+      "edge_type": "leads_to",
+      "from_change_id": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+      "rationale": "Re-parented from retitled goal",
+      "to_change_id": "975610fc-6640-47fe-aab3-f87c7b3a774d",
+      "weight": 1.0
+    },
+    "59558a7c175f293c326a": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:23:50.682576-07:00",
+      "edge_id": "59558a7c175f293c326a",
+      "edge_type": "rejected",
+      "from_change_id": "e1537465-a0d5-41a5-a5d4-6dfa7ee28768",
+      "rationale": "Ontology entity-to-table mapping undocumented; maturity unclear",
+      "to_change_id": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+      "weight": 1.0
+    },
+    "5c4c54182e9a2be3b59b": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:52:55.503920-07:00",
+      "edge_id": "5c4c54182e9a2be3b59b",
+      "edge_type": "leads_to",
+      "from_change_id": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+      "rationale": "Re-parented from retitled goal",
+      "to_change_id": "e1537465-a0d5-41a5-a5d4-6dfa7ee28768",
       "weight": 1.0
     },
     "60ad595082d55c18f802": {
@@ -70,6 +240,36 @@
       "to_change_id": "15d4d1c9-48f1-4c74-8a89-51a271c9d43e",
       "weight": 1.0
     },
+    "648dbcbbad9c11535f5a": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:00:27.605192-07:00",
+      "edge_id": "648dbcbbad9c11535f5a",
+      "edge_type": "leads_to",
+      "from_change_id": "30493825-8724-43cf-a60f-c9c4028c21b8",
+      "rationale": "approach considered",
+      "to_change_id": "74201090-0303-4121-a1e5-25c496a4682e",
+      "weight": 1.0
+    },
+    "6776b801d66a5e26e50c": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:00:27.132431-07:00",
+      "edge_id": "6776b801d66a5e26e50c",
+      "edge_type": "leads_to",
+      "from_change_id": "30493825-8724-43cf-a60f-c9c4028c21b8",
+      "rationale": "approach considered",
+      "to_change_id": "613cf011-89bb-470f-9fe0-00d593d0b776",
+      "weight": 1.0
+    },
+    "68ea9a44d6d086c6acf0": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:00:36.216180-07:00",
+      "edge_id": "68ea9a44d6d086c6acf0",
+      "edge_type": "rejected",
+      "from_change_id": "74201090-0303-4121-a1e5-25c496a4682e",
+      "rationale": "the site and research answer most intake questions; open ones go to the owner list",
+      "to_change_id": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
+      "weight": 1.0
+    },
     "73f28b3735c77e9695cc": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:03:22.051714-07:00",
@@ -78,6 +278,16 @@
       "from_change_id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
       "rationale": "vcs",
       "to_change_id": "c2e03ff2-3537-497b-aede-f7d5f4a8927a",
+      "weight": 1.0
+    },
+    "7b60380898bb091fc1ca": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:54:23.131321-07:00",
+      "edge_id": "7b60380898bb091fc1ca",
+      "edge_type": "leads_to",
+      "from_change_id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+      "rationale": "harness",
+      "to_change_id": "2eace5b0-4bad-489c-b157-60a84cc9f38c",
       "weight": 1.0
     },
     "7bf7da1cf9795535c2e9": {
@@ -100,6 +310,28 @@
       "to_change_id": "96c91d06-6f28-42d5-b76a-bfd52f8497b4",
       "weight": 1.0
     },
+    "80dcd6de2691c88f7649": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:23:50.238670-07:00",
+      "edge_id": "80dcd6de2691c88f7649",
+      "edge_type": "chosen",
+      "from_change_id": "29a0af1d-f829-4c01-b0aa-34fe1eb8c05e",
+      "rationale": "Margin check is direct money recovery",
+      "to_change_id": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+      "weight": 1.0
+    },
+    "89558bc2a6d18de44658": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:23:49.385413-07:00",
+      "deleted_at": "2026-12-19T22:52:55.909440-07:00",
+      "deleted_with": "e371334c-ffc5-436b-b852-09e8cc36c54e@2026-12-19T22:52:55.909440-07:00",
+      "edge_id": "89558bc2a6d18de44658",
+      "edge_type": "leads_to",
+      "from_change_id": "e371334c-ffc5-436b-b852-09e8cc36c54e",
+      "rationale": "Retail ops cluster",
+      "to_change_id": "9bf2674d-e59c-48f8-80e6-e182fd54172e",
+      "weight": 1.0
+    },
     "9029517ce3676b53cf7e": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:03:22.451345-07:00",
@@ -108,6 +340,184 @@
       "from_change_id": "4e0d37d5-6fa6-4265-a29e-a61d743daa78",
       "rationale": "implemented",
       "to_change_id": "04ac3d8d-7f3f-4efa-bda9-29e61d734e8f",
+      "weight": 1.0
+    },
+    "9ee5902e4496b74215f0": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:23:50.418614-07:00",
+      "edge_id": "9ee5902e4496b74215f0",
+      "edge_type": "rejected",
+      "from_change_id": "b28e8331-8c44-4ef9-a7e3-99704a967443",
+      "rationale": "Too little data for one shop; partner with telematics vendors later",
+      "to_change_id": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+      "weight": 1.0
+    },
+    "a9f0aacc05eb5ff89ac8": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:52:55.414715-07:00",
+      "edge_id": "a9f0aacc05eb5ff89ac8",
+      "edge_type": "leads_to",
+      "from_change_id": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+      "rationale": "Re-parented from retitled goal",
+      "to_change_id": "6ea9af4f-0af6-46a3-97b2-a70a38fb93bb",
+      "weight": 1.0
+    },
+    "a9f7fc3b12164f980ade": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:52:55.222714-07:00",
+      "edge_id": "a9f7fc3b12164f980ade",
+      "edge_type": "leads_to",
+      "from_change_id": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+      "rationale": "Re-parented from retitled goal",
+      "to_change_id": "9bf2674d-e59c-48f8-80e6-e182fd54172e",
+      "weight": 1.0
+    },
+    "b57a51a5effca3a12b08": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:00:35.825558-07:00",
+      "edge_id": "b57a51a5effca3a12b08",
+      "edge_type": "chosen",
+      "from_change_id": "4a85c370-96a6-4135-a52b-da183fb37589",
+      "rationale": "eight research pages already cover facts, personas and channels",
+      "to_change_id": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
+      "weight": 1.0
+    },
+    "ba048624b5b69039b518": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:54:23.198655-07:00",
+      "edge_id": "ba048624b5b69039b518",
+      "edge_type": "leads_to",
+      "from_change_id": "2eace5b0-4bad-489c-b157-60a84cc9f38c",
+      "rationale": "harness",
+      "to_change_id": "11f867ba-d94f-4216-89f1-deb3dab28510",
+      "weight": 1.0
+    },
+    "bfeb1262f2623d3d3fd6": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:00:27.233264-07:00",
+      "edge_id": "bfeb1262f2623d3d3fd6",
+      "edge_type": "leads_to",
+      "from_change_id": "30493825-8724-43cf-a60f-c9c4028c21b8",
+      "rationale": "approach considered",
+      "to_change_id": "f7121e9b-809d-46e3-8795-c50920f9bdc5",
+      "weight": 1.0
+    },
+    "c635bda9c3889398e7d3": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:54:23.266171-07:00",
+      "edge_id": "c635bda9c3889398e7d3",
+      "edge_type": "leads_to",
+      "from_change_id": "2eace5b0-4bad-489c-b157-60a84cc9f38c",
+      "rationale": "harness",
+      "to_change_id": "3e9f7c7f-72b5-4e6d-81a8-ae6ab0d1c501",
+      "weight": 1.0
+    },
+    "d10f72967a68762c9867": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:52:55.092040-07:00",
+      "edge_id": "d10f72967a68762c9867",
+      "edge_type": "leads_to",
+      "from_change_id": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+      "rationale": "Re-parented from retitled goal",
+      "to_change_id": "29a0af1d-f829-4c01-b0aa-34fe1eb8c05e",
+      "weight": 1.0
+    },
+    "d6a49c74175bd45c2cad": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:23:49.969078-07:00",
+      "deleted_at": "2026-12-19T22:52:55.912330-07:00",
+      "deleted_with": "e371334c-ffc5-436b-b852-09e8cc36c54e@2026-12-19T22:52:55.912330-07:00",
+      "edge_id": "d6a49c74175bd45c2cad",
+      "edge_type": "leads_to",
+      "from_change_id": "e371334c-ffc5-436b-b852-09e8cc36c54e",
+      "rationale": "Considered",
+      "to_change_id": "e1537465-a0d5-41a5-a5d4-6dfa7ee28768",
+      "weight": 1.0
+    },
+    "d74273f10f7245c54dbd": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:58:07.368890-07:00",
+      "deleted_at": "2026-12-19T23:00:35.329083-07:00",
+      "deleted_with": "4e4d2686-4157-44b1-8dc4-bf8d655dbb5a@2026-12-19T23:00:35.329083-07:00",
+      "edge_id": "d74273f10f7245c54dbd",
+      "edge_type": "leads_to",
+      "from_change_id": "8d6a3931-c34b-496e-9e45-c4c8b036bdc4",
+      "rationale": "Result of writing the pages",
+      "to_change_id": "4e4d2686-4157-44b1-8dc4-bf8d655dbb5a",
+      "weight": 1.0
+    },
+    "daa24df2033bbe3935a1": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:23:49.097862-07:00",
+      "deleted_at": "2026-12-19T22:52:55.908532-07:00",
+      "deleted_with": "e371334c-ffc5-436b-b852-09e8cc36c54e@2026-12-19T22:52:55.908532-07:00",
+      "edge_id": "daa24df2033bbe3935a1",
+      "edge_type": "leads_to",
+      "from_change_id": "e371334c-ffc5-436b-b852-09e8cc36c54e",
+      "rationale": "Document AI cluster",
+      "to_change_id": "29a0af1d-f829-4c01-b0aa-34fe1eb8c05e",
+      "weight": 1.0
+    },
+    "dbdf9f6024ff2e2e18dd": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:00:35.760091-07:00",
+      "edge_id": "dbdf9f6024ff2e2e18dd",
+      "edge_type": "leads_to",
+      "from_change_id": "8d6a3931-c34b-496e-9e45-c4c8b036bdc4",
+      "rationale": "Result of writing the pages",
+      "to_change_id": "e44e916f-9e0a-4c67-823a-af0b333ea1d2",
+      "weight": 1.0
+    },
+    "e6b6d235e2efb07c840c": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:52:55.792460-07:00",
+      "edge_id": "e6b6d235e2efb07c840c",
+      "edge_type": "leads_to",
+      "from_change_id": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+      "rationale": "Re-parented from retitled goal",
+      "to_change_id": "49af1cae-5ad3-4ccc-abe3-3cea4c90c3b2",
+      "weight": 1.0
+    },
+    "ea0fbe738980529999d1": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:23:50.325933-07:00",
+      "edge_id": "ea0fbe738980529999d1",
+      "edge_type": "chosen",
+      "from_change_id": "9bf2674d-e59c-48f8-80e6-e182fd54172e",
+      "rationale": "Declined work is the top revenue lever",
+      "to_change_id": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+      "weight": 1.0
+    },
+    "efc162ea288630e4cefe": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:23:49.757101-07:00",
+      "deleted_at": "2026-12-19T22:52:55.911369-07:00",
+      "deleted_with": "e371334c-ffc5-436b-b852-09e8cc36c54e@2026-12-19T22:52:55.911369-07:00",
+      "edge_id": "efc162ea288630e4cefe",
+      "edge_type": "leads_to",
+      "from_change_id": "e371334c-ffc5-436b-b852-09e8cc36c54e",
+      "rationale": "Considered",
+      "to_change_id": "6ea9af4f-0af6-46a3-97b2-a70a38fb93bb",
+      "weight": 1.0
+    },
+    "f0b9a7abb44fa6d7985b": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:54:23.402639-07:00",
+      "edge_id": "f0b9a7abb44fa6d7985b",
+      "edge_type": "leads_to",
+      "from_change_id": "11f867ba-d94f-4216-89f1-deb3dab28510",
+      "rationale": "harness",
+      "to_change_id": "a8d7eb1c-1be0-49f4-a99b-ca1e3b5bfda7",
+      "weight": 1.0
+    },
+    "f22aaf30c5524c524ac3": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:00:27.406912-07:00",
+      "edge_id": "f22aaf30c5524c524ac3",
+      "edge_type": "leads_to",
+      "from_change_id": "30493825-8724-43cf-a60f-c9c4028c21b8",
+      "rationale": "approach considered",
+      "to_change_id": "4a85c370-96a6-4135-a52b-da183fb37589",
       "weight": 1.0
     },
     "f2ab362ee6c0cba3658b": {
@@ -120,6 +530,16 @@
       "to_change_id": "f70d725f-ca40-4d4e-8fb9-c0d45501905f",
       "weight": 1.0
     },
+    "f3c958a59121d84a6b5a": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:52:55.701520-07:00",
+      "edge_id": "f3c958a59121d84a6b5a",
+      "edge_type": "leads_to",
+      "from_change_id": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+      "rationale": "Re-parented from retitled goal",
+      "to_change_id": "6bb4077b-e978-43cf-9cf9-b86d23c32e7b",
+      "weight": 1.0
+    },
     "f54020e5096198082974": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:03:22.525866-07:00",
@@ -130,6 +550,16 @@
       "to_change_id": "04ac3d8d-7f3f-4efa-bda9-29e61d734e8f",
       "weight": 1.0
     },
+    "f67b91a6ca645196da95": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:00:35.547132-07:00",
+      "edge_id": "f67b91a6ca645196da95",
+      "edge_type": "chosen",
+      "from_change_id": "613cf011-89bb-470f-9fe0-00d593d0b776",
+      "rationale": "owner said shop details may be public",
+      "to_change_id": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
+      "weight": 1.0
+    },
     "fc5ff5238e25c9d6ead8": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:03:22.596403-07:00",
@@ -138,6 +568,16 @@
       "from_change_id": "99a3ffd0-9444-4109-a771-61c6231d8bc7",
       "rationale": "implemented",
       "to_change_id": "04ac3d8d-7f3f-4efa-bda9-29e61d734e8f",
+      "weight": 1.0
+    },
+    "fd3d4d34365b548f21e2": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:54:23.333277-07:00",
+      "edge_id": "fd3d4d34365b548f21e2",
+      "edge_type": "leads_to",
+      "from_change_id": "2eace5b0-4bad-489c-b157-60a84cc9f38c",
+      "rationale": "harness",
+      "to_change_id": "fdb99799-e044-497a-94bc-855c9e1e0a48",
       "weight": 1.0
     }
   },
@@ -156,6 +596,34 @@
       "title": "Foundation: devenv/direnv, agent guide and behaviors, toolchain and gate, CI and tracker docs",
       "updated_at": "2026-12-19T22:03:31.744154-07:00"
     },
+    "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab": {
+      "author": "Christopher Chalcraft",
+      "change_id": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+      "created_at": "2026-12-19T22:52:54.907814-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 85,
+        "prompt": "Let's take a look at some of the services: https://holmsmechanical.ca/fleet-services/ for example plus many of the others and let's break down the use cases into some things that can be done with tech and automation and ideally built on [analytics platform]. Fleet management apps, predictive maintenance, nice app views of schedules and services which we can prototype up in this typescript app. automated invoice and contract analysis. On [analytics platform] we can ingest pdfs and organize them into a consistent data model and unity ontology [analytics platform docs URL] . Again we are just in the planning mode. I am going to create another analytics repo where we can build out some of the solutions on [analytics platform]. But for now let's focus more on the business use case and what those models might look like. Act like a true business owner and make sure that we prioritize things and attempt things that are feasible. USe subagents to research each of the use cases and create a list of what we might be able to do with automation."
+      },
+      "node_type": "goal",
+      "status": "completed",
+      "title": "Break Holm's Mechanical services into prioritised automation use cases (TS prototypes + analytics platform)",
+      "updated_at": "2026-12-19T22:58:16.111211-07:00"
+    },
+    "11f867ba-d94f-4216-89f1-deb3dab28510": {
+      "author": "Christopher Chalcraft",
+      "change_id": "11f867ba-d94f-4216-89f1-deb3dab28510",
+      "created_at": "2026-12-19T22:54:22.533472-07:00",
+      "metadata": {
+        "branch": "main",
+        "commit": "e381e45c6afd1ab4abdafbfd966c2bc61588c0a86c7105e1c0825314fb7c1f2e",
+        "confidence": 80
+      },
+      "node_type": "decision",
+      "status": "pending",
+      "title": "Load App through Vite SSR under Bun for the tear model test; keep import.meta.glob",
+      "updated_at": "2026-12-19T22:54:22.533472-07:00"
+    },
     "15d4d1c9-48f1-4c74-8a89-51a271c9d43e": {
       "author": "Christopher Chalcraft",
       "change_id": "15d4d1c9-48f1-4c74-8a89-51a271c9d43e",
@@ -169,6 +637,100 @@
       "title": "Smithers spike: CLI rc.23 (rc.28 gone); default flow seat is Claude; needs jj>=0.46; kept in a separate sandbox",
       "updated_at": "2026-12-19T22:13:05.837440-07:00"
     },
+    "29a0af1d-f829-4c01-b0aa-34fe1eb8c05e": {
+      "author": "Christopher Chalcraft",
+      "change_id": "29a0af1d-f829-4c01-b0aa-34fe1eb8c05e",
+      "created_at": "2026-12-19T22:23:48.975192-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 80
+      },
+      "node_type": "option",
+      "status": "completed",
+      "title": "Documents: supplier invoice-to-RO margin check, price alerts, warranty and contract extraction",
+      "updated_at": "2026-12-19T22:23:51.746190-07:00"
+    },
+    "2eace5b0-4bad-489c-b157-60a84cc9f38c": {
+      "author": "Christopher Chalcraft",
+      "change_id": "2eace5b0-4bad-489c-b157-60a84cc9f38c",
+      "created_at": "2026-12-19T22:54:22.433105-07:00",
+      "metadata": {
+        "branch": "main",
+        "commit": "e381e45c6afd1ab4abdafbfd966c2bc61588c0a86c7105e1c0825314fb7c1f2e",
+        "confidence": 85
+      },
+      "node_type": "goal",
+      "status": "pending",
+      "title": "Test harness: tear property, tear model and Bombadil layers",
+      "updated_at": "2026-12-19T22:54:22.433105-07:00"
+    },
+    "30493825-8724-43cf-a60f-c9c4028c21b8": {
+      "author": "Christopher Chalcraft",
+      "change_id": "30493825-8724-43cf-a60f-c9c4028c21b8",
+      "created_at": "2026-12-19T23:00:12.508330-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 85,
+        "prompt": "The links\n\nFree five:\n\n- Marketing Skills — 50+ marketing playbooks for Claude Code/Codex/Cursor (npx skills add coreyhaines31/marketingskills)\n- Pomelli — Google Labs, learns the shop's brand from its website, makes on-brand posts/campaigns/promo videos\n- Tesseract — free AI video editor for phone footage\n- HyperFrames — animated promo/explainer videos from a description (GitHub)\n- Kit — email list/newsletters, free to 10,000 subscribers\n\nPaid five:\n\n- Spyglass — competitor ads/posts research, $10 first month then $20\n- Playad — AI paid-ads manager, from $39/mo + ad spend\n- Frase — SEO/AI-search content, $69/mo\n- VideoDatabase — viral video hook research, $79/mo (via Dave's page)\n- Gojiberry — LinkedIn lead gen, $99/mo (B2B only, skip for a shop)\n\nBench worth knowing: Buffer — schedules posts incl. Google Business Profile, free tier. Dave's full breakdown: davecto.com/resources/marketing-team-of-zero\n\nFraming it as one cohesive project\n\nDon't pitch ten tools. Pitch one outcome: “30 days to more booked jobs, without hiring a marketer.” Dave's own table says local service = Pomelli + Buffer first, Tesseract added — that's the core. Everything else is phase 2.\n\nThe system, in funnel order:\n\n1. Brain — Marketing Skills. Install it, feed it the shop: services, prices, neighbourhood, what makes them trustworthy (warranty, loaners, honest estimates). Every other tool's output gets written/checked against this context so it doesn't sound generic.\n2. Get found — Google Business Profile + Pomelli. For auto repair, Google Maps is the storefront. Pomelli generates the on-brand posts/photos; Buffer schedules them to Google, Instagram, Facebook. Weekly: one offer post (brake special, seasonal tire swap), one trust post (tech spotlight, before/after), one review highlight.\n3. Show the work — Tesseract. Mechanic films 60 seconds on a phone: “this noise means your wheel bearing is done.” Tesseract cuts it to a captioned 30-second Reel. Three a week beats one polished ad. HyperFrames only for a one-off shop intro video.\n4. Keep them — Kit. Collect emails at the counter/invoice (“free seasonal checklist”), send a monthly reminder: oil due, winter tires, AC check. Retention is where a shop's margin lives; email is the channel no algorithm controls.\n5. Phase 2, only if phase 1 moves calls: Spyglass to see what competing shops advertise, Playad to run small local Meta/Google ads to the winning offer, Frase for “brake repair near me”-style pages. Skip Gojiberry (LinkedIn, wrong world) and VideoDatabase (hooks are easy to steal manually).\n\nRules that make it cohesive, straight from Dave: each tool gets one job, nothing posts or sends without your friend approving it, and you pick one number up front — calls booked — and review at 30 days. If it didn't move, cancel the paid stuff and keep the free core.\n\nI need to use these to help kickstart the branding and marketing strategy."
+      },
+      "node_type": "goal",
+      "status": "active",
+      "title": "Marketing kickstart: 30 days to more booked jobs for Holm's Mechanical",
+      "updated_at": "2026-12-19T23:00:37.044177-07:00"
+    },
+    "3e9f7c7f-72b5-4e6d-81a8-ae6ab0d1c501": {
+      "author": "Christopher Chalcraft",
+      "change_id": "3e9f7c7f-72b5-4e6d-81a8-ae6ab0d1c501",
+      "created_at": "2026-12-19T22:54:22.627848-07:00",
+      "metadata": {
+        "branch": "main",
+        "commit": "e381e45c6afd1ab4abdafbfd966c2bc61588c0a86c7105e1c0825314fb7c1f2e",
+        "confidence": 80
+      },
+      "node_type": "decision",
+      "status": "pending",
+      "title": "Drive Bombadil with the pinned npm binary and chrome-headless-shell (CHROME or the puppeteer cache)",
+      "updated_at": "2026-12-19T22:54:22.627848-07:00"
+    },
+    "43bc38b4-1f68-430a-9575-b23e3b021e73": {
+      "author": "Christopher Chalcraft",
+      "change_id": "43bc38b4-1f68-430a-9575-b23e3b021e73",
+      "created_at": "2026-12-19T22:23:48.786282-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 85
+      },
+      "node_type": "option",
+      "status": "completed",
+      "title": "Fleet: CVSE compliance calendar + odometer due-soon board + read-only portal",
+      "updated_at": "2026-12-19T22:23:51.617495-07:00"
+    },
+    "49af1cae-5ad3-4ccc-abe3-3cea4c90c3b2": {
+      "author": "Christopher Chalcraft",
+      "change_id": "49af1cae-5ad3-4ccc-abe3-3cea4c90c3b2",
+      "created_at": "2026-12-19T22:23:51.154291-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 75
+      },
+      "node_type": "observation",
+      "status": "completed",
+      "title": "ai_parse_document needs DBR 17.3+ and region/tier checks; ai_query does not accept PDFs; ai_extract v2.1 gives citations and confidence",
+      "updated_at": "2026-12-19T22:23:51.154291-07:00"
+    },
+    "4a85c370-96a6-4135-a52b-da183fb37589": {
+      "author": "Christopher Chalcraft",
+      "change_id": "4a85c370-96a6-4135-a52b-da183fb37589",
+      "created_at": "2026-12-19T23:00:20.150066-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 85
+      },
+      "node_type": "option",
+      "status": "completed",
+      "title": "Build on the content/market-research pages instead of a fresh owner intake",
+      "updated_at": "2026-12-19T23:00:36.831705-07:00"
+    },
     "4e0d37d5-6fa6-4265-a29e-a61d743daa78": {
       "author": "Christopher Chalcraft",
       "change_id": "4e0d37d5-6fa6-4265-a29e-a61d743daa78",
@@ -181,6 +743,73 @@
       "status": "pending",
       "title": "Pin all dev deps up front on main so parallel streams never fight over pnpm-lock.yaml",
       "updated_at": "2026-12-19T22:01:43.414820-07:00"
+    },
+    "4e4d2686-4157-44b1-8dc4-bf8d655dbb5a": {
+      "author": "Christopher Chalcraft",
+      "change_id": "4e4d2686-4157-44b1-8dc4-bf8d655dbb5a",
+      "created_at": "2026-12-19T22:58:07.280906-07:00",
+      "deleted_at": "2026-12-19T23:00:35.327828-07:00",
+      "metadata": {
+        "branch": "main",
+        "commit": "0820b1e455012aa15c2ebb7ce3da27107e899b190f3d7b32d2093166e8d396be",
+        "confidence": 90
+      },
+      "node_type": "outcome",
+      "status": "completed",
+      "title": "Roadmap, use-case, data-model and owner-question pages render; just check green",
+      "updated_at": "2026-12-19T22:58:07.280906-07:00"
+    },
+    "613cf011-89bb-470f-9fe0-00d593d0b776": {
+      "author": "Christopher Chalcraft",
+      "change_id": "613cf011-89bb-470f-9fe0-00d593d0b776",
+      "created_at": "2026-12-19T23:00:19.918774-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 80
+      },
+      "node_type": "option",
+      "status": "completed",
+      "title": "Publish shop facts publicly in content/ (owner said all of it may be public)",
+      "updated_at": "2026-12-19T23:00:36.733624-07:00"
+    },
+    "6bb4077b-e978-43cf-9cf9-b86d23c32e7b": {
+      "author": "Christopher Chalcraft",
+      "change_id": "6bb4077b-e978-43cf-9cf9-b86d23c32e7b",
+      "created_at": "2026-12-19T22:23:50.972227-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 75
+      },
+      "node_type": "observation",
+      "status": "completed",
+      "title": "Unity Ontology docs describe a Genie context layer (metric views, domains, certified data); no documented entity/table mapping or GA status",
+      "updated_at": "2026-12-19T22:23:50.972227-07:00"
+    },
+    "6ea9af4f-0af6-46a3-97b2-a70a38fb93bb": {
+      "author": "Christopher Chalcraft",
+      "change_id": "6ea9af4f-0af6-46a3-97b2-a70a38fb93bb",
+      "created_at": "2026-12-19T22:23:49.670380-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 25
+      },
+      "node_type": "option",
+      "status": "rejected",
+      "title": "Custom service reminders and courtesy-car calendar",
+      "updated_at": "2026-12-19T22:23:51.443515-07:00"
+    },
+    "74201090-0303-4121-a1e5-25c496a4682e": {
+      "author": "Christopher Chalcraft",
+      "change_id": "74201090-0303-4121-a1e5-25c496a4682e",
+      "created_at": "2026-12-19T23:00:20.310415-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 50
+      },
+      "node_type": "option",
+      "status": "rejected",
+      "title": "Fresh owner intake questionnaire before any drafts",
+      "updated_at": "2026-12-19T23:00:36.623463-07:00"
     },
     "799bb3d3-b0cc-4ee3-849c-53a958a9ff7c": {
       "author": "Christopher Chalcraft",
@@ -209,6 +838,45 @@
       "title": "Set up project plumbing so content work can start in parallel",
       "updated_at": "2026-12-19T22:03:31.818644-07:00"
     },
+    "8868abdb-3d21-470a-98c3-839aa04b91a2": {
+      "author": "Christopher Chalcraft",
+      "change_id": "8868abdb-3d21-470a-98c3-839aa04b91a2",
+      "created_at": "2026-12-19T23:00:35.994217-07:00",
+      "metadata": {
+        "branch": "main",
+        "commit": "f2d2d8d8798b28cc1039a14c448c5b1cfca6e0f48d9a47bb0b46acb4ef02e689",
+        "confidence": 90,
+        "files": [
+          "test/content/Content.test.ts"
+        ]
+      },
+      "node_type": "action",
+      "status": "completed",
+      "title": "Relax content-store test to an open page set so content streams can merge",
+      "updated_at": "2026-12-19T23:00:36.371054-07:00"
+    },
+    "8d6a3931-c34b-496e-9e45-c4c8b036bdc4": {
+      "author": "Christopher Chalcraft",
+      "change_id": "8d6a3931-c34b-496e-9e45-c4c8b036bdc4",
+      "created_at": "2026-12-19T22:55:41.754813-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 85,
+        "files": [
+          "content/automation-roadmap.md",
+          "content/use-cases-fleet.md",
+          "content/use-cases-documents.md",
+          "content/use-cases-shop-ops.md",
+          "content/data-model.md",
+          "content/questions-for-the-owner.md",
+          "CONTEXT.md"
+        ]
+      },
+      "node_type": "action",
+      "status": "completed",
+      "title": "Write automation roadmap content pages, data model and CONTEXT.md glossary",
+      "updated_at": "2026-12-19T22:58:07.452514-07:00"
+    },
     "96c91d06-6f28-42d5-b76a-bfd52f8497b4": {
       "author": "Christopher Chalcraft",
       "change_id": "96c91d06-6f28-42d5-b76a-bfd52f8497b4",
@@ -223,6 +891,19 @@
       "title": "Fizzy mirror merged: --no-comment everywhere, map file committed (numbers only), hosted MCP, CLI outside repo",
       "updated_at": "2026-12-19T22:19:46.763026-07:00"
     },
+    "975610fc-6640-47fe-aab3-f87c7b3a774d": {
+      "author": "Christopher Chalcraft",
+      "change_id": "975610fc-6640-47fe-aab3-f87c7b3a774d",
+      "created_at": "2026-12-19T22:23:50.784358-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 75
+      },
+      "node_type": "observation",
+      "status": "completed",
+      "title": "Booking runs on TireConnect (webhooks, no bulk export); shop management system holding ROs is unknown and gates everything",
+      "updated_at": "2026-12-19T22:23:50.784358-07:00"
+    },
     "99a3ffd0-9444-4109-a771-61c6231d8bc7": {
       "author": "Christopher Chalcraft",
       "change_id": "99a3ffd0-9444-4109-a771-61c6231d8bc7",
@@ -236,6 +917,33 @@
       "title": "Use Effect UI; Foldkit is its predecessor and gets only critical fixes",
       "updated_at": "2026-12-19T22:03:31.668791-07:00"
     },
+    "9bf2674d-e59c-48f8-80e6-e182fd54172e": {
+      "author": "Christopher Chalcraft",
+      "change_id": "9bf2674d-e59c-48f8-80e6-e182fd54172e",
+      "created_at": "2026-12-19T22:23:49.261324-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 80
+      },
+      "node_type": "option",
+      "status": "completed",
+      "title": "Shop ops: declined-work pipeline, tire changeover forecast, storage rack tracker",
+      "updated_at": "2026-12-19T22:23:51.851740-07:00"
+    },
+    "a8d7eb1c-1be0-49f4-a99b-ca1e3b5bfda7": {
+      "author": "Christopher Chalcraft",
+      "change_id": "a8d7eb1c-1be0-49f4-a99b-ca1e3b5bfda7",
+      "created_at": "2026-12-19T22:54:22.897127-07:00",
+      "metadata": {
+        "branch": "main",
+        "commit": "e381e45c6afd1ab4abdafbfd966c2bc61588c0a86c7105e1c0825314fb7c1f2e",
+        "confidence": 90
+      },
+      "node_type": "outcome",
+      "status": "completed",
+      "title": "tear plants caught: slug bug shrinks to Z.md; App navigation bug fails at 2 steps; both replay",
+      "updated_at": "2026-12-19T22:54:22.897127-07:00"
+    },
     "a97bfd83-e5ec-4e8b-bc89-1ea831df1869": {
       "author": "Christopher Chalcraft",
       "change_id": "a97bfd83-e5ec-4e8b-bc89-1ea831df1869",
@@ -248,6 +956,45 @@
       "status": "rejected",
       "title": "Foldkit 0.x",
       "updated_at": "2026-12-19T22:03:11.885134-07:00"
+    },
+    "b28e8331-8c44-4ef9-a7e3-99704a967443": {
+      "author": "Christopher Chalcraft",
+      "change_id": "b28e8331-8c44-4ef9-a7e3-99704a967443",
+      "created_at": "2026-12-19T22:23:49.483978-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 20
+      },
+      "node_type": "option",
+      "status": "rejected",
+      "title": "Build ML failure prediction without telematics",
+      "updated_at": "2026-12-19T22:23:51.333439-07:00"
+    },
+    "b467cea4-a9eb-4ed8-8948-99104d2801a6": {
+      "author": "Christopher Chalcraft",
+      "change_id": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+      "created_at": "2026-12-19T22:23:50.064181-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 80
+      },
+      "node_type": "decision",
+      "status": "completed",
+      "title": "Prioritise Tier 0 data foundation + Tier 1 (CVSE calendar, due-soon board, declined work, invoice margin check); UC tables + metric views, Ontology layered on top",
+      "updated_at": "2026-12-19T22:23:51.942496-07:00"
+    },
+    "b7252f0f-6f9e-402c-8f13-45f6fe598c37": {
+      "author": "Christopher Chalcraft",
+      "change_id": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
+      "created_at": "2026-12-19T23:00:27.784999-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 85
+      },
+      "node_type": "decision",
+      "status": "completed",
+      "title": "Publish public shop facts; build strategy and drafts on the existing market research; four deliverables (pages, issues, skills, first-week drafts)",
+      "updated_at": "2026-12-19T23:00:36.932977-07:00"
     },
     "bad905ca-4904-485c-8887-73f05d9b1163": {
       "author": "Christopher Chalcraft",
@@ -275,6 +1022,20 @@
       "title": "jj colocated in primary only; Worktrunk git worktrees per stream (wt has no jj workspace support)",
       "updated_at": "2026-12-19T22:01:43.327140-07:00"
     },
+    "dd51e8a1-d01b-401d-91e6-b202c71352ab": {
+      "author": "Christopher Chalcraft",
+      "change_id": "dd51e8a1-d01b-401d-91e6-b202c71352ab",
+      "created_at": "2026-12-19T22:54:22.996346-07:00",
+      "metadata": {
+        "branch": "main",
+        "commit": "e381e45c6afd1ab4abdafbfd966c2bc61588c0a86c7105e1c0825314fb7c1f2e",
+        "confidence": 90
+      },
+      "node_type": "outcome",
+      "status": "completed",
+      "title": "test-ui passes in ~62s; planted second h1 exits 2 as everyPageHasOneH1",
+      "updated_at": "2026-12-19T22:54:22.996346-07:00"
+    },
     "ddd4d183-a40e-4722-b06b-9ef11f123993": {
       "author": "Christopher Chalcraft",
       "change_id": "ddd4d183-a40e-4722-b06b-9ef11f123993",
@@ -289,6 +1050,48 @@
       "title": "[redacted]",
       "updated_at": "2026-12-19T22:01:43.601020-07:00"
     },
+    "e1537465-a0d5-41a5-a5d4-6dfa7ee28768": {
+      "author": "Christopher Chalcraft",
+      "change_id": "e1537465-a0d5-41a5-a5d4-6dfa7ee28768",
+      "created_at": "2026-12-19T22:23:49.855810-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 30
+      },
+      "node_type": "option",
+      "status": "rejected",
+      "title": "Model on Unity Ontology as the system of record",
+      "updated_at": "2026-12-19T22:23:51.529573-07:00"
+    },
+    "e371334c-ffc5-436b-b852-09e8cc36c54e": {
+      "author": "Christopher Chalcraft",
+      "change_id": "e371334c-ffc5-436b-b852-09e8cc36c54e",
+      "created_at": "2026-12-19T22:23:33.152800-07:00",
+      "deleted_at": "2026-12-19T22:52:55.906323-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 85,
+        "prompt": "Let's take a look at some of the services: https://holmsmechanical.ca/fleet-services/ for example plus many of the others and let's break down the use cases into some things that can be done with tech and automation and ideally built on [analytics platform]. Fleet management apps, predictive maintenance, nice app views of schedules and services which we can prototype up in this typescript app. automated invoice and contract analysis. On [analytics platform] we can ingest pdfs and organize them into a consistent data model and unity ontology [analytics platform docs URL] . Again we are just in the planning mode. I am going to create another analytics repo where we can build out some of the solutions on [analytics platform]. But for now let's focus more on the business use case and what those models might look like. Act like a true business owner and make sure that we prioritize things and attempt things that are feasible. USe subagents to research each of the use cases and create a list of what we might be able to do with automation."
+      },
+      "node_type": "goal",
+      "status": "pending",
+      "title": "Break Holm's Mechanical services into prioritised automation use cases (TS prototypes + Databricks)",
+      "updated_at": "2026-12-19T22:52:30.341416-07:00"
+    },
+    "e44e916f-9e0a-4c67-823a-af0b333ea1d2": {
+      "author": "Christopher Chalcraft",
+      "change_id": "e44e916f-9e0a-4c67-823a-af0b333ea1d2",
+      "created_at": "2026-12-19T23:00:35.512772-07:00",
+      "metadata": {
+        "branch": "main",
+        "commit": "8ba6a058de728d3a5762c2416b5ff69546871aaf9511f4bcd426d41ad3408687",
+        "confidence": 90
+      },
+      "node_type": "outcome",
+      "status": "completed",
+      "title": "Roadmap, use-case, data-model and owner-question pages render; just check green",
+      "updated_at": "2026-12-19T23:00:35.512772-07:00"
+    },
     "f70d725f-ca40-4d4e-8fb9-c0d45501905f": {
       "author": "Christopher Chalcraft",
       "change_id": "f70d725f-ca40-4d4e-8fb9-c0d45501905f",
@@ -301,6 +1104,33 @@
       "status": "pending",
       "title": "Analytics (Python, uv) deferred; recommend a dedicated repo later",
       "updated_at": "2026-12-19T22:02:09.229575-07:00"
+    },
+    "f7121e9b-809d-46e3-8795-c50920f9bdc5": {
+      "author": "Christopher Chalcraft",
+      "change_id": "f7121e9b-809d-46e3-8795-c50920f9bdc5",
+      "created_at": "2026-12-19T23:00:20.032254-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 60
+      },
+      "node_type": "option",
+      "status": "rejected",
+      "title": "Keep private shop details in a gitignored local brief",
+      "updated_at": "2026-12-19T23:00:36.420833-07:00"
+    },
+    "fdb99799-e044-497a-94bc-855c9e1e0a48": {
+      "author": "Christopher Chalcraft",
+      "change_id": "fdb99799-e044-497a-94bc-855c9e1e0a48",
+      "created_at": "2026-12-19T22:54:22.792001-07:00",
+      "metadata": {
+        "branch": "main",
+        "commit": "e381e45c6afd1ab4abdafbfd966c2bc61588c0a86c7105e1c0825314fb7c1f2e",
+        "confidence": 40
+      },
+      "node_type": "option",
+      "status": "rejected",
+      "title": "bombadil-action GitHub action (not verified)",
+      "updated_at": "2026-12-19T22:54:23.062812-07:00"
     }
   },
   "tags": {},
