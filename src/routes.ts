@@ -11,3 +11,10 @@ export const AppRoute = Route.union({
   Page: Route.make("/:slug", { params: { slug: Schema.String } }),
   NotFound: Route.make("/*")
 })
+
+// A site path (`/brand-brief`) with the base path in front, for the links a page writes itself, such as
+// Markdown's. The routes print their own links under the base, so only a path that is not a route needs this.
+// `AppRoute.base()` is process-global state: the Router layer sets it when it starts (see src/entry.server.ts and
+// src/entry.client.ts), so this reads whatever base the running layer was started with. It is correct only once that
+// layer has run, which holds for every request and every hydrated page.
+export const withBase = (path: string): string => `${AppRoute.base().replace(/\/$/, "")}${path}`

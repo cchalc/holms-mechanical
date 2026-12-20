@@ -1,0 +1,61 @@
+name: pages
+# Prerenders the site and deploys it to GitHub Pages, from main only. The build job runs the same gate as check.yml
+# (`just check`), builds the artifact under BASE_PATH=/holms-mechanical/, checks it (`just check-pages`), runs Bombadil
+# against the prerendered files (`just test-ui-static`), and uploads it. Only the deploy job can write to Pages or
+# request an OIDC token. See docs/adr/0001-github-pages-prerender.md.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; a newer push waits for the one running rather than cancelling it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the leak scan reads unpushed commit messages
+          persist-credentials: false # nothing in the build pushes, so the token is not left in .git/config
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: oven-sh/setup-bun@v2 # tear model tests run under Bun
+      - uses: extractions/setup-just@v4
+      - run: just setup
+      - run: just check
+      - run: just browsers # chrome-headless-shell for the static Bombadil run
+      - run: BASE_PATH=/holms-mechanical/ just prerender
+      - run: BASE_PATH=/holms-mechanical/ just check-pages
+      - run: BASE_PATH=/holms-mechanical/ just test-ui-static
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

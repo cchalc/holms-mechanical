@@ -58,8 +58,10 @@
 // - Decided by Christopher Chalcraft (cchalc), 2026-12-20: the site header nav gains exactly one link, to
 //   `/findings`.
 // - Decided by Christopher Chalcraft (cchalc), 2026-12-20: under a deploy base path, every canonical, nav
-//   and asset link carries that prefix. This oracle does not drive a base path yet; ticket #31 adds that
-//   check, with the base path it deploys under.
+//   and asset link carries that prefix. `BASE_PATH` names the base path (the GitHub Pages build sets it to
+//   `/holms-mechanical/`). With it set, the whole check runs under that prefix: the requests, the model's
+//   links and redirects, and the law `routes/base-path`, which is calibrated only under a base path, since
+//   at the root every local URL begins with the empty prefix. `just test` runs this file both ways.
 //
 // Limits: no content file is a draft, so the draft law is checked on the pure predicates
 // (`isRoutable`, `findRoutablePage`), not over HTTP. Dot segments are never generated: the URL parser
@@ -74,7 +76,7 @@
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { afterAll } from "vitest"
+import { afterAll, inject } from "vitest"
 import fc from "fast-check"
 import { HttpRouter } from "effect/http"
 import {
@@ -93,7 +95,9 @@ import { safeTarget } from "../../scripts/request-target.mjs"
 type WebHandler = (request: Request) => Promise<Response>
 let served: Promise<{ readonly handler: WebHandler; readonly dispose: () => Promise<void> }> | undefined
 const webHandler = () => {
-  served ??= import("#entry.server").then(({ default: entry }) => HttpRouter.toWebHandler(entry, { disableLogger: true }))
+  served ??= import("#entry.server").then(({ serverLayer }) =>
+    HttpRouter.toWebHandler(serverLayer(`${BASE}/`), { disableLogger: true })
+  )
   return served
 }
 afterAll(async () => {
@@ -104,6 +108,12 @@ afterAll(async () => {
 const SITE = "Project notes"
 const pageTitle = (title: string): string => `${title} · ${SITE}`
 const NOT_FOUND_TITLE = pageTitle("Page not found")
+
+// The base path the site is served under, which vite.config.ts provides from BASE_PATH: "" at the root, or
+// "/name" with no trailing slash. A target is still written relative to it; `link` adds it.
+const BASE = inject("basePath")
+// A site path with the base path in front, as a page prints it: `link("/findings")` is `/findings` at the root.
+const link = (path: string): string => `${BASE}${path}`
 
 // ---------------------------------------------------------------------------------------------------
 // The content list, read from disk the simple way: the file name is the slug, `draft: true` is a draft,
@@ -272,10 +282,10 @@ const ICON: Icon = { type: "image/svg+xml", inlineSvg: true }
 // The findings overview is a reserved route that links from the header nav (decided 2026-12-20).
 const FINDINGS_TITLE = pageTitle("Findings")
 const FINDINGS_H1 = "Findings"
-const NAV: ReadonlyArray<string> = ["/", "/findings", ...ROUTABLE.map((file) => `/${file.slug}`)].sort()
+const NAV: ReadonlyArray<string> = [link("/"), link("/findings"), ...ROUTABLE.map((file) => link(`/${file.slug}`))].sort()
 const LISTING: Listing = {
   headings: ["Pages"],
-  items: ROUTABLE.map((file) => ({ href: `/${file.slug}`, title: file.title, summary: file.summary })).sort(byHref)
+  items: ROUTABLE.map((file) => ({ href: link(`/${file.slug}`), title: file.title, summary: file.summary })).sort(byHref)
 }
 
 // A segment is a percent-encoded string; a malformed escape decodes to nothing.
@@ -295,7 +305,7 @@ const finalFor = (parts: ReadonlyArray<string>): Final => {
       doc: {
         title: pageTitle(HOME.title),
         h1: [HOME.title],
-        canonical: ["/"],
+        canonical: [link("/")],
         summary: HOME.summary,
         description: [HOME.summary],
         headings: HOME.headings,
@@ -314,7 +324,7 @@ const finalFor = (parts: ReadonlyArray<string>): Final => {
       doc: {
         title: FINDINGS_TITLE,
         h1: [FINDINGS_H1],
-        canonical: ["/findings"],
+        canonical: [link("/findings")],
         summary: null,
         description: null,
         headings: null,
@@ -335,7 +345,7 @@ const finalFor = (parts: ReadonlyArray<string>): Final => {
         doc: {
           title: pageTitle(page.title),
           h1: [page.title],
-          canonical: [`/${page.slug}`],
+          canonical: [link(`/${page.slug}`)],
           summary: page.summary,
           description: [page.summary],
           headings: page.headings,
@@ -376,7 +386,9 @@ const expectedFor = (target: string): Expected => {
   const path = safeTarget(target).split("?")[0] ?? ""
   const parts = path.split("/").filter((part) => part !== "")
   const slashes = parts.length === 0 ? "/" : `/${parts.join("/")}`
-  const location = path === slashes ? null : parts.length === 0 ? "/" : `/${parts.map(normalizedSegment).join("/")}`
+  const location = path === slashes
+    ? null
+    : link(parts.length === 0 ? "/" : `/${parts.map(normalizedSegment).join("/")}`)
   const final = finalFor(parts)
   return { status: location === null ? final.status : 301, location, final }
 }
@@ -432,6 +444,10 @@ interface ObservedDoc {
   readonly text: string
   readonly nav: ReadonlyArray<string>
   readonly titleHref: string | null
+  // Every URL a tag outside the article and the scripts names in its `href` or `src`, as written: the head's canonical
+  // link and icon, and the header's site title and nav. The article (the body and the home listing) is not in it, and
+  // neither are the scripts: the dev document's scripts are not production URLs, and the built ones are checked on dist.
+  readonly urls: ReadonlyArray<string>
   readonly listing: Listing | null
 }
 interface FinalObservation {
@@ -488,6 +504,12 @@ const documentOf = (html: string): ObservedDoc => {
     headings: (body.match(/<h[2-6]\b/g) ?? []).length,
     text: bodyText,
     titleHref: attrOf(/<a\b[^>]*\bclass="site-title"[^>]*>/.exec(html)?.[0] ?? "", "href") ?? null,
+    urls: [...html
+      .replace(/<article\b[\s\S]*?<\/article>/g, "")
+      .replace(/<script\b[\s\S]*?<\/script>/gi, "")
+      .matchAll(/<[a-z][^>]*>/gi)].flatMap((match) =>
+      ["href", "src"].flatMap((name) => attrOf(match[0], name) ?? [])
+    ),
     nav: [...(/<nav\b[^>]*>([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? "").matchAll(/<a\b[^>]*>/g)]
       .map((match) => attrOf(match[0], "href") ?? "")
       .sort(),
@@ -507,14 +529,15 @@ const documentOf = (html: string): ObservedDoc => {
   }
 }
 
-const requestOnce = async (target: string): Promise<Response> => {
+// One request for a full path, with the base path in it (a redirect location already has it).
+const requestOnce = async (path: string): Promise<Response> => {
   const { handler } = await webHandler()
   // The host (scripts/serve.mjs) makes each target safe before the router reads it, so the driver does too.
-  return handler(new Request(`http://localhost${safeTarget(target)}`, { redirect: "manual" }))
+  return handler(new Request(`http://localhost${safeTarget(path)}`, { redirect: "manual" }))
 }
 
 const respond = async (target: string): Promise<{ status: number; location: string | null; final: FinalObservation }> => {
-  const first = await requestOnce(target)
+  const first = await requestOnce(link(target))
   const firstBody = await first.text()
   const location = first.headers.get("location")
   const locationPath = location === null ? null : new URL(location, "http://localhost").pathname
@@ -590,6 +613,7 @@ const LAW_DRAFT = "draft-has-no-url"
 const LAW_SAFE_TARGET = "safe-target"
 const LAW_FINDINGS = "findings-route"
 const LAW_RESERVED = "reserved-slug"
+const LAW_BASE_PATH = "base-path"
 
 // The findings overview: a 200 at its own path, with its title, its one h1 and exactly one canonical link.
 const checkFindingsRoute = (_target: string, trace: ReadonlyArray<Observation>, expected: Expected): Verdict => {
@@ -762,7 +786,7 @@ const caseVariants: ReadonlyArray<Target> = files
 
 // The listed links on the home page, each answering 200 with the page's title.
 const listedLinks = (): ReadonlyArray<{ readonly href: string; readonly status: number; readonly title: string | null }> =>
-  ROUTABLE.map((file) => ({ href: `/${file.slug}`, status: 200, title: pageTitle(file.title) })).sort(byHref)
+  ROUTABLE.map((file) => ({ href: link(`/${file.slug}`), status: 200, title: pageTitle(file.title) })).sort(byHref)
 
 interface DraftHistory {
   readonly pages: ReadonlyArray<{ readonly slug: string; readonly draft: boolean }>
@@ -1219,14 +1243,17 @@ oracleProperty<Target, ReadonlyArray<{ readonly href: string; readonly status: n
   model: () => listedLinks(),
   driver: async (_plan, observe) => {
     try {
-      const home = await requestOnce("/")
+      const home = await requestOnce(link("/"))
+      // Every href the listing names, as written. The model rejects any that it does not expect, so none is dropped.
       const hrefs = [...new Set(
         [...(await home.text()).matchAll(/<section\b[^>]*class="listing"[^>]*>([\s\S]*?)<\/section>/g)]
           .flatMap((section) => [...(section[1] ?? "").matchAll(/<a\b[^>]*>/g)].map((match) => attrOf(match[0], "href") ?? ""))
-      )].filter((href) => /^\/[^/?#]+$/.test(href)).sort()
+      )].sort()
       const links = []
       for (const href of hrefs) {
-        const response = await requestOnce(href)
+        // A browser resolves a listing href against the home page's URL, so the driver requests it the same way.
+        const url = new URL(href, `http://localhost${link("/")}`)
+        const response = await requestOnce(`${url.pathname}${url.search}`)
         links.push({ href, status: response.status, title: documentOf(await response.text()).title })
       }
       observe("error", null)
@@ -1246,6 +1273,16 @@ oracleProperty<Target, ReadonlyArray<{ readonly href: string; readonly status: n
       history: { enumerated: 0 },
       corrupt: (trace) =>
         corruptCheckpoint(trace, "links", (observed(trace, "links") as ReadonlyArray<unknown>).slice(1))
+    },
+    {
+      name: "a listing link the model does not expect",
+      law: LAW_LISTED_LINKS,
+      history: { enumerated: 0 },
+      corrupt: (trace) =>
+        corruptCheckpoint(trace, "links", [
+          ...(observed(trace, "links") as ReadonlyArray<unknown>),
+          { href: "/unlisted-extra", status: 200, title: null }
+        ])
     }
   ],
   owns: [
@@ -1406,6 +1443,70 @@ oracleProperty<Target, Expected, string>({
     "src/pages/NotFoundPage.ts",
     "src/pages/FindingsPage.ts",
     "src/components/Layout.ts",
+    "src/content/Content.ts#findEntry",
+    "scripts/request-target.mjs"
+  ]
+})
+
+// Decided by Christopher Chalcraft (cchalc), 2026-12-20, law 4: under a deploy base path, every canonical,
+// nav and asset link carries that prefix. A local URL is any URL that is not a scheme (`https:`, `data:`), not
+// protocol-relative (`//host`), not a fragment and not empty. Every chrome link the router prints is absolute,
+// so a relative spelling of one is a defect and is judged here. Under no base path the prefix is empty, so the law
+// holds of every local URL and has no calibration there; its calibration is under `BASE_PATH`.
+const isLocalUrl = (url: string): boolean => url !== "" && !/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(url)
+const underBasePath = (url: string): boolean => url.startsWith(`${BASE}/`)
+oracleProperty<Target, Expected, string>({
+  id: "routes/base-path",
+  law: {
+    statement:
+      "Under a deploy base path (BASE_PATH set), for every response that renders a page, every local canonical link, nav link and icon or stylesheet link in its document begins with the base path followed by `/`.",
+    authority:
+      "Decided by Christopher Chalcraft (cchalc), 2026-12-20: under a deploy base path, every canonical, nav and asset link carries that prefix. The base path is `BASE_PATH`, set by the GitHub Pages build (`/holms-mechanical/`).",
+    limits:
+      "Judged under a base path only: at the root the prefix is empty and every local URL passes. The home page's own URL is `<base>/`. Not judged here: the Markdown body's links (open question L1, whether to extend the law to them; `scripts/check-pages.mjs` judges their root-relative links on the built site); the home listing's links (followed by routes/listed-links); and the `<script>` elements. Vitest renders only the dev document, whose scripts name the dev client and the client entry, so the scripts of the production document are judged on `dist/` by `scripts/check-pages.mjs` and `just test-ui-static`. The default export is `serverLayer(import.meta.env.BASE_URL)`, and vitest forces `BASE_URL` to `/`, so this file judges the base-path layer it builds itself, not the default export; the static build gate covers that under the Pages base."
+  },
+  histories: campaign(40),
+  label: (target) => targetText(target),
+  resolve: (target) => targetText(target),
+  model: (plan) => expectedFor(plan),
+  reached: (plan) => statesOf(plan),
+  driver: (plan, observe) => observeResponse(plan, observe),
+  check: (_target, trace) => {
+    const outside = (docOf(trace)?.urls ?? []).filter((url) => isLocalUrl(url) && !underBasePath(url))
+    return noError(LAW_BASE_PATH, trace) ?? differs("urls", LAW_BASE_PATH, outside, []) ?? pass
+  },
+  calibrations: BASE === ""
+    ? []
+    : [
+      {
+        name: "nav link without the base path",
+        law: LAW_BASE_PATH,
+        history: { constructed: "home" },
+        corrupt: (trace) =>
+          corruptFinal(trace, (final) =>
+            withDoc(final, (doc) => ({ ...doc, urls: doc.urls.map((url) => (url === link("/findings") ? "/findings" : url)) }))
+          )
+      },
+      {
+        name: "nav link with a relative spelling",
+        law: LAW_BASE_PATH,
+        history: { constructed: "home" },
+        corrupt: (trace) =>
+          corruptFinal(trace, (final) =>
+            withDoc(final, (doc) => ({ ...doc, urls: doc.urls.map((url) => (url === link("/findings") ? "undefined/findings" : url)) }))
+          )
+      }
+    ],
+  owns: [
+    "src/routes.ts",
+    "src/entry.server.ts",
+    "src/App.ts",
+    "src/pages/ContentPage.ts",
+    "src/pages/HomePage.ts",
+    "src/pages/NotFoundPage.ts",
+    "src/pages/FindingsPage.ts",
+    "src/components/Layout.ts",
+    "src/components/MarkdownBody.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
   ]
