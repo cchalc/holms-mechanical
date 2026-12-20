@@ -449,7 +449,8 @@ interface ObservedDoc {
   readonly text: string
   readonly nav: ReadonlyArray<string>
   readonly titleHref: string | null
-  // Every URL a tag names in its `href` or `src`, as written: links, canonical, scripts and stylesheets.
+  // Every URL a tag outside the article names in its `href` or `src`, as written: the head's canonical link, icon and
+  // scripts, and the header's site title and nav. The article (the body and the home listing) is not in it.
   readonly urls: ReadonlyArray<string>
   readonly listing: Listing | null
 }
@@ -507,7 +508,7 @@ const documentOf = (html: string): ObservedDoc => {
     headings: (body.match(/<h[2-6]\b/g) ?? []).length,
     text: bodyText,
     titleHref: attrOf(/<a\b[^>]*\bclass="site-title"[^>]*>/.exec(html)?.[0] ?? "", "href") ?? null,
-    urls: [...html.matchAll(/<[a-z][^>]*>/gi)].flatMap((match) =>
+    urls: [...html.replace(/<article\b[\s\S]*?<\/article>/g, "").matchAll(/<[a-z][^>]*>/gi)].flatMap((match) =>
       ["href", "src"].flatMap((name) => attrOf(match[0], name) ?? [])
     ),
     nav: [...(/<nav\b[^>]*>([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? "").matchAll(/<a\b[^>]*>/g)]
@@ -1442,25 +1443,26 @@ oracleProperty<Target, Expected, string>({
 })
 
 // Decided by Christopher Chalcraft (cchalc), 2026-12-20, law 4: under a deploy base path, every canonical,
-// nav and asset link carries that prefix. A local URL is one that starts with `/` and not `//`: each must
-// begin with the base path followed by `/`. Under no base path the prefix is empty, so the law holds of
-// every local URL and has no calibration there; its calibration is under `BASE_PATH`.
-// Vitest renders the dev document, which names the dev server's client (`/@vite/client`) and the client
-// entry's source module (`/src/…`). The built document names its assets under the base path instead, and
-// `just test-ui-static` judges those, so neither dev URL is a site URL here.
-const DEV_ONLY_URLS = ["/@vite/", "/src/"]
+// nav and asset link carries that prefix. A local URL is any URL that is not a scheme (`https:`, `data:`), not
+// protocol-relative (`//host`), not a fragment and not empty. Every chrome link the router prints is absolute,
+// so a relative spelling of one is a defect and is judged here. Under no base path the prefix is empty, so the law
+// holds of every local URL and has no calibration there; its calibration is under `BASE_PATH`.
+// Vitest renders the dev document, which names the dev server's client and the client entry's module: exactly
+// these two URLs, which the built document does not have (its assets carry the base path, and `just test-ui-static`
+// and `just check-pages` judge them).
+const DEV_ONLY_URLS: ReadonlyArray<string> = ["/@vite/client", "/src/entry.client.ts"]
 const isLocalUrl = (url: string): boolean =>
-  url.startsWith("/") && !url.startsWith("//") && !DEV_ONLY_URLS.some((prefix) => url.startsWith(prefix))
+  url !== "" && !/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(url) && !DEV_ONLY_URLS.includes(url)
 const underBasePath = (url: string): boolean => url.startsWith(`${BASE}/`)
 oracleProperty<Target, Expected, string>({
   id: "routes/base-path",
   law: {
     statement:
-      "For every response that renders a page, every local URL in its document (the `href` of each link, each canonical link, and the `src` of each script and stylesheet) begins with the base path followed by `/`.",
+      "Under a deploy base path (BASE_PATH set), for every response that renders a page, every local canonical, nav and asset link in its document begins with the base path followed by `/`: the canonical link, the header's site title and nav links, and the `href` or `src` of each icon, script and stylesheet.",
     authority:
       "Decided by Christopher Chalcraft (cchalc), 2026-12-20: under a deploy base path, every canonical, nav and asset link carries that prefix. The base path is `BASE_PATH`, set by the GitHub Pages build (`/holms-mechanical/`).",
     limits:
-      "Judged under a base path only: at the root the prefix is empty and every local URL passes. The home page's own URL is `<base>/`. Links in the Markdown body are checked too, since they are part of the document. The dev document's own URLs (`/@vite/client`, `/src/…`) are not site URLs: the built assets are judged by the static Bombadil run."
+      "Judged under a base path only: at the root the prefix is empty and every local URL passes. The home page's own URL is `<base>/`. The Markdown body's links and the home listing's links are not judged here: the body is out of this law's scope (open question L1, whether to extend it), the build check `scripts/check-pages.mjs` judges the body's root-relative links on the built site, and the listing's links are followed by routes/listed-links. The default export is `serverLayer(import.meta.env.BASE_URL)`, and vitest forces `BASE_URL` to `/`, so this file judges the base-path layer it builds itself, not the default export: the static build gate covers the default export under the Pages base. The dev document's own two URLs are not site URLs, and are excluded by name."
   },
   histories: campaign(40),
   label: (target) => targetText(target),
@@ -1482,6 +1484,15 @@ oracleProperty<Target, Expected, string>({
         corrupt: (trace) =>
           corruptFinal(trace, (final) =>
             withDoc(final, (doc) => ({ ...doc, urls: doc.urls.map((url) => (url === link("/findings") ? "/findings" : url)) }))
+          )
+      },
+      {
+        name: "nav link with a relative spelling",
+        law: LAW_BASE_PATH,
+        history: { constructed: "home" },
+        corrupt: (trace) =>
+          corruptFinal(trace, (final) =>
+            withDoc(final, (doc) => ({ ...doc, urls: doc.urls.map((url) => (url === link("/findings") ? "undefined/findings" : url)) }))
           )
       }
     ],
