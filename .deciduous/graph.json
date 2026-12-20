@@ -50,6 +50,16 @@
       "to_change_id": "bad905ca-4904-485c-8887-73f05d9b1163",
       "weight": 1.0
     },
+    "60ad595082d55c18f802": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:13:05.914035-07:00",
+      "edge_id": "60ad595082d55c18f802",
+      "edge_type": "leads_to",
+      "from_change_id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+      "rationale": "spike",
+      "to_change_id": "15d4d1c9-48f1-4c74-8a89-51a271c9d43e",
+      "weight": 1.0
+    },
     "73f28b3735c77e9695cc": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:03:22.051714-07:00",
@@ -125,6 +135,19 @@
       "status": "completed",
       "title": "Foundation: devenv/direnv, agent guide and behaviors, toolchain and gate, CI and tracker docs",
       "updated_at": "2026-12-19T22:03:31.744154-07:00"
+    },
+    "15d4d1c9-48f1-4c74-8a89-51a271c9d43e": {
+      "author": "Christopher Chalcraft",
+      "change_id": "15d4d1c9-48f1-4c74-8a89-51a271c9d43e",
+      "created_at": "2026-12-19T22:13:05.837440-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 80
+      },
+      "node_type": "observation",
+      "status": "completed",
+      "title": "Smithers spike: CLI rc.23 (rc.28 gone); default flow seat is Claude; needs jj>=0.46; kept in a separate sandbox",
+      "updated_at": "2026-12-19T22:13:05.837440-07:00"
     },
     "4e0d37d5-6fa6-4265-a29e-a61d743daa78": {
       "author": "Christopher Chalcraft",
