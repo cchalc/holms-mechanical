@@ -28,6 +28,13 @@ export const Areas = [
 // A business address or an email is public only as a business address: an email address anywhere in a
 // data file fails the build (see decodeFindings).
 export const EMAIL_ADDRESS = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/
+// A North American phone number in any usual spelling: (604)555-1234, 604-555-1234, 6045551234, +1 604 555 1234.
+// Any match fails the build, except the shop's own public business number, which is public and may appear.
+export const PHONE_NUMBER = /(?:\+?1[\s.-]?)?(?:\(\d{3}\)|\b\d{3})[\s.-]?\d{3}[\s.-]?\d{4}\b/g
+// The shop's public business number as ten digits (content/brand-profile.md).
+const SHOP_PUBLIC_DIGITS = "6049460354"
+const holdsPersonalPhone = (text: string): boolean =>
+  [...text.matchAll(PHONE_NUMBER)].some((match) => match[0].replace(/\D/g, "").slice(-10) !== SHOP_PUBLIC_DIGITS)
 
 // ---------------------------------------------------------------------------------------------------
 // Scalar schemas
@@ -360,6 +367,7 @@ const decodeTopic = (input: TopicInput): TopicData => {
   }
   for (const [file, text] of Object.entries(files)) {
     if (EMAIL_ADDRESS.test(text)) refuse(topic, file, "holds an email address; only business addresses may appear")
+    if (holdsPersonalPhone(text)) refuse(topic, file, "holds a phone number; only the shop's public number may appear")
   }
 
   // A file that is absent is an empty list: a topic may hold only some of its records yet.
