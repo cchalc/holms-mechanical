@@ -412,7 +412,7 @@ describe("switch-signal ledger", () => {
     }
   })
 
-  it.fails("cites evidence rows for every distance claim", () => {
+  it("cites evidence rows for every distance claim", () => {
     for (const claim of claims) {
       if (!String(claim.text).startsWith("Straight-line distance")) continue
       assert.isAtLeast((claim.evidence_ids as ReadonlyArray<string>).length, 1, String(claim.claim_id))
