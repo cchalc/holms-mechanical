@@ -1,0 +1,826 @@
+[
+  {
+    "competitor_id": "fc-ati-truck-repair",
+    "name": "ATI Truck Repair Ltd.",
+    "area": "Tilbury",
+    "address": "6-7945 Alexander Road, Delta, BC",
+    "location": {
+      "lat": 49.146997,
+      "lon": -122.992334
+    },
+    "services": [
+      "heavy truck and trailer repair",
+      "engine repair",
+      "body and collision repair"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-ati-truck-repair-address",
+      "claim-ati-truck-repair-services",
+      "claim-ati-truck-repair-location",
+      "claim-ati-truck-repair-cvse",
+      "claim-ati-truck-repair-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-walker-heavy-duty",
+    "name": "Walker Heavy Duty (WHD Group)",
+    "area": "Tilbury",
+    "address": "101-7063 Venture Street, Delta, BC V4G 1H8",
+    "location": {
+      "lat": 49.130319,
+      "lon": -123.02305
+    },
+    "services": [
+      "engine rebuild",
+      "truck and trailer service",
+      "commercial inspection"
+    ],
+    "cvse_facility": "yes",
+    "status": "open",
+    "claim_ids": [
+      "claim-walker-heavy-duty-address",
+      "claim-walker-heavy-duty-services",
+      "claim-walker-heavy-duty-location",
+      "claim-walker-heavy-duty-cvse",
+      "claim-walker-heavy-duty-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-triple-s-truck-tires-trailer",
+    "name": "Triple S Truck Tires & Trailer Repair Ltd.",
+    "area": "Tilbury",
+    "address": "7963 Webster Rd, Delta, BC V4G 1E4",
+    "location": {
+      "lat": 49.147407,
+      "lon": -122.995299
+    },
+    "services": [
+      "truck and trailer repair",
+      "heavy-duty alignment",
+      "preventive fleet maintenance",
+      "mobile repair",
+      "tires"
+    ],
+    "cvse_facility": "yes",
+    "status": "open",
+    "claim_ids": [
+      "claim-triple-s-truck-tires-trailer-address",
+      "claim-triple-s-truck-tires-trailer-services",
+      "claim-triple-s-truck-tires-trailer-location",
+      "claim-triple-s-truck-tires-trailer-cvse",
+      "claim-triple-s-truck-tires-trailer-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-freeway-truck-repair",
+    "name": "Freeway Truck Repair & Tire Shop",
+    "area": "Tilbury",
+    "address": "7544 Vantage Place, Delta, BC V4G 1A5",
+    "location": {
+      "lat": 49.140271,
+      "lon": -123.006908
+    },
+    "services": [
+      "truck and trailer repair",
+      "brakes",
+      "diesel DPF and EGR repair",
+      "CVIP inspection",
+      "mobile service",
+      "fleet management",
+      "tires"
+    ],
+    "cvse_facility": "yes",
+    "status": "open",
+    "claim_ids": [
+      "claim-freeway-truck-repair-address",
+      "claim-freeway-truck-repair-services",
+      "claim-freeway-truck-repair-location",
+      "claim-freeway-truck-repair-cvse",
+      "claim-freeway-truck-repair-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-rigmaster-truck-trailer",
+    "name": "Rigmaster Truck & Trailer Repairs Ltd.",
+    "area": "Annacis Island",
+    "address": "839 Cliveden Avenue, Delta, BC V3M 5R6",
+    "location": {
+      "lat": 49.167942,
+      "lon": -122.961026
+    },
+    "services": [
+      "CVIP inspections",
+      "diesel diagnostics",
+      "truck oil change and express lube",
+      "trailer repair and welding",
+      "mobile and roadside repair",
+      "fleet maintenance"
+    ],
+    "cvse_facility": "yes",
+    "status": "open",
+    "claim_ids": [
+      "claim-rigmaster-truck-trailer-address",
+      "claim-rigmaster-truck-trailer-services",
+      "claim-rigmaster-truck-trailer-location",
+      "claim-rigmaster-truck-trailer-cvse",
+      "claim-rigmaster-truck-trailer-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-motor-way-truck-trailer",
+    "name": "Motor-Way Truck & Trailer Repair Ltd.",
+    "area": "Tilbury",
+    "address": "7399 River Rd #2, Delta, BC",
+    "location": {
+      "lat": 49.141234,
+      "lon": -123.012729
+    },
+    "services": [
+      "truck and trailer repair (directory listing only)"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-motor-way-truck-trailer-address",
+      "claim-motor-way-truck-trailer-services",
+      "claim-motor-way-truck-trailer-location",
+      "claim-motor-way-truck-trailer-cvse",
+      "claim-motor-way-truck-trailer-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-torque-tech-truck-trailer",
+    "name": "Torque Tech Truck & Trailer Repair Ltd.",
+    "area": "Tilbury",
+    "address": "7583 Vantage Pl, Delta, BC",
+    "location": {
+      "lat": 49.140256,
+      "lon": -123.008718
+    },
+    "services": [
+      "truck and trailer repair (directory listing only)"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-torque-tech-truck-trailer-address",
+      "claim-torque-tech-truck-trailer-services",
+      "claim-torque-tech-truck-trailer-location",
+      "claim-torque-tech-truck-trailer-cvse",
+      "claim-torque-tech-truck-trailer-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-sammys-truck-trailer",
+    "name": "Sammy's Truck & Trailer Repair Service Ltd.",
+    "area": "North Delta",
+    "address": "1546 Derwent Way #303c, Delta, BC",
+    "location": {
+      "lat": 49.161732,
+      "lon": -122.962403
+    },
+    "services": [
+      "heavy-duty truck and trailer repair",
+      "alignment, brakes and suspension",
+      "fleet services",
+      "tire sales"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-sammys-truck-trailer-address",
+      "claim-sammys-truck-trailer-services",
+      "claim-sammys-truck-trailer-location",
+      "claim-sammys-truck-trailer-cvse",
+      "claim-sammys-truck-trailer-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-delta-truck-and-trailer",
+    "name": "Delta Truck and Trailer",
+    "area": "Tilbury",
+    "address": "7195 Progress Way, Delta, BC",
+    "location": {
+      "lat": 49.133676,
+      "lon": -123.025092
+    },
+    "services": [
+      "truck and trailer (directory listing only)"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-delta-truck-and-trailer-address",
+      "claim-delta-truck-and-trailer-services",
+      "claim-delta-truck-and-trailer-location",
+      "claim-delta-truck-and-trailer-cvse",
+      "claim-delta-truck-and-trailer-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-dueck-isuzu",
+    "name": "Dueck Isuzu",
+    "area": "Annacis Island",
+    "address": "Cliveden Avenue, Delta, BC (street number not verified)",
+    "location": {
+      "lat": 49.166919,
+      "lon": -122.963745
+    },
+    "services": [
+      "truck sales",
+      "service",
+      "parts",
+      "commercial tires"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-dueck-isuzu-address",
+      "claim-dueck-isuzu-services",
+      "claim-dueck-isuzu-location",
+      "claim-dueck-isuzu-cvse",
+      "claim-dueck-isuzu-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-tirecraft-delta",
+    "name": "Tirecraft Delta",
+    "area": "Tilbury",
+    "address": "7489 Hume Avenue, Delta, BC V4G 1C3",
+    "location": {
+      "lat": 49.131611,
+      "lon": -123.016261
+    },
+    "services": [
+      "commercial truck tires",
+      "retreads",
+      "fleet maintenance programs",
+      "tire service network"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-tirecraft-delta-address",
+      "claim-tirecraft-delta-services",
+      "claim-tirecraft-delta-location",
+      "claim-tirecraft-delta-cvse",
+      "claim-tirecraft-delta-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-north-richmond-truck-trailer",
+    "name": "North Richmond Truck & Trailer Repairs Ltd.",
+    "area": "Richmond",
+    "address": "150-15100 River Road, Richmond, BC",
+    "location": {
+      "lat": 49.197223,
+      "lon": -123.125753
+    },
+    "services": [
+      "trailer repair",
+      "CVSE inspections",
+      "ABS diagnostics"
+    ],
+    "cvse_facility": "yes",
+    "status": "open",
+    "claim_ids": [
+      "claim-north-richmond-truck-trailer-address",
+      "claim-north-richmond-truck-trailer-services",
+      "claim-north-richmond-truck-trailer-location",
+      "claim-north-richmond-truck-trailer-cvse",
+      "claim-north-richmond-truck-trailer-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-accurate-truck-service",
+    "name": "Accurate Truck Service Ltd.",
+    "area": "Richmond",
+    "address": "15355 Knox Way #120, Richmond, BC",
+    "location": {
+      "lat": 49.200889,
+      "lon": -123.064071
+    },
+    "services": [
+      "truck repair",
+      "trailer repair",
+      "service department"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-accurate-truck-service-address",
+      "claim-accurate-truck-service-services",
+      "claim-accurate-truck-service-location",
+      "claim-accurate-truck-service-cvse",
+      "claim-accurate-truck-service-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-sealand-services",
+    "name": "Sealand Service and Products",
+    "area": "Richmond",
+    "address": "12031 Vulcan Way, Richmond, BC",
+    "location": {
+      "lat": 49.194097,
+      "lon": -123.090864
+    },
+    "services": [
+      "trailer repair (cargo, horse, RV, boat, utility)",
+      "equipment repair"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-sealand-services-address",
+      "claim-sealand-services-services",
+      "claim-sealand-services-location",
+      "claim-sealand-services-cvse",
+      "claim-sealand-services-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-a-big-wrench-truck-trailer",
+    "name": "A Big Wrench Truck Trailer Repair Ltd.",
+    "area": "Richmond",
+    "address": "15500 River Road, Unit 190, Richmond, BC",
+    "location": {
+      "lat": 49.197223,
+      "lon": -123.125753
+    },
+    "services": [
+      "truck and trailer repair (name only; services not read)"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-a-big-wrench-truck-trailer-address",
+      "claim-a-big-wrench-truck-trailer-services",
+      "claim-a-big-wrench-truck-trailer-location",
+      "claim-a-big-wrench-truck-trailer-cvse",
+      "claim-a-big-wrench-truck-trailer-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-fraser-river-paint-body",
+    "name": "Fraser River Paint & Body",
+    "area": "New Westminster",
+    "address": "Unit 103 - 71 Braid Street, New Westminster, BC V3L 3P2",
+    "location": {
+      "lat": 49.230671,
+      "lon": -122.880073
+    },
+    "services": [
+      "full-size commercial trailer repair",
+      "frame and structural trailer repair",
+      "trailer brakes, axles and suspension",
+      "collision and auto body (ICBC accredited)"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-fraser-river-paint-body-address",
+      "claim-fraser-river-paint-body-services",
+      "claim-fraser-river-paint-body-location",
+      "claim-fraser-river-paint-body-cvse",
+      "claim-fraser-river-paint-body-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-arl-truck-repairs",
+    "name": "ARL Truck Repairs",
+    "area": "Surrey",
+    "address": "13175 115 Avenue, Surrey, BC V3R 2V8",
+    "location": {
+      "lat": 49.211478,
+      "lon": -122.857429
+    },
+    "services": [
+      "heavy-duty truck and trailer repair",
+      "engine, brake and suspension repair"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-arl-truck-repairs-address",
+      "claim-arl-truck-repairs-services",
+      "claim-arl-truck-repairs-location",
+      "claim-arl-truck-repairs-cvse",
+      "claim-arl-truck-repairs-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-dhillon-truck-repair",
+    "name": "Dhillon Truck Repair Ltd.",
+    "area": "Surrey",
+    "address": "13175 115 Ave, Surrey, BC V3R 2V8",
+    "location": {
+      "lat": 49.211478,
+      "lon": -122.857429
+    },
+    "services": [
+      "full-service truck repair",
+      "repair and maintenance",
+      "computer diagnostics for trucks and commercial trailers",
+      "safety inspections (not stated as CVSE)"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-dhillon-truck-repair-address",
+      "claim-dhillon-truck-repair-services",
+      "claim-dhillon-truck-repair-location",
+      "claim-dhillon-truck-repair-cvse",
+      "claim-dhillon-truck-repair-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-vancouver-axle-frame",
+    "name": "Vancouver Axle & Frame",
+    "area": "Surrey",
+    "address": "19548 96th Avenue, Surrey, BC",
+    "location": {
+      "lat": 49.177005,
+      "lon": -122.700956
+    },
+    "services": [
+      "heavy-duty truck repair",
+      "RV repair",
+      "driveline and axle modifications",
+      "fleet inspections (per a customer testimonial)"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-vancouver-axle-frame-address",
+      "claim-vancouver-axle-frame-services",
+      "claim-vancouver-axle-frame-location",
+      "claim-vancouver-axle-frame-cvse",
+      "claim-vancouver-axle-frame-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-freeway-heavy-duty",
+    "name": "Freeway Heavy Duty Service Corp.",
+    "area": "Surrey",
+    "address": "19011 96 Avenue, Surrey, BC",
+    "location": {
+      "lat": 49.177308,
+      "lon": -122.695614
+    },
+    "services": [
+      "heavy-duty truck and trailer repair",
+      "maintenance for all makes",
+      "inspection"
+    ],
+    "cvse_facility": "yes",
+    "status": "open",
+    "claim_ids": [
+      "claim-freeway-heavy-duty-address",
+      "claim-freeway-heavy-duty-services",
+      "claim-freeway-heavy-duty-location",
+      "claim-freeway-heavy-duty-cvse",
+      "claim-freeway-heavy-duty-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-maxim-surrey",
+    "name": "Maxim Truck & Trailer Surrey",
+    "area": "Surrey",
+    "address": "19011 96 Avenue, Surrey, BC",
+    "location": {
+      "lat": 49.177308,
+      "lon": -122.695614
+    },
+    "services": [
+      "heavy-duty truck service",
+      "trailer service",
+      "mobile maintenance (certain areas)",
+      "truck and trailer leasing"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-maxim-surrey-address",
+      "claim-maxim-surrey-services",
+      "claim-maxim-surrey-location",
+      "claim-maxim-surrey-cvse",
+      "claim-maxim-surrey-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-nicomekl-heavy-duty",
+    "name": "Nicomekl Heavy Duty Ltd.",
+    "area": "Surrey",
+    "address": "#107 - 19429 54 Avenue, Surrey, BC V3S 7X2",
+    "location": {
+      "lat": 49.100386,
+      "lon": -122.685076
+    },
+    "services": [
+      "commercial truck repair"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-nicomekl-heavy-duty-address",
+      "claim-nicomekl-heavy-duty-services",
+      "claim-nicomekl-heavy-duty-location",
+      "claim-nicomekl-heavy-duty-cvse",
+      "claim-nicomekl-heavy-duty-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-steelhead-truck-trailer",
+    "name": "Steelhead Truck & Trailer Repair",
+    "area": "Surrey",
+    "address": "18833 52 Avenue, Surrey, BC V3S 8E5",
+    "location": {
+      "lat": 49.097138,
+      "lon": -122.699867
+    },
+    "services": [
+      "commercial vehicle inspection (CVI)",
+      "truck and trailer repair",
+      "engine diagnostics",
+      "A/C service",
+      "welding and fabrication",
+      "fleet maintenance"
+    ],
+    "cvse_facility": "yes",
+    "status": "open",
+    "claim_ids": [
+      "claim-steelhead-truck-trailer-address",
+      "claim-steelhead-truck-trailer-services",
+      "claim-steelhead-truck-trailer-location",
+      "claim-steelhead-truck-trailer-cvse",
+      "claim-steelhead-truck-trailer-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-road-rangers",
+    "name": "The Road Rangers",
+    "area": "Surrey",
+    "address": "12885 86 Avenue, Surrey, BC",
+    "location": {
+      "lat": 49.159074,
+      "lon": -122.862953
+    },
+    "services": [
+      "24/7 emergency roadside and mobile repair",
+      "heavy-duty truck and trailer repair",
+      "DOT and CVSE compliance check (not stated as inspection facility)"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-road-rangers-address",
+      "claim-road-rangers-services",
+      "claim-road-rangers-location",
+      "claim-road-rangers-cvse",
+      "claim-road-rangers-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-grewal-truck-trailer",
+    "name": "Grewal Truck & Trailer Repairs",
+    "area": "Surrey",
+    "address": "9744 176 Street, Surrey, BC",
+    "location": {
+      "lat": 49.179364,
+      "lon": -122.733961
+    },
+    "services": [
+      "24/7 emergency service",
+      "brake service",
+      "engine repair",
+      "electrical repair"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-grewal-truck-trailer-address",
+      "claim-grewal-truck-trailer-services",
+      "claim-grewal-truck-trailer-location",
+      "claim-grewal-truck-trailer-cvse",
+      "claim-grewal-truck-trailer-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-overland-outfitters",
+    "name": "Overland Outfitters",
+    "area": "Surrey",
+    "address": "18436 96 Avenue #110, Surrey, BC V4N 3P8",
+    "location": {
+      "lat": 49.176345,
+      "lon": -122.711522
+    },
+    "services": [
+      "fleet maintenance for work trucks",
+      "drivetrain and suspension service",
+      "custom fabrication"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-overland-outfitters-address",
+      "claim-overland-outfitters-services",
+      "claim-overland-outfitters-location",
+      "claim-overland-outfitters-cvse",
+      "claim-overland-outfitters-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-speed-truck-trailer",
+    "name": "Speed Truck & Trailer Repair Ltd.",
+    "area": "Surrey",
+    "address": "12891 116 Avenue, Surrey, BC",
+    "location": {
+      "lat": 49.213856,
+      "lon": -122.864773
+    },
+    "services": [
+      "truck and trailer repair (directory listing only)"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-speed-truck-trailer-address",
+      "claim-speed-truck-trailer-services",
+      "claim-speed-truck-trailer-location",
+      "claim-speed-truck-trailer-cvse",
+      "claim-speed-truck-trailer-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-cheema-truck-trailer",
+    "name": "Cheema Truck & Trailer Repair Ltd.",
+    "area": "Surrey",
+    "address": "7928 128 Street, Surrey, BC",
+    "location": {
+      "lat": 49.162677,
+      "lon": -122.867992
+    },
+    "services": [
+      "mobile truck and trailer repair, 24/7 (per directory listing)"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-cheema-truck-trailer-address",
+      "claim-cheema-truck-trailer-services",
+      "claim-cheema-truck-trailer-location",
+      "claim-cheema-truck-trailer-cvse",
+      "claim-cheema-truck-trailer-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-peterbilt-pacific-surrey",
+    "name": "Peterbilt Pacific (Surrey)",
+    "area": "Surrey",
+    "address": "19470 96 Avenue, Surrey, BC V4N 4C2",
+    "location": {
+      "lat": 49.176807,
+      "lon": -122.683129
+    },
+    "services": [
+      "truck sales",
+      "parts",
+      "service (Peterbilt; Kenworth serviced too)",
+      "fleet and leasing"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-peterbilt-pacific-surrey-address",
+      "claim-peterbilt-pacific-surrey-services",
+      "claim-peterbilt-pacific-surrey-location",
+      "claim-peterbilt-pacific-surrey-cvse",
+      "claim-peterbilt-pacific-surrey-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-cullen-western-star-surrey",
+    "name": "Cullen Western Star Trucks Ltd. (Surrey)",
+    "area": "Surrey",
+    "address": "9300 192 Street, Surrey, BC",
+    "location": {
+      "lat": 49.171327,
+      "lon": -122.69008
+    },
+    "services": [
+      "truck sales",
+      "parts",
+      "service (Western Star; factory-trained technicians, chassis dynamometer)"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-cullen-western-star-surrey-address",
+      "claim-cullen-western-star-surrey-services",
+      "claim-cullen-western-star-surrey-location",
+      "claim-cullen-western-star-surrey-cvse",
+      "claim-cullen-western-star-surrey-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-velocity-truck-centres-surrey",
+    "name": "Velocity Truck Centres (Surrey)",
+    "area": "Surrey",
+    "address": "18688 96 Avenue, Surrey, BC V4N 3P9",
+    "location": {
+      "lat": 49.176789,
+      "lon": -122.704517
+    },
+    "services": [
+      "commercial truck service",
+      "brake service and repair",
+      "complete driveline repairs",
+      "DOT inspections (not stated as CVSE)",
+      "CNG and LNG repairs",
+      "trailer service"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-velocity-truck-centres-surrey-address",
+      "claim-velocity-truck-centres-surrey-services",
+      "claim-velocity-truck-centres-surrey-location",
+      "claim-velocity-truck-centres-surrey-cvse",
+      "claim-velocity-truck-centres-surrey-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-truck-world-surrey",
+    "name": "Truck World",
+    "area": "Surrey",
+    "address": "10384 Scott Road, Surrey, BC",
+    "location": {
+      "lat": 49.191594,
+      "lon": -122.889868
+    },
+    "services": [
+      "truck sales (Freightliner, Volvo, Peterbilt, Kenworth, Western Star)",
+      "parts",
+      "trailer sales",
+      "in-house financing"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-truck-world-surrey-address",
+      "claim-truck-world-surrey-services",
+      "claim-truck-world-surrey-location",
+      "claim-truck-world-surrey-cvse",
+      "claim-truck-world-surrey-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-right-trucks-sales-service",
+    "name": "Right Trucks Sales & Service Ltd.",
+    "area": "Surrey",
+    "address": "10847 Scott Road, Surrey, BC V3V 4G8",
+    "location": {
+      "lat": 49.200091,
+      "lon": -122.882331
+    },
+    "services": [
+      "medium-duty truck sales",
+      "truck outfitting",
+      "service (not confirmed on the pages read)"
+    ],
+    "cvse_facility": "unknown",
+    "status": "open",
+    "claim_ids": [
+      "claim-right-trucks-sales-service-address",
+      "claim-right-trucks-sales-service-services",
+      "claim-right-trucks-sales-service-location",
+      "claim-right-trucks-sales-service-cvse",
+      "claim-right-trucks-sales-service-status"
+    ]
+  },
+  {
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "name": "Truck and trailer repair business, Newton (name not published in listing)",
+    "area": "Surrey",
+    "address": "Newton industrial district, Surrey, BC (street address not published)",
+    "location": {
+      "lat": 49.140911,
+      "lon": -122.850655
+    },
+    "services": [
+      "commercial truck and trailer repair (mechanic shop)"
+    ],
+    "cvse_facility": "unknown",
+    "status": "changed",
+    "status_date": "2026-07-21",
+    "claim_ids": [
+      "claim-newton-truck-trailer-listing-address",
+      "claim-newton-truck-trailer-listing-services",
+      "claim-newton-truck-trailer-listing-location",
+      "claim-newton-truck-trailer-listing-cvse",
+      "claim-newton-truck-trailer-listing-status"
+    ]
+  }
+]
