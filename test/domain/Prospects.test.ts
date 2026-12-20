@@ -1,6 +1,6 @@
 import * as fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import { Areas, decodeFindings } from "#domain/Findings"
+import { Areas, decodeFindings, overviewOf } from "#domain/Findings"
 import {
   areaOf,
   boardOf,
@@ -189,5 +189,77 @@ describe("filter edits", () => {
         expect(wholeNumber(text, 999)).toBeUndefined()
       })
     )
+  })
+})
+
+// Topics with one file of the prospects fixture replaced, so a test changes one fact and keeps the rest.
+const withFile = (name: string, text: string) => {
+  const topic = prospectsTopic()
+  return { ...topic, files: { ...topic.files, [name]: text } }
+}
+const fixtureFile = (name: string): ReadonlyArray<Record<string, unknown>> => JSON.parse(prospectsTopic().files[name] ?? "[]")
+// One hiring signal of alpha-hauling, on its own, so the observed day alone sets the as-of day.
+const hiringOnly = (eventDate: string, observedAt: string) =>
+  withFile("signals.json", JSON.stringify([{
+    signal_id: `sig-edge-${eventDate}`,
+    type: "hiring",
+    subject: { kind: "prospect", id: "alpha-hauling" },
+    event_date: eventDate,
+    observed_at: observedAt,
+    strength: 0.5,
+    claim_ids: ["pc-hauling-fleet"]
+  }]))
+const alphaTimeline = (topic: ReturnType<typeof hiringOnly>) =>
+  boardOf(decodeFindings([topic])).rows.find((row) => row.prospect.prospect_id === "alpha-hauling")?.timeline
+
+describe("the overview's answers", () => {
+  const callsText = (findings: ReturnType<typeof decodeFindings>) => {
+    const calls = overviewOf(findings).calls
+    return calls.state === "ready" ? calls.text : undefined
+  }
+
+  it.fails("does not count the likely existing accounts in the answer to which fleets to call", () => {
+    expect(callsText(decodeFindings([prospectsTopic()]))).toBe(
+      "4 prospects in the fleet universe are not a likely existing account."
+    )
+  })
+
+  it.fails("does not count the likely existing accounts when every prospect is one", () => {
+    const findings = decodeFindings([prospectsTopic()])
+    const allFlagged = { ...findings, prospects: findings.prospects.map((prospect) => ({ ...prospect, likely_existing_account: true })) }
+    expect(callsText(allFlagged)).toBe(
+      "Every prospect in the fleet universe is a likely existing account, so there is no open call to make."
+    )
+  })
+})
+
+describe("the signal window's end", () => {
+  it("counts a hiring signal on the last day of its six-month window", () => {
+    // Event 2026-06-15, as-of 2026-12-15: exactly six months, the last day that counts.
+    expect(alphaTimeline(hiringOnly("2026-06-15", "2026-12-15"))?.[0]?.inWindow).toBe(true)
+  })
+
+  it("counts a signal dated the last day of a month on the same day six months later", () => {
+    expect(alphaTimeline(hiringOnly("2026-01-31", "2026-07-31"))?.[0]?.inWindow).toBe(true)
+  })
+
+  it.fails("stops counting a hiring signal the day after its six-month window ends", () => {
+    expect(alphaTimeline(hiringOnly("2026-06-15", "2026-12-16"))?.[0]?.inWindow).toBe(false)
+  })
+
+  it.fails("stops counting a signal dated the last day of a month the day after its window ends", () => {
+    expect(alphaTimeline(hiringOnly("2026-01-31", "2026-08-01"))?.[0]?.inWindow).toBe(false)
+  })
+})
+
+describe("the catalogue's availability", () => {
+  it.fails("drops the signals of a type the decoded catalogue marks not_available, with no raw read", () => {
+    const catalogue = fixtureFile("catalogue.json").map((entry) =>
+      entry.type === "in_house_mechanic_role" ? { ...entry, availability: "not_available" } : entry
+    )
+    const board = boardOf(decodeFindings([withFile("catalogue.json", JSON.stringify(catalogue))]))
+    const alpha = board.rows.find((row) => row.prospect.prospect_id === "alpha-hauling")
+    expect(alpha?.timeline.map((entry) => entry.signal.type)).not.toContain("in_house_mechanic_role")
+    expect(board.signalTypes.map((signal) => signal.type)).not.toContain("in_house_mechanic_role")
   })
 })

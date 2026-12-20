@@ -178,3 +178,24 @@ describe("ProspectsPage reading", () => {
       s.expect(Locator.text("left out", { exact: false })).toBeAbsent()
     }))
 })
+
+describe("ProspectsPage flagged prospect", () => {
+  it.effect.fails("says only that the prospect is not ranked, with no address and no customer claim", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(ProspectsPage, { route: drawerOf("echo-existing"), board })
+      s.expect(Locator.text("This prospect is not ranked.")).toExist()
+        .expect(Locator.text("Example Boulevard, Richmond, BC")).toHaveCount(0)
+        .expect(Locator.text("already a customer")).toHaveCount(0)
+    }))
+})
+
+describe("ProspectsPage when every prospect is flagged", () => {
+  it.effect.fails("says every prospect is a likely existing account, not that none is on record", () =>
+    Effect.gen(function*() {
+      const findings = decodeFindings([prospectsTopic()])
+      const allFlagged = boardOf({ ...findings, prospects: findings.prospects.map((prospect) => ({ ...prospect, likely_existing_account: true })) })
+      const s = yield* HtmlScene.make(ProspectsPage, { route: list, board: allFlagged })
+      s.expect(Locator.text("No prospects are on record yet.")).toHaveCount(0)
+        .expect(Locator.text("Every prospect on record is a likely existing account, so none is ranked.")).toExist()
+    }))
+})

@@ -7,7 +7,7 @@ import { assert, layer } from "@effect/vitest"
 import { Effect, Layer } from "effect"
 import { Router } from "effect/ui"
 import { HtmlLocator, HtmlPlay } from "effect/ui/html/testing"
-import { TestHost } from "effect/ui/testing"
+import { Locator, TestHost } from "effect/ui/testing"
 import { prospectsTopic } from "../domain/prospects-fixture.ts"
 
 // The page on the Router in memory, at a URL, with the fixture board. The search is the URL: a filter the
@@ -37,5 +37,14 @@ layer(siteAt("/findings/prospects?area=Tilbury&sort=distance"), { buildPerTest: 
       // One prospect in Tilbury, and the header row.
       yield* play.expect(HtmlLocator.role("row")).toHaveCount(2)
       yield* play.expect(HtmlLocator.role("rowheader", { name: "Example Hauling Co." })).toExist()
+    }))
+})
+
+layer(siteAt("/findings/prospects"), { buildPerTest: true })("an out-of-range filter", (it) => {
+  it.effect.fails("says the typed value is not applied, and keeps the applied filter in the control", () =>
+    Effect.gen(function*() {
+      const play = yield* HtmlPlay.make(ProspectsPage, { route: yield* Router.currentRoute(ProspectsRoute), board })
+      yield* play.change(HtmlLocator.role("spinbutton", { name: "Fleet size, at least" }), "1000")
+      yield* play.expect(Locator.text("Not applied: enter a whole number from 0 to 999.")).toExist()
     }))
 })
