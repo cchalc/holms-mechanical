@@ -15,7 +15,9 @@ import { Command, Component, Router, Subscription, UiSchema } from "effect/ui"
 import { Html, HtmlFiles, HtmlHead } from "effect/ui/html"
 import { AlertDialog, Field, makeRadioGroup, ToastProvider } from "effect/ui/kit"
 
-const CHOOSE_PATH = AppRoute.ProjectSection.href({ params: { section: "choose" } })
+// The choose page's path, read when it is used rather than at import: the site's base path is set by the
+// Router layer after this module loads, so a path fixed here would miss the base.
+const choosePath = (): string => AppRoute.ProjectSection.href({ params: { section: "choose" } })
 export const STORE_KEY = "holms-project-room-choices-v1"
 const SAVED = "Saved in this browser. The address bar holds the same choices."
 
@@ -79,7 +81,7 @@ export class SaveChoices extends Command.Service<SaveChoices>()("project/SaveCho
     return ({ code }: { readonly code: string }) =>
       Effect.gen(function*() {
         yield* store.set(STORE_KEY, code).pipe(Effect.ignore)
-        yield* router.navigate(code === "" ? CHOOSE_PATH : `${CHOOSE_PATH}#${code}`, { replace: true }).pipe(Effect.ignore)
+        yield* router.navigate(code === "" ? choosePath() : `${choosePath()}#${code}`, { replace: true }).pipe(Effect.ignore)
       })
   }))
 }
@@ -202,6 +204,15 @@ export const ChoiceSheet = Html.component({
           ask: null,
           status: "Loaded your saved choices."
         }).run(SaveChoices.make({ code: codeOf(savedSheet) }))
+      }
+      // A link that holds nothing usable is cleared from the address bar, so no stale hash stays there.
+      if (link !== null) {
+        return $.evolve({
+          sheet: Sheet.empty(),
+          drafts: {},
+          ask: null,
+          status: "No choices yet. They save in this browser as you go."
+        }).run(SaveChoices.make({ code: "" }))
       }
       return $.evolve({
         sheet: Sheet.empty(),
@@ -349,7 +360,7 @@ export const ChoiceSheet = Html.component({
               h.span.class("project-tag").children(`No answer yet ${counts.none}`)
             ),
             h.div.class("choose-actions").children(
-              ShareLink(h, { key: "share", props: { path: CHOOSE_PATH, code: codeOf(model.sheet) } }),
+              ShareLink(h, { key: "share", props: { path: choosePath(), code: codeOf(model.sheet) } }),
               h.button.class("project-button").on("click", ChoiceMessage.ClickedDownloadJson()).children("Download JSON"),
               h.button.class("project-button").on("click", ChoiceMessage.ClickedDownloadMarkdown()).children(
                 "Download Markdown"
@@ -421,7 +432,7 @@ export const ChoiceSheet = Html.component({
               "The owner reviews your choices and turns them into cards on the team board. Nothing on this page is sent anywhere by itself."
             ),
             h.p.children(
-              h.a.attr("href", Sheet.issueUrl({ path: CHOOSE_PATH })).children("Report a technical problem"),
+              h.a.attr("href", Sheet.issueUrl({ path: choosePath() })).children("Report a technical problem"),
               " on GitHub. It opens a new issue with this page's name filled in. Your choices and notes are not included."
             )
           ),
