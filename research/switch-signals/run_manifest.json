@@ -305,8 +305,8 @@
     },
     {
       "step_id": "step-030",
-      "label": "Prospect check (fp-stryder-motorfreight): news, expansion, acquisition and complaint search for Stryder Motorfreight Canada",
-      "kind": "search",
+      "label": "Prospect check (fp-stryder-motorfreight): read from the Pillars-Stryder search results (step-029)",
+      "kind": "derive",
       "started_at": "2026-12-20T19:35:59Z",
       "finished_at": "2026-12-20T19:36:56Z",
       "outcome": "success",
@@ -742,7 +742,7 @@
       "outcome": "success",
       "attempts": 1,
       "source_id": "src-jobbank-acme-employer",
-      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; direct fetch returned HTTP 410"
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; posting page not fetched"
     },
     {
       "step_id": "step-074",
@@ -753,7 +753,7 @@
       "outcome": "success",
       "attempts": 1,
       "source_id": "src-jobbank-supreme-chain",
-      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; direct fetch returned HTTP 410"
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; posting page not fetched"
     },
     {
       "step_id": "step-075",
@@ -764,7 +764,7 @@
       "outcome": "success",
       "attempts": 1,
       "source_id": "src-jobbank-kapa",
-      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; direct fetch returned HTTP 410"
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; posting page not fetched"
     },
     {
       "step_id": "step-076",
@@ -775,7 +775,7 @@
       "outcome": "success",
       "attempts": 1,
       "source_id": "src-jobbank-hap",
-      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; direct fetch returned HTTP 410"
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; posting page not fetched"
     },
     {
       "step_id": "step-077",
@@ -786,7 +786,7 @@
       "outcome": "success",
       "attempts": 1,
       "source_id": "src-jobbank-supersonic-employer",
-      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; direct fetch returned HTTP 410"
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; posting page not fetched"
     },
     {
       "step_id": "step-078",

@@ -10,7 +10,7 @@
     "observed_at": "2026-12-20",
     "strength": 0.2,
     "claim_ids": [
-      "claim-newton-truck-trailer-listing-for-sale"
+      "claim-ss-newton-listing-for-sale"
     ]
   },
   {
@@ -29,34 +29,6 @@
     ]
   },
   {
-    "signal_id": "sig-acme-mechanic-2026-08",
-    "type": "in_house_mechanic_role",
-    "subject": {
-      "kind": "prospect",
-      "id": "fp-acme-transport"
-    },
-    "event_date": "2026-08-01",
-    "observed_at": "2026-12-20",
-    "strength": 0.28,
-    "claim_ids": [
-      "claim-acme-mechanic-posting-2026"
-    ]
-  },
-  {
-    "signal_id": "sig-acme-mechanic-2026-09",
-    "type": "in_house_mechanic_role",
-    "subject": {
-      "kind": "prospect",
-      "id": "fp-acme-transport"
-    },
-    "event_date": "2026-09-24",
-    "observed_at": "2026-12-20",
-    "strength": 0.28,
-    "claim_ids": [
-      "claim-acme-mechanic-posting-2026"
-    ]
-  },
-  {
     "signal_id": "sig-kapa-driver-2026-06",
     "type": "fleet_hiring",
     "subject": {
@@ -65,7 +37,7 @@
     },
     "event_date": "2026-06-29",
     "observed_at": "2026-12-20",
-    "strength": 0.21,
+    "strength": 0.12,
     "claim_ids": [
       "claim-kapa-driver-posting-2026"
     ]
@@ -79,7 +51,7 @@
     },
     "event_date": "2026-10-28",
     "observed_at": "2026-12-20",
-    "strength": 0.21,
+    "strength": 0.12,
     "claim_ids": [
       "claim-kapa-driver-posting-2026"
     ]
@@ -93,7 +65,7 @@
     },
     "event_date": "2026-11-23",
     "observed_at": "2026-12-20",
-    "strength": 0.21,
+    "strength": 0.12,
     "claim_ids": [
       "claim-hap-driver-posting-2026"
     ]
@@ -107,7 +79,7 @@
     },
     "event_date": "2026-08-17",
     "observed_at": "2026-12-20",
-    "strength": 0.21,
+    "strength": 0.12,
     "claim_ids": [
       "claim-supersonic-driver-posting-2026"
     ]
@@ -121,7 +93,7 @@
     },
     "event_date": "2026-12-15",
     "observed_at": "2026-12-20",
-    "strength": 0.21,
+    "strength": 0.12,
     "claim_ids": [
       "claim-supersonic-driver-posting-2026"
     ]
@@ -135,7 +107,7 @@
     },
     "event_date": "2026-07-22",
     "observed_at": "2026-12-20",
-    "strength": 0.21,
+    "strength": 0.12,
     "claim_ids": [
       "claim-supreme-chain-manager-posting-2026"
     ]
@@ -149,7 +121,7 @@
     },
     "event_date": "2026-11-19",
     "observed_at": "2026-12-20",
-    "strength": 0.21,
+    "strength": 0.12,
     "claim_ids": [
       "claim-supreme-chain-manager-posting-2026"
     ]
@@ -163,7 +135,7 @@
     },
     "event_date": "2026-11-13",
     "observed_at": "2026-12-20",
-    "strength": 0.21,
+    "strength": 0.12,
     "claim_ids": [
       "claim-lenmark-driver-posting-2026"
     ]
