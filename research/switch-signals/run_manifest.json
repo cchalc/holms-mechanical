@@ -305,8 +305,8 @@
     },
     {
       "step_id": "step-030",
-      "label": "Prospect check (fp-stryder-motorfreight): news, expansion, acquisition and complaint search for Stryder Motorfreight Canada",
-      "kind": "search",
+      "label": "Prospect check (fp-stryder-motorfreight): read from the Pillars-Stryder search results (step-029)",
+      "kind": "derive",
       "started_at": "2026-12-20T19:35:59Z",
       "finished_at": "2026-12-20T19:36:56Z",
       "outcome": "success",

@@ -121,8 +121,10 @@ its basis.
 
 ## What was checked and not counted
 
-- **Prospect checks.** All 53 prospects in the fleet universe got a public news, expansion,
-  acquisition and complaint search. Five carriers got a second, Job Bank-restricted hiring search.
+- **Prospect checks.** All 53 prospects in the fleet universe were checked for public news,
+  expansion, acquisition and complaints: 52 by a search of their own name, and Stryder Motorfreight
+  from the Pillars-Stryder search results (a derivation, step 030). Five carriers got a second,
+  Job Bank-restricted hiring search.
   Every check is a step in the run manifest, with its outcome.
 - **Competitor sweep.** Five general searches looked for closures, sales and CVSE losses across the
   33 shops. The CVSE bulletin was then read in full and its 16 entries compared by name with the
@@ -166,7 +168,7 @@ the universe belongs to its own topic:
 logins, forms or contact with any business. Every check is a step in `research/switch-signals/run_manifest.json`,
 with its source and outcome. Timings are recorded as they were taken: per-batch timings are
 bracketed by the timestamps taken before and after each batch and are marked as reconstructed.
-Totals: 83 steps: 66 searches, 9 fetches or parses that succeeded, 7 that failed, and one derivation.
+Totals: 83 steps: 65 searches, 9 fetches or parses that succeeded, 7 that failed, and two derivations.
 Signals and links are in `research/switch-signals/`, and every claim cites a source in that
 ledger. The ledger is self-contained; it copies the Newton listing from the fleet competitor ledger.
 
