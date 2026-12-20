@@ -22,10 +22,11 @@ import type { Html } from "effect/ui/html"
 // the tab order and hidden from assistive technology, and the SVG's text alternative describes the clusters (#93).
 
 // The map's styles, appended to the prospects theme. No animation: nothing moves, so reduced motion needs no rule.
-// Below 30rem the SVG text is too small to read at the viewBox's scale, so its labels give way to the key.
+// The frame is a size container. The SVG text scales with the frame, so below 34rem of frame it is too small to read,
+// and its labels give way to the key. The frame's width decides this, not the window's.
 export const areaMapCss = `
 .findings-prospects .area-map { margin: 1rem 0 0; background: var(--white); border-left: 0.375rem solid var(--navy); padding: 1rem; }
-.findings-prospects .area-map-frame { position: relative; width: 100%; max-width: 40rem; margin: 0 auto; aspect-ratio: 4 / 3; }
+.findings-prospects .area-map-frame { position: relative; width: 100%; max-width: 40rem; margin: 0 auto; aspect-ratio: 4 / 3; container-type: inline-size; }
 .findings-prospects .area-map-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .findings-prospects .area-map-ring { fill: none; stroke: #52525b; stroke-width: 1; stroke-dasharray: 4 3; }
 .findings-prospects .area-map-ring-label, .findings-prospects .area-map-area, .findings-prospects .area-map-badge,
@@ -43,7 +44,7 @@ export const areaMapCss = `
 .findings-prospects .area-map-point:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .findings-prospects .area-map-caption { margin: 0.75rem 0 0; font-size: 0.875rem; color: #52525b; }
 .findings-prospects .area-map-legend { display: block; margin: 0.75rem 0 0; padding-left: 1.25rem; font-size: 0.9375rem; }
-@media (max-width: 30rem) {
+@container (max-width: 34rem) {
   .findings-prospects .area-map-ring-label, .findings-prospects .area-map-area, .findings-prospects .area-map-badge,
   .findings-prospects .area-map-shop-label { display: none; }
 }
