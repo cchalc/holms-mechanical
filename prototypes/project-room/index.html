@@ -289,7 +289,7 @@
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" id="skip-link">Skip to content</a>
 <div class="banner">Prototype: illustrative data. Counts are a snapshot taken 2026-12-20. Your choices stay in this browser.</div>
 <header class="top">
   <div class="wordmark">Holm's Mechanical<span>Project room</span></div>
@@ -1123,7 +1123,15 @@
     toast('All choices cleared.');
   });
 
-  window.addEventListener('hashchange', showRoute);
+  // The skip link targets #main. Hashes that are not routes must not reset the view.
+  $('skip-link').addEventListener('click', function (ev) {
+    ev.preventDefault();
+    $('main').focus();
+  });
+  window.addEventListener('hashchange', function () {
+    if (location.hash && location.hash.indexOf('#/') !== 0) return;
+    showRoute();
+  });
 
   // ---------- init ----------
   renderStory();
