@@ -35,7 +35,7 @@ const ringRadius = (projection: ReturnType<typeof projectionOf>, km: number): nu
 }
 
 describe("area map geometry (properties)", () => {
-  it.fails("every point in the data's box projects inside the viewBox", () => {
+  it("every point in the data's box projects inside the viewBox", () => {
     verified(
       checkProperty(gen.array(pointGen, { maxLength: 5 }), unit, unit, (data, t, u) => {
         const projection = projectionOf(data)
@@ -57,7 +57,7 @@ describe("area map geometry (properties)", () => {
     )
   })
 
-  it.fails("the projection preserves order: east is right, and north is up", () => {
+  it("the projection preserves order: east is right, and north is up", () => {
     verified(
       checkProperty(gen.array(pointGen, { maxLength: 4 }), pointGen, pointGen, (data, a, b) => {
         const project = projectionOf(data).project
@@ -69,19 +69,19 @@ describe("area map geometry (properties)", () => {
     )
   })
 
-  it.fails("the ring radius scales with km, and each ring is true to scale", () => {
+  it("the ring radius scales with km, and each ring is true to scale", () => {
     verified(
       checkProperty(gen.array(pointGen, { maxLength: 3 }), ringKm, ringKm, (data, k1, k2) => {
         const projection = projectionOf(data)
         const perKm = (km: number) => ringRadius(projection, km) / km
-        expect(Math.abs(perKm(k1) - projection.pixelsPerKm) / projection.pixelsPerKm, "ring-true-to-scale").toBeLessThan(0.01)
+        expect(Math.abs(perKm(k1) - projection.pixelsPerKm) / projection.pixelsPerKm, "ring-true-to-scale").toBeLessThan(0.005)
         const ratio = ringRadius(projection, k1) / ringRadius(projection, k2)
-        expect(Math.abs(ratio - k1 / k2) / (k1 / k2), "radius-ratio-is-km-ratio").toBeLessThan(0.01)
+        expect(Math.abs(ratio - k1 / k2) / (k1 / k2), "radius-ratio-is-km-ratio").toBeLessThan(0.005)
       })
     )
   })
 
-  it.fails("a point the ring distance away is that distance by haversine", () => {
+  it("a point the ring distance away is that distance by haversine", () => {
     verified(
       checkProperty(bearing, ringKm, (degrees, km) => {
         const far = destinationOf(SHOP, degrees, km)
@@ -90,7 +90,7 @@ describe("area map geometry (properties)", () => {
     )
   })
 
-  it.fails("every area label sits inside the viewBox", () => {
+  it("every area label sits inside the viewBox", () => {
     verified(
       checkProperty(gen.array(areaPointGen, { minLength: 1, maxLength: 6 }), (points) => {
         const projection = projectionOf(points.map((point) => point.location))
@@ -104,11 +104,11 @@ describe("area map geometry (properties)", () => {
 })
 
 describe("area map geometry (calibration)", () => {
-  it.fails("one degree of latitude is about 111.2 km by haversine", () => {
+  it("one degree of latitude is about 111.2 km by haversine", () => {
     expect(haversineKm({ lat: 49, lon: -123 }, { lat: 50, lon: -123 })).toBeCloseTo(111.2, 0)
   })
 
-  it.fails("the 5 km ring's northern point is north of the shop", () => {
+  it("the 5 km ring's northern point is north of the shop", () => {
     const projection = projectionOf([])
     const top = ringPoints(projection, 5)[0]
     expect(top?.y ?? Number.NaN).toBeLessThan(projection.project(SHOP).y)

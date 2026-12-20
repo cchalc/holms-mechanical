@@ -1,6 +1,11 @@
 // The area map on /findings/prospects (#36): the shop, its straight-line rings, the prospects and the fleet
 // competitors, drawn on an equirectangular projection. The geometry is pure, so the view and the properties
-// place every point the same way. Stub: the functions are built in the next commit.
+// place every point the same way.
+//
+// The shop is the OSM building match the fleet universe geocoded (research/fleet-universe, evidence
+// ev-hap-trucking-shop). Positions are approximate: prospects are geocoded addresses, and some are street
+// centroids. A ring is the set of points a straight-line (great-circle) distance from the shop. A prospect's
+// distance_km is a driving estimate, so the map does not place it on a ring.
 
 export interface LatLon {
   readonly lat: number
@@ -40,18 +45,106 @@ export const SHOP: LatLon = { lat: 49.14, lon: -123.0068 }
 export const RING_KM: ReadonlyArray<number> = [5, 10, 25]
 export const MAP_VIEWPORT: Viewport = { width: 640, height: 480, margin: 28 }
 
-const notBuilt = (name: string): never => {
-  throw new Error(`AreaMap.${name} is not built yet`)
+// The mean radius of the Earth, in kilometres.
+const EARTH_RADIUS_KM = 6371.0088
+// The vertices a ring is drawn with: one per 5 degrees, the first due north.
+const RING_STEPS = 72
+// The label's lift above its centroid, and an estimate of its width per character, in pixels (a 13px label).
+const LABEL_LIFT = 12
+const LABEL_CHAR_PX = 7.5
+
+const radians = (degrees: number): number => (degrees * Math.PI) / 180
+const degrees = (value: number): number => (value * 180) / Math.PI
+const clamp = (value: number, low: number, high: number): number => Math.min(high, Math.max(low, value))
+
+// The great-circle distance between two points, in kilometres, by the haversine formula on radians.
+export const haversineKm = (from: LatLon, to: LatLon): number => {
+  const phi1 = radians(from.lat)
+  const phi2 = radians(to.lat)
+  const dPhi = phi2 - phi1
+  const dLambda = radians(to.lon - from.lon)
+  const h = Math.sin(dPhi / 2) ** 2 + Math.cos(phi1) * Math.cos(phi2) * Math.sin(dLambda / 2) ** 2
+  return 2 * EARTH_RADIUS_KM * Math.asin(Math.min(1, Math.sqrt(h)))
 }
 
-export const haversineKm = (_from: LatLon, _to: LatLon): number => notBuilt("haversineKm")
+// The point `km` kilometres from `from` along a bearing (degrees clockwise from north): the spherical destination
+// formula, the inverse of haversineKm. The longitude is wrapped into [-180, 180).
+export const destinationOf = (from: LatLon, bearing: number, km: number): LatLon => {
+  const delta = km / EARTH_RADIUS_KM
+  const theta = radians(bearing)
+  const phi1 = radians(from.lat)
+  const lambda1 = radians(from.lon)
+  const sinPhi2 = Math.sin(phi1) * Math.cos(delta) + Math.cos(phi1) * Math.sin(delta) * Math.cos(theta)
+  const phi2 = Math.asin(sinPhi2)
+  const lambda2 = lambda1 + Math.atan2(
+    Math.sin(theta) * Math.sin(delta) * Math.cos(phi1),
+    Math.cos(delta) - Math.sin(phi1) * sinPhi2
+  )
+  return { lat: degrees(phi2), lon: ((degrees(lambda2) + 540) % 360) - 180 }
+}
 
-export const destinationOf = (_from: LatLon, _bearing: number, _km: number): LatLon => notBuilt("destinationOf")
+// Kilometres east and north of the shop on an equirectangular grid. East is scaled by the cosine of the shop's
+// latitude, so one kilometre has the same length in both directions near the shop.
+const KM_PER_DEGREE = radians(1) * EARTH_RADIUS_KM
+const COS_SHOP_LAT = Math.cos(radians(SHOP.lat))
+const planarKm = (point: LatLon): Point => ({
+  x: KM_PER_DEGREE * COS_SHOP_LAT * (point.lon - SHOP.lon),
+  y: KM_PER_DEGREE * (point.lat - SHOP.lat)
+})
 
-export const projectionOf = (_points: ReadonlyArray<LatLon>, _viewport: Viewport = MAP_VIEWPORT): Projection =>
-  notBuilt("projectionOf")
+// The vertices of a ring of `km`, the first due north, then clockwise.
+const ringVertices = (km: number): ReadonlyArray<LatLon> =>
+  Array.from({ length: RING_STEPS }, (_, step) => destinationOf(SHOP, (360 * step) / RING_STEPS, km))
 
-export const ringPoints = (_projection: Projection, _km: number): ReadonlyArray<Point> => notBuilt("ringPoints")
+// The projection fitted to a box. The box holds every point, the shop and the largest ring, so no ring is cut off
+// and the map does not change when a filter removes points. The scale is the one that fits the box with the margin,
+// and the box is centred in the viewport. North is up.
+export const projectionOf = (points: ReadonlyArray<LatLon>, viewport: Viewport = MAP_VIEWPORT): Projection => {
+  const plane = [...points, SHOP, ...ringVertices(Math.max(...RING_KM))].map(planarKm)
+  const minX = Math.min(...plane.map((p) => p.x))
+  const maxX = Math.max(...plane.map((p) => p.x))
+  const minY = Math.min(...plane.map((p) => p.y))
+  const maxY = Math.max(...plane.map((p) => p.y))
+  const widthKm = maxX - minX
+  const heightKm = maxY - minY
+  const scale = Math.min(
+    (viewport.width - 2 * viewport.margin) / widthKm,
+    (viewport.height - 2 * viewport.margin) / heightKm
+  )
+  const left = (viewport.width - widthKm * scale) / 2
+  const top = (viewport.height - heightKm * scale) / 2
+  return {
+    viewport,
+    pixelsPerKm: scale,
+    project: (point) => {
+      const p = planarKm(point)
+      return { x: left + (p.x - minX) * scale, y: top + (maxY - p.y) * scale }
+    }
+  }
+}
 
-export const areaLabelsOf = (_points: ReadonlyArray<AreaPoint>, _projection: Projection): ReadonlyArray<AreaLabel> =>
-  notBuilt("areaLabelsOf")
+// A ring of `km` around the shop, as points on the map, the first due north.
+export const ringPoints = (projection: Projection, km: number): ReadonlyArray<Point> =>
+  ringVertices(km).map((vertex) => projection.project(vertex))
+
+// One label per area, at the centroid of the area's points (the mean of their positions), lifted so the label clears
+// its points and kept inside the viewport. Areas are in name order.
+export const areaLabelsOf = (points: ReadonlyArray<AreaPoint>, projection: Projection): ReadonlyArray<AreaLabel> => {
+  const sums = new Map<string, { lat: number; lon: number; count: number }>()
+  for (const { area, location } of points) {
+    const sum = sums.get(area) ?? { lat: 0, lon: 0, count: 0 }
+    sums.set(area, { lat: sum.lat + location.lat, lon: sum.lon + location.lon, count: sum.count + 1 })
+  }
+  const { width, height, margin } = projection.viewport
+  return [...sums.entries()]
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    .map(([area, sum]) => {
+      const at = projection.project({ lat: sum.lat / sum.count, lon: sum.lon / sum.count })
+      const half = (area.length * LABEL_CHAR_PX) / 2
+      return {
+        area,
+        x: clamp(at.x, margin + half, width - margin - half),
+        y: clamp(at.y - LABEL_LIFT, margin, height - margin)
+      }
+    })
+}
