@@ -35,7 +35,8 @@
     "services": [
       "engine rebuild",
       "truck and trailer service",
-      "commercial inspection"
+      "commercial inspection",
+      "on-site and roadside service van"
     ],
     "cvse_facility": "yes",
     "status": "open",
@@ -423,7 +424,8 @@
       "heavy-duty truck repair",
       "RV repair",
       "driveline and axle modifications",
-      "fleet inspections (per a customer testimonial)"
+      "fleet inspections (per a customer testimonial)",
+      "preventative maintenance reminders"
     ],
     "cvse_facility": "yes",
     "status": "open",
@@ -472,7 +474,7 @@
       "heavy-duty truck service",
       "trailer service",
       "mobile maintenance (certain areas)",
-      "truck and trailer leasing"
+      "truck and trailer leasing with contract maintenance"
     ],
     "cvse_facility": "unknown",
     "status": "open",
