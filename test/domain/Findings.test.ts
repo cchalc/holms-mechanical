@@ -214,3 +214,79 @@ describe("a segment without a size", () => {
     expect(overviewOf(findings).targets.text).toContain("not sized")
   })
 })
+
+// Amendment 2 (issue #26): a catalogue entry may say how its type is detected.
+describe("catalogue availability", () => {
+  const catalogueWith = (extra: Record<string, unknown>) => {
+    const entry = {
+      type: "fixture_signal",
+      definition: "A fixture signal.",
+      sources: ["fixture-source-1"],
+      base_strength: 0.5,
+      window_months: 6,
+      ...extra
+    }
+    return withFile("catalogue.json", JSON.stringify([entry]))
+  }
+
+  it.fails.each(["detected", "partial", "not_available"])("accepts availability %s", (availability) => {
+    expect(() => decodeFindings([catalogueWith({ availability })])).not.toThrow()
+  })
+
+  it("refuses an availability outside the contract", () => {
+    expect(() => decodeFindings([catalogueWith({ availability: "maybe" })])).toThrow(/availability/)
+  })
+})
+
+// Amendment 3 (issue #26): switch-signals/ranking.json ranks prospects; it is optional.
+describe("switch-signal ranking", () => {
+  // The fleet-universe topic is the fixture, renamed; the switch-signals topic holds only the ranking.
+  const universe = (): TopicInput => {
+    const fixture = fixtureTopic()
+    const manifest = JSON.parse(fixture.files["run_manifest.json"] ?? "{}")
+    return { topic: "fleet-universe", files: { ...fixture.files, "run_manifest.json": JSON.stringify({ ...manifest, topic: "fleet-universe" }) } }
+  }
+  const ranking = (overrides: Record<string, unknown> = {}) => ({
+    prospect_id: "fixture-prospect",
+    total: 60,
+    fit: 20,
+    signal: 15,
+    proximity: 10,
+    why_now: 10,
+    opener: 5,
+    reasons: ["A fixture reason."],
+    ...overrides
+  })
+  const switchSignals = (entries: ReadonlyArray<Record<string, unknown>>, file = "ranking.json"): TopicInput => ({
+    topic: "switch-signals",
+    files: { [file]: JSON.stringify(entries) }
+  })
+
+  it.fails("decodes a ranking whose parts sum to its total", () => {
+    expect(() => decodeFindings([universe(), switchSignals([ranking()])])).not.toThrow()
+  })
+
+  it("is optional: the topic decodes without it", () => {
+    expect(() => decodeFindings([universe()])).not.toThrow()
+  })
+
+  it.fails("refuses parts that do not sum to the total", () => {
+    expect(() => decodeFindings([universe(), switchSignals([ranking({ total: 61 })])])).toThrow(/sum/)
+  })
+
+  it.each([101, -1, 60.5])("refuses a total of %s", (total) => {
+    const parts = { total, fit: 0, signal: 0, proximity: 0, why_now: 0, opener: 0 }
+    expect(() => decodeFindings([universe(), switchSignals([ranking(parts)])])).toThrow()
+  })
+
+  it.fails("refuses a prospect that is not in fleet-universe", () => {
+    expect(() => decodeFindings([universe(), switchSignals([ranking({ prospect_id: "no-such-prospect" })])])).toThrow(
+      /no-such-prospect/
+    )
+  })
+
+  it("refuses ranking.json outside switch-signals", () => {
+    const misplaced: TopicInput = { topic: "why-tilbury", files: { "ranking.json": JSON.stringify([ranking()]) } }
+    expect(() => decodeFindings([universe(), misplaced])).toThrow(/ranking\.json/)
+  })
+})
