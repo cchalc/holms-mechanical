@@ -144,7 +144,7 @@ describe("area map points", () => {
     }))
 
   // The shop's square is drawn after the prospect circles, so no circle covers it.
-  it.effect.fails("draws the shop over the prospect points, so no circle covers it", () =>
+  it.effect("draws the shop over the prospect points, so no circle covers it", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(ProspectsPage, { route: list, board: prospectBoard })
       const order = Locator.elements(s.root)

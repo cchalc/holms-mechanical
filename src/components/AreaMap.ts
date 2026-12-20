@@ -169,15 +169,6 @@ export const AreaMap = <M>(
             "aria-hidden": "true"
           })
         ),
-        h.rect.attrs({
-          class: "area-map-shop",
-          x: fixed(shop.x - 6),
-          y: fixed(shop.y - 6),
-          width: "12",
-          height: "12",
-          "aria-hidden": "true"
-        }),
-        shopLabel === undefined ? undefined : h.svgText.attrs(labelAttrs(shopLabel, "area-map-shop-label")).children("Holm's Mechanical"),
         layout.points.map((point) =>
           h.circle.key(point.id).attrs({
             class: "area-map-prospect",
@@ -186,7 +177,17 @@ export const AreaMap = <M>(
             r: "5",
             "aria-hidden": "true"
           })
-        )
+        ),
+        // The shop is drawn last, so no prospect's circle covers its square (#93 review).
+        h.rect.attrs({
+          class: "area-map-shop",
+          x: fixed(shop.x - 6),
+          y: fixed(shop.y - 6),
+          width: "12",
+          height: "12",
+          "aria-hidden": "true"
+        }),
+        shopLabel === undefined ? undefined : h.svgText.attrs(labelAttrs(shopLabel, "area-map-shop-label")).children("Holm's Mechanical")
       ),
       // The points are not in the tab order: the table links the same drawers. A point is hidden from assistive
       // technology, and the SVG's text alternative above stands for the map.
