@@ -310,7 +310,7 @@ const Drawer = (h: H, open: { readonly name: string; readonly body: ReturnType<t
               dialog.popup(h.div.class("prospects-drawer")).children(
                 dialog.title(h.h2).children(open.name),
                 open.body,
-                dialog.close(h.button.attr("type", "button").class("prospects-close")).children("Close")
+                dialog.initialFocus(dialog.close(h.button.attr("type", "button").class("prospects-close"))).children("Close")
               )
             )
           )
@@ -342,7 +342,7 @@ export const ProspectsView = (h: H, props: { readonly route: ProspectsRoute; rea
             : pending > 0
             ? h.p.class("prospects-note").children(`${pending} ${pending === 1 ? "prospect has" : "prospects have"} no score yet.`)
             : undefined,
-          h.p.class("prospects-note").children(
+          h.p.class("prospects-note").attr("aria-live", "polite").children(
             `${rows.length} of ${props.board.rows.length} shown` +
               (props.board.excluded > 0 ? `. ${props.board.excluded} likely existing ${props.board.excluded === 1 ? "account is" : "accounts are"} left out.` : ".")
           ),

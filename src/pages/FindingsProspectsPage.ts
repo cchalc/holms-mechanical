@@ -18,9 +18,10 @@ export const ProspectsPage = Html.component({
   init: () => ({}),
   update: ($, message) =>
     // Every filter change replaces the history entry, as the search page does, and keeps the other filters.
-    // Escape, the close button, or a press outside asks for the list, keeping the search.
+    // Escape, the close button, or a press outside replaces the drawer's entry with the list, keeping the
+    // search, so Back does not reopen the drawer.
     message._tag === "RequestedCloseDrawer"
-      ? $.run(Router.push(AppRoute, AppRoute.FindingsProspects({ search: $.props.route.search })).pipe(Command.asNoop))
+      ? $.run(Router.replace(AppRoute, AppRoute.FindingsProspects({ search: $.props.route.search })).pipe(Command.asNoop))
       : $.run(Router.patchSearch(AppRoute, $.props.route, searchPatchOf(message)).pipe(Command.asNoop)),
   head: ($) => {
     const prospect = $.props.route._tag === "FindingsProspect" ? prospectOf($.props.board, $.props.route.params.id) : undefined

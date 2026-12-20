@@ -93,13 +93,13 @@ describe("ProspectsPage", () => {
       s.resolve(Router.PatchSearch, "navigated")
     }))
 
-  it.effect("closes the drawer by going back to the list with the same search", () =>
+  it.effect("closes the drawer by replacing its entry with the list, so Back does not reopen it", () =>
     Effect.gen(function*() {
       const s = yield* Story.make(ProspectsPage, { route: drawer, board })
-      s.send(ProspectsMessage.RequestedCloseDrawer({ reason: "escape-key" })).expectExact(Router.Push)
+      s.send(ProspectsMessage.RequestedCloseDrawer({ reason: "escape-key" })).expectExact(Router.Replace)
       const route = issued(s)?.route
       assert.strictEqual(route?._tag, "FindingsProspects")
       assert.deepStrictEqual(route?.search, { sort: "score", area: "Tilbury" })
-      s.resolve(Router.Push, "navigated")
+      s.resolve(Router.Replace, "navigated")
     }))
 })
