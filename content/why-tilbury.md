@@ -210,6 +210,10 @@ decision.
 - **Delta's 2021 population is 108,455.** The 102,238 figure in the original brief is the 2016 count.
 - **Vehicles per household in Delta were not found.** Commute mode, couples with children and
   vehicles per household need the 2021 Census Profile for Delta.
+- **Three questions from the research spec (#22) are unanswered.** Search terms in Delta, Ladner,
+  Tsawwassen and North Delta were not measured, so the terms in the paid plays are assumptions.
+  Reach around Tilbury on Meta needs the Ads Manager audience estimate. Highway 99 and ferry
+  traffic were not assessed.
 
 Owner numbers that would sharpen this, most useful first:
 
