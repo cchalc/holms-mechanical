@@ -8,6 +8,7 @@ import { Locator, TestHost } from "effect/ui/testing"
 
 // The five lanes as tabs. The first lane is selected on the server; a click selects another and shows its panel.
 const playLayer = TestHost.layer().pipe(Layer.provideMerge(TestClock.layer()))
+const escape = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 
 layer(playLayer)("project workstreams", (it) => {
   it.effect("selects the first lane first, and a clicked tab selects its own panel", () =>
@@ -25,11 +26,18 @@ layer(playLayer)("project workstreams", (it) => {
       yield* play.expect(Locator.attr("aria-selected", "true")).toHaveCount(1)
     }))
 
-  it.effect("shows the lane's decisions from the snapshot", () =>
+  it.effect("shows a decision and a page link from the lane that is open", () =>
     Effect.gen(function*() {
-      const platform = projectData.workstreams.find((lane) => lane.workstream === "platform")!
+      const research = projectData.workstreams.find((lane) => lane.workstream === "research")
+      const page = research?.pages[0]
+      const decision = research?.decisions[0]
+      if (page === undefined || decision === undefined) throw new Error("research has no page or no decision")
       const play = yield* HtmlPlay.make(ProjectPage, { section: "workstreams" as const })
-      yield* play.click(HtmlLocator.role("tab", { name: "Platform" }))
-      yield* play.expect(Locator.text(`${platform.done} of ${platform.total}`)).toExist()
+      // Research is the first lane, so its panel is open on load.
+      yield* play.expect(HtmlLocator.role("link", { name: new RegExp(`^${escape(page.title)}`) })).toExist()
+      yield* play.expect(Locator.text(decision.title)).toExist()
+      // Another lane's panel is not shown: the Research page link is gone once Marketing is selected.
+      yield* play.click(HtmlLocator.role("tab", { name: "Marketing" }))
+      yield* play.expect(HtmlLocator.role("link", { name: new RegExp(`^${escape(page.title)}`) })).toHaveCount(0)
     }))
 })
