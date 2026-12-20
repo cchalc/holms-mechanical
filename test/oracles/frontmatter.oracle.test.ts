@@ -455,6 +455,16 @@ const STATES: ReadonlyArray<StateDef> = [
     force: (front) => ({ ...front, tags: "A, a" }),
   },
   {
+    name: "page-built",
+    enters: (front) => modelSlug(front.path) !== null && modelWhole(front).accepted,
+    force: (front) => ({ ...front, path: "content/a.md", title: "a", summary: "a", date: null, draft: null }),
+  },
+  {
+    name: "build-unknown-field",
+    enters: (front) => front.extra !== null,
+    force: (front) => ({ ...front, extra: "author" }),
+  },
+  {
     name: "date-leap-day",
     enters: (front) => front.date === "2028-02-29",
     force: (front) => ({ ...front, date: "2028-02-29" }),
@@ -718,4 +728,94 @@ oracleProperty<Front, Expected>({
     },
   ],
   owns: ["src/domain/Page.ts#parseTags"],
+})
+
+const PAGE_LAW = "frontmatter-page"
+const pageStates = ["page-built", "draft-true", "tags-bracketed", "tags-duplicate", "title-padded"]
+
+oracleProperty<Front, Expected>({
+  id: PAGE_LAW,
+  law: {
+    statement:
+      "For every slug and every frontmatter block that decodes, `pageFromFrontmatter(slug, fields)` gives the page with that slug, the decoded title and summary, the decoded date (absent when the block has none), the tags that `parseTags` gives for the tags field, and `draft` true exactly when the draft field is `true`; a file whose name gives no slug, or whose block does not decode, gives no page.",
+    authority:
+      "`src/domain/Page.ts`: the `Page` record and \"Anything else is not a page\" on the slug; `src/content/Content.ts`: each file becomes an entry from its slug and its decoded frontmatter, so `pageFromFrontmatter` is called only on a decoded block.",
+    limits:
+      "The driver decodes with the schema the build uses and calls `pageFromFrontmatter` only on a decoded value, as `Content.ts` does. Loading the content directory, and the order of pages, are outside this law.",
+  },
+  histories: {
+    arbitrary: frontArb,
+    states: pageStates,
+    runs: 100,
+    fixedSeeds: [1, 2026],
+    constructed: constructedFor(pageStates),
+    bases: 5,
+  },
+  model: expectedOf,
+  driver,
+  reached: reachedWithin(pageStates),
+  check: (_plan, trace, expected) => differs("page", PAGE_LAW, observed(trace, "page"), expected.page) ?? pass,
+  calibrations: [
+    {
+      name: "reports a page without a draft flag as a draft",
+      law: PAGE_LAW,
+      history: { constructed: "page-built" },
+      corrupt: (trace, plan) => {
+        const page = modelPage(plan)
+        return page === null ? undefined : replaced(trace, "page", { ...page, draft: !page.draft })
+      },
+    },
+    {
+      name: "keeps the white space around a title",
+      law: PAGE_LAW,
+      history: { constructed: "page-built" },
+      corrupt: (trace, plan) => {
+        const page = modelPage(plan)
+        return page === null ? undefined : replaced(trace, "page", { ...page, title: ` ${page.title} ` })
+      },
+    },
+  ],
+  owns: ["src/domain/Page.ts#pageFromFrontmatter"],
+})
+
+const BUILD_LAW = "frontmatter-build-accepts"
+const buildStates = ["build-unknown-field", "title-blank", "date-impossible-day"]
+
+oracleProperty<Front, Expected>({
+  id: BUILD_LAW,
+  law: {
+    statement:
+      "For every Markdown file whose frontmatter block is `key: \"value\"` lines, the Markdown build accepts the file exactly when the block names no field that PageFrontmatter does not declare, and PageFrontmatter decodes the fields the block gives.",
+    authority:
+      "`src/domain/Page.ts`: \"The Markdown plugin checks the block against this struct ... A field the struct does not know fails the build\"; `vite.config.ts`: \"Frontmatter is checked against PageFrontmatter\".",
+    limits:
+      "The driver writes every value in double quotes, so the plugin's reading of unquoted values, escapes and single quotes is outside this law. Blocks with a missing or repeated key are not generated.",
+  },
+  histories: {
+    arbitrary: frontArb,
+    states: buildStates,
+    runs: 100,
+    fixedSeeds: [1, 2026],
+    constructed: constructedFor(buildStates),
+    bases: 5,
+  },
+  model: expectedOf,
+  driver,
+  reached: reachedWithin(buildStates),
+  check: (_plan, trace, expected) => differs("build", BUILD_LAW, observed(trace, "build"), expected.build) ?? pass,
+  calibrations: [
+    {
+      name: "accepts a file with a field the struct does not declare",
+      law: BUILD_LAW,
+      history: { constructed: "build-unknown-field" },
+      corrupt: (trace) => replaced(trace, "build", true),
+    },
+    {
+      name: "accepts a file with a blank title",
+      law: BUILD_LAW,
+      history: { constructed: "title-blank" },
+      corrupt: (trace) => replaced(trace, "build", true),
+    },
+  ],
+  owns: ["src/domain/Page.ts#PageFrontmatter"],
 })
