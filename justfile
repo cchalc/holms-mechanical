@@ -112,7 +112,7 @@ test-ui-static time="1m":
     BASE_PATH=/holms-mechanical/ HM_PORT={{port}} node scripts/serve-static.mjs >/dev/null 2>&1 &
     server=$!
     trap 'kill $server 2>/dev/null || true' EXIT
-    site="http://localhost:{{port}}/holms-mechanical/"
+    site="http://127.0.0.1:{{port}}/holms-mechanical/"
     for _ in $(seq 1 50); do curl -fsS "$site" >/dev/null 2>&1 && break; sleep 0.2; done
     # CI (ubuntu runners restrict the Chrome sandbox) runs without it; it only ever loads this site.
     sandbox=""
