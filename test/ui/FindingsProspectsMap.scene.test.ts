@@ -1,7 +1,7 @@
 import { prospectBoard } from "#content/Findings"
 import { projectionOf } from "#domain/AreaMap"
 import { decodeFindings, type TopicInput } from "#domain/Findings"
-import { boardOf, type ProspectInputs, visibleRows } from "#domain/Prospects"
+import { boardOf, type ProspectBoard, type ProspectInputs, visibleRows } from "#domain/Prospects"
 import { ProspectsPage } from "#pages/FindingsProspectsPage"
 import { AppRoute } from "#routes"
 import { describe, it } from "@effect/vitest"
@@ -87,6 +87,12 @@ const board = boardOf(decodeFindings([prospectsTopic()]))
 const list = AppRoute.FindingsProspects({ search: { sort: "score" } })
 const drawerOf = (id: string) => AppRoute.FindingsProspect({ params: { id }, search: { sort: "score" } })
 
+// The map's rules, read off a board: a competitor is badged when a listing counts or it is not open, and each area
+// of the board is labelled once (#36).
+const badgedOn = (board: ProspectBoard) => board.competitors.filter((c) => c.listing !== undefined || c.status !== "open")
+const areasOn = (board: ProspectBoard): ReadonlyArray<string> =>
+  [...new Set([...board.rows.map((row) => row.prospect.area), ...board.competitors.map((c) => c.area)])].sort()
+
 describe("area map points", () => {
   it.effect("plots one point for each row the table shows, with the same prospect", () =>
     Effect.gen(function*() {
@@ -125,6 +131,65 @@ describe("area map points", () => {
       const s = yield* HtmlScene.make(ProspectsPage, { route: list, board: boardOf(decodeFindings([withListing()])) })
       s.expect(Locator.text("Listed for sale (unconfirmed)")).toExist()
         .expect(Locator.attr("aria-label", /Listed for sale \(unconfirmed\)/)).toExist()
+    }))
+
+  // Counts on the committed board, which the fixture does not cover: the one Newton badge, all seven areas and
+  // the shop's label. Locator.text matches a substring, so a count is what shows each label is drawn (#93 review).
+  it.effect.fails("labels every badge, every area and the shop on the committed board", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(ProspectsPage, { route: list, board: prospectBoard })
+      s.expect(Locator.className("area-map-badge")).toHaveCount(badgedOn(prospectBoard).length)
+        .expect(Locator.className("area-map-area")).toHaveCount(areasOn(prospectBoard).length)
+        .expect(Locator.className("area-map-shop-label")).toHaveCount(1)
+    }))
+
+  // The shop's square is drawn after the prospect circles, so no circle covers it.
+  it.effect.fails("draws the shop over the prospect points, so no circle covers it", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(ProspectsPage, { route: list, board: prospectBoard })
+      const order = Locator.elements(s.root)
+      const shop = s.all(Locator.className("area-map-shop"))[0]
+      if (shop === undefined) throw new Error("the map draws no shop square")
+      for (const circle of s.all(Locator.className("area-map-prospect"))) {
+        expect(order.indexOf(shop)).toBeGreaterThan(order.indexOf(circle))
+      }
+    }))
+
+  // The key names the areas the map labels, which are the whole board's, whatever the filter keeps.
+  it.effect.fails("keys every area the map labels, under a filter", () =>
+    Effect.gen(function*() {
+      const search = { sort: "score" as const, area: "Tilbury" as const }
+      const s = yield* HtmlScene.make(ProspectsPage, { route: AppRoute.FindingsProspects({ search }), board: prospectBoard })
+      s.expect(Locator.inside(
+        Locator.className("area-map-legend"),
+        Locator.text(`Areas: ${areasOn(prospectBoard).join(", ")}.`, { exact: true })
+      )).toExist()
+    }))
+
+  // A badge marks a closed, changed or sold competitor as well as a listing, so the key names all of them.
+  it.effect.fails("names every badged competitor in the key, closed ones too", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(ProspectsPage, { route: list, board })
+      s.expect(Locator.inside(
+        Locator.className("area-map-legend"),
+        Locator.text("Example Truck Repair, Surrey, Closed")
+      )).toExist()
+    }))
+
+  // With no prospect kept, the text alternative says so, and does not say the points cluster in no area.
+  it.effect.fails("says no prospect matches when the filters keep none", () =>
+    Effect.gen(function*() {
+      const search = { sort: "score" as const, fleet: 100000 }
+      const s = yield* HtmlScene.make(ProspectsPage, { route: AppRoute.FindingsProspects({ search }), board: prospectBoard })
+      s.expect(Locator.attr("aria-label", /No prospects match the filters\./)).toExist()
+        .expect(Locator.attr("aria-label", /clustered in no area/)).toHaveCount(0)
+    }))
+
+  // The points sit in an aria-hidden list, so a label on one is not read by anyone: names live on the table.
+  it.effect.fails("keeps labels off the aria-hidden points, where no reader reaches them", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(ProspectsPage, { route: list, board })
+      s.expect(Locator.inside(Locator.attr("aria-hidden", "true"), Locator.attr("aria-label"))).toHaveCount(0)
     }))
 })
 

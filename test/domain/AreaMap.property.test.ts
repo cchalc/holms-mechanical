@@ -185,4 +185,12 @@ describe("area map geometry (calibration)", () => {
     const top = ringPoints(projection, 5)[0]
     expect(top?.y ?? Number.NaN).toBeLessThan(projection.project(SHOP).y)
   })
+
+  // The view takes its projection from the layout, so the shop, the labels and the points share one scale (#93).
+  it.fails("mapLayoutOf returns the projection it built, so the view takes that same one", () => {
+    const frame = [{ lat: 49.2, lon: -122.9 }]
+    const projection: unknown = Reflect.get(mapLayoutOf(frame, []), "projection")
+    expect(projection).toBeDefined()
+    expect((projection as ReturnType<typeof projectionOf>).pixelsPerKm).toBe(projectionOf(frame).pixelsPerKm)
+  })
 })
