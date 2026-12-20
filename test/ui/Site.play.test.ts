@@ -4,7 +4,7 @@ import { assert, layer } from "@effect/vitest"
 import { Effect, Layer } from "effect"
 import { Router } from "effect/ui"
 import { HtmlLocator, HtmlPlay } from "effect/ui/html/testing"
-import { TestHost } from "effect/ui/testing"
+import { Locator, TestHost } from "effect/ui/testing"
 
 // The whole site from the root down, at a URL, with the Router in memory and no DOM. Each block
 // starts at its own URL, so the Router is built per block.
@@ -50,5 +50,25 @@ layer(siteAt("/findings"), { buildPerTest: true })("findings page", (it) => {
       yield* play.expect(HtmlLocator.role("heading", { name: "Findings" })).toExist()
       // The header nav links the findings page once, and the findings page does not link to itself.
       yield* play.expect(HtmlLocator.role("link", { name: "Findings" })).toHaveCount(1)
+    }))
+})
+
+layer(siteAt("/findings/prospects"), { buildPerTest: true })("prospects page", (it) => {
+  it.effect("renders the ranked prospects inside the site frame", () =>
+    Effect.gen(function*() {
+      const play = yield* HtmlPlay.make(App, Router.props(AppRoute))
+      assert.strictEqual(play.root.head().title, "Fleet prospects · Project notes")
+      yield* play.expect(HtmlLocator.role("heading", { name: "Fleet prospects" })).toExist()
+      // The list shows the ranked table when the research has prospects, and says so when it has none.
+      yield* play.expect(Locator.text("Businesses that run vehicles the shop can service")).toExist()
+    }))
+})
+
+layer(siteAt("/findings/prospects/no-such-prospect"), { buildPerTest: true })("unknown prospect", (it) => {
+  it.effect("renders the not-found page", () =>
+    Effect.gen(function*() {
+      const play = yield* HtmlPlay.make(App, Router.props(AppRoute))
+      assert.strictEqual(play.root.head().title, "Page not found · Project notes")
+      yield* play.expect(HtmlLocator.role("heading", { name: "Page not found" })).toExist()
     }))
 })

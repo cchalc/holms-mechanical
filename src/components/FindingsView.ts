@@ -1,4 +1,5 @@
 import type { Headline, Overview } from "#domain/Findings"
+import { AppRoute } from "#routes"
 import type { Html } from "effect/ui/html"
 
 // The findings theme: the brand tokens (Poppins, navy, yellow, ink on light grey), scoped to `.findings`,
@@ -24,6 +25,8 @@ export const findingsCss = `
 .findings-number strong { display: block; font-size: 2.25rem; font-weight: 700; }
 .findings-number span { font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
 .findings a:focus-visible { outline: 0.25rem solid var(--yellow); outline-offset: 2px; }
+.findings-links { margin: 1.5rem 0 0; }
+.findings-links a { color: var(--navy); font-weight: 700; }
 `
 
 // The answer to one question: its text when the data has one, and a research-in-progress note when not.
@@ -56,6 +59,9 @@ export const FindingsView = <Msg>(h: Html.H<Msg>, overview: Overview) =>
         Figure(h, "Prospects", overview.prospects),
         Figure(h, "Segments", overview.segments),
         Figure(h, "Channel plays", overview.plays)
+      ),
+      h.p.class("findings-links").children(
+        h.a.attr("href", AppRoute.FindingsProspects.href()).children("Fleet prospects, ranked for outreach")
       )
     )
   )

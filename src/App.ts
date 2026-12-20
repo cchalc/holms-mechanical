@@ -1,8 +1,9 @@
 import * as Content from "#content/Content"
-import { findingsOverview } from "#content/Findings"
+import { findingsOverview, isRankedProspect, prospectBoard } from "#content/Findings"
 import { Layout, siteTitle } from "#components/Layout"
 import { ContentPage } from "#pages/ContentPage"
 import { FindingsPage } from "#pages/FindingsPage"
+import { ProspectsPage } from "#pages/FindingsProspectsPage"
 import { HomePage } from "#pages/HomePage"
 import { NotFoundPage } from "#pages/NotFoundPage"
 import { AppRoute } from "#routes"
@@ -49,6 +50,14 @@ export const App = Html.component({
         AppRoute.match(route, {
           Home: () => HomePage(h, { key: "home" }),
           Findings: () => FindingsPage(h, { key: "findings", props: { overview: findingsOverview } }),
+          // The list and the drawer share one page, keyed alike, so the list stays put behind the drawer and
+          // the drawer's focus returns to the row that opened it.
+          FindingsProspects: (prospects) =>
+            ProspectsPage(h, { key: "prospects", props: { route: prospects, board: prospectBoard } }),
+          FindingsProspect: (prospect) =>
+            isRankedProspect(prospect.params.id)
+              ? ProspectsPage(h, { key: "prospects", props: { route: prospect, board: prospectBoard } })
+              : NotFoundPage(h, { key: "not-found" }),
           Page: (page) =>
             ContentPage(h, { key: AppRoute.printPath(page), props: { slug: page.params.slug } }),
           NotFound: () => NotFoundPage(h, { key: "not-found" })

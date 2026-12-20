@@ -51,7 +51,8 @@
 // - Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings`, `/findings/why-tilbury`,
 //   `/findings/prospects`, `/findings/prospects/<id>` and `/findings/method` render findings pages with
 //   status 200 and exactly one canonical link each. An unknown prospect id renders the not-found page with
-//   404. This oracle checks `/findings` now; each other route joins the check when its ticket lands.
+//   404. This oracle checks `/findings` and, under the same decision, `/findings/prospects` and
+//   `/findings/prospects/<id>`; `/findings/why-tilbury` and `/findings/method` join it when their tickets land.
 // - Decided by Christopher Chalcraft (cchalc), 2026-12-20: "findings" is a reserved slug: no content file
 //   may use it.
 // - Decided by Christopher Chalcraft (cchalc), 2026-12-20: the site header nav gains exactly one link, to
@@ -69,7 +70,7 @@
 // content cannot reach; client-side navigation and component metadata in `src/App.ts` (test/ui Story and
 // Bombadil); and `key`s, which change no server HTML (hydration, a browser concern).
 
-import { readdirSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { afterAll } from "vitest"
@@ -172,6 +173,25 @@ if (ROUTABLE.length === 0) throw new Error("the routes oracle needs at least one
 const routableBySlug = (slug: string | undefined): ContentFile | undefined =>
   slug === undefined ? undefined : ROUTABLE.find((file) => file.slug === slug)
 
+// The ranked prospects, read from research/fleet-universe/prospects.json the simple way: a prospect flagged
+// as a likely existing account is not ranked, so its id has no page. Empty until the research is on this branch.
+interface RankedProspect {
+  readonly id: string
+  readonly name: string
+}
+const prospectsFile = join(fileURLToPath(new URL("../..", import.meta.url)), "research", "fleet-universe", "prospects.json")
+const RANKED: ReadonlyArray<RankedProspect> = existsSync(prospectsFile)
+  ? (JSON.parse(readFileSync(prospectsFile, "utf8")) as ReadonlyArray<{
+    readonly prospect_id: string
+    readonly name: string
+    readonly likely_existing_account: boolean
+  }>)
+    .filter((prospect) => !prospect.likely_existing_account)
+    .map((prospect) => ({ id: prospect.prospect_id, name: prospect.name }))
+  : []
+const rankedById = (id: string | undefined): RankedProspect | undefined =>
+  id === undefined ? undefined : RANKED.find((prospect) => prospect.id === id)
+
 // The percent-encoding of a slug's first character, such as `%65xample`: a valid spelling of the page.
 const percentFirst = (slug: string): string =>
   `%${slug.charCodeAt(0).toString(16).toUpperCase()}${slug.slice(1)}`
@@ -205,6 +225,8 @@ const ALPHABET: ReadonlyArray<string> = [
     ...ROUTABLE.map((file) => percentFirst(file.slug)),
     "findings",
     "FINDINGS",
+    "prospects",
+    "PROSPECTS",
     "nope",
     "",
     "%zz",
@@ -255,7 +277,7 @@ interface Doc {
   readonly listing: Listing | null
 }
 interface Final {
-  readonly kind: "home" | "page" | "findings" | "not-found"
+  readonly kind: "home" | "page" | "findings" | "prospects" | "prospect" | "not-found"
   readonly status: number
   readonly doc: Doc
 }
@@ -329,6 +351,51 @@ const finalFor = (parts: ReadonlyArray<string>): Final => {
       }
     }
   }
+  // The ranked prospects list, and one prospect's drawer on the same list. An id the ranking does not list is
+  // not a page, so it falls through to the not-found answer below.
+  if (parts.length === 2 && decodeSegment(parts[0] ?? "") === "findings" && decodeSegment(parts[1] ?? "") === "prospects") {
+    return {
+      kind: "prospects",
+      status: 200,
+      doc: {
+        title: pageTitle("Fleet prospects"),
+        h1: ["Fleet prospects"],
+        canonical: ["/findings/prospects"],
+        summary: null,
+        description: null,
+        headings: null,
+        opening: null,
+        lang: "en",
+        icon: ICON,
+        nav: NAV,
+        titleHref: TITLE_HREF,
+        listing: null
+      }
+    }
+  }
+  if (parts.length === 3 && decodeSegment(parts[0] ?? "") === "findings" && decodeSegment(parts[1] ?? "") === "prospects") {
+    const prospect = rankedById(decodeSegment(parts[2] ?? ""))
+    if (prospect !== undefined) {
+      return {
+        kind: "prospect",
+        status: 200,
+        doc: {
+          title: pageTitle(`${prospect.name} · Fleet prospects`),
+          h1: ["Fleet prospects"],
+          canonical: [`/findings/prospects/${prospect.id}`],
+          summary: null,
+          description: null,
+          headings: null,
+          opening: null,
+          lang: "en",
+          icon: ICON,
+          nav: NAV,
+          titleHref: TITLE_HREF,
+          listing: null
+        }
+      }
+    }
+  }
   if (parts.length === 1) {
     const page = routableBySlug(decodeSegment(parts[0] ?? ""))
     if (page !== undefined) {
@@ -391,6 +458,7 @@ const STATES = [
   "home",
   "page",
   "findings",
+  "prospects",
   "redirect",
   "query",
   "percent-encoded",
@@ -743,6 +811,7 @@ const constructed: ReadonlyArray<ConstructedHistory<Target>> = [
   { name: "home", enters: ["home"], build: (): Target => at([]) },
   { name: "page", enters: ["page"], build: (): Target => at([page.slug]) },
   { name: "findings", enters: ["findings"], build: (): Target => at(["findings"]) },
+  { name: "prospects", enters: ["prospects"], build: (): Target => at(["findings", "prospects"]) },
   { name: "trailing slash", enters: ["redirect", "page"], build: (): Target => at([page.slug], { trailing: true }) },
   { name: "double slash", enters: ["redirect", "page"], build: (): Target => at([page.slug], { lead: "//" }) },
   { name: "percent-encoded slug", enters: ["percent-encoded", "page"], build: (): Target => at([percentFirst(page.slug)]) },
@@ -826,6 +895,7 @@ oracleProperty<Target, Expected, string>({
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
     "src/pages/FindingsPage.ts",
+    "src/pages/FindingsProspectsPage.ts",
     "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
@@ -864,6 +934,7 @@ oracleProperty<Target, Expected, string>({
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
     "src/pages/FindingsPage.ts",
+    "src/pages/FindingsProspectsPage.ts",
     "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
@@ -902,6 +973,7 @@ oracleProperty<Target, Expected, string>({
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
     "src/pages/FindingsPage.ts",
+    "src/pages/FindingsProspectsPage.ts",
     "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
@@ -940,6 +1012,7 @@ oracleProperty<Target, Expected, string>({
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
     "src/pages/FindingsPage.ts",
+    "src/pages/FindingsProspectsPage.ts",
     "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
@@ -978,6 +1051,7 @@ oracleProperty<Target, Expected, string>({
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
     "src/pages/FindingsPage.ts",
+    "src/pages/FindingsProspectsPage.ts",
     "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
@@ -1016,6 +1090,7 @@ oracleProperty<Target, Expected, string>({
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
     "src/pages/FindingsPage.ts",
+    "src/pages/FindingsProspectsPage.ts",
     "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
@@ -1054,6 +1129,7 @@ oracleProperty<Target, Expected, string>({
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
     "src/pages/FindingsPage.ts",
+    "src/pages/FindingsProspectsPage.ts",
     "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
@@ -1098,6 +1174,7 @@ oracleProperty<Target, Expected, string>({
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
     "src/pages/FindingsPage.ts",
+    "src/pages/FindingsProspectsPage.ts",
     "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
@@ -1135,6 +1212,7 @@ oracleProperty<Target, Expected, string>({
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
     "src/pages/FindingsPage.ts",
+    "src/pages/FindingsProspectsPage.ts",
     "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
@@ -1172,6 +1250,7 @@ oracleProperty<Target, Expected, string>({
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
     "src/pages/FindingsPage.ts",
+    "src/pages/FindingsProspectsPage.ts",
     "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
@@ -1209,6 +1288,7 @@ oracleProperty<Target, Expected, string>({
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
     "src/pages/FindingsPage.ts",
+    "src/pages/FindingsProspectsPage.ts",
     "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
@@ -1267,6 +1347,7 @@ oracleProperty<Target, ReadonlyArray<{ readonly href: string; readonly status: n
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
     "src/pages/FindingsPage.ts",
+    "src/pages/FindingsProspectsPage.ts",
     "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
@@ -1379,7 +1460,7 @@ oracleProperty<Target, Expected, string>({
     authority:
       "Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings` renders a findings page with status 200 and exactly one canonical link, like every other page of the site.",
     limits:
-      "Only `/findings` is checked here. `/findings/why-tilbury`, `/findings/prospects`, `/findings/prospects/<id>` and `/findings/method` are added as their tickets land, and each unknown prospect id then answers the not-found page with 404. The overview's numbers and answers are checked by the unit and scene tests, not here."
+      "Only `/findings` is checked here. The prospects routes are checked by routes/prospects-route and routes/prospect-route, and `/findings/why-tilbury` and `/findings/method` are added as their tickets land. The overview's numbers and answers are checked by the unit and scene tests, not here."
   },
   histories: [at(["findings"])],
   label: (target) => targetText(target),
@@ -1416,6 +1497,7 @@ oracleProperty<Target, Expected, string>({
     "src/pages/HomePage.ts",
     "src/pages/NotFoundPage.ts",
     "src/pages/FindingsPage.ts",
+    "src/pages/FindingsProspectsPage.ts",
     "src/components/Layout.ts",
     "src/content/Content.ts#findEntry",
     "scripts/request-target.mjs"
@@ -1463,4 +1545,136 @@ oracleProperty<ReservedHistory, boolean, ReservedHistory>({
     }
   ],
   owns: ["src/domain/Page.ts#isReservedSlug"]
+})
+
+// Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings/prospects` and `/findings/prospects/<id>`
+// render with status 200 and exactly one canonical link each, and an unknown prospect id renders the not-found
+// page with status 404. The prospects are the ranked ones in research/fleet-universe, so each id history
+// reads the ranking the site reads.
+const LAW_PROSPECTS = "prospects-route"
+const LAW_PROSPECT = "prospect-route"
+
+// A findings page that answers 200 with exactly one canonical link to its own path.
+const checkCanonicalAnswer = (law: string) =>
+(_target: string, trace: ReadonlyArray<Observation>, expected: Expected): Verdict =>
+  noError(law, trace) ??
+  differs("status", law, observed(trace, "status"), 200) ??
+  differs("final", law, docOf(trace)?.canonical ?? null, expected.final.doc.canonical) ??
+  pass
+
+oracleProperty<Target, Expected, string>({
+  id: "routes/prospects-route",
+  law: {
+    statement:
+      "For the request `/findings/prospects`, the answer is the ranked prospects page with status 200 and exactly one canonical link to `/findings/prospects`.",
+    authority:
+      "Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings/prospects` renders a findings page with status 200 and exactly one canonical link, like every other page of the site.",
+    limits:
+      "The list's rows, filters and drawer are checked by the page's story, scene and play tests in test/ui. The list answers the same with no prospect on record."
+  },
+  histories: [at(["findings", "prospects"])],
+  label: (target) => targetText(target),
+  resolve: (target) => targetText(target),
+  model: (plan) => expectedFor(plan),
+  driver: (plan, observe) => observeResponse(plan, observe),
+  check: checkCanonicalAnswer(LAW_PROSPECTS),
+  calibrations: [
+    {
+      name: "prospects page without its canonical link",
+      law: LAW_PROSPECTS,
+      history: { enumerated: 0 },
+      corrupt: (trace) => corruptFinal(trace, (final) => withDoc(final, (doc) => ({ ...doc, canonical: [] })))
+    },
+    {
+      name: "prospects page with two canonical links",
+      law: LAW_PROSPECTS,
+      history: { enumerated: 0 },
+      corrupt: (trace) =>
+        corruptFinal(trace, (final) => withDoc(final, (doc) => ({ ...doc, canonical: ["/findings/prospects", "/findings/prospects"] })))
+    },
+    {
+      name: "prospects page answered as not found",
+      law: LAW_PROSPECTS,
+      history: { enumerated: 0 },
+      corrupt: (trace) => corruptCheckpoint(corruptFinal(trace, (final) => ({ ...final, status: 404 })), "status", 404)
+    }
+  ],
+  owns: [
+    "src/routes.ts",
+    "src/entry.server.ts",
+    "src/App.ts",
+    "src/pages/ContentPage.ts",
+    "src/pages/HomePage.ts",
+    "src/pages/NotFoundPage.ts",
+    "src/pages/FindingsPage.ts",
+    "src/pages/FindingsProspectsPage.ts",
+    "src/components/Layout.ts",
+    "src/content/Content.ts#findEntry",
+    "scripts/request-target.mjs"
+  ]
+})
+
+// The histories: each ranked prospect by its id, in plain and percent-encoded spelling, then an unknown id
+// with and without a trailing slash.
+const PROSPECT_HISTORIES: ReadonlyArray<Target> = [
+  ...RANKED.flatMap((prospect) => [
+    at(["findings", "prospects", prospect.id]),
+    at(["findings", "prospects", percentFirst(prospect.id)])
+  ]),
+  at(["findings", "prospects", "nope"]),
+  at(["findings", "prospects", "nope"], { trailing: true })
+]
+const UNKNOWN_PROSPECT_AT = PROSPECT_HISTORIES.length - 2
+
+oracleProperty<Target, Expected, string>({
+  id: "routes/prospect-route",
+  law: {
+    statement:
+      "For every ranked prospect's id, the request `/findings/prospects/<id>` answers with status 200 and exactly one canonical link to that path; for an id the ranking does not list, the answer is the not-found page with status 404.",
+    authority:
+      "Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings/prospects/<id>` renders a findings page with status 200 and exactly one canonical link, and an unknown prospect id renders the not-found page with status 404.",
+    limits:
+      "A prospect flagged as a likely existing account is left out of the ranking, so its id is answered as unknown. The owner has not decided that case; it is a limit until they do. The 200 answers are checked only for ids in research/fleet-universe, which is empty on a branch without that research, so those histories are absent there."
+  },
+  histories: PROSPECT_HISTORIES,
+  label: (target) => targetText(target),
+  resolve: (target) => targetText(target),
+  model: (plan) => expectedFor(plan),
+  driver: (plan, observe) => observeResponse(plan, observe),
+  check: (target, trace, expected) =>
+    expected.final.kind === "not-found"
+      ? checkNotFound(LAW_PROSPECT)(target, trace, expected)
+      : checkCanonicalAnswer(LAW_PROSPECT)(target, trace, expected),
+  calibrations: [
+    {
+      name: "unknown prospect id answered with status 200",
+      law: LAW_PROSPECT,
+      history: { enumerated: UNKNOWN_PROSPECT_AT },
+      corrupt: (trace) => corruptCheckpoint(corruptFinal(trace, (final) => ({ ...final, status: 200 })), "status", 200)
+    },
+    ...(RANKED.length === 0
+      ? []
+      : [
+        {
+          name: "ranked prospect page without its canonical link",
+          law: LAW_PROSPECT,
+          history: { enumerated: 0 },
+          corrupt: (trace: ReadonlyArray<Observation>) =>
+            corruptFinal(trace, (final) => withDoc(final, (doc) => ({ ...doc, canonical: [] })))
+        }
+      ])
+  ],
+  owns: [
+    "src/routes.ts",
+    "src/entry.server.ts",
+    "src/App.ts",
+    "src/pages/ContentPage.ts",
+    "src/pages/HomePage.ts",
+    "src/pages/NotFoundPage.ts",
+    "src/pages/FindingsPage.ts",
+    "src/pages/FindingsProspectsPage.ts",
+    "src/components/Layout.ts",
+    "src/content/Content.ts#findEntry",
+    "scripts/request-target.mjs"
+  ]
 })
