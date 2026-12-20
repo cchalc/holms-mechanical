@@ -82,7 +82,7 @@ public issues:
 
 ```bash
 just fizzy-webhook-dry   # or just fizzy-webhook to write to GitHub; listens on 127.0.0.1:8787/fizzy
-just fizzy-tunnel        # prints a https://<random>.trycloudflare.com URL
+just fizzy-tunnel        # prints a https://<random>.trycloudflare.com URL (HTTP/2; QUIC is often blocked)
 ```
 
 In Fizzy, create a webhook on the board whose URL is `<tunnel URL>/fizzy`. Fizzy cannot edit a

@@ -128,6 +128,7 @@ fizzy-webhook:
 fizzy-webhook-dry:
     python3 scripts/fizzy_webhook.py --dry-run
 
-# Public HTTPS URL for the receiver (cloudflared quick tunnel; the URL changes every run)
+# Public HTTPS URL for the receiver (cloudflared quick tunnel; the URL changes every run).
+# HTTP/2 over TCP 443, because networks that block UDP leave the default QUIC tunnel unconnected
 fizzy-tunnel:
-    cloudflared tunnel --no-autoupdate --url "http://127.0.0.1:${HM_WEBHOOK_PORT:-8787}"
+    cloudflared tunnel --no-autoupdate --protocol http2 --url "http://127.0.0.1:${HM_WEBHOOK_PORT:-8787}"
