@@ -106,9 +106,9 @@ and likely existing accounts never appear in the ranking.
 - **Hiring shows growth, not a shopping decision.** A posted driver or fleet role means a fleet is
   growing or restaffing. It is a reason to call, not evidence of a switch. The page says this, and
   the why-now text repeats it.
-- **Tractor-and-trailer carriers rank in the middle.** 30 of the 53 prospects run tractors and
+- **Tractor-and-trailer carriers rank in the middle.** 30 of the 52 prospects run tractors and
   trailers only. Averaging the vehicle types gives them 8 of 15, where a van or truck fleet gets 13
-  to 15. Their median rank is 24 of 53, yet 13 of the top 15 still include tractors, because distance
+  to 15. Their median rank is 24 of 52, yet 13 of the top 15 still include tractors, because distance
   and CVSE carry most of the score. This is the main place where the owner's view should change the
   result.
 - **Weights are data-backed only where the data is.** Base strengths, windows and evidence strengths
@@ -153,17 +153,17 @@ the ranking. The owner's answer goes into the code and this ADR in one commit.
 
 ## Data notes for the 2026-12-20 ranking
 
-- 53 prospects are ranked. None is marked as an existing account, so the exclusion removes none.
+- 52 prospects are ranked. None is marked as an existing account, so the exclusion removes none.
 - 10 signals are in their windows. Eight are fleet hiring postings, each worth at most about 1.4
   points and fading to zero within six months. One is the MCL McGill ownership change, worth 8
   points. The Newton listing is a competitor signal, so it adds no points to a prospect. It adds the
   2-point bonus to 20 nearby fleets.
-- Totals run from 23 to 58. 6 of the 53 have a dated in-window signal (the highest is 8, MCL McGill); another 17 score only the 2-point Newton bonus, which is distance, not a signal; the order is set mostly by fit and distance. The other 30 score zero on signal.
+- Totals run from 23 to 58. 6 of the 52 have a dated in-window signal (the highest is 8, MCL McGill); another 17 score only the 2-point Newton bonus, which is distance, not a signal; the order is set mostly by fit and distance. The other 29 score zero on signal.
 - Four catalogue types are marked not available: competitor ownership change, new business or
   location, in-house mechanic role, and provider complaint. They count nothing, and the data holds no
   signal of those types.
-- By vehicle mix: 30 prospects run tractors and trailers only (median rank 24 of 53), 4 run tractors
-  only (median 10.5), 17 run no tractors (median 43; many are small tow, rental and courier fleets),
+- By vehicle mix: 30 prospects run tractors and trailers only (median rank 24 of 52), 4 run tractors
+  only (median 10.5), 16 run no tractors (median 41.5; many are small tow, rental and courier fleets),
   and 2 mix tractors with vans or trucks.
 
 ## Limits
