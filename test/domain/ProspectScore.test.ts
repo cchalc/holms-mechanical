@@ -6,6 +6,7 @@ import {
   REFERENCE_DATE,
   score,
   type ScoringSignal,
+  signalValue,
   type SwitchSignal,
   WEIGHTS
 } from "#domain/ProspectScore"
@@ -174,5 +175,94 @@ describe("the ranking gives every row a draft opener", () => {
       expect(typeof row.opener, `opener for ${row.prospect_id}`).toBe("string")
       expect(row.opener?.length ?? 0, `opener length for ${row.prospect_id}`).toBeGreaterThan(0)
     }
+  })
+})
+
+// Strict expected failures for the review of PR #86. Each marks a finding the score does not yet
+// meet. The fixing commit removes the `.fails`, and the test must then pass.
+
+describe("switch-signal window is calendar months, inclusive, as the research rule counts it", () => {
+  const sixMonthHiring = (eventDate: string): ScoringSignal => ({
+    type: "fleet_hiring",
+    event_date: eventDate,
+    strength: 1,
+    base_strength: 1,
+    window_months: 6
+  })
+
+  it.fails("counts an event on 2026-06-20 as inside a six-month window on 2026-12-20", () => {
+    expect(signalValue(sixMonthHiring("2026-06-20"), REFERENCE_DATE).inWindow).toBe(true)
+  })
+
+  it.fails("does not call an event on 2026-06-20 outside its window", () => {
+    const result = score(fleet({}), [sixMonthHiring("2026-06-20")], REFERENCE_DATE)
+    expect(result.reasons.join(" ")).not.toMatch(/outside its 6-month window/)
+  })
+})
+
+describe("the listed-competitor bonus is stated as unconfirmed", () => {
+  const listing: SwitchSignal = {
+    signal_id: "sig-test-listing",
+    type: "competitor_sold_or_listed",
+    subject: { kind: "competitor", id: "fc-test-listing" },
+    event_date: "2026-07-21",
+    observed_at: "2026-07-21",
+    strength: 0.4,
+    claim_ids: ["claim-test"]
+  }
+
+  it.fails("says in the reasons that the listing may be unconfirmed and that nearness is not evidence of a customer", () => {
+    const result = score(fleet({ near_listed_competitor: true }), [], REFERENCE_DATE)
+    expect(result.reasons.join(" ")).toMatch(/may be listed for sale \(the listing is unconfirmed; proximity only\)/)
+    expect(result.reasons.join(" ")).toMatch(/not evidence that it is a customer/)
+  })
+
+  it.fails("says in the why-now line that the listing may be unconfirmed", () => {
+    const [row] = rankProspects({
+      prospects: [fleet({})],
+      signals: [listing],
+      catalogue: [{ type: "competitor_sold_or_listed", base_strength: 0.8, window_months: 24, availability: "partial" }],
+      links: [{ prospect_id: "p-test", competitor_id: "fc-test-listing", kind: "nearby_fleet" }],
+      reference_date: REFERENCE_DATE
+    })
+    expect(row?.why_now).toMatch(/may be listed for sale \(the listing is unconfirmed; proximity only\)/)
+  })
+})
+
+describe("the CVSE opener says only what the brand brief supports", () => {
+  it.fails("leads with CVSE inspections for trailers and trucks, with no calendar or renewal promise", () => {
+    const opener = draftOpener(fleet({ vehicle_types: ["trailers"] }))
+    expect(opener).toMatch(/We do CVSE inspections for trailers and trucks\. /)
+    expect(opener).not.toMatch(/calendar|renewal dates|one contact/)
+  })
+
+  it.fails("says a courtesy car means nobody is stranded while a unit is in, for van and truck fleets", () => {
+    const opener = draftOpener(fleet({ vehicle_types: ["vans"], cvse_likelihood: "low" }))
+    expect(opener).toMatch(/We also have courtesy cars, subject to availability, so nobody is stranded while a unit is in\./)
+    expect(opener).not.toMatch(/keep working/)
+  })
+})
+
+describe("the mechanic-role label", () => {
+  it.fails("describes a dropped in-house mechanic role, which may now need an outside shop", () => {
+    const signal: SwitchSignal = {
+      signal_id: "sig-test-mechanic",
+      type: "in_house_mechanic_role",
+      subject: { kind: "prospect", id: "p-test" },
+      event_date: "2026-12-01",
+      observed_at: "2026-12-01",
+      strength: 1,
+      claim_ids: ["claim-test"]
+    }
+    const [row] = rankProspects({
+      prospects: [fleet({})],
+      signals: [signal],
+      catalogue: [{ type: "in_house_mechanic_role", base_strength: 1, window_months: 6, availability: "partial" }],
+      links: [],
+      reference_date: REFERENCE_DATE
+    })
+    expect(row?.why_now).toMatch(/Dropped an in-house mechanic role/)
+    expect(row?.why_now).toMatch(/It may now need an outside shop\./)
+    expect(row?.why_now).not.toMatch(/Posted a mechanic role/)
   })
 })
