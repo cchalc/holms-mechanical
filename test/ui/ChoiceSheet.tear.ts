@@ -1,9 +1,12 @@
-// tear model test for the choose screen. A seeded sequence of choices, notes, resets and reloads is
-// applied to the ChoiceSheet component (a Story: its update, with the Commands resolved by the test),
-// and after each step three things must agree with a plain Map model of the answers:
+// tear model test for the choose screen. Seeded sequences of answers, notes, resets, reloads, storage
+// clears, links from other sheets (accepted or declined) and bad hashes are applied to the ChoiceSheet
+// component (a Story, with its Commands and its load played by the test). After each step, four things
+// must agree with a plain Map model of the answers:
 //   - the component's Model,
-//   - the share code the component last wrote (decoded), i.e. the URL hash,
-//   - the value the component last stored in key-value storage.
+//   - the URL hash the component left (decoded),
+//   - the value the component left in key-value storage (decoded).
+// The hash and the stored value are kept as separate fields: the test plays the browser, and a save
+// writes both only because the component issued the save.
 //
 // Run under Bun by `just test-tear`. The component imports no content, so no Vite loader is needed.
 import { ChoiceMessage, ChoiceSheet, SaveChoices } from "#components/project/ChoiceSheetView"
@@ -19,6 +22,9 @@ const initiatives: ReadonlyArray<Initiative> = [
 ]
 const ids = initiatives.map((item) => item.id)
 
+type Decision = "accept" | "decline"
+type Which = "A" | "B"
+
 // The steps the generator may take.
 type Step =
   | { readonly kind: "set"; readonly id: string; readonly choice: "proceed" | "not-now" | "discuss" }
@@ -27,11 +33,20 @@ type Step =
   | { readonly kind: "reset" }
   | { readonly kind: "reloadHash" }
   | { readonly kind: "reloadStorage" }
+  | { readonly kind: "clearStorageThenReload" }
+  | { readonly kind: "openLink"; readonly which: Which; readonly decision: Decision }
+  | { readonly kind: "badHash" }
 
 // The plain model: each initiative's answer and note. Its rules are written out here, not taken from
 // the domain module, so the check is independent of the code it tests.
 type Answer = { choice?: "proceed" | "not-now" | "discuss"; note?: string }
 type Oracle = Record<string, Answer>
+
+// Two other people's sheets a link can carry.
+const OTHERS: Record<Which, Oracle> = {
+  A: { "mkt-reels": { choice: "discuss" } },
+  B: { "ops-cvse-board": { choice: "proceed", note: "Call me" }, "mkt-reels": { choice: "not-now" } }
+}
 
 const capped = (text: string): string => {
   let out = ""
@@ -42,24 +57,6 @@ const capped = (text: string): string => {
   return out
 }
 
-const applyStep = (model: Oracle, step: Step): Oracle => {
-  if (step.kind === "reset") return {}
-  if (step.kind === "reloadHash" || step.kind === "reloadStorage") return model
-  const next: Oracle = { ...model }
-  const entry: Answer = { ...next[step.id] }
-  if (step.kind === "set") entry.choice = step.choice
-  if (step.kind === "clear") delete entry.choice
-  if (step.kind === "note") {
-    const text = capped(step.text.trim()).replace(/\s+$/, "")
-    if (text === "") delete entry.note
-    else entry.note = text
-  }
-  if (entry.choice === undefined && entry.note === undefined) delete next[step.id]
-  else next[step.id] = entry
-  return next
-}
-
-// The oracle as a Sheet, so the domain's encoding can compare it with what the component holds.
 const sheetOf = (model: Oracle): Sheet.Sheet => {
   let sheet = Sheet.empty()
   for (const id of Object.keys(model).sort()) {
@@ -70,77 +67,111 @@ const sheetOf = (model: Oracle): Sheet.Sheet => {
   return sheet
 }
 
-const sheetFromCode = (code: string): Sheet.Sheet =>
-  Option.getOrElse(Sheet.decode(code, ids), () => Sheet.empty())
+const codeOf = (model: Oracle): string => (Object.keys(model).length === 0 ? "" : Sheet.encode(sheetOf(model)))
 
-// The cursor the host drives: the current Story, replaced by each reload.
-interface Cell {
-  story: ReturnType<typeof Story.start<typeof ChoiceSheet>>
-  // The share code the component last wrote, which is the URL hash, and the stored value. "" is none.
-  code: string
-  stored: string
-}
+const sheetFromCode = (code: string): Sheet.Sheet => Option.getOrElse(Sheet.decode(code, ids), () => Sheet.empty())
 
-// Plays the Command the component issued, the way the browser would: the save writes the store and the hash.
-const settleSave = (cell: Cell): void => {
-  const pending = cell.story.pending
-  if (pending.length === 0) return
-  const args = pending[0]!.command.args as { readonly code: string }
-  cell.code = args.code
-  cell.stored = cell.code
-  cell.story.expectExact(SaveChoices).resolve(SaveChoices, undefined as never)
-}
-
-// A mount: the screen starts, and its load (a Subscription the Story does not run) reports what it read.
-const startFrom = (cell: Cell, link: string | null): void => {
-  cell.story = Story.start(ChoiceSheet, { initiatives })
-  cell.story.send(ChoiceMessage.Loaded({ link, saved: cell.stored === "" ? null : cell.stored }))
-  if (cell.story.pending.length > 0) settleSave(cell)
-  // A differing link asks first: the model's ask is answered by keeping the link, as a reader who wants
-  // what the URL holds would, so the check sees the replaced sheet.
-  if (cell.story.model.ask !== null) cell.story.send(ChoiceMessage.AcceptedLink())
-  if (cell.story.pending.length > 0) settleSave(cell)
-}
-
-const sheetOfLink = (code: string) => (code === "" ? null : code)
-
-const applyToCell = (cell: Cell, step: Step): void => {
-  const s = cell.story
+const applyStep = (model: Oracle, step: Step): Oracle => {
   switch (step.kind) {
-    case "set":
-      s.send(ChoiceMessage.PickedChoice({ id: step.id, choice: step.choice }))
-      settleSave(cell)
-      return
-    case "clear":
-      s.send(ChoiceMessage.ClearedChoice({ id: step.id }))
-      settleSave(cell)
-      return
-    case "note":
-      s.send(ChoiceMessage.UpdatedNote({ id: step.id, text: step.text }))
-      settleSave(cell)
-      return
     case "reset":
-      s.send(ChoiceMessage.RequestedReset())
-      s.send(ChoiceMessage.ConfirmedReset())
-      settleSave(cell)
-      return
+      return {}
     case "reloadHash":
-      startFrom(cell, sheetOfLink(cell.code))
-      return
     case "reloadStorage":
-      startFrom(cell, null)
-      return
+    case "clearStorageThenReload":
+    case "badHash":
+      return model
+    case "openLink": {
+      const other = OTHERS[step.which]
+      // A saved sheet that differs from the link is kept unless the reader accepts the link.
+      const differs = codeOf(model) !== "" && codeOf(model) !== codeOf(other)
+      if (differs && step.decision === "decline") return model
+      return JSON.parse(JSON.stringify(other)) as Oracle
+    }
+    default: {
+      const next: Oracle = { ...model }
+      const entry: Answer = { ...next[step.id] }
+      if (step.kind === "set") entry.choice = step.choice
+      if (step.kind === "clear") delete entry.choice
+      if (step.kind === "note") {
+        const text = capped(step.text.trim()).replace(/\s+$/, "")
+        if (text === "") delete entry.note
+        else entry.note = text
+      }
+      if (entry.choice === undefined && entry.note === undefined) delete next[step.id]
+      else next[step.id] = entry
+      return next
+    }
   }
 }
 
+// What the browser holds after the component's last save: the URL hash, and local storage.
+interface Cell {
+  story: ReturnType<typeof Story.start<typeof ChoiceSheet>>
+  hash: string
+  store: string
+}
+
+// The browser's effect of a save: the hash and the stored value both take the code ("" clears both).
+const browserSaves = (cell: Cell, code: string): void => {
+  cell.hash = code
+  cell.store = code
+}
+
+// Settles the one save the component issued, if it issued one.
+const settleSave = (cell: Cell): void => {
+  const pending = cell.story.pending
+  if (pending.length === 0) return
+  const code = (pending[0]!.command.args as { readonly code: string }).code
+  cell.story.expectExact(SaveChoices).resolve(SaveChoices, undefined as never)
+  browserSaves(cell, code)
+}
+
+// A mount of the screen: the load reports what the browser holds, and a differing link is answered with the
+// given decision. Every mount settles the save it causes, so the state after each step is settled.
+const mount = (cell: Cell, link: string | null, decision: Decision | null): void => {
+  cell.story = Story.start(ChoiceSheet, { initiatives })
+  cell.story.send(ChoiceMessage.Loaded({ link, saved: cell.store === "" ? null : cell.store }))
+  if (cell.story.model.ask !== null) {
+    if (decision === null) throw new Error("a differing link needs a decision")
+    cell.story.send(decision === "accept" ? ChoiceMessage.AcceptedLink() : ChoiceMessage.KeptSaved())
+  }
+  settleSave(cell)
+}
+
 const newCell = (): Cell => {
-  const cell: Cell = { story: Story.start(ChoiceSheet, { initiatives }), code: "", stored: "" }
+  const cell: Cell = { story: Story.start(ChoiceSheet, { initiatives }), hash: "", store: "" }
   cell.story.send(ChoiceMessage.Loaded({ link: null, saved: null }))
   return cell
 }
 
-interface World {
-  oracle: Oracle
+const applyToCell = (cell: Cell, step: Step): void => {
+  switch (step.kind) {
+    case "set":
+      cell.story.send(ChoiceMessage.PickedChoice({ id: step.id, choice: step.choice }))
+      return settleSave(cell)
+    case "clear":
+      cell.story.send(ChoiceMessage.ClearedChoice({ id: step.id }))
+      return settleSave(cell)
+    case "note":
+      cell.story.send(ChoiceMessage.UpdatedNote({ id: step.id, text: step.text }))
+      return settleSave(cell)
+    case "reset":
+      cell.story.send(ChoiceMessage.RequestedReset())
+      cell.story.send(ChoiceMessage.ConfirmedReset())
+      return settleSave(cell)
+    case "reloadHash":
+      return mount(cell, cell.hash === "" ? null : cell.hash, null)
+    case "reloadStorage":
+      return mount(cell, null, null)
+    case "clearStorageThenReload":
+      // Another tab clears local storage; this page then loads again with the hash it still holds.
+      cell.store = ""
+      return mount(cell, cell.hash === "" ? null : cell.hash, null)
+    case "openLink":
+      return mount(cell, Sheet.encode(sheetOf(OTHERS[step.which])), step.decision)
+    case "badHash":
+      return mount(cell, "v1.not-a-sheet!", null)
+  }
 }
 
 const screen = host({
@@ -149,8 +180,12 @@ const screen = host({
     applyToCell(cell, step)
     return null
   },
-  observe: (cell: Cell) => ({ sheet: Sheet.encode(cell.story.model.sheet), code: cell.code, stored: cell.stored })
+  observe: (cell: Cell) => ({ sheet: Sheet.encode(cell.story.model.sheet), hash: cell.hash, store: cell.store })
 })
+
+interface World {
+  oracle: Oracle
+}
 
 export default test<Step, World, { screen: typeof screen }>({
   id: "choose-screen",
@@ -171,7 +206,13 @@ export default test<Step, World, { screen: typeof screen }>({
     choice<Step>({ kind: "note", id: "ops-cvse-board", text: "naive 🙂 note" }),
     choice<Step>({ kind: "reset" }),
     choice<Step>({ kind: "reloadHash" }),
-    choice<Step>({ kind: "reloadStorage" })
+    choice<Step>({ kind: "reloadStorage" }),
+    choice<Step>({ kind: "clearStorageThenReload" }),
+    choice<Step>({ kind: "openLink", which: "A", decision: "accept" }),
+    choice<Step>({ kind: "openLink", which: "A", decision: "decline" }),
+    choice<Step>({ kind: "openLink", which: "B", decision: "accept" }),
+    choice<Step>({ kind: "openLink", which: "B", decision: "decline" }),
+    choice<Step>({ kind: "badHash" })
   ],
   act(w, step) {
     w.state.oracle = applyStep(w.state.oracle, step)
@@ -180,17 +221,15 @@ export default test<Step, World, { screen: typeof screen }>({
   check(w) {
     const seen = w.snapshots.screen
     const want = sheetOf(w.state.oracle)
-    const wantCode = Object.keys(w.state.oracle).length === 0 ? "" : Sheet.encode(want)
-    // The model is the oracle's sheet.
+    const wantCode = codeOf(w.state.oracle)
+    // The component's Model is the oracle's sheet.
     expect(seen.sheet, "model-matches-oracle").toEqual(Sheet.encode(want))
-    // The hash the component wrote decodes to the same sheet, and an empty sheet has no hash.
-    expect(seen.code === "" ? "" : Sheet.encode(sheetFromCode(seen.code)), "hash-decodes-to-oracle").toEqual(
+    // The URL hash is the canonical code, so it decodes to the oracle, and an empty sheet has no hash.
+    expect(seen.hash, "hash-is-the-code").toEqual(wantCode)
+    expect(seen.hash === "" ? "" : Sheet.encode(sheetFromCode(seen.hash)), "hash-decodes-to-oracle").toEqual(
       wantCode === "" ? "" : Sheet.encode(want)
     )
-    // The stored value is the same share code, so a reload from storage shows the same sheet.
-    expect(seen.stored, "stored-matches-hash").toEqual(seen.code)
-    expect(seen.stored === "" ? "" : Sheet.encode(sheetFromCode(seen.stored)), "stored-decodes-to-oracle").toEqual(
-      wantCode === "" ? "" : Sheet.encode(want)
-    )
+    // Local storage holds the same code, so a reload from storage shows the same sheet.
+    expect(seen.store, "stored-is-the-code").toEqual(wantCode)
   }
 })
