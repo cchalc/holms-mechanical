@@ -37,6 +37,9 @@ const Text = Schema.Trim.check(Schema.isNonEmpty())
 // Ledger ids (sources, evidence, claims, runs) are opaque but URL-safe; topic records use lower-case kebab.
 const LedgerId = Schema.String.check(Schema.isPattern(/^[A-Za-z0-9][A-Za-z0-9._-]*$/))
 const Kebab = Schema.String.check(Schema.isPattern(/^[a-z0-9]+(?:-[a-z0-9]+)*$/))
+// A switch-signal type, such as competitor_closed. The catalogue names its types in snake_case, the
+// way the owner listed them (CONTEXT.md, test/research/switch-signals.test.ts); ids stay kebab-case.
+const SignalType = Schema.String.check(Schema.isPattern(/^[a-z0-9]+(?:_[a-z0-9]+)*$/))
 
 const isCalendarDate = (text: string): boolean => {
   const [year = 0, month = 0, day = 0] = text.split("-").map(Number)
@@ -120,7 +123,9 @@ export const RunManifest = Schema.Struct({
   topic: Kebab,
   started_at: Instant,
   finished_at: Instant,
-  steps: Schema.Array(RunStep)
+  steps: Schema.Array(RunStep),
+  // A caveat about the whole run, such as timings reconstructed afterwards. Steps carry their own.
+  note: Schema.optionalKey(Text)
 })
 export type RunManifest = typeof RunManifest.Type
 
@@ -195,17 +200,21 @@ export const Prospect = Schema.Struct({
 export type Prospect = typeof Prospect.Type
 
 export const CatalogueEntry = Schema.Struct({
-  type: Kebab,
+  type: SignalType,
   definition: Text,
-  sources: Claims,
+  // May be empty for a type the owner asked for that no free public source could detect; then the
+  // notes must say why (checked in decodeTopic), so a gap is stated rather than hidden.
+  sources: Schema.Array(LedgerId),
   base_strength: Unit,
-  window_months: Positive
+  window_months: Positive,
+  // How the type is detected, and its limits, in the researcher's words.
+  notes: Schema.optionalKey(Text)
 })
 export type CatalogueEntry = typeof CatalogueEntry.Type
 
 export const Signal = Schema.Struct({
   signal_id: Kebab,
-  type: Kebab,
+  type: SignalType,
   subject: Schema.Struct({ kind: Schema.Literals(["prospect", "competitor"]), id: Kebab }),
   event_date: Day,
   observed_at: Day,
@@ -426,6 +435,9 @@ const decodeTopic = (input: TopicInput): TopicData => {
     citesKnown(topic, "prospects.json", owner, "claim", prospect.claim_ids, claimIds)
   }
   for (const entry of catalogue) {
+    if (entry.sources.length === 0 && entry.notes === undefined) {
+      refuse(topic, "catalogue.json", `signal type ${entry.type} has no sources and no notes saying why`)
+    }
     citesKnown(topic, "catalogue.json", `signal type ${entry.type}`, "source", entry.sources, sourceIds)
   }
   for (const signal of signals) {
@@ -480,9 +492,21 @@ export const decodeFindings = (inputs: ReadonlyArray<TopicInput>): Findings => {
   if (repeated !== undefined) throw new Error(`research: the topic "${repeated}" is given twice`)
   const topics = [...inputs].sort((a, b) => compareText(a.topic, b.topic)).map(decodeTopic)
 
-  const sources = topics.flatMap((topic) => topic.sources)
-  const evidence = topics.flatMap((topic) => topic.evidence)
-  const claims = topics.flatMap((topic) => topic.claims)
+  // A topic may re-cite another topic's ledger records so that it stands on its own. A record that two
+  // topics carry identically is kept once; two different records with one id still fail below.
+  const shared = <A>(items: ReadonlyArray<A>, idOf: (item: A) => string): ReadonlyArray<A> => {
+    const kept = new Map<string, string>()
+    return items.filter((item) => {
+      const id = idOf(item)
+      const text = JSON.stringify(item)
+      if (kept.get(id) === text) return false
+      if (!kept.has(id)) kept.set(id, text)
+      return true
+    })
+  }
+  const sources = shared(topics.flatMap((topic) => topic.sources), (item) => item.source_id)
+  const evidence = shared(topics.flatMap((topic) => topic.evidence), (item) => item.evidence_id)
+  const claims = shared(topics.flatMap((topic) => topic.claims), (item) => item.claim_id)
   const manifests = topics.flatMap((topic) => topic.manifests)
   const segments = topics.flatMap((topic) => topic.segments)
   const channelPlays = topics.flatMap((topic) => topic.channelPlays)
