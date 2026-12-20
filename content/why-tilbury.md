@@ -56,8 +56,8 @@ the ledger.
    estimates, directional). Competitors' ads could not be read from the public Meta Ad Library in
    this run, so the paid plan cannot yet be checked against what drivers already see.
 5. **Tilbury is a drive-in place, so the road is part of the marketing.** Transit reaches 73 stops
-   in the two industrial areas, and only 13 have shelters. TransLink adds Route 640 to Tilbury in
-   January 2027, and that may shrink the car-dependent group over time. Meanwhile about 29,000
+   in the two industrial areas, and only 13 have shelters. TransLink adds more weekday service on
+   Route 640 to Tilbury from January 2027, and that may shrink the car-dependent group over time. Meanwhile about 29,000
    vehicles a day were counted on the South Fraser Perimeter Road in 2018, and drivers search and
    call from the car. A listing with a clear call button and the road names in its text reaches
    the commuter who is driving past.

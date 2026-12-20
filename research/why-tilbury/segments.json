@@ -28,7 +28,7 @@
         "claim_ids": ["clm-annacis-night-shift", "clm-holms-hours-7"]
       },
       {
-        "text": "Transit is getting better from January 2027 (Route 640 to Tilbury). Inference: this may shrink the group that must drive in over time, so the loaner matters more for the drivers who remain.",
+        "text": "Transit is getting better from January 2027: more weekday service on the existing Route 640 to Tilbury. Inference: this may shrink the group that must drive in over time, so the loaner matters more for the drivers who remain.",
         "claim_ids": ["clm-route-640-jan-2027"]
       }
     ]
