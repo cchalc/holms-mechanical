@@ -798,6 +798,13 @@
   }
 
   var lastTrigger = null;
+  var BEHIND_DRAWER = ['.banner', 'header.top', 'nav.tabs', 'main'];
+  function setInert(on) {
+    BEHIND_DRAWER.forEach(function (s) {
+      var n = document.querySelector(s);
+      if (n) n.inert = on;
+    });
+  }
   function openDrawer(id, trigger) {
     var p = PROSPECTS.filter(function (x) { return x.id === id; })[0];
     if (!p) return;
@@ -806,11 +813,14 @@
     d.innerHTML = renderDrawer(p);
     d.hidden = false;
     $('#overlay').hidden = false;
+    setInert(true);
     $('#close-drawer').focus();
   }
   function closeDrawer() {
+    if ($('#drawer').hidden) return;
     $('#drawer').hidden = true;
     $('#overlay').hidden = true;
+    setInert(false);
     if (lastTrigger && document.body.contains(lastTrigger)) lastTrigger.focus();
     lastTrigger = null;
   }
