@@ -36,13 +36,7 @@ const roomCurrentCount = extract((state) =>
 )
 // The sheet's code as the page shows it, and the code the choose page saved to local storage. The sheet
 // draws the status line once it has loaded the saved choices; before that the status is empty.
-// The view draws the encoded sheet even when it is empty, so an empty sheet shows EMPTY_SHEET_CODE where
-// storage holds nothing. The cell reads that as "" so both sides compare the same thing.
-const EMPTY_SHEET_CODE = "v1.eyJ2ZXJzaW9uIjoxLCJlbnRyaWVzIjp7fX0"
-const choiceCode = extract((state) => {
-  const code = state.document.querySelector("[data-choices]")?.getAttribute("data-choices") ?? null
-  return code === EMPTY_SHEET_CODE ? "" : code
-})
+const choiceCode = extract((state) => state.document.querySelector("[data-choices]")?.getAttribute("data-choices") ?? null)
 const choiceLoaded = extract((state) => (state.document.querySelector(".choose-status")?.textContent ?? "").trim() !== "")
 const storedCode = extract((state) => {
   try {
@@ -89,12 +83,15 @@ const toastBox = extract((state) => {
 export const emptyToastRegionDrawsNoBox = always(() => toastBox.current)
 
 // Reload keeps the choices: after a reload from a sheet with code C, the page shows C again within 5
-// seconds. The reload runs through the browser, so the saved code, not the router's history, must hold it.
+// seconds. Before the load runs the server's empty sheet is on screen, so the check waits for the status line.
+// The reload runs through the browser, so the saved code, not the router's history, must hold it.
 export const reloadKeepsChoices = always(() => {
   const before = choiceCode.current
-  if (!onChoosePage.current || before === null) return true
+  if (!onChoosePage.current || !choiceLoaded.current || before === null) return true
   return next(() =>
-    lastActionIsReload.current ? eventually(() => choiceCode.current === before).within(5, "seconds") : true
+    lastActionIsReload.current
+      ? eventually(() => choiceLoaded.current && choiceCode.current === before).within(5, "seconds")
+      : true
   )
 })
 
@@ -109,9 +106,9 @@ const roomLinks = clicks.filter((action) =>
   isAction(action, "Click") && action.Click.fingerprint.tag === "a" &&
   /\/project(\/|$)/.test(action.Click.fingerprint.href ?? "")
 )
-// Choose controls: the answer radios and "Clear answer". "Copy share link" and the downloads are left out:
-// they write to the clipboard and save files outside the page, which the explorer should not drive.
-// "Reset all" is left out too: it would wipe the sheet the persistence properties read.
+// Choose controls: the answer radios and "Clear answer". "Copy share link" is in at low weight: it is the only
+// toast source, so the toast property sees a real toast. The downloads stay out: they save files outside the page.
+// The reset flow (Reset all, then its confirm or keep button) is in at low weight.
 const chooseRadios = clicks.filter((action) =>
   isAction(action, "Click") && action.Click.fingerprint.role === "radio"
 )
@@ -119,13 +116,27 @@ const clearAnswer = clicks.filter((action) =>
   isAction(action, "Click") && action.Click.fingerprint.tag === "button" &&
   action.Click.fingerprint.textContent?.trim() === "Clear answer"
 )
+const buttonNamed = (name: string) => clicks.filter((action) =>
+  isAction(action, "Click") && action.Click.fingerprint.tag === "button" &&
+  action.Click.fingerprint.textContent?.trim() === name
+)
+const copyShareLink = buttonNamed("Copy share link")
+const resetAll = buttonNamed("Reset all")
+const resetConfirm = buttonNamed("Yes, reset everything")
+const resetKeep = buttonNamed("Keep them")
 export const navigate = weighted([
   [8, linkClicks],
   [6, roomLinks],
-  [4, chooseRadios],
+  [8, chooseRadios],
   [2, clearAnswer],
+  [1, copyShareLink],
+  [1, resetAll],
+  [1, resetConfirm],
+  [1, resetKeep],
   // The sheet is long: the radios sit below the fold, so the explorer scrolls to them.
   [3, scroll],
+  // On the choose page the radios sit below the fold, so scrolling there is weighted higher.
+  [6, scroll.when(() => onChoosePage.current)],
   [1, back],
   [1, forward],
   [1, reload]
