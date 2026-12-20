@@ -43,6 +43,11 @@ class FizzyTokenPattern(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("possible credential", result.stdout)
 
+    def test_flags_a_fizzy_token_with_dashes_or_underscores(self) -> None:
+        token = "fizzy" + "_pat_" + "Ab3-de_fghijklmnopqrstuvwxyz0123"
+        result = run_scan(f"FIZZY_API_TOKEN={token}")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+
 
 class SkKeyPattern(unittest.TestCase):
     def test_flags_a_key_shaped_token(self) -> None:
