@@ -15,7 +15,8 @@ export const HomePage = Html.component({
   update: ($) => $.model,
   head: () => [
     Head.title(Content.home.page.title),
-    HtmlHead.meta({ name: "description", content: Content.home.page.summary })
+    HtmlHead.meta({ name: "description", content: Content.home.page.summary }),
+    HtmlHead.link({ rel: "canonical", href: AppRoute.Home.href() })
   ],
   view: (h) =>
     h.article(
