@@ -1,4 +1,5 @@
 import { decodeFindings, type Findings, overviewOf, type Overview, topicInputs } from "#domain/Findings"
+import { replayInputOf, type ReplayInput } from "#domain/Replay"
 
 // Every research file under research/<topic>/, as text (JSON and JSONL). Read at build time, like the
 // Markdown in content/, so the server and the browser decode the same records. Topics the data contract
@@ -14,3 +15,6 @@ export const findings: Findings = decodeFindings(topicInputs(research))
 
 // The numbers and answers on /findings, computed once.
 export const findingsOverview: Overview = overviewOf(findings)
+
+// The runs and ledger counts the replay on /findings/method reads, computed once.
+export const findingsReplay: ReplayInput = replayInputOf(findings)
