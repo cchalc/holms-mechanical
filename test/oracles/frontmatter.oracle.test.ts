@@ -418,7 +418,41 @@ const STATES: ReadonlyArray<StateDef> = [
     enters: (front) => front.draft !== null && front.draft !== "true" && front.draft !== "false",
     force: (front) => ({ ...front, draft: "True" }),
   },
+  {
+    name: "date-leap-day",
+    enters: (front) => front.date === "2028-02-29",
+    force: (front) => ({ ...front, date: "2028-02-29" }),
+  },
+  {
+    name: "date-leap-century",
+    enters: (front) => front.date === "2000-02-29",
+    force: (front) => ({ ...front, date: "2000-02-29" }),
+  },
+  {
+    name: "date-common-century",
+    enters: (front) => front.date === "2100-02-29",
+    force: (front) => ({ ...front, date: "2100-02-29" }),
+  },
+  {
+    name: "date-common-year-leap-day",
+    enters: (front) => front.date === "2026-02-29",
+    force: (front) => ({ ...front, date: "2026-02-29" }),
+  },
+  {
+    name: "date-impossible-day",
+    enters: (front) => shapedDate(front.date) && monthOf(front.date) >= 1 && monthOf(front.date) <= 12 && !modelDate(front.date ?? ""),
+    force: (front) => ({ ...front, date: "2026-02-30" }),
+  },
+  {
+    name: "date-impossible-month",
+    enters: (front) => shapedDate(front.date) && (monthOf(front.date) < 1 || monthOf(front.date) > 12),
+    force: (front) => ({ ...front, date: "2026-13-01" }),
+  },
 ]
+
+// The month of a value shaped YYYY-MM-DD (its last two digits before the day), for reach only.
+const shapedDate = (value: Field): boolean => value !== null && /^\d{4}-\d{2}-\d{2}$/.test(value)
+const monthOf = (value: Field): number => (value === null ? 0 : Number(value.slice(5, 7)))
 
 const constructedFor = (names: ReadonlyArray<string>) =>
   STATES.filter((state) => names.includes(state.name)).map((state) => ({
@@ -513,4 +547,47 @@ oracleProperty<Front, Expected>({
     },
   ],
   owns: ["src/domain/Page.ts#PageFrontmatter"],
+})
+
+const DATE_LAW = "frontmatter-date"
+const dateStates = [
+  "date-leap-day",
+  "date-leap-century",
+  "date-common-century",
+  "date-common-year-leap-day",
+  "date-impossible-day",
+  "date-impossible-month",
+]
+
+oracleProperty<Front, Expected>({
+  id: DATE_LAW,
+  law: {
+    statement:
+      "For every `date` value, the frontmatter block decodes exactly when the value is YYYY-MM-DD and names a day that exists in the proleptic Gregorian calendar, leap days included; a block without a date decodes with the date absent.",
+    authority:
+      "`src/domain/Page.ts` comment: \"YYYY-MM-DD, so string order is date order\". Decided under delegation from Christopher Chalcraft (cchalc), 2026-12-19: the value must name a real calendar day, so 2026-02-30, 2026-13-01 and 0000-00-00 are rejected; year 0000 is a leap year, as ISO 8601 has it.",
+    limits:
+      "Years are the four digits 0000 to 9999, the only years the grammar draws. Dates are checked as written: the law says nothing about which day a date means.",
+  },
+  histories: {
+    arbitrary: frontArb,
+    states: dateStates,
+    runs: 100,
+    fixedSeeds: [1, 2026],
+    constructed: constructedFor(dateStates),
+    bases: 5,
+  },
+  model: expectedOf,
+  driver,
+  reached: reachedWithin(dateStates),
+  check: (_plan, trace, expected) => differs("date", DATE_LAW, observed(trace, "date"), expected.date) ?? pass,
+  calibrations: [
+    {
+      name: "accepts a day that does not exist in its month",
+      law: DATE_LAW,
+      history: { constructed: "date-impossible-day" },
+      corrupt: (trace) => replaced(trace, "date", { accepted: true, value: "2026-02-30" }),
+    },
+  ],
+  owns: ["src/domain/Page.ts#PageFrontmatter", "src/domain/Page.ts#isCalendarDate"],
 })

@@ -28,6 +28,18 @@ const directory = gen.constantFrom("", "content/", "a/b/")
 
 const isValidSlug = (slug: string) => /^[a-z0-9][a-z0-9-]*$/.test(slug)
 
+// A real day: YYYY-MM-DD, a month from 1 to 12, and a day the month has (leap years included).
+const isRealDay = (date: string): boolean => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date)
+  if (match === null) return false
+  const year = Number(match[1])
+  const month = Number(match[2])
+  const day = Number(match[3])
+  const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0
+  const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1] ?? 0
+  return month >= 1 && month <= 12 && day >= 1 && day <= days
+}
+
 const decodesDate = (date: string): boolean => {
   try {
     Schema.decodeUnknownSync(PageFrontmatter)({ title: "T", summary: "S", date })
@@ -79,18 +91,19 @@ describe("slugFromFileName (properties)", () => {
 
 describe("PageFrontmatter (properties)", () => {
   propTest(
-    "decodes a date exactly when it is YYYY-MM-DD",
+    "decodes a date exactly when it is a real YYYY-MM-DD day",
     property(
       gen.array(gen.constantFrom("0", "1", "2", "-", "x"), { maxLength: 10 }).map((chars) => chars.join("")),
       (date) => {
-        expect(decodesDate(date), "date-pattern-decides").toBe(/^\d{4}-\d{2}-\d{2}$/.test(date))
+        expect(decodesDate(date), "date-is-real-day").toBe(isRealDay(date))
       }
     )
   )
 
   propTest(
     "accepts every well-formed date",
-    property(gen.int(0, 9999), gen.int(1, 12), gen.int(1, 31), (year, month, day) => {
+    // Days 1 to 28 exist in every month, so every generated date is a real day.
+    property(gen.int(0, 9999), gen.int(1, 12), gen.int(1, 28), (year, month, day) => {
       const pad = (n: number, width: number) => String(n).padStart(width, "0")
       expect(decodesDate(`${pad(year, 4)}-${pad(month, 2)}-${pad(day, 2)}`), "valid-date-accepted").toBe(true)
     })
