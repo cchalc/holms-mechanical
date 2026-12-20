@@ -52,3 +52,12 @@ layer(siteAt("/findings"), { buildPerTest: true })("findings page", (it) => {
       yield* play.expect(HtmlLocator.role("link", { name: "Findings" })).toHaveCount(1)
     }))
 })
+
+// The Why Tilbury view (#34). Red until the route, the page and the matrix land: the route is not in the app yet.
+layer(siteAt("/findings/why-tilbury"), { buildPerTest: true })("why tilbury page", (it) => {
+  it.effect.fails("renders the channel-play matrix inside the site frame", () =>
+    Effect.gen(function*() {
+      const play = yield* HtmlPlay.make(App, Router.props(AppRoute))
+      yield* play.expect(HtmlLocator.role("heading", { name: "Channel-play matrix" })).toExist()
+    }))
+})
