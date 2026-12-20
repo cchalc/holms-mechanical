@@ -91,14 +91,17 @@ const manifest = readJson<Manifest>("run_manifest.json")
 const prospects = JSON.parse(fs.readFileSync(fleetUniverse, "utf8")) as ReadonlyArray<Prospect>
 const competitors = JSON.parse(fs.readFileSync(fleetCompetitors, "utf8")) as ReadonlyArray<Competitor>
 
-// The ten types the owner asked for, with the window the owner set in CONTEXT.md. Registry
-// changes and in-house mechanic roles are not named there; they follow the nearest rule.
+// The ten types the owner asked for (plus one, below), with the window the owner set in CONTEXT.md. Registry
+// changes and in-house mechanic roles are not named there; they follow the nearest rule. A
+// prospect's ownership change is an eleventh type, added for the MCL McGill acquisition; it
+// follows the competitor ownership rule (24 months) and is for the owner to confirm.
 const EXPECTED_WINDOWS: Record<string, number> = {
   competitor_closed: 24,
   competitor_sold_or_listed: 24,
   competitor_ownership_change: 24,
   competitor_lost_cvse: 24,
   registry_change: 24,
+  prospect_ownership_change: 24,
   provider_complaint: 12,
   new_business_or_location: 6,
   fleet_hiring: 6,
@@ -157,7 +160,7 @@ describe("switch-signal ledger", () => {
     }
   })
 
-  it("covers exactly the ten catalogue types, each once, with the agreed windows", () => {
+  it("covers exactly the eleven catalogue types, each once, with the agreed windows", () => {
     const types = catalogue.map((c) => c.type)
     assert.strictEqual(new Set(types).size, types.length, "duplicate catalogue type")
     assert.sameMembers(types, Object.keys(EXPECTED_WINDOWS))
