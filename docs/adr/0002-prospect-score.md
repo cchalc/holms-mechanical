@@ -47,8 +47,9 @@ function's output. `scripts/rank-prospects.mts` writes the file.
 
 A posted mechanic role is **not** a switch signal. A fleet that posts a truck or trailer mechanic
 is building its own shop, which points away from an outside provider. Only a dropped role counts,
-and that needs repeated postings over time, so no dropped role is counted yet. This rule belongs
-in the catalogue's notes for `in_house_mechanic_role`.
+and that needs repeated postings over time, so no dropped role is counted yet. The catalogue's
+`in_house_mechanic_role` entry carries this rule, and that type is marked not available, so a posted
+role cannot count.
 
 ### The weights, in words
 
@@ -80,9 +81,11 @@ the reasons label it as proximity only.
 **Ties.** The nearer prospect ranks higher, then the id.
 
 **Why-now and openers.** Each row has a why-now line. It comes from the strongest in-window signal,
-or from fit and distance when there is none. The top 15 also get a draft opener. Openers are plain
-drafts for the owner. They are never sent. They lead with the CVSE calendar when CVSE fits, or with
-the courtesy car for van and medium-truck fleets.
+or from fit and distance when there is none. Every row also has a draft opener, because the data
+contract types `opener` as text. The Switch signals page shows the top 15. Openers are plain drafts
+for the owner and are never sent. They lead with the CVSE calendar where CVSE fits, or with van and
+medium-truck service otherwise. A fleet that runs vans or medium trucks is offered a courtesy car,
+"subject to availability", as the brand brief words it.
 
 ### Properties
 
@@ -94,16 +97,18 @@ and likely existing accounts never appear in the ranking.
 
 ## Consequences
 
-- **The signal part is thin.** Its values depend on the evidence grades of the signals found, and
-  each hiring posting is worth a few points at most, decaying to zero within six months. So for now
-  the ranking is mostly fit and distance. The page says so rather than hiding it.
+- **The signal part is small today.** Its values depend on the evidence grades of the signals found.
+  A hiring posting is worth at most about 1.4 points, fading to zero within six months, and the MCL
+  McGill ownership change is worth 8. So for now the ranking is mostly fit and distance. The page
+  says so rather than hiding it.
 - **Hiring shows growth, not a shopping decision.** A posted driver or fleet role means a fleet is
   growing or restaffing. It is a reason to call, not evidence of a switch. The page says this, and
   the why-now text repeats it.
-- **Tractor-and-trailer carriers rank high.** Many prospects are tractor-and-trailer fleets of
-  modest size close to the shop, with high CVSE likelihood. Averaging the vehicle types gives them
-  8 of 15 for vehicles, which is less than a trailer or van fleet but still enough for a top place.
-  This is the main place where the owner's view should change the result.
+- **Tractor-and-trailer carriers rank in the middle.** 30 of the 53 prospects run tractors and
+  trailers only. Averaging the vehicle types gives them 8 of 15, where a van or truck fleet gets 13
+  to 15. Their median rank is 25 of 53, yet 13 of the top 15 still include tractors, because distance
+  and CVSE carry most of the score. This is the main place where the owner's view should change the
+  result.
 - **Weights are data-backed only where the data is.** Base strengths, windows and evidence strengths
   come from the catalogue and the research ledger. The fit points are judgements about Holm's
   shop, written here so they can be argued with.
@@ -126,9 +131,39 @@ what Holm's shop does well, and they move the list the most. The choices are:
    their trailer points and nothing for tractors. This is the strictest reading of "Holm's is not a
    heavy-duty tractor specialist".
 
-The owner should also confirm the windows that the research marks as proposals: a prospect's
-ownership change (24 months) and a registry change (24 months). Both are set in the catalogue, not
-in this code.
+## Other owner decisions
+
+The owner decides these too. Each one is set in the code or the catalogue, and changing it changes
+the ranking. The owner's answer goes into the code and this ADR in one commit.
+
+1. **The +2 bonus for being near a listed competitor.** Set in `WEIGHTS.signal.nearbyListedBonus`. It
+   applies to 20 fleets within 5 km of the Newton listing, on distance alone. Keep it at 2, raise it,
+   or remove it. The listing is not confirmed to be the same business as the DealStream listing, and
+   its buyer is unknown.
+2. **The proposed windows.** Set in the catalogue. The prospect ownership change window (24 months)
+   is in use: it scores the MCL McGill change. The registry change window (24 months) and the
+   in-house mechanic role window (6 months) score nothing yet, because no source has produced a signal
+   of either type. The owner set no window for prospects, registry changes or mechanic roles.
+3. **The posted-mechanic-role rule.** A posted mechanic role is context, not a switch signal. Only a
+   dropped role counts, and that needs repeat Job Bank snapshots. Acme Transport's postings
+   (2026-08-01 and 2026-09-24) are therefore neither counted nor scored. The owner should confirm the
+   rule, and whether its 6-month window stands.
+
+## Data notes for the 2026-12-20 ranking
+
+- 53 prospects are ranked. None is marked as an existing account, so the exclusion removes none.
+- 10 signals are in their windows. Eight are fleet hiring postings, each worth at most about 1.4
+  points and fading to zero within six months. One is the MCL McGill ownership change, worth 8
+  points. The Newton listing is a competitor signal, so it adds no points to a prospect. It adds the
+  2-point bonus to 20 nearby fleets.
+- Totals run from 23 to 58. 23 prospects score at least one signal point. The rest score zero on
+  signal, so fit and distance set most of the order.
+- Four catalogue types are marked not available: competitor ownership change, new business or
+  location, in-house mechanic role, and provider complaint. They count nothing, and the data holds no
+  signal of those types.
+- By vehicle mix: 30 prospects run tractors and trailers only (median rank 25 of 53), 4 run tractors
+  only (median 16), 17 run no tractors (median 43; many are small tow, rental and courier fleets),
+  and 2 mix tractors with vans or trucks.
 
 ## Limits
 
