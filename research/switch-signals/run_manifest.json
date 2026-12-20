@@ -1,0 +1,854 @@
+{
+  "run_id": "switch-signals-2026-12-20-01",
+  "topic": "switch-signals",
+  "started_at": "2026-12-20T19:32:43Z",
+  "finished_at": "2026-12-20T19:43:12Z",
+  "steps": [
+    {
+      "step_id": "step-001",
+      "label": "Competitor sweep (search, 33 fleet competitors): truck and trailer repair shop Surrey BC sold new owner 2026",
+      "kind": "search",
+      "started_at": "2026-12-20T19:34:01Z",
+      "finished_at": "2026-12-20T19:35:59Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-002",
+      "label": "Competitor sweep (search, 33 fleet competitors): truck repair shop Delta BC closing permanently 2026",
+      "kind": "search",
+      "started_at": "2026-12-20T19:34:01Z",
+      "finished_at": "2026-12-20T19:35:59Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-003",
+      "label": "Competitor sweep (search, 33 fleet competitors): Richmond BC truck trailer repair business closed or sold 2026",
+      "kind": "search",
+      "started_at": "2026-12-20T19:34:01Z",
+      "finished_at": "2026-12-20T19:35:59Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-004",
+      "label": "Competitor sweep (search, 33 fleet competitors): Newton Surrey truck and trailer repair business for sale 2026 DealStream",
+      "kind": "search",
+      "started_at": "2026-12-20T19:34:01Z",
+      "finished_at": "2026-12-20T19:35:59Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-005",
+      "label": "Competitor sweep (search, 33 fleet competitors): CVSE designated inspection facility cancelled Surrey Delta Richmond 2026",
+      "kind": "search",
+      "started_at": "2026-12-20T19:34:01Z",
+      "finished_at": "2026-12-20T19:35:59Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-006",
+      "label": "CVSE bulletins page: WebFetch returned no bulletin list",
+      "kind": "fetch",
+      "started_at": "2026-12-20T19:34:01Z",
+      "finished_at": "2026-12-20T19:35:59Z",
+      "outcome": "failure",
+      "attempts": 2,
+      "source_id": "src-cvse-bulletins-page",
+      "note": "WebFetch returned no bulletin entries; retried with Crane"
+    },
+    {
+      "step_id": "step-007",
+      "label": "CVSE bulletins page via Crane markdown dump: lists VI Bulletin 02-2026 (2026-07-07) and 03-2026",
+      "kind": "fetch",
+      "started_at": "2026-12-20T19:34:01Z",
+      "finished_at": "2026-12-20T19:35:59Z",
+      "outcome": "success",
+      "attempts": 1,
+      "source_id": "src-cvse-bulletins-page",
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-008",
+      "label": "CVSE VI Bulletin 02-2026 PDF via WebFetch",
+      "kind": "fetch",
+      "started_at": "2026-12-20T19:34:01Z",
+      "finished_at": "2026-12-20T19:35:59Z",
+      "outcome": "failure",
+      "attempts": 1,
+      "source_id": "src-cvse-bulletin-02-2026",
+      "note": "binary PDF returned raw stream data"
+    },
+    {
+      "step_id": "step-009",
+      "label": "CVSE VI Bulletin 02-2026 text recovered with stdlib script (no PDF tools installed); 16 facility entries, no city column; no name matches the 33",
+      "kind": "parse",
+      "started_at": "2026-12-20T19:34:01Z",
+      "finished_at": "2026-12-20T19:35:59Z",
+      "outcome": "success",
+      "attempts": 1,
+      "source_id": "src-cvse-bulletin-02-2026",
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-010",
+      "label": "Surrey Open Data: Business Licenses dataset page",
+      "kind": "fetch",
+      "started_at": "2026-12-20T19:34:01Z",
+      "finished_at": "2026-12-20T19:35:59Z",
+      "outcome": "success",
+      "attempts": 1,
+      "source_id": "src-surrey-business-licences",
+      "note": "page renders title only; fields and dates not read"
+    },
+    {
+      "step_id": "step-011",
+      "label": "Richmond business licence reports page",
+      "kind": "fetch",
+      "started_at": "2026-12-20T19:34:01Z",
+      "finished_at": "2026-12-20T19:35:59Z",
+      "outcome": "success",
+      "attempts": 1,
+      "source_id": "src-richmond-licence-page",
+      "note": "states uploads within first two weeks of each month; links 2026 PDF"
+    },
+    {
+      "step_id": "step-012",
+      "label": "Richmond 2026 new business licence PDF via WebFetch",
+      "kind": "fetch",
+      "started_at": "2026-12-20T19:34:01Z",
+      "finished_at": "2026-12-20T19:35:59Z",
+      "outcome": "failure",
+      "attempts": 1,
+      "source_id": "src-richmond-licence-2026",
+      "note": "binary PDF returned raw stream data"
+    },
+    {
+      "step_id": "step-013",
+      "label": "Richmond 2026 licence PDF text recovered with stdlib script",
+      "kind": "parse",
+      "started_at": "2026-12-20T19:36:56Z",
+      "finished_at": "2026-12-20T19:37:32Z",
+      "outcome": "failure",
+      "attempts": 1,
+      "source_id": "src-richmond-licence-2026",
+      "note": "compressed text unreadable; no business entries verified"
+    },
+    {
+      "step_id": "step-014",
+      "label": "Surrey Development Applications layer 167: metadata (fields, no date field)",
+      "kind": "fetch",
+      "started_at": "2026-12-20T19:36:56Z",
+      "finished_at": "2026-12-20T19:37:32Z",
+      "outcome": "success",
+      "attempts": 1,
+      "source_id": "src-surrey-dev-apps",
+      "note": "no date field, so development events cannot be dated"
+    },
+    {
+      "step_id": "step-015",
+      "label": "Job Bank posting fetch, long haul driver, Delta (Blue Land lead): HTTP 410 Gone",
+      "kind": "fetch",
+      "started_at": "2026-12-20T19:35:59Z",
+      "finished_at": "2026-12-20T19:36:56Z",
+      "outcome": "failure",
+      "attempts": 1,
+      "note": "no retry possible; posting not counted"
+    },
+    {
+      "step_id": "step-016",
+      "label": "Job Bank syndicated listing fetch, long haul driver (employer not confirmed): HTTP 410 Gone",
+      "kind": "fetch",
+      "started_at": "2026-12-20T19:35:59Z",
+      "finished_at": "2026-12-20T19:36:56Z",
+      "outcome": "failure",
+      "attempts": 1,
+      "note": "no retry possible; posting not counted"
+    },
+    {
+      "step_id": "step-017",
+      "label": "Job Bank syndicated listing fetch, long haul driver (Blue Land): HTTP 410 Gone",
+      "kind": "fetch",
+      "started_at": "2026-12-20T19:35:59Z",
+      "finished_at": "2026-12-20T19:36:56Z",
+      "outcome": "failure",
+      "attempts": 1,
+      "note": "no retry possible; posting not counted"
+    },
+    {
+      "step_id": "step-018",
+      "label": "Prospect check (fp-r-s-gill-express): news, expansion, acquisition and complaint search for R S Gill Express",
+      "kind": "search",
+      "started_at": "2026-12-20T19:35:59Z",
+      "finished_at": "2026-12-20T19:36:56Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-019",
+      "label": "Prospect check (fp-pjb-mechanical-plumbing-heating-and-cooling): news, expansion, acquisition and complaint search for PJB Mechanical Plumbing, Heating and Cooling",
+      "kind": "search",
+      "started_at": "2026-12-20T19:35:59Z",
+      "finished_at": "2026-12-20T19:36:56Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-020",
+      "label": "Prospect check (fp-marpole-transport): news, expansion, acquisition and complaint search for Marpole Transport",
+      "kind": "search",
+      "started_at": "2026-12-20T19:35:59Z",
+      "finished_at": "2026-12-20T19:36:56Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-021",
+      "label": "Prospect check (fp-bobell-express): news, expansion, acquisition and complaint search for Bobell Express",
+      "kind": "search",
+      "started_at": "2026-12-20T19:35:59Z",
+      "finished_at": "2026-12-20T19:36:56Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-022",
+      "label": "Prospect check (fp-hap-trucking): news, expansion, acquisition and complaint search for HAP Trucking",
+      "kind": "search",
+      "started_at": "2026-12-20T19:35:59Z",
+      "finished_at": "2026-12-20T19:36:56Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-023",
+      "label": "Prospect check (fp-kapa-logistics): news, expansion, acquisition and complaint search for Kapa Logistics",
+      "kind": "search",
+      "started_at": "2026-12-20T19:35:59Z",
+      "finished_at": "2026-12-20T19:36:56Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-024",
+      "label": "Prospect check (fp-thunder-bal-distributors): news, expansion, acquisition and complaint search for Thunder Bal Distributors",
+      "kind": "search",
+      "started_at": "2026-12-20T19:35:59Z",
+      "finished_at": "2026-12-20T19:36:56Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-025",
+      "label": "Prospect check (fp-blue-trans-logistics): news, expansion, acquisition and complaint search for Blue Trans Logistics",
+      "kind": "search",
+      "started_at": "2026-12-20T19:35:59Z",
+      "finished_at": "2026-12-20T19:36:56Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-026",
+      "label": "Prospect check (fp-blue-land-transportation): news, expansion, acquisition and complaint search for Blue Land Transportation",
+      "kind": "search",
+      "started_at": "2026-12-20T19:35:59Z",
+      "finished_at": "2026-12-20T19:36:56Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-027",
+      "label": "Prospect check (fp-gulzar-transport): news, expansion, acquisition and complaint search for Gulzar Transport",
+      "kind": "search",
+      "started_at": "2026-12-20T19:35:59Z",
+      "finished_at": "2026-12-20T19:36:56Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-028",
+      "label": "Prospect check (fp-triple-s-logistics): news, expansion, acquisition and complaint search for Triple S Logistics",
+      "kind": "search",
+      "started_at": "2026-12-20T19:35:59Z",
+      "finished_at": "2026-12-20T19:36:56Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-029",
+      "label": "Prospect check (fp-pillars-stryder-transport): news, expansion, acquisition and complaint search for Pillars-Stryder Transport",
+      "kind": "search",
+      "started_at": "2026-12-20T19:35:59Z",
+      "finished_at": "2026-12-20T19:36:56Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-030",
+      "label": "Prospect check (fp-stryder-motorfreight): news, expansion, acquisition and complaint search for Stryder Motorfreight Canada",
+      "kind": "search",
+      "started_at": "2026-12-20T19:35:59Z",
+      "finished_at": "2026-12-20T19:36:56Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; checked through the Pillars-Stryder query, which surfaced Stryder Canada; no separate query run"
+    },
+    {
+      "step_id": "step-031",
+      "label": "Prospect check (fp-pacific-blue-cold-storage): news, expansion, acquisition and complaint search for Pacific Blue Cold Storage",
+      "kind": "search",
+      "started_at": "2026-12-20T19:35:59Z",
+      "finished_at": "2026-12-20T19:36:56Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-032",
+      "label": "Prospect check (fp-bronco-transportation-systems): news, expansion, acquisition and complaint search for Bronco Transportation Systems",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:32Z",
+      "finished_at": "2026-12-20T19:37:58Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-033",
+      "label": "Prospect check (fp-sistema-transport): news, expansion, acquisition and complaint search for Sistema Transport",
+      "kind": "search",
+      "started_at": "2026-12-20T19:36:56Z",
+      "finished_at": "2026-12-20T19:37:32Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-034",
+      "label": "Prospect check (fp-transource-freightways): news, expansion, acquisition and complaint search for Transource Freightways",
+      "kind": "search",
+      "started_at": "2026-12-20T19:35:59Z",
+      "finished_at": "2026-12-20T19:36:56Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-035",
+      "label": "Prospect check (fp-trans-can-movers): news, expansion, acquisition and complaint search for Trans Can Movers",
+      "kind": "search",
+      "started_at": "2026-12-20T19:36:56Z",
+      "finished_at": "2026-12-20T19:37:32Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-036",
+      "label": "Prospect check (fp-freightlink-express-617436): news, expansion, acquisition and complaint search for Freightlink Express (617436 BC)",
+      "kind": "search",
+      "started_at": "2026-12-20T19:36:56Z",
+      "finished_at": "2026-12-20T19:37:32Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-037",
+      "label": "Prospect check (fp-mcl-mcgill-carriers): news, expansion, acquisition and complaint search for MCL McGill Carriers",
+      "kind": "search",
+      "started_at": "2026-12-20T19:36:56Z",
+      "finished_at": "2026-12-20T19:37:32Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; company update fetched separately (fetch step below)"
+    },
+    {
+      "step_id": "step-038",
+      "label": "Prospect check (fp-wagon-transport): news, expansion, acquisition and complaint search for Wagon Transport",
+      "kind": "search",
+      "started_at": "2026-12-20T19:36:56Z",
+      "finished_at": "2026-12-20T19:37:32Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-039",
+      "label": "Prospect check (fp-culver-city-transport): news, expansion, acquisition and complaint search for Culver City Transport",
+      "kind": "search",
+      "started_at": "2026-12-20T19:36:56Z",
+      "finished_at": "2026-12-20T19:37:32Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-040",
+      "label": "Prospect check (fp-pillars-transport-2015): news, expansion, acquisition and complaint search for Pillars Transport (2015)",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:32Z",
+      "finished_at": "2026-12-20T19:37:58Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-041",
+      "label": "Prospect check (fp-numode-delivery-solutions): news, expansion, acquisition and complaint search for NuMode Delivery Solutions",
+      "kind": "search",
+      "started_at": "2026-12-20T19:38:40Z",
+      "finished_at": "2026-12-20T19:39:05Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-042",
+      "label": "Prospect check (fp-arsh-gill-trucking): news, expansion, acquisition and complaint search for Arsh Gill Trucking",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:32Z",
+      "finished_at": "2026-12-20T19:37:58Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-043",
+      "label": "Prospect check (fp-universal-coach-line): news, expansion, acquisition and complaint search for Universal Coach Line",
+      "kind": "search",
+      "started_at": "2026-12-20T19:36:56Z",
+      "finished_at": "2026-12-20T19:37:32Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-044",
+      "label": "Prospect check (fp-envision-transport): news, expansion, acquisition and complaint search for Envision Transport",
+      "kind": "search",
+      "started_at": "2026-12-20T19:36:56Z",
+      "finished_at": "2026-12-20T19:37:32Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-045",
+      "label": "Prospect check (fp-herc-rentals): news, expansion, acquisition and complaint search for Herc Rentals",
+      "kind": "search",
+      "started_at": "2026-12-20T19:38:40Z",
+      "finished_at": "2026-12-20T19:39:05Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-046",
+      "label": "Prospect check (fp-harry-towing): news, expansion, acquisition and complaint search for Harry Towing Ltd",
+      "kind": "search",
+      "started_at": "2026-12-20T19:39:05Z",
+      "finished_at": "2026-12-20T19:40:42Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-047",
+      "label": "Prospect check (fp-united-rentals-of): news, expansion, acquisition and complaint search for United Rentals of Canada",
+      "kind": "search",
+      "started_at": "2026-12-20T19:39:05Z",
+      "finished_at": "2026-12-20T19:40:42Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-048",
+      "label": "Prospect check (fp-a-hook-n-go-towing): news, expansion, acquisition and complaint search for A Hook N Go Towing Ltd",
+      "kind": "search",
+      "started_at": "2026-12-20T19:39:05Z",
+      "finished_at": "2026-12-20T19:40:42Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-049",
+      "label": "Prospect check (fp-hilltop-towing): news, expansion, acquisition and complaint search for Hilltop Towing Ltd",
+      "kind": "search",
+      "started_at": "2026-12-20T19:39:05Z",
+      "finished_at": "2026-12-20T19:40:42Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-050",
+      "label": "Prospect check (fp-acme-transport): news, expansion, acquisition and complaint search for Acme Transport",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:32Z",
+      "finished_at": "2026-12-20T19:37:58Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-051",
+      "label": "Prospect check (fp-asap-towing): news, expansion, acquisition and complaint search for ASAP Towing Ltd",
+      "kind": "search",
+      "started_at": "2026-12-20T19:39:05Z",
+      "finished_at": "2026-12-20T19:40:42Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-052",
+      "label": "Prospect check (fp-supersonic-transport): news, expansion, acquisition and complaint search for Supersonic Transport",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:32Z",
+      "finished_at": "2026-12-20T19:37:58Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-053",
+      "label": "Prospect check (fp-ancor-transport): news, expansion, acquisition and complaint search for Ancor Transport",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:32Z",
+      "finished_at": "2026-12-20T19:37:58Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-054",
+      "label": "Prospect check (fp-supreme-chain-logistics): news, expansion, acquisition and complaint search for Supreme Chain Logistics",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:32Z",
+      "finished_at": "2026-12-20T19:37:58Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-055",
+      "label": "Prospect check (fp-natt-enterprises): news, expansion, acquisition and complaint search for Natt Enterprises",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:32Z",
+      "finished_at": "2026-12-20T19:37:58Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-056",
+      "label": "Prospect check (fp-garuda-transport): news, expansion, acquisition and complaint search for Garuda Transport",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:32Z",
+      "finished_at": "2026-12-20T19:37:58Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-057",
+      "label": "Prospect check (fp-hustle-delivery): news, expansion, acquisition and complaint search for Hustle Delivery",
+      "kind": "search",
+      "started_at": "2026-12-20T19:39:05Z",
+      "finished_at": "2026-12-20T19:40:42Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-058",
+      "label": "Prospect check (fp-trans-logic-freight-systems): news, expansion, acquisition and complaint search for Trans-Logic Freight Systems",
+      "kind": "search",
+      "started_at": "2026-12-20T19:38:40Z",
+      "finished_at": "2026-12-20T19:39:05Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-059",
+      "label": "Prospect check (fp-trican-transport): news, expansion, acquisition and complaint search for Trican Transport",
+      "kind": "search",
+      "started_at": "2026-12-20T19:38:40Z",
+      "finished_at": "2026-12-20T19:39:05Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-060",
+      "label": "Prospect check (fp-pacific-west-coach-lines): news, expansion, acquisition and complaint search for Pacific West Coach Lines",
+      "kind": "search",
+      "started_at": "2026-12-20T19:38:40Z",
+      "finished_at": "2026-12-20T19:39:05Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-061",
+      "label": "Prospect check (fp-ready-to-haul-transportation): news, expansion, acquisition and complaint search for Ready to Haul Transportation",
+      "kind": "search",
+      "started_at": "2026-12-20T19:38:40Z",
+      "finished_at": "2026-12-20T19:39:05Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-062",
+      "label": "Prospect check (fp-denver-transport): news, expansion, acquisition and complaint search for Denver Transport",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:58Z",
+      "finished_at": "2026-12-20T19:38:40Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-063",
+      "label": "Prospect check (fp-rev-courier-services): news, expansion, acquisition and complaint search for Rev Courier Services Ltd",
+      "kind": "search",
+      "started_at": "2026-12-20T19:39:05Z",
+      "finished_at": "2026-12-20T19:40:42Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-064",
+      "label": "Prospect check (fp-sop-logistics): news, expansion, acquisition and complaint search for SOP Logistics Ltd",
+      "kind": "search",
+      "started_at": "2026-12-20T19:39:05Z",
+      "finished_at": "2026-12-20T19:40:42Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-065",
+      "label": "Prospect check (fp-western-pacific-transport): news, expansion, acquisition and complaint search for Western Pacific Transport",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:58Z",
+      "finished_at": "2026-12-20T19:38:40Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-066",
+      "label": "Prospect check (fp-lenmark-truckline): news, expansion, acquisition and complaint search for Lenmark Truckline",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:58Z",
+      "finished_at": "2026-12-20T19:38:40Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-067",
+      "label": "Prospect check (fp-nijjar-trucking): news, expansion, acquisition and complaint search for Nijjar Trucking",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:58Z",
+      "finished_at": "2026-12-20T19:38:40Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-068",
+      "label": "Prospect check (fp-transworld-xpress): news, expansion, acquisition and complaint search for Transworld Xpress",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:58Z",
+      "finished_at": "2026-12-20T19:38:40Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-069",
+      "label": "Prospect check (fp-atlantic-truck-lines): news, expansion, acquisition and complaint search for Atlantic Truck Lines",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:58Z",
+      "finished_at": "2026-12-20T19:38:40Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-070",
+      "label": "Prospect check (fp-atkinson-landscaping): news, expansion, acquisition and complaint search for Atkinson Landscaping",
+      "kind": "search",
+      "started_at": "2026-12-20T19:39:05Z",
+      "finished_at": "2026-12-20T19:40:42Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded"
+    },
+    {
+      "step_id": "step-071",
+      "label": "MCL McGill company update fetch (acquisition announced 2026-08-10)",
+      "kind": "fetch",
+      "started_at": "2026-12-20T19:37:32Z",
+      "finished_at": "2026-12-20T19:37:58Z",
+      "outcome": "success",
+      "attempts": 1,
+      "source_id": "src-mcl-update"
+    },
+    {
+      "step_id": "step-072",
+      "label": "SEC exhibit note fetch (acquisition closed 2026-08-13)",
+      "kind": "fetch",
+      "started_at": "2026-12-20T19:40:42Z",
+      "finished_at": "2026-12-20T19:41:30Z",
+      "outcome": "success",
+      "attempts": 1,
+      "source_id": "src-sec-mcl-exhibit"
+    },
+    {
+      "step_id": "step-073",
+      "label": "Job Bank hiring check (search restricted to jobbank.gc.ca): Acme Transport",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:58Z",
+      "finished_at": "2026-12-20T19:38:40Z",
+      "outcome": "success",
+      "attempts": 1,
+      "source_id": "src-jobbank-acme-employer",
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; direct fetch returned HTTP 410"
+    },
+    {
+      "step_id": "step-074",
+      "label": "Job Bank hiring check (search restricted to jobbank.gc.ca): Supreme Chain Logistics",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:58Z",
+      "finished_at": "2026-12-20T19:38:40Z",
+      "outcome": "success",
+      "attempts": 1,
+      "source_id": "src-jobbank-supreme-chain",
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; direct fetch returned HTTP 410"
+    },
+    {
+      "step_id": "step-075",
+      "label": "Job Bank hiring check (search restricted to jobbank.gc.ca): Kapa Logistics",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:58Z",
+      "finished_at": "2026-12-20T19:38:40Z",
+      "outcome": "success",
+      "attempts": 1,
+      "source_id": "src-jobbank-kapa",
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; direct fetch returned HTTP 410"
+    },
+    {
+      "step_id": "step-076",
+      "label": "Job Bank hiring check (search restricted to jobbank.gc.ca): HAP Trucking",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:58Z",
+      "finished_at": "2026-12-20T19:38:40Z",
+      "outcome": "success",
+      "attempts": 1,
+      "source_id": "src-jobbank-hap",
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; direct fetch returned HTTP 410"
+    },
+    {
+      "step_id": "step-077",
+      "label": "Job Bank hiring check (search restricted to jobbank.gc.ca): Supersonic Transport",
+      "kind": "search",
+      "started_at": "2026-12-20T19:37:58Z",
+      "finished_at": "2026-12-20T19:38:40Z",
+      "outcome": "success",
+      "attempts": 1,
+      "source_id": "src-jobbank-supersonic-employer",
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; direct fetch returned HTTP 410"
+    },
+    {
+      "step_id": "step-078",
+      "label": "Lenmark Trucklines Job Bank employer result read from general search results",
+      "kind": "parse",
+      "started_at": "2026-12-20T19:37:58Z",
+      "finished_at": "2026-12-20T19:38:40Z",
+      "outcome": "success",
+      "attempts": 1,
+      "source_id": "src-jobbank-lenmark-employer",
+      "note": "dated 2026-11-13 in the search summary"
+    },
+    {
+      "step_id": "step-079",
+      "label": "Provider complaint / probable-customer search: ATI Truck Repair Delta fleet client customer review trucking company",
+      "kind": "search",
+      "started_at": "2026-12-20T19:38:40Z",
+      "finished_at": "2026-12-20T19:39:05Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; no public mention tying a prospect to these shops; reviews undated"
+    },
+    {
+      "step_id": "step-080",
+      "label": "Provider complaint / probable-customer search: Freeway Truck Repair Delta fleet customer trucking company review",
+      "kind": "search",
+      "started_at": "2026-12-20T19:38:40Z",
+      "finished_at": "2026-12-20T19:39:05Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; no public mention tying a prospect to these shops; reviews undated"
+    },
+    {
+      "step_id": "step-081",
+      "label": "Provider complaint / probable-customer search: Walker Heavy Duty Tilbury fleet customer case study trucking company",
+      "kind": "search",
+      "started_at": "2026-12-20T19:38:40Z",
+      "finished_at": "2026-12-20T19:39:05Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; no public mention tying a prospect to these shops; reviews undated"
+    },
+    {
+      "step_id": "step-082",
+      "label": "Transworld Xpress FMCSA SAFER snapshot (USDOT 2526047)",
+      "kind": "fetch",
+      "started_at": "2026-12-20T19:39:05Z",
+      "finished_at": "2026-12-20T19:40:42Z",
+      "outcome": "success",
+      "attempts": 1,
+      "source_id": "src-safer-transworld",
+      "note": "snapshot data as of 2026-12-18: authorized, active; aggregators disagree and are not counted"
+    },
+    {
+      "step_id": "step-083",
+      "label": "Nearby fleet derivation: haversine distance from Newton centroid to 53 prospects; 20 within 5 km",
+      "kind": "derive",
+      "started_at": "2026-12-20T19:40:42Z",
+      "finished_at": "2026-12-20T19:43:12Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "centroid 49.140911, -122.850655 (listing area point); straight line"
+    }
+  ]
+}
