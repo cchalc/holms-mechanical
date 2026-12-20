@@ -101,10 +101,22 @@ def from_transcript(metadata: dict[str, Any]) -> bool:
     return isinstance(evidence, dict) and evidence.get("source") == "transcript"
 
 
+# A title shorter than this is too short to tell an echo from a coincidence, so it is never skipped.
+MIN_ECHO = 8
+
+
 def echoes_prompt(title: str, metadata: dict[str, Any]) -> bool:
-    """True when the title is, or starts with, the node's own stored prompt (its first 40 characters)."""
-    head = " ".join(str(metadata.get("prompt") or "").split())[:40].lower()
-    return bool(head) and title.lower().startswith(head)
+    """True when the title echoes the node's own stored prompt.
+
+    Both sides are scrubbed, case-folded and whitespace-normalised, so a path or a double space in
+    either does not hide the echo. The title echoes when it starts with the prompt's first 40
+    characters, or when the prompt starts with the whole title.
+    """
+    text = scrub(title).lower()
+    prompt = scrub(str(metadata.get("prompt") or "")).lower()
+    if len(text) < MIN_ECHO:
+        return False
+    return bool(prompt) and (text.startswith(prompt[:40]) or prompt.startswith(text))
 
 
 def graph_nodes_and_edges(raw: dict[str, Any]) -> tuple[list[dict], list[dict], list[str]]:
