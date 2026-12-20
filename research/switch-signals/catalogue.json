@@ -7,6 +7,7 @@
     ],
     "base_strength": 0.9,
     "window_months": 24,
+    "availability": "partial",
     "notes": "Detectable from free public pages only by diffing directory snapshots or reading a closure notice. No snapshot baseline exists yet, so this run counted none. The YellowPages closure marker for Delta Truck Repair (7195 Progress Way) conflicts with the business's own site and has no date, so it is a lead, not a signal. Google Maps business status cannot be stored under its terms, and the Business in Vancouver and tenant rosters are paywalled or unlisted."
   },
   {
@@ -18,6 +19,7 @@
     ],
     "base_strength": 0.5,
     "window_months": 24,
+    "availability": "partial",
     "notes": "Detectable from public broker listings. DealStream blocked automated reads and was read through a search summary. A completed sale needs a registry or news source; the BC Registries search is credential-gated."
   },
   {
@@ -26,6 +28,7 @@
     "sources": [],
     "base_strength": 0.6,
     "window_months": 24,
+    "availability": "not_available",
     "notes": "Not detectable from a free, no-login source in this run. BC Registries business search and its API need an account or fees, and news sources were paywalled or blocked. A Surrey sale found only in search summaries (Coast Truck and Trailer, Q4 2025) is a lead, because that shop is not in the 33."
   },
   {
@@ -37,6 +40,7 @@
     ],
     "base_strength": 0.8,
     "window_months": 24,
+    "availability": "partial",
     "notes": "Partly available: CVSE publishes DIFs suspended or cancelled for cause in a bulletin (since 2026-07-07, 36-month list). The bulletin gives names with no city, and none of the 33 matched by name. The province's DIF finder is a JavaScript app that could not be read, so a current DIF status could not be checked for each shop."
   },
   {
@@ -49,6 +53,7 @@
     ],
     "base_strength": 0.4,
     "window_months": 6,
+    "availability": "not_available",
     "notes": "Public, but the usable sources were unreadable in this run: the Richmond monthly licence PDF has no extractable text, and the Surrey Business Licenses dataset page rendered only its title. A Richmond licence report would be the main source once readable."
   },
   {
@@ -64,6 +69,7 @@
     ],
     "base_strength": 0.3,
     "window_months": 6,
+    "availability": "detected",
     "notes": "Detectable from Job Bank, which is open for these purposes. The monthly Job Bank CSV was not downloaded in this run. Postings were checked by name through search results. Posting pages were not fetched, so dates come from search summaries and are marked paraphrase. Indeed and LinkedIn are barred by their terms, and aggregator pages were not counted."
   },
   {
@@ -75,6 +81,7 @@
     ],
     "base_strength": 0.4,
     "window_months": 6,
+    "availability": "partial",
     "notes": "Posting is detectable from Job Bank. Dropping a role is not detectable from a single snapshot; it needs repeated postings over time. The 6-month window is a proposal to confirm, as the owner set none for mechanic roles."
   },
   {
@@ -83,6 +90,7 @@
     "sources": [],
     "base_strength": 0.5,
     "window_months": 12,
+    "availability": "not_available",
     "notes": "Not detectable in this run from a free, dated, public source. Google and Yelp reviews are barred by terms, and the public-review aggregators carry no dates for the reviews read. Local news was paywalled or blocked. Reddit threads about LMIA filings are not complaints about a shop. Undated reviews of ATI, Freeway and Walker were noted but not counted."
   },
   {
@@ -93,6 +101,7 @@
     ],
     "base_strength": 0.3,
     "window_months": 6,
+    "availability": "partial",
     "notes": "Partly available. Surrey's Development Applications layer is public and free, but has no date field, so no event can be placed in the window. Richmond and Delta council agendas were not checked in this run; Richmond's are PDFs and most could not be read."
   },
   {
@@ -103,6 +112,7 @@
     ],
     "base_strength": 0.6,
     "window_months": 24,
+    "availability": "partial",
     "notes": "Partly available. FMCSA's SAFER snapshot is public and free for a USDOT number. BC dissolutions and amalgamations are not sourced: the BC Registries API needs a key and an Account ID, and entity search is fee-based. The 24-month window is a proposal to confirm: it follows the competitor-closure rule, as the owner set no window for registry changes."
   },
   {
@@ -114,6 +124,7 @@
     ],
     "base_strength": 0.5,
     "window_months": 24,
+    "availability": "detected",
     "notes": "Added in this run for the MCL McGill acquisition, which the existing types do not cover. The 24-month window matches competitor ownership change. The owner did not set a window for prospects; this is a proposal to confirm, and the MCL case sits inside any window of 6 months or more."
   }
 ]

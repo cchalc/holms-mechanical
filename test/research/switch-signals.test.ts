@@ -393,7 +393,7 @@ describe("switch-signal ledger", () => {
     assert.isDefined(probableCustomerProblem(fixture))
   })
 
-  it.fails("gives every catalogue type an availability", () => {
+  it("gives every catalogue type an availability", () => {
     for (const entry of catalogue) {
       assert.include(["detected", "partial", "not_available"], String(entry.availability), entry.type)
     }
