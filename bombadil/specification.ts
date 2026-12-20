@@ -133,11 +133,13 @@ export const navigate = weighted([
   [1, resetAll],
   [1, resetConfirm],
   [1, resetKeep],
-  // The sheet is long: the radios sit below the fold, so the explorer scrolls to them.
+  // General scrolling on every page.
   [3, scroll],
   // On the choose page the radios sit below the fold, so scrolling there is weighted higher.
   [6, scroll.when(() => onChoosePage.current)],
   [1, back],
   [1, forward],
-  [1, reload]
+  [1, reload],
+  // A reload on a loaded choose page, so reloadKeepsChoices sees answered sheets come back.
+  [3, reload.when(() => onChoosePage.current && choiceLoaded.current)]
 ])
