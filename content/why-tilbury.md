@@ -35,10 +35,10 @@ that serves Delta.
 These are the findings that were not obvious before the research. Each one points to a claim in
 the ledger.
 
-1. **The loaner matters more than the shop's own pages suggest.** 54% of Canadian owners name a
-   loaner or shuttle as a convenience factor, and J.D. Power links it to higher satisfaction and
-   to shorter waits (satisfaction 835 for waits under 1 hour 40 minutes, 756 for longer). For a
-   worker with one car, the loaner is the reason the car goes in at all.
+1. **The loaner matters more than the shop's own pages suggest.** 54% of owners in a 2023 Canadian
+   survey name a loaner or shuttle as a major factor in choosing a shop. In J.D. Power's 2017
+   Australian luxury study, customers offered a free loan car were more satisfied (855) than those
+   who paid for a rental (828). Both are directional, not Delta-specific.
 2. **The opening time is the wrong time for the most important shift.** Deltaport's day shifts
    start at 7:00 a.m., and the shop opens at 7:00. A day-shift worker cannot drop a car at
    opening and be on time. An early key drop is the play that reaches them. Night-shift workers at
