@@ -41,6 +41,41 @@ export interface AreaLabel {
   readonly y: number
 }
 
+export interface Box {
+  readonly x0: number
+  readonly y0: number
+  readonly x1: number
+  readonly y1: number
+}
+
+export interface MapLabel {
+  readonly text: string
+  readonly x: number
+  readonly y: number
+  readonly anchor: "start" | "middle" | "end"
+}
+
+export interface LabelRequest {
+  readonly text: string
+  readonly at: LatLon
+}
+
+export interface PlacedLabels {
+  readonly rings: ReadonlyArray<MapLabel>
+  // In request order; undefined when no clear place was found, so the label is left out rather than overlapping.
+  readonly placed: ReadonlyArray<MapLabel | undefined>
+}
+
+export interface PlottedPoint {
+  readonly id: string
+  readonly location: LatLon
+}
+
+export interface MapLayout {
+  readonly rings: ReadonlyArray<{ readonly km: number; readonly path: string }>
+  readonly points: ReadonlyArray<{ readonly id: string; readonly at: Point }>
+}
+
 export const SHOP: LatLon = { lat: 49.14, lon: -123.0068 }
 export const RING_KM: ReadonlyArray<number> = [5, 10, 25]
 export const MAP_VIEWPORT: Viewport = { width: 640, height: 480, margin: 28 }
@@ -49,9 +84,16 @@ export const MAP_VIEWPORT: Viewport = { width: 640, height: 480, margin: 28 }
 const EARTH_RADIUS_KM = 6371.0088
 // The vertices a ring is drawn with: one per 5 degrees, the first due north.
 const RING_STEPS = 72
+// The ring labels sit on the ring at 200 degrees (south-south-west), the vertex at index 40.
+const RING_LABEL_STEP = 40
 // The label's lift above its centroid, and an estimate of its width per character, in pixels (a 13px label).
 const LABEL_LIFT = 12
 const LABEL_CHAR_PX = 7.5
+// A label's box: its height above and below the baseline, in pixels.
+const LABEL_ASCENT_PX = 11
+const LABEL_DESCENT_PX = 3
+// A marker's half width, in pixels: a prospect's circle, a competitor's diamond and the shop's square.
+const MARKER_HALF_PX = 6
 
 const radians = (degrees: number): number => (degrees * Math.PI) / 180
 const degrees = (value: number): number => (value * 180) / Math.PI
@@ -150,54 +192,81 @@ export const areaLabelsOf = (points: ReadonlyArray<AreaPoint>, projection: Proje
 }
 
 // ---------------------------------------------------------------------------------------------------
-// Label placement and the frame's layout (#93 review). Stubs: built in the next commit.
+// Label placement and the frame's layout (the #93 review)
 // ---------------------------------------------------------------------------------------------------
 
-export interface Box {
-  readonly x0: number
-  readonly y0: number
-  readonly x1: number
-  readonly y1: number
+// A label's box: its width estimated per character, and its height from the baseline up and down a little.
+export const labelBoxOf = (label: MapLabel): Box => {
+  const width = label.text.length * LABEL_CHAR_PX
+  const x0 = label.anchor === "start" ? label.x : label.anchor === "end" ? label.x - width : label.x - width / 2
+  return { x0, y0: label.y - LABEL_ASCENT_PX, x1: x0 + width, y1: label.y + LABEL_DESCENT_PX }
 }
 
-export interface MapLabel {
-  readonly text: string
-  readonly x: number
-  readonly y: number
-  readonly anchor: "start" | "middle" | "end"
-}
+const boxesOverlap = (a: Box, b: Box): boolean => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1
+const insideViewport = (box: Box, viewport: Viewport): boolean =>
+  box.x0 >= 0 && box.y0 >= 0 && box.x1 <= viewport.width && box.y1 <= viewport.height
+const markerBoxOf = (at: Point): Box => ({
+  x0: at.x - MARKER_HALF_PX,
+  y0: at.y - MARKER_HALF_PX,
+  x1: at.x + MARKER_HALF_PX,
+  y1: at.y + MARKER_HALF_PX
+})
 
-export interface LabelRequest {
-  readonly text: string
-  readonly at: LatLon
-}
+// Candidate positions for a label at a point, nearest first, and above before below: eight directions at four
+// distances. A label beside its point is anchored away from it, so its text does not run back over the point.
+const DIRECTIONS: ReadonlyArray<readonly [number, number]> = [
+  [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]
+]
+const DISTANCES_PX: ReadonlyArray<number> = [10, 22, 34, 46]
+const candidatesAround = (text: string, at: Point): ReadonlyArray<MapLabel> =>
+  DISTANCES_PX.flatMap((distance) =>
+    DIRECTIONS.map(([dx, dy]): MapLabel => ({
+      text,
+      anchor: dx > 0 ? "start" : dx < 0 ? "end" : "middle",
+      x: at.x + dx * distance,
+      // Above the point the baseline sits over it; below it, the text starts under it; level, it is centred on it.
+      y: at.y + dy * distance + (dy > 0 ? LABEL_ASCENT_PX : dy < 0 ? -LABEL_DESCENT_PX : LABEL_ASCENT_PX / 2)
+    }))
+  )
 
-export interface PlacedLabels {
-  readonly rings: ReadonlyArray<MapLabel>
-  readonly placed: ReadonlyArray<MapLabel | undefined>
-}
-
-export interface PlottedPoint {
-  readonly id: string
-  readonly location: LatLon
-}
-
-export interface MapLayout {
-  readonly rings: ReadonlyArray<{ readonly km: number; readonly path: string }>
-  readonly points: ReadonlyArray<{ readonly id: string; readonly at: Point }>
-}
-
-const notBuiltYet = (name: string): never => {
-  throw new Error(`AreaMap.${name} is not built yet`)
-}
-
-export const labelBoxOf = (_label: MapLabel): Box => notBuiltYet("labelBoxOf")
-
+// The ring labels go at a fixed bearing, then each request at the first candidate that clears the rings, the markers
+// and the labels already placed. A request with no clear candidate is left out (undefined), so no two labels overlap
+// and no label sits on a marker.
 export const placeLabels = (
-  _requests: ReadonlyArray<LabelRequest>,
-  _markers: ReadonlyArray<LatLon>,
-  _projection: Projection
-): PlacedLabels => notBuiltYet("placeLabels")
+  requests: ReadonlyArray<LabelRequest>,
+  markers: ReadonlyArray<LatLon>,
+  projection: Projection
+): PlacedLabels => {
+  const rings = RING_KM.map((km): MapLabel => {
+    const at = ringPoints(projection, km)[RING_LABEL_STEP]
+    return { text: `${km} km`, x: (at?.x ?? 0) - 4, y: (at?.y ?? 0) + 4, anchor: "end" }
+  })
+  const taken: Array<Box> = [
+    ...rings.map(labelBoxOf),
+    ...markers.map((marker) => markerBoxOf(projection.project(marker)))
+  ]
+  const placed = requests.map((request): MapLabel | undefined => {
+    const found = candidatesAround(request.text, projection.project(request.at)).find((candidate) => {
+      const box = labelBoxOf(candidate)
+      return insideViewport(box, projection.viewport) && taken.every((other) => !boxesOverlap(box, other))
+    })
+    if (found !== undefined) taken.push(labelBoxOf(found))
+    return found
+  })
+  return { rings, placed }
+}
 
-export const mapLayoutOf = (_frame: ReadonlyArray<LatLon>, _plotted: ReadonlyArray<PlottedPoint>): MapLayout =>
-  notBuiltYet("mapLayoutOf")
+// The frame's layout: each ring's path, and each plotted point's position. The frame is the whole board, so a filter
+// that removes points leaves every position and path where it was.
+export const mapLayoutOf = (frame: ReadonlyArray<LatLon>, plotted: ReadonlyArray<PlottedPoint>): MapLayout => {
+  const projection = projectionOf(frame)
+  return {
+    rings: RING_KM.map((km) => ({
+      km,
+      path: `${ringPoints(projection, km).map((point, index) =>
+        `${index === 0 ? "M" : "L"}${point.x.toFixed(2)} ${point.y.toFixed(2)}`
+      ).join(" ")} Z`
+    })),
+    points: plotted.map((point) => ({ id: point.id, at: projection.project(point.location) }))
+  }
+}

@@ -124,7 +124,7 @@ describe("area map geometry (properties)", () => {
 // The labels and the frame, after the #93 review. A label never sits on another label or a marker, and a filter
 // never moves the frame: a point's position and a ring's path are the same with any subset of the points plotted.
 describe("area map labels and frame (properties)", () => {
-  it.fails("placed label boxes never overlap each other or a marker", () => {
+  it("placed label boxes never overlap each other or a marker", () => {
     const markerGen = gen.array(pointGen, { minLength: 1, maxLength: 12 })
     const requestGen = gen.array(
       gen.tuple(gen.constantFrom("Tilbury", "Annacis Island", "Surrey", "North Delta", "Richmond"), pointGen)
@@ -155,7 +155,7 @@ describe("area map labels and frame (properties)", () => {
     )
   })
 
-  it.fails("the frame and the ring paths do not move when a filter removes points", () => {
+  it("the frame and the ring paths do not move when a filter removes points", () => {
     verified(
       checkProperty(gen.array(pointGen, { minLength: 2, maxLength: 6 }), gen.int(0, 5), (points, keep) => {
         const plotted = points.map((location, index) => ({ id: `p${index}`, location }))
