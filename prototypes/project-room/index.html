@@ -1008,18 +1008,27 @@
     if (r.route === 'choose') {
       var fromHash = r.query.get('s') ? decodeHashState(r.query.get('s')) : null;
       var status;
+      var stored = loadStored();
+      var hasStored = !!(stored && Object.keys(stored.e).length);
       if (fromHash && Object.keys(fromHash.e).length) {
-        state = fromHash; saveStored();
-        status = 'Loaded your choices from the link.';
-      } else {
-        var stored = loadStored();
-        if (stored && Object.keys(stored.e).length) {
-          state = stored;
-          status = 'Loaded your saved choices.';
+        // A link is held in memory and only written to storage once the user edits.
+        // It never silently replaces choices already saved in this browser.
+        var same = hasStored && JSON.stringify(stored) === JSON.stringify(fromHash);
+        var replace = !hasStored || same || window.confirm(
+          'This link holds different choices from the ones saved in this browser. Replace your saved choices with the link\'s choices?');
+        if (replace) {
+          state = fromHash;
+          status = 'Loaded your choices from the link. Edits save in this browser.';
         } else {
-          state = { v: 1, e: {} };
-          status = 'No choices yet. They save in this browser as you go.';
+          state = stored;
+          status = 'Kept your saved choices. The link was not loaded.';
         }
+      } else if (hasStored) {
+        state = stored;
+        status = 'Loaded your saved choices.';
+      } else {
+        state = { v: 1, e: {} };
+        status = 'No choices yet. They save in this browser as you go.';
       }
       renderChoices();
       $('load-status').textContent = status;
