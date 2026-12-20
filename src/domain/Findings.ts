@@ -527,6 +527,7 @@ const foldName = (name: string): string => name.trim().toLowerCase().replace(/[\
 // Hidden files (the Finder's .DS_Store, say) are not research and are left out.
 export const topicInputs = (files: Readonly<Record<string, string>>): ReadonlyArray<TopicInput> => {
   const byTopic = new Map<string, Record<string, string>>()
+  const elsewhere = new Map<string, string[]>()
   for (const [path, text] of Object.entries(files)) {
     const parts = path.split("/").filter((part) => part !== "")
     if (parts[0] !== "research") continue
@@ -536,11 +537,24 @@ export const topicInputs = (files: Readonly<Record<string, string>>): ReadonlyAr
     const file = parts[2] ?? ""
     if (file.startsWith(".")) continue
     if (!ContractTopics.includes(topic)) {
-      const near = ContractTopics.find((name) => foldName(topic) === name)
-      if (near !== undefined) throw new Error(`research/${topic} is not the contract topic; rename the folder to research/${near}`)
+      elsewhere.set(topic, [...(elsewhere.get(topic) ?? []), file])
       continue
     }
     byTopic.set(topic, { ...byTopic.get(topic), [file]: text })
+  }
+  // A folder that is not a contract topic is an earlier run's, and is left out, unless its name is a near
+  // miss of a contract topic (a case, separator or numbered copy). Such a folder is refused when it holds a
+  // contract file name, because its records would otherwise vanish without a word.
+  const contractFiles: ReadonlyArray<string> = [...LEDGER_FILES, MANIFEST_FILE, ...RECORD_FILES]
+  for (const [topic, names] of elsewhere) {
+    const folded = foldName(topic)
+    const near = ContractTopics.find((name) => folded.startsWith(name))
+    if (near === undefined) continue
+    if (folded === near) throw new Error(`research/${topic} is not the contract topic; rename the folder to research/${near}`)
+    const held = names.find((name) => contractFiles.includes(name))
+    if (held !== undefined) {
+      throw new Error(`research/${topic} is a near miss of research/${near} and holds ${held}; rename the folder to research/${near}`)
+    }
   }
   return [...byTopic].map(([topic, topicFiles]) => ({ topic, files: topicFiles }))
 }

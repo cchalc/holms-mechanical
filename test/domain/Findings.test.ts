@@ -318,11 +318,11 @@ describe("switch-signal ranking", () => {
 // a contract file, is refused rather than dropped. A folder with an unrelated name is an earlier run's, and
 // is left out (research/industry-operations).
 describe("research folders", () => {
-  it.fails("refuses a misnamed topic folder that holds a contract file", () => {
+  it("refuses a misnamed topic folder that holds a contract file", () => {
     expect(() => topicInputs({ "research/fleet-universes/prospects.json": "[]" })).toThrow(/fleet-universes/)
   })
 
-  it.fails("refuses a numbered copy of a topic folder that holds a contract file", () => {
+  it("refuses a numbered copy of a topic folder that holds a contract file", () => {
     expect(() => topicInputs({ "research/fleet-universe-2/prospects.json": "[]" })).toThrow(/fleet-universe-2/)
   })
 
