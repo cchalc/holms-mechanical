@@ -1,6 +1,6 @@
 # Product Marketing Context
 
-**Document version:** v1
+**Document version:** v2
 **Last updated:** 2026-12-19
 
 > This is the shared context every marketing skill in `.claude/skills/` reads before it drafts.
@@ -89,8 +89,10 @@ distance and price.
 - 14 bays, 10 hoists, 8 technicians. NAPA AUTOPRO network, new-car-warranty approved.
 - Free seasonal tire storage for customers who spend $500+ a year.
 - NAPA 10/400 engine and driveline warranty for enrolled, regularly maintained vehicles.
-**How we do it differently:** We sort the inspection into what's urgent, what's soon and what can
-wait, and show the evidence.
+**How we do it differently:** We show the evidence (photos and video) and tell you what's urgent
+and what can wait ("Not everything needs to be done at once", per the site). A report formally
+sorted urgent / soon / later is a recommended automation, not today's practice: **[confirm]**
+before describing the report that way.
 **Why that's better:** You keep moving, and you decide with proof instead of pressure.
 **Why customers choose us:** The courtesy car, honest advice, and taking on the jobs other shops
 won't (reviews).
@@ -99,7 +101,7 @@ won't (reviews).
 | Objection | Response |
 |-----------|----------|
 | "Independents aren't as qualified as the dealer." | New-car-warranty approved, NAPA AUTOPRO network, and the inspection video shows the work. **[confirm]** technician credentials (Red Seal, EV training) before naming them |
-| "Shops upsell." | Photo and video report before approval, sorted urgent / soon / can wait. "No surprises. No pressure." |
+| "Shops upsell." | Photo and video report before approval, and we say what can wait. "No surprises. No pressure." |
 | "Tilbury is out of the way." | Courtesy car or free valet pickup |
 | "You're closed weekends." | Opens early weekdays **[confirm 7:00 vs 7:30]**, and a loaner means you don't need a weekend slot |
 | "The ownership changed." | **[confirm]** what changed and what stayed (team, warranty, records) with the owner before addressing it |
@@ -204,10 +206,12 @@ requests per week, appointments booked. The booking form already captures UTM fi
 *Decisions and tested lessons. Newest first. Keep it to about 20 active entries.*
 | Date | Learning | Evidence | Applies to | Status |
 |------|----------|----------|------------|--------|
+| 2026-12-19 | Say "we'll tell you what can wait", not "sorted urgent / soon / later": the sorted report is a recommendation, not today's practice | baseline page vs research ranking | All drafting skills | active |
 | 2026-12-19 | Don't state warranty terms, opening time or prices in copy until the owner confirms them | The site says 24/40 and 36/60; Google says 7:30, the site 7:00 | All drafting skills | active |
 | 2026-12-19 | Lead with the courtesy car and the photo/video inspection, not "premium" | Top review themes; no competitor uses either as a headline | copywriting, social, offers | active |
 | 2026-12-19 | Nothing posts or sends without the owner's approval | Owner rule for the 30-day kickstart | social, emails, ads | active |
 
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
+- v2 (2026-12-19) — Differentiation and Objections: dropped the claim that reports are sorted urgent / soon / later; it is a recommended automation, not current practice.
 - v1 (2026-12-19) — Initial context, drafted from the shop's site and the market research pages.
