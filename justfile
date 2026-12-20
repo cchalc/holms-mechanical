@@ -44,6 +44,10 @@ typecheck:
 test:
     pnpm exec vitest run --passWithNoTests
 
+# Offline unit tests for scripts/fizzy_sync.py (stdlib unittest; no network, no gh)
+test-scripts:
+    python3 -m unittest discover -s scripts -p 'test_*.py'
+
 # tear model tests (*.tear.ts, *.tear.tsx). Runs under Bun
 test-tear runs="200":
     #!/usr/bin/env bash
@@ -85,7 +89,7 @@ check-lock:
     if [ -n "$bad" ]; then echo "check-lock: non-public hosts in pnpm-lock.yaml: $bad" >&2; exit 1; fi
 
 # The gate: run before every commit and merge (the wt pre-merge hook runs it too)
-check: typecheck test test-tear leak-scan check-lock
+check: typecheck test test-scripts test-tear leak-scan check-lock
 
 # === FIZZY MIRROR (needs FIZZY_* in .env.local; see docs/agents/issue-tracker.md) ===
 

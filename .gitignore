@@ -12,6 +12,9 @@
 .devenv.flake.nix
 .direnv/
 
+# Python (scripts/fizzy_sync.py and its tests)
+__pycache__/
+
 # Node / build
 node_modules/
 dist/
