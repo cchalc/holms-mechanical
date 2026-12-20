@@ -287,6 +287,13 @@ class ReadSheetTests(ChoicesTestCase):
         with self.assertRaises(cf.Fail):
             cf.read_sheet(str(path))
 
+    def test_nesting_past_the_limit_is_refused_on_every_python(self) -> None:
+        # Shallow enough that json.loads parses it on every version, deeper than any sheet.
+        path = self.dir / "nested.json"
+        path.write_text('{"version": 1, "entries": {}, "x": ' + "[" * 20 + "]" * 20 + "}", encoding="utf-8")
+        with self.assertRaises(cf.Fail):
+            cf.read_sheet(str(path))
+
     def test_markdown_export_is_refused_with_a_hint(self) -> None:
         path = self.dir / "choices.md"
         path.write_text("# Project room choices\n\n- **Reels**: Go ahead\n", encoding="utf-8")
