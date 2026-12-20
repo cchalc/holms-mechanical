@@ -118,20 +118,25 @@ const compareText = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 
 const byId = <T>(items: ReadonlyArray<T>, id: (item: T) => string): ReadonlyMap<string, T> =>
   new Map(items.map((item) => [id(item), item]))
 
-// Whole months from one YYYY-MM-DD day to a later one: a day short of the month does not count.
-const monthsBetween = (from: string, to: string): number => {
-  const [fromYear = 0, fromMonth = 0, fromDay = 0] = from.split("-").map(Number)
-  const [toYear = 0, toMonth = 0, toDay = 0] = to.split("-").map(Number)
-  const months = (toYear - fromYear) * 12 + (toMonth - fromMonth)
-  return toDay < fromDay ? months - 1 : months
+// The last day a signal counts: the same day of the month `window` months later, or the month's last day when
+// that month is shorter (a 31 January event counts to 31 July, and to 30 April for a 3-month window). The day
+// after it does not count, so a window is closed on its last day.
+const windowEnd = (day: string, window: number): string => {
+  const [year = 0, month = 1, dayOfMonth = 1] = day.split("-").map(Number)
+  const index = year * 12 + (month - 1) + window
+  const endYear = Math.floor(index / 12)
+  const endMonth = (index % 12) + 1
+  const lastDay = new Date(Date.UTC(endYear, endMonth, 0)).getUTCDate()
+  const pad = (n: number) => String(n).padStart(2, "0")
+  return `${String(endYear).padStart(4, "0")}-${pad(endMonth)}-${pad(Math.min(dayOfMonth, lastDay))}`
 }
 
-// A signal counts while its event is no later than the as-of day and within its type's window.
+// A signal counts while its event is no later than the as-of day and no later than its window's last day.
 const inWindowOn = (signal: Signal, window: number | undefined, asOf: string | undefined): boolean =>
   asOf !== undefined &&
   window !== undefined &&
   signal.event_date <= asOf &&
-  monthsBetween(signal.event_date, asOf) <= window
+  asOf <= windowEnd(signal.event_date, window)
 
 const latest = (days: ReadonlyArray<string>): string | undefined =>
   days.reduce<string | undefined>((best, day) => (best === undefined || day > best ? day : best), undefined)

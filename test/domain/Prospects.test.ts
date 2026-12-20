@@ -223,11 +223,17 @@ describe("the signal window's end", () => {
     expect(alphaTimeline(hiringOnly("2026-01-31", "2026-07-31"))?.[0]?.inWindow).toBe(true)
   })
 
-  it.fails("stops counting a hiring signal the day after its six-month window ends", () => {
+  it("clamps a window's end to the last day of a shorter month", () => {
+    // Event 31 August, six months later is 28 February (no 31 February): the end is 28 February.
+    expect(alphaTimeline(hiringOnly("2026-08-31", "2027-02-28"))?.[0]?.inWindow).toBe(true)
+    expect(alphaTimeline(hiringOnly("2026-08-31", "2027-03-01"))?.[0]?.inWindow).toBe(false)
+  })
+
+  it("stops counting a hiring signal the day after its six-month window ends", () => {
     expect(alphaTimeline(hiringOnly("2026-06-15", "2026-12-16"))?.[0]?.inWindow).toBe(false)
   })
 
-  it.fails("stops counting a signal dated the last day of a month the day after its window ends", () => {
+  it("stops counting a signal dated the last day of a month the day after its window ends", () => {
     expect(alphaTimeline(hiringOnly("2026-01-31", "2026-08-01"))?.[0]?.inWindow).toBe(false)
   })
 })
