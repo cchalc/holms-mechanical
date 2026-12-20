@@ -1,6 +1,6 @@
 ---
 title: "Fleet competitors around Tilbury"
-summary: "The 34 shops that service trucks, trailers and fleets in Delta, Richmond, Surrey and New Westminster, what each does, whether it claims CVSE inspection status, and the one 2025–26 status change found."
+summary: "The 33 shops that service trucks, trailers and fleets in Delta, Richmond and Surrey, what each does, whether it claims CVSE inspection status, and one 2026 being-sold signal."
 date: 2026-12-20
 tags: [fleet, competitors, cvse, holms-mechanical]
 draft: false
@@ -9,33 +9,35 @@ draft: false
 # Fleet competitors around Tilbury
 
 Holm's Mechanical is not the only shop that services trucks and trailers near Tilbury. This page
-lists 34 fleet competitors in Delta, Richmond, Surrey and New Westminster: heavy-duty and truck
-shops, trailer repair, mobile fleet mechanics, fleet-focused shops, dealer service departments and
-commercial tire service. Every row traces to a public source in the fleet-competitors ledger
+lists 33 fleet competitors in Delta, Richmond and Surrey: heavy-duty and truck shops, trailer
+repair, mobile fleet mechanics, fleet-focused shops, dealer service departments and commercial
+tire service. Every row traces to a public source in the fleet-competitors ledger
 (`research/fleet-competitors/`), read on 2026-12-20.
 
 ## Who serves fleets around Tilbury
 
-By area: Tilbury 8, Annacis Island 2, North Delta 1, Richmond 4, New Westminster 1 and Surrey 18.
-The Surrey count includes one unnamed business in the Newton industrial district that is listed for
-sale.
+By area: Tilbury 8, Annacis Island 3, Richmond 4 and Surrey 18. The Surrey count includes one
+unnamed business in the Newton industrial district that is listed for sale.
 
-Seven shops say they hold a CVSE or CVIP inspection status, usually as a "designated inspection
-facility" on their own site. That is self-reported. The CVSE list itself could not be read (see
-Limits), so treat those seven as claims to check, not confirmed facilities.
+Nine shops say they hold a CVSE or CVIP inspection status. Eight shops say so on their own sites,
+usually as a "designated inspection facility"; one more is listed as a facility by a parts
+directory. That is self-reported or third-party. The CVSE list itself could not be read (see
+Limits), so treat these nine as claims to check, not confirmed facilities. Sammy's lists
+government motor vehicle inspections, which is not stated as a CVSE facility, so it is counted as
+unknown.
 
 ## The competitors
 
 | Competitor | Area | Services (short) | CVSE facility | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| ATI Truck Repair Ltd. | Tilbury | Heavy truck and trailer repair, engine and body work | Unknown | Open |
-| Walker Heavy Duty (WHD Group) | Tilbury | Engine rebuild, truck and trailer service | Yes (self-reported) | Open |
+| ATI Truck Repair Ltd. | Tilbury | Heavy truck and trailer repair, engine and body work | Yes (self-reported) | Open |
+| Walker Heavy Duty (WHD Group) | Tilbury | Engine rebuild, truck and trailer service, on-site service van | Yes (self-reported) | Open |
 | Triple S Truck Tires & Trailer Repair Ltd. | Tilbury | Truck and trailer repair, fleet maintenance, mobile | Yes (self-reported) | Open |
 | Freeway Truck Repair & Tire Shop | Tilbury | Trailer repair, brakes, diesel DPF/EGR, mobile, CVIP inspection | Yes (self-reported) | Open |
 | Rigmaster Truck & Trailer Repairs Ltd. | Annacis Island | CVIP inspections, diesel diagnostics, trailer repair, mobile | Yes (self-reported) | Open |
 | Motor-Way Truck & Trailer Repair Ltd. | Tilbury | Truck and trailer repair (directory only) | Unknown | Open |
 | Torque Tech Truck & Trailer Repair Ltd. | Tilbury | Truck and trailer repair (directory only) | Unknown | Open |
-| Sammy's Truck & Trailer Repair Service Ltd. | North Delta | Heavy-duty truck and trailer repair, fleet services, tires | Unknown | Open |
+| Sammy's Truck & Trailer Repair Service Ltd. | Annacis Island | Heavy-duty truck and trailer repair, fleet services, tires | Unknown | Open |
 | Delta Truck and Trailer | Tilbury | Directory listing only | Unknown | Open |
 | Dueck Isuzu | Annacis Island | Truck sales, service, parts, commercial tires (search summary) | Unknown | Open |
 | Tirecraft Delta | Tilbury | Commercial truck tires, retreads, fleet maintenance | Unknown | Open |
@@ -43,10 +45,9 @@ Limits), so treat those seven as claims to check, not confirmed facilities.
 | Accurate Truck Service Ltd. | Richmond | Truck and trailer repair, service department | Unknown | Open |
 | Sealand Service and Products | Richmond | Trailer repair (cargo, horse, RV, boat, utility) | Unknown | Open |
 | A Big Wrench Truck Trailer Repair Ltd. | Richmond | Name only; services not read | Unknown | Open |
-| Fraser River Paint & Body | New Westminster | Full-size commercial trailer repair, collision | Unknown | Open |
 | ARL Truck Repairs | Surrey | Heavy-duty truck and trailer repair | Unknown | Open |
 | Dhillon Truck Repair Ltd. | Surrey | Full-service truck repair, computer diagnostics | Unknown | Open |
-| Vancouver Axle & Frame | Surrey | Heavy-duty truck and RV repair, driveline | Unknown | Open |
+| Vancouver Axle & Frame | Surrey | Heavy-duty truck and RV repair, driveline, fleet inspections and reminders | Yes (self-reported) | Open |
 | Freeway Heavy Duty Service Corp. | Surrey | Heavy-duty truck and trailer repair | Yes (self-reported) | Open |
 | Maxim Truck & Trailer Surrey | Surrey | Truck and trailer service, mobile maintenance, leasing | Unknown | Open |
 | Nicomekl Heavy Duty Ltd. | Surrey | Commercial truck repair | Unknown | Open |
@@ -61,10 +62,11 @@ Limits), so treat those seven as claims to check, not confirmed facilities.
 | Velocity Truck Centres (Surrey) | Surrey | Brake and driveline repair, DOT inspections, trailers | Unknown | Open |
 | Truck World | Surrey | Truck and trailer sales, parts (service not confirmed) | Unknown | Open |
 | Right Trucks Sales & Service Ltd. | Surrey | Medium-duty truck sales and outfitting | Unknown | Open |
-| Truck and trailer repair business, Newton (unnamed in listing) | Surrey | Commercial truck and trailer repair | Unknown | Changed (listed for sale, 2026-07-21) |
+| Truck and trailer repair business, Newton (unnamed in listing) | Surrey | Commercial truck and trailer repair | Unknown | Open (listed for sale, first seen 2026-07-21, unconfirmed) |
 
-Dealers (Peterbilt Pacific, Velocity, Truck World, Right Trucks) sell trucks as well as service them,
-so they are a different kind of competitor from the independent repair shops.
+Five of the shops are truck dealers that sell as well as service: Dueck Isuzu, Cullen Western Star,
+Peterbilt Pacific, Truck World and Right Trucks. They are a different kind of competitor from the
+independent repair shops.
 
 ## Status changes in 2025 and 2026
 
