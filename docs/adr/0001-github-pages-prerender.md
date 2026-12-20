@@ -50,10 +50,11 @@ default `/` keeps local dev, preview and the tests at the root.
   `404.html` on the live site. The routes oracle's trailing-slash, case, double-slash and percent laws allow
   a 301 for some spellings, and Pages cannot give one. Those laws are not changed here. Open owner decision
   L3: should they be scoped to the Node host?
-- **Base path.** Under `BASE_PATH`, the routes oracle's law `routes/base-path` judges every canonical,
-  header and asset link on the page, and the body is outside it. Open owner decision L1: should the law be
-  extended to body links? Today `just check-pages` judges the root-relative links on the built files, body
-  included. A relative link in a body, such as `(blog-content-audit)`, resolves against the page's own URL,
+- **Base path.** Under `BASE_PATH`, the routes oracle's law `routes/base-path` judges the canonical,
+  header, icon and stylesheet links on the page. It does not judge the body, the listing, or the scripts:
+  vitest renders only the dev document, so the production scripts are judged on `dist/` by
+  `just check-pages`. Open owner decision L1: should the law be extended to body links? Today
+  `just check-pages` judges the root-relative links on the built files, body included. A relative link in a body, such as `(blog-content-audit)`, resolves against the page's own URL,
   which already carries the base path, so the gate does not judge it. `vite.config.ts` and the static server
   read the base from `BASE_PATH`. Vitest forces `BASE_URL` to `/`, so the law does not judge the default
   export under the base; the static build gate covers it.
@@ -68,9 +69,10 @@ default `/` keeps local dev, preview and the tests at the root.
   `just test-ui`.
 - **Public repository.** Pages serves the built site publicly. The build holds only what the
   repository already publishes. `just check` runs the leak scan before the build, so it runs before every deploy.
-- **Deploy control.** The workflow deploys only from `main`. The `github-pages` environment's
-  deployment-branch policy is a repository setting, which the owner changes. Open owner decision L5: should
-  that policy also restrict deploys to `main`? This change does not touch it. Enabling Pages and choosing
-  the deploy source is also a repository setting that the owner changes.
+- **Deploy control.** The workflow deploys only from `main`, with `if` guards on both jobs. The
+  `github-pages` environment's deployment-branch policy already allows only `main` (checked read-only,
+  2026-12-20), so L5 is in place. The guards are defense in depth: the environment would refuse another
+  branch even without them. This change does not touch the environment or the Pages settings, which the owner
+  changes.
 - **Open owner decision L4.** Should the Pages `404.html` half of the approved law (item 4) get its own oracle
   law, or stay a build and deploy gate (`check-pages`, `test-ui-static`)?
