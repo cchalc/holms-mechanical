@@ -38,6 +38,23 @@ const Answer = <Msg>(h: Html.H<Msg>, question: string, answer: Headline) =>
       : h.p.class("findings-researching").children("Research in progress. The answer appears when the data is in.")
   )
 
+// The target's size and its sources, under the answers: each source a link that opens in a new tab, or the note that
+// no source is registered. Empty when no target is sized.
+const TargetSources = <Msg>(h: Html.H<Msg>, overview: Overview) =>
+  h.div.class("findings-target-sources").children(
+    overview.targetUnsourced
+      ? h.p.class("findings-researching").children("No source is registered for this size.")
+      : overview.targetSources.length === 0
+      ? h.span()
+      : h.p.children(
+        "Source for the size: ",
+        ...overview.targetSources.flatMap((source, index) => [
+          ...(index === 0 ? [] : ["; "]),
+          h.a.attrs({ href: source.url, target: "_blank", rel: "noopener noreferrer" }).children(`${source.title} (opens in a new tab)`)
+        ])
+      )
+  )
+
 // A headline number. With no records behind it, it shows a dash and a research-in-progress note, never a zero.
 const Figure = <Msg>(h: Html.H<Msg>, label: string, value: number | null) =>
   h.li.class("findings-number").children(
@@ -60,6 +77,7 @@ export const FindingsView = <Msg>(h: Html.H<Msg>, overview: Overview) =>
         Answer(h, "Who to target", overview.targets),
         Answer(h, "Which fleets to call", overview.calls)
       ),
+      TargetSources(h, overview),
       h.p.class("findings-rule").children(overview.targetRule),
       h.p.class("findings-link").children(
         h.a.attr("href", AppRoute.WhyTilbury.href()).children("Why Tilbury: the segments and the channel-play matrix")

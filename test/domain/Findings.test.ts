@@ -434,12 +434,24 @@ describe("the overview's target line (review)", () => {
     expect(overview.targets.text).toContain("Alpha")
   })
 
+  it("names the lead's size source note and its sources, and says when none is registered", () => {
+    const sized = segment("t", "Tilbury", { min: 8000, max: 8000, unit: "workers (c. 2021, Delta Chamber count)", confidence: "low", claim_ids: ["c1"] })
+    const sources = [{ source_id: "s1", canonical_locator: "https://example.test/chamber", title: "Chamber count", source_type: "web" as const, accessed_at: "2026-12-20" }]
+    const claims = [{ claim_id: "c1", text: "Eight thousand.", cited_source_ids: ["s1"], evidence_ids: [], support_status: "supported" as const, evidence_strength: "moderate" as const }]
+    const sourced = overviewOf({ ...recordsOf([sized], [play("1", "t", "free", "moderate")]), sources, claims })
+    expect(sourced.targetSources).toEqual([{ title: "Chamber count", url: "https://example.test/chamber" }])
+    expect(sourced.targetUnsourced).toBe(false)
+    const unsourced = overviewOf({ ...recordsOf([sized], [play("1", "t", "free", "moderate")]), sources: [], claims: [] })
+    expect(unsourced.targetSources).toEqual([])
+    expect(unsourced.targetUnsourced).toBe(true)
+  })
+
   it("states the rule with no tie when one segment leads", () => {
     const overview = overviewOf(recordsOf([segment("a", "Alpha"), segment("b", "Beta")], [play("1", "a", "free", "moderate")]))
     expect(overview.targetRule).not.toContain("tie")
   })
 
-  it.fails("gives the lead's size with its confidence and its source note", () => {
+  it("gives the lead's size with its confidence and its source note", () => {
     const overview = overviewOf(recordsOf(
       [segment("t", "Tilbury", { min: 8000, max: 8000, unit: "workers in Tilbury Industrial Park (c. 2021, Delta Chamber count)", confidence: "low", claim_ids: [] })],
       [play("1", "t", "free", "moderate")]

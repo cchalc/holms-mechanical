@@ -674,6 +674,10 @@ export const Headline = Schema.Struct({
 })
 export type Headline = typeof Headline.Type
 
+// A source as a link: its title and the URL it opens.
+export const SourceLink = Schema.Struct({ title: Schema.String, url: Schema.String })
+export type SourceLink = typeof SourceLink.Type
+
 export const Overview = Schema.Struct({
   // Null when the topic that the figure counts has no records: a figure with no data is not a zero finding.
   prospects: Schema.NullOr(Count),
@@ -683,6 +687,9 @@ export const Overview = Schema.Struct({
   targets: Headline,
   // The rule the target follows, and the tie it may name. Always present, so the rule is shown before any target is.
   targetRule: Schema.String,
+  // The sources the target's size cites, and whether a sized target has none registered.
+  targetSources: Schema.Array(SourceLink),
+  targetUnsourced: Schema.Boolean,
   calls: Headline
 })
 export type Overview = typeof Overview.Type
@@ -742,20 +749,50 @@ export const segmentSize = (segment: Segment): string => {
     : `${countText(size.min)} to ${countText(size.max)} ${unit}`
 }
 
+// The sources a set of claims cites, each once, in the order the claims list them.
+export const sourceLinksOf = (findings: Findings, claimIds: ReadonlyArray<string>): ReadonlyArray<SourceLink> => {
+  const seen = new Set<string>()
+  const links: Array<SourceLink> = []
+  for (const claimId of claimIds) {
+    for (const claim of findings.claims.filter((item) => item.claim_id === claimId)) {
+      for (const sourceId of claim.cited_source_ids) {
+        const source = findings.sources.find((item) => item.source_id === sourceId)
+        if (source === undefined || seen.has(sourceId)) continue
+        seen.add(sourceId)
+        links.push({ title: source.title, url: source.canonical_locator })
+      }
+    }
+  }
+  return links
+}
+
+// A size's note as the target line words it: its confidence, then the notes in its unit's parentheses, such as
+// "low confidence; c. 2021, Delta Chamber count". The unit's head is not repeated here; segmentSize gives it.
+export const sizeNoteOf = (size: NonNullable<Segment["size"]>): string => {
+  const notes = [...size.unit.matchAll(/\(([^)]*)\)/g)].map((match) => match[1] ?? "")
+  return [`${size.confidence} confidence`, ...notes].join("; ")
+}
+
 export const overviewOf = (findings: Findings): Overview => {
   // A prospect marked as a likely existing account is left out of the count of prospects.
   const open = findings.prospects.filter((prospect) => !prospect.likely_existing_account).length
   const existingAccounts = findings.prospects.length - open
   const lead = leadSegment(findings)[0]
+  const targetSources = lead?.size === undefined ? [] : sourceLinksOf(findings, lead.size.claim_ids)
   // A target is named only when a channel play supports the segment; a segment with no play is not a target yet.
   return {
     targetRule: targetRuleOf(findings),
+    targetSources,
+    targetUnsourced: lead?.size !== undefined && targetSources.length === 0,
     prospects: findings.prospects.length === 0 ? null : open,
     existingAccounts,
     segments: findings.segments.length === 0 ? null : findings.segments.length,
     plays: findings.channelPlays.length === 0 ? null : findings.channelPlays.length,
     targets: lead !== undefined
-      ? { state: "ready", text: `${lead.name} (${segmentSize(lead)}): ${lead.summary}` }
+      ? {
+        state: "ready",
+        text: `${lead.name} (${segmentSize(lead)}${lead.size === undefined ? "" : `; ${sizeNoteOf(lead.size)}`}): ${lead.summary}`
+      }
       : researching,
     // Every prospect a likely existing account is an answer too: there is no open call, and the text says so.
     calls: open === 0 && existingAccounts === 0
