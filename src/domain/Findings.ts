@@ -33,8 +33,22 @@ export const EMAIL_ADDRESS = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/
 export const PHONE_NUMBER = /(?:\+?1[\s.-]?)?(?:\(\d{3}\)|\b\d{3})[\s.-]?\d{3}[\s.-]?\d{4}\b/g
 // The shop's public business number as ten digits (content/brand-profile.md).
 const SHOP_PUBLIC_DIGITS = "6049460354"
-const holdsPersonalPhone = (text: string): boolean =>
-  [...text.matchAll(PHONE_NUMBER)].some((match) => match[0].replace(/\D/g, "").slice(-10) !== SHOP_PUBLIC_DIGITS)
+// Contact details are text. A URL is not one (its digits are an id, such as /listing/1234567890), and
+// the locator keys hold URLs. Numbers are not text at all, so a coordinate or a distance is never read.
+const URL_KEYS: ReadonlySet<string> = new Set(["canonical_locator", "raw_url"])
+const URL_TEXT = /^https?:\/\//i
+const contactText = (value: unknown, key = ""): ReadonlyArray<string> => {
+  if (typeof value === "string") return URL_KEYS.has(key) || URL_TEXT.test(value.trim()) ? [] : [value]
+  if (Array.isArray(value)) return value.flatMap((item) => contactText(item, key))
+  if (value !== null && typeof value === "object") {
+    return Object.entries(value).flatMap(([name, item]) => contactText(item, name))
+  }
+  return []
+}
+const holdsPersonalPhone = (topic: string, file: string, text: string): boolean =>
+  parseFile(topic, file, text).flatMap((value) => contactText(value)).some((line) =>
+    [...line.matchAll(PHONE_NUMBER)].some((match) => match[0].replace(/\D/g, "").slice(-10) !== SHOP_PUBLIC_DIGITS)
+  )
 
 // ---------------------------------------------------------------------------------------------------
 // Scalar schemas
@@ -387,7 +401,7 @@ const decodeTopic = (input: TopicInput): TopicData => {
   }
   for (const [file, text] of Object.entries(files)) {
     if (EMAIL_ADDRESS.test(text)) refuse(topic, file, "holds an email address; only business addresses may appear")
-    if (holdsPersonalPhone(text)) refuse(topic, file, "holds a phone number; only the shop's public number may appear")
+    if (holdsPersonalPhone(topic, file, text)) refuse(topic, file, "holds a phone number; only the shop's public number may appear")
   }
 
   // A file that is absent is an empty list: a topic may hold only some of its records yet.

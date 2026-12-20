@@ -143,14 +143,14 @@ describe("contact details", () => {
   })
 
   // A ten-digit run in a number field or in a URL is not a phone number: a longitude such as -123.1207891
-  // and a listing id such as /listing/1234567890 must decode. These are expected failures until the
-  // check reads contact fields only (review finding 3; src/domain/Findings.ts PHONE_NUMBER).
+  // and a listing id such as /listing/1234567890 must decode: the check reads contact text only (review
+  // finding 3; src/domain/Findings.ts PHONE_NUMBER).
   const prospectWithLocation = (lat: number, lon: number): TopicInput =>
     withFile("prospects.json", JSON.stringify([{ ...fixtureArray("prospects.json")[0], location: { lat, lon } }]))
   const geocode = fc
     .tuple(fc.integer({ min: 100, max: 179 }), fc.integer({ min: 1000000, max: 9999999 }))
     .map(([whole, fraction]) => -Number(`${whole}.${fraction}`))
-  it.fails("accepts a longitude with ten digits, which is a number and not a phone number", () => {
+  it("accepts a longitude with ten digits, which is a number and not a phone number", () => {
     fc.assert(
       fc.property(geocode, (lon) => {
         expect(decodes(prospectWithLocation(49.2827911, lon)), String(lon)).toBe(true)
@@ -158,7 +158,7 @@ describe("contact details", () => {
       { numRuns: 50 }
     )
   })
-  it.fails("accepts a URL whose listing id has ten digits", () => {
+  it("accepts a URL whose listing id has ten digits", () => {
     const sources = fixtureText("sources.jsonl").replace(
       "https://example.com/fleet-directory",
       "https://example.com/listing/1234567890"
