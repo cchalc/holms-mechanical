@@ -85,7 +85,7 @@ const list = AppRoute.FindingsProspects({ search: { sort: "score" } })
 const drawerOf = (id: string) => AppRoute.FindingsProspect({ params: { id }, search: { sort: "score" } })
 
 describe("area map points", () => {
-  it.effect.fails("plots one point for each row the table shows, with the same prospect", () =>
+  it.effect("plots one point for each row the table shows, with the same prospect", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(ProspectsPage, { route: list, board })
       const rows = visibleRows(board, { sort: "score" })
@@ -95,7 +95,7 @@ describe("area map points", () => {
       }
     }))
 
-  it.effect.fails("plots only the points the filters keep, as the table does", () =>
+  it.effect("plots only the points the filters keep, as the table does", () =>
     Effect.gen(function*() {
       const search = { sort: "score" as const, fleet: 10 }
       const s = yield* HtmlScene.make(ProspectsPage, { route: AppRoute.FindingsProspects({ search }), board })
@@ -107,7 +107,7 @@ describe("area map points", () => {
       }
     }))
 
-  it.effect.fails("marks the shop, labels the 5, 10 and 25 km rings, and names the areas", () =>
+  it.effect("marks the shop, labels the 5, 10 and 25 km rings, and names the areas", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(ProspectsPage, { route: list, board })
       s.expect(Locator.className("area-map-shop")).toHaveCount(1)
@@ -117,7 +117,7 @@ describe("area map points", () => {
         .expect(Locator.text("Tilbury")).toExist()
     }))
 
-  it.effect.fails("says a fleet competitor listed for sale is unconfirmed, on the map and in its name", () =>
+  it.effect("says a fleet competitor listed for sale is unconfirmed, on the map and in its name", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(ProspectsPage, { route: list, board: boardOf(decodeFindings([withListing()])) })
       s.expect(Locator.text("Listed for sale (unconfirmed)")).toExist()
