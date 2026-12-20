@@ -36,8 +36,10 @@ const Positive = Schema.Int.check(Schema.isGreaterThanOrEqualTo(1))
 // Vocabulary
 // ---------------------------------------------------------------------------------------------------
 
-// The five sections of the room, in the order the sub-nav shows them.
-export const ProjectSections = ["overview", "timeline", "workstreams", "decisions", "choose"] as const
+// The five sections of the room, in the order the sub-nav shows them. The overview is the room's own path;
+// the four others are sub-paths, and the route table takes exactly these four names after `/project`.
+export const RoomSections = ["timeline", "workstreams", "decisions", "choose"] as const
+export const ProjectSections = ["overview", ...RoomSections] as const
 export const ProjectSection = Schema.Literals(ProjectSections)
 export type ProjectSection = typeof ProjectSection.Type
 

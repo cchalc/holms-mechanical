@@ -73,3 +73,22 @@ layer(siteAt("/findings/method"), { buildPerTest: true })("method page", (it) =>
       yield* play.expect(HtmlLocator.role("link", { name: "Findings" })).toHaveCount(1)
     }))
 })
+
+// The Project room: each of its five URLs renders the room's frame with its title and its one h1.
+const rooms: ReadonlyArray<readonly [url: string, title: string, h1: string]> = [
+  ["/project", "Project room", "Keep moving. See everything."],
+  ["/project/timeline", "Project room: timeline", "Timeline"],
+  ["/project/workstreams", "Project room: workstreams", "Workstreams"],
+  ["/project/decisions", "Project room: decisions", "Decisions"],
+  ["/project/choose", "Project room: choose", "Choose what goes ahead"]
+]
+for (const [url, title, h1] of rooms) {
+  layer(siteAt(url), { buildPerTest: true })(`project room at ${url}`, (it) => {
+    it.effect("renders the room's title and its one h1", () =>
+      Effect.gen(function*() {
+        const play = yield* HtmlPlay.make(App, Router.props(AppRoute))
+        assert.strictEqual(play.root.head().title, `${title} · Project notes`)
+        yield* play.expect(HtmlLocator.role("heading", { name: h1 })).toExist()
+      }))
+  })
+}
