@@ -22,3 +22,13 @@ content.
 | **ELR** | Effective labour rate: labour revenue ÷ labour hours billed | |
 | **Changeover** | Swapping seasonal tire sets. Peaks in October–November and March–April | tire swap |
 | **Stored set** | A customer's off-season tire set kept at the shop, with a rack location | |
+| **Segment** | A group of likely customers who share the reasons they would choose the shop, such as Tilbury workers, local households or hard-to-serve owners. Marketing copy may say "customer group" | audience, persona (personas are the research hypotheses inside a segment) |
+| **Channel play** | One way to reach a segment through one channel, rated by evidence strength and cost tier | tactic, campaign (a campaign runs several plays) |
+| **Cost tier** | Whether a channel play is free or paid. Paid plays are labelled "when you're ready" while the kickstart is free only | |
+| **Evidence strength** | How well public sources back a claim or a channel play: strong, moderate or weak | confidence (reserve that for estimates) |
+| **Fleet universe** | Every business within about 25 km driving of the shop that runs vehicles the shop can service | market, territory |
+| **Prospect** | A business in the fleet universe that is not a known fleet account. Businesses that public fleet reviews of the shop suggest are already customers are marked "likely existing account" and left out of the ranking | lead (a lead has shown interest), customer |
+| **Fleet competitor** | A shop that services fleets in Delta, Richmond or Surrey: truck, heavy-duty, mobile or fleet-focused | |
+| **Switch signal** | A dated public event that suggests a fleet may change its maintenance provider. It counts only within its window: 24 months for a fleet competitor closing, being sold or losing CVSE status; 12 months for a complaint; 6 months for hiring, a new tenant or a permit | trigger, intent |
+| **Probable customer** | A prospect that a public mention (a review, case study, sponsorship or vehicle photo) ties to a fleet competitor. Without that mention, the prospect is only a **nearby fleet** | customer of (never stated as fact) |
+| **Prospect score** | A 0–100 rank made of fit, switch signals with recency, and proximity. Each part is shown | lead score |
