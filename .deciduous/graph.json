@@ -206,6 +206,16 @@
       "to_change_id": "5bafc607-7086-425d-b6d7-6b2a1844dc27",
       "weight": 1.0
     },
+    "320f31a643a1c73c3f3f": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:46:58.621643-07:00",
+      "edge_id": "320f31a643a1c73c3f3f",
+      "edge_type": "leads_to",
+      "from_change_id": "30493825-8724-43cf-a60f-c9c4028c21b8",
+      "rationale": "stream 3: track the 30 days",
+      "to_change_id": "25c248f5-6088-4c55-8ca6-9b8b77f8fc16",
+      "weight": 1.0
+    },
     "3758c35b6c48e159cb63": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:55:41.869628-07:00",
@@ -1193,6 +1203,19 @@
       "status": "completed",
       "title": "Open GitHub issues #1-#8: roadmap map, owner questions, Tier 0 DMS research, synthetic dataset, four Tier 1 prototypes",
       "updated_at": "2026-12-19T23:11:52.966978-07:00"
+    },
+    "25c248f5-6088-4c55-8ca6-9b8b77f8fc16": {
+      "author": "Christopher Chalcraft",
+      "change_id": "25c248f5-6088-4c55-8ca6-9b8b77f8fc16",
+      "created_at": "2026-12-19T23:46:58.470404-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 90
+      },
+      "node_type": "action",
+      "status": "completed",
+      "title": "Create GitHub map #9 and child issues #10-#15 (sub-issues, blocking edges)",
+      "updated_at": "2026-12-19T23:46:58.780093-07:00"
     },
     "26c75667-af42-46fd-abb3-6e04f1d04dd4": {
       "author": "Christopher Chalcraft",
