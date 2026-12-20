@@ -59,8 +59,10 @@ layer(siteAt("/findings/prospects"), { buildPerTest: true })("prospects page", (
       const play = yield* HtmlPlay.make(App, Router.props(AppRoute))
       assert.strictEqual(play.root.head().title, "Fleet prospects · Project notes")
       yield* play.expect(HtmlLocator.role("heading", { name: "Fleet prospects" })).toExist()
-      // The list shows the ranked table when the research has prospects, and says so when it has none.
       yield* play.expect(Locator.text("Businesses that run vehicles the shop can service")).toExist()
+      // The research in the repo has prospects, so the ranked table renders its header and at least one row.
+      yield* play.expect(HtmlLocator.role("table", { name: "Ranked prospects" })).toExist()
+      yield* play.expect(HtmlLocator.role("rowheader")).toExist()
     }))
 })
 
