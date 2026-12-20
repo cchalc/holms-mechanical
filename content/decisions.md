@@ -13,7 +13,7 @@ We record decisions as we make them: the **goal**, the **options** we weighed, t
 **happened**. This page is generated from that record, so it is complete and current as
 of the date above. Newest goals come first. Linked commits show the exact change.
 
-7 goals, 21 decisions.
+7 goals, 22 decisions.
 
 ## Front doors: technical README + client GUIDE, generated decisions page, onboarding wizards
 
@@ -29,6 +29,17 @@ of the date above. Newest goals come first. Linked commits show the exact change
   - ✓ Onboarding: wizard scripts for devs and a client tour *Why:* Owner chose wizards for devs and client
   - ✗ Onboarding: teach lesson workspace (user-invoked only) *Why:* disable-model-invocation; owner can run it later
 
+**What we did**
+
+- Generate content/decisions.md from the decision graph (script, tests, just decisions) (done) ([fb8d53c](https://github.com/cchalc/holms-mechanical/commit/fb8d53c))
+- Rewrite README as the technical guide: setup, recipes, architecture, page contract, testing, workflow (done) ([9378f4c](https://github.com/cchalc/holms-mechanical/commit/9378f4c))
+- Add GUIDE.md for the client and rewrite the site home page as its landing page (done) ([9579dac](https://github.com/cchalc/holms-mechanical/commit/9579dac))
+- Add onboarding wizards: scripts/onboard.sh (developers) and scripts/client-tour.sh (clients) (done) ([e4488ea](https://github.com/cchalc/holms-mechanical/commit/e4488ea))
+
+**What happened**
+
+- Gate green (702 vitest, 27 script tests); Bombadil passes; all 23 home links 200; /decisions renders with one h1 ([69068d3](https://github.com/cchalc/holms-mechanical/commit/69068d3))
+
 ## Customer acquisition spike: why-Tilbury demand and fleet switch prospects
 
 *Status: planned.*
@@ -41,6 +52,7 @@ of the date above. Newest goals come first. Linked commits show the exact change
   - ✗ Merge fleet universe and switch signals into one spec *Why:* Owner chose four
   - ✗ Split walk-in demand by segment *Why:* Owner chose four
 - **Amend routes oracle laws for /findings: 200 routes, reserved slug, one nav link, base-path-aware links, 404.html on Pages** (planned)
+- **Newton for-sale listing stays status open and becomes a being-sold switch signal; New Westminster shops out of fleet-competitor scope** (planned)
 
 **What we did**
 
@@ -51,6 +63,7 @@ of the date above. Newest goals come first. Linked commits show the exact change
 - Charted wayfinder map #40 with targeting-rules #41 (closed) and sources research #42 (done)
 - Merged PR #44: Fizzy cards for #9-#40 and fizzy\_pat\_ leak-scan pattern (done)
 - Merged PR #46: HTML layout mock of the findings views (#27) (done)
+- Merged PR #47: fleet universe, 53 prospects (#30) (done)
 
 **What we learned**
 
