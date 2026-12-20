@@ -79,6 +79,7 @@ export interface ScoringSignal {
   readonly strength: number
   readonly base_strength: number
   readonly window_months: number
+  readonly availability?: string
 }
 
 // A signal as the research records it (research/switch-signals/signals.json).
@@ -96,6 +97,7 @@ export interface CatalogueEntry {
   readonly type: string
   readonly base_strength: number
   readonly window_months: number
+  readonly availability?: string
 }
 
 export interface ProspectLink {

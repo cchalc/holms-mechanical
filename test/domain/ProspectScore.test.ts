@@ -2,8 +2,11 @@ import { describe, expect, it } from "vitest"
 import {
   draftOpener,
   type ProspectInput,
+  rankProspects,
   REFERENCE_DATE,
   score,
+  type ScoringSignal,
+  type SwitchSignal,
   WEIGHTS
 } from "#domain/ProspectScore"
 
@@ -114,6 +117,54 @@ describe("draft opener", () => {
     for (const text of samples) {
       expect(text).not.toMatch(/[–—]/)
       expect(text.toLowerCase()).not.toMatch(/premium|dangerous|before it's too late|cheap/)
+    }
+  })
+})
+
+// RED for #37: these are expected to fail until the fixing commit removes the `.fails` marker.
+describe("catalogue types that are not available publicly", () => {
+  const complaint: ScoringSignal = {
+    type: "provider_complaint",
+    event_date: REFERENCE_DATE,
+    strength: 1,
+    base_strength: 1,
+    window_months: 12,
+    availability: "not_available"
+  }
+
+  it.fails("count nothing in the score when availability is not_available", () => {
+    expect(score(fleet({}), [complaint], REFERENCE_DATE).signal).toBe(0)
+  })
+
+  it.fails("are dropped from the ranking too, so they add no signal points", () => {
+    const signal: SwitchSignal = {
+      signal_id: "sig-test-complaint",
+      type: "provider_complaint",
+      subject: { kind: "prospect", id: "p-test" },
+      event_date: REFERENCE_DATE,
+      observed_at: REFERENCE_DATE,
+      strength: 1,
+      claim_ids: ["claim-test"]
+    }
+    const [row] = rankProspects({
+      prospects: [fleet({})],
+      signals: [signal],
+      catalogue: [{ type: "provider_complaint", base_strength: 1, window_months: 12, availability: "not_available" }],
+      links: [],
+      reference_date: REFERENCE_DATE
+    })
+    expect(row?.signal).toBe(0)
+  })
+})
+
+describe("the ranking gives every row a draft opener", () => {
+  it.fails("gives a non-empty opener to every ranked prospect, not only the top 15", () => {
+    const prospects = Array.from({ length: 16 }, (_, i) => fleet({ prospect_id: `p-${i}`, distance_km: i }))
+    const ranked = rankProspects({ prospects, signals: [], catalogue: [], links: [], reference_date: REFERENCE_DATE })
+    expect(ranked).toHaveLength(16)
+    for (const row of ranked) {
+      expect(typeof row.opener, `opener for ${row.prospect_id}`).toBe("string")
+      expect(row.opener?.length ?? 0, `opener length for ${row.prospect_id}`).toBeGreaterThan(0)
     }
   })
 })
