@@ -65,10 +65,11 @@
 // (`isRoutable`, `findRoutablePage`), not over HTTP. Dot segments are never generated: the URL parser
 // removes them before a request is sent. The production host (`scripts/serve.mjs`) is not started: the
 // driver applies the same `safeTarget` function the host applies, and the host's wiring is checked by
-// hand. The Vite dev server is not driven. Not covered here, and named for their own spots: the
-// not-found page's copy and home link (a design question for the owner); the empty listing, which this
-// content cannot reach; client-side navigation and component metadata in `src/App.ts` (test/ui Story and
-// Bombadil); and `key`s, which change no server HTML (hydration, a browser concern).
+// hand. The Vite dev server is not driven. Not covered here: the not-found page's copy and home link (a
+// design question for the owner); the empty listing, which this content cannot reach; and `key`s, which
+// change no server HTML (hydration, a browser concern). Open gaps, not closed by these limits: client-side
+// navigation and component metadata in `src/App.ts`. No law here judges them, and test/ui Story and
+// Bombadil do not close them. The owner decides between a client-side law and recorded open gaps (#81).
 
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
@@ -1367,7 +1368,7 @@ oracleProperty<Target, Expected, string>({
     authority:
       "Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings` renders a findings page with status 200 and exactly one canonical link, like every other page of the site.",
     limits:
-      "This law has one pinned history, `/findings`. The findings route is also a generated target in the other route laws, which check its status, head and nav. Added when #34 lands: `/findings/why-tilbury`. Added when #32 lands: `/findings/prospects` and `/findings/prospects/<id>`, where an unknown prospect id answers the not-found page with 404. Added when #33 lands: `/findings/method`. The overview's numbers and answers are checked by the unit and scene tests, not here."
+      "This law has one pinned history, `/findings`. The findings route is also a generated target in the other route laws, which check its status, head and nav. The other findings routes are enforced as each route's PR lands (#75, #76, #34): `/findings/why-tilbury`, `/findings/prospects`, `/findings/prospects/<id>` (where an unknown prospect id answers the not-found page with 404), and `/findings/method`. Until a route's PR lands, this law does not check it. The overview's numbers and answers are checked by the unit and scene tests, not here."
   },
   histories: [at(["findings"])],
   label: (target) => targetText(target),
@@ -1423,7 +1424,7 @@ oracleProperty<ReservedHistory, boolean, ReservedHistory>({
     authority:
       "Decided by Christopher Chalcraft (cchalc), 2026-12-20: \"findings\" is a reserved slug: no content file may use it. Slugs are case-sensitive (routes/case-sensitive-slugs), so `Findings` is not reserved by this law.",
     limits:
-      "The model restates the predicate's one name, so this law checks only that the predicate names exactly that slug. The guard against a content file is the build check in src/content/Content.ts, which reads files with import.meta.glob and so is not driven here. It was checked by hand: a temporary content/findings.md makes the build fail with the reserved-slug message."
+      "The model restates the predicate's one name, so this law checks only that the predicate names exactly that slug. The guard against a content file is the loader's check, `toEntry` in src/content/Content.ts, which reads files with import.meta.glob and so is not driven here. test/content/Content.test.ts drives `toEntry` on a fixture module: a file named findings throws the reserved-slug message, and no file is written into content/."
   },
   histories: {
     arbitrary: fc.record({ slug: fc.constantFrom("findings", "Findings", "findings-2", "finding", "index", "a", "") }),
