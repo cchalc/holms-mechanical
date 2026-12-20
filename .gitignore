@@ -5,6 +5,7 @@
 .env.*.local
 .envrc.local
 .leak-terms.local
+.claude/settings.local.json
 
 # Dev environment
 .devenv/

@@ -50,6 +50,16 @@
       "to_change_id": "bad905ca-4904-485c-8887-73f05d9b1163",
       "weight": 1.0
     },
+    "4fe204889b23986a2449": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:19:46.835273-07:00",
+      "edge_id": "4fe204889b23986a2449",
+      "edge_type": "leads_to",
+      "from_change_id": "799bb3d3-b0cc-4ee3-849c-53a958a9ff7c",
+      "rationale": "merged",
+      "to_change_id": "96c91d06-6f28-42d5-b76a-bfd52f8497b4",
+      "weight": 1.0
+    },
     "60ad595082d55c18f802": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:13:05.914035-07:00",
@@ -78,6 +88,16 @@
       "from_change_id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
       "rationale": "tracker",
       "to_change_id": "799bb3d3-b0cc-4ee3-849c-53a958a9ff7c",
+      "weight": 1.0
+    },
+    "7f6e1720dd32b3b163ce": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T22:19:46.915044-07:00",
+      "edge_id": "7f6e1720dd32b3b163ce",
+      "edge_type": "leads_to",
+      "from_change_id": "04ac3d8d-7f3f-4efa-bda9-29e61d734e8f",
+      "rationale": "follows",
+      "to_change_id": "96c91d06-6f28-42d5-b76a-bfd52f8497b4",
       "weight": 1.0
     },
     "9029517ce3676b53cf7e": {
@@ -188,6 +208,20 @@
       "status": "active",
       "title": "Set up project plumbing so content work can start in parallel",
       "updated_at": "2026-12-19T22:03:31.818644-07:00"
+    },
+    "96c91d06-6f28-42d5-b76a-bfd52f8497b4": {
+      "author": "Christopher Chalcraft",
+      "change_id": "96c91d06-6f28-42d5-b76a-bfd52f8497b4",
+      "created_at": "2026-12-19T22:19:46.763026-07:00",
+      "metadata": {
+        "branch": "main",
+        "commit": "e02387b3cc776d1d5ca4adf61af4761d36dcbcc40ab66a5272a617e5881d00b6",
+        "confidence": 85
+      },
+      "node_type": "outcome",
+      "status": "completed",
+      "title": "Fizzy mirror merged: --no-comment everywhere, map file committed (numbers only), hosted MCP, CLI outside repo",
+      "updated_at": "2026-12-19T22:19:46.763026-07:00"
     },
     "99a3ffd0-9444-4109-a771-61c6231d8bc7": {
       "author": "Christopher Chalcraft",
