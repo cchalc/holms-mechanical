@@ -1,3 +1,5 @@
+import { AppRoute } from "#routes"
+import { Router } from "effect/ui"
 import { projectData } from "#content/Project"
 import { dayLabel } from "#components/project/labels"
 import { filterTimeline } from "#domain/Project"
@@ -9,7 +11,11 @@ import { HtmlLocator, HtmlPlay } from "effect/ui/html/testing"
 import { Locator, TestHost } from "effect/ui/testing"
 
 // The timeline screen: every dated event, the lane filter in the model, the count line and the day headings.
-const playLayer = TestHost.layer().pipe(Layer.provideMerge(TestClock.layer()))
+// The room's choose screen reads the Router, so every room page mounts with one, in memory.
+const playLayer = Router.memory({ routes: AppRoute, url: "/project/timeline" }).pipe(
+  Layer.provideMerge(TestHost.layer()),
+  Layer.provideMerge(TestClock.layer())
+)
 
 layer(playLayer)("project timeline", (it) => {
   it.effect("filters the list by lane, restores it with All lanes, and keeps one h1", () =>

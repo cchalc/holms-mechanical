@@ -1,3 +1,5 @@
+import { AppRoute } from "#routes"
+import { Router } from "effect/ui"
 import { projectData } from "#content/Project"
 import { ProjectPage } from "#pages/ProjectPage"
 import { layer } from "@effect/vitest"
@@ -8,7 +10,11 @@ import { Locator, TestHost } from "effect/ui/testing"
 
 // The decisions screen: an explainer, the counts by record type, and one accordion item per goal chain.
 // The first chain opens on load, so the chain under test comes from the rest and a click opens it.
-const playLayer = TestHost.layer().pipe(Layer.provideMerge(TestClock.layer()))
+// The room's choose screen reads the Router, so every room page mounts with one, in memory.
+const playLayer = Router.memory({ routes: AppRoute, url: "/project/decisions" }).pipe(
+  Layer.provideMerge(TestHost.layer()),
+  Layer.provideMerge(TestClock.layer())
+)
 const escape = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 
 layer(playLayer)("project decisions", (it) => {

@@ -1,3 +1,4 @@
+import { Router } from "effect/ui"
 import { projectData } from "#content/Project"
 import { ProjectPage } from "#pages/ProjectPage"
 import { AppRoute } from "#routes"
@@ -8,7 +9,11 @@ import { HtmlLocator, HtmlPlay } from "effect/ui/html/testing"
 import { TestHost } from "effect/ui/testing"
 
 // Under a deploy base path, the room's own links to its pages carry it: a bare "/<slug>" would 404 there.
-const playLayer = TestHost.layer().pipe(Layer.provideMerge(TestClock.layer()))
+// The room's choose screen reads the Router, so every room page mounts with one, in memory.
+const playLayer = Router.memory({ routes: AppRoute, url: "/project/timeline" }).pipe(
+  Layer.provideMerge(TestHost.layer()),
+  Layer.provideMerge(TestClock.layer())
+)
 const escape = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 
 layer(playLayer)("project links under a base path", (it) => {
