@@ -110,8 +110,8 @@ describe("ProspectsPage drawer", () => {
   it.effect("links each signal and the prospect's sources to their pages", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(ProspectsPage, { route: drawerOf("bravo-construction"), board })
-      s.expect(HtmlLocator.role("link", { name: "Example fleet directory" })).toExist()
-        .expect(HtmlLocator.role("link", { name: "Example fleet news" })).toExist()
+      s.expect(HtmlLocator.role("link", { name: "Example fleet directory (opens in a new tab)" })).toExist()
+        .expect(HtmlLocator.role("link", { name: "Example fleet news (opens in a new tab)" })).toExist()
     }))
 
   it.effect("says a prospect with no signal has none on record", () =>
@@ -137,5 +137,44 @@ describe("ProspectsPage drawer", () => {
       const s = yield* HtmlScene.make(ProspectsPage, { route: drawerOf("alpha-hauling"), board })
       s.expect(HtmlLocator.role("table", { name: "Ranked prospects" })).toExist()
         .expect(HtmlLocator.role("row")).toHaveCount(5)
+    }))
+})
+
+describe("ProspectsPage reading", () => {
+  it.effect("shows the date the signal windows are counted to, on the page", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(ProspectsPage, { route: list, board })
+      s.expect(Locator.text("Signal windows counted to 2026-12-19")).toExist()
+    }))
+
+  it.effect("says a prospect whose signals are all outside their windows has none in its window", () =>
+    Effect.gen(function*() {
+      // Only an old complaint, outside its 12 months, remains for delta-works-yard.
+      const topic = {
+        ...prospectsTopic(),
+        files: { ...prospectsTopic().files, "signals.json": JSON.stringify([
+        {
+          signal_id: "sig-delta-complaint", type: "complaint", subject: { kind: "prospect", id: "delta-works-yard" },
+          event_date: "2024-01-01", observed_at: "2026-12-19", strength: 0.8, claim_ids: ["pc-construction-complaint"]
+        }
+      ]) }
+      }
+      const s = yield* HtmlScene.make(ProspectsPage, { route: list, board: boardOf(decodeFindings([topic])) })
+      s.expect(Locator.text("None in its window")).toExist()
+    }))
+
+  it.effect("keeps a filter's value in its control when the list has no such option", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(ProspectsPage, {
+        route: AppRoute.FindingsProspects({ search: { sort: "score", area: "Other" } }),
+        board
+      })
+      s.expect(HtmlLocator.role("option", { name: "Other" })).toExist()
+    }))
+
+  it.effect("does not show the count of likely existing accounts on the public page", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(ProspectsPage, { route: list, board })
+      s.expect(Locator.text("left out", { exact: false })).toBeAbsent()
     }))
 })

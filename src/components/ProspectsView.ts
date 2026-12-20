@@ -89,8 +89,22 @@ const barWidth = (points: number, parts: number): string => (parts === 0 ? "0" :
 
 const fleetText = (row: ProspectRow): string => `${row.prospect.fleet_size.min} to ${row.prospect.fleet_size.max}`
 const scoreCell = (row: ProspectRow): string => (row.score === undefined ? "score pending" : String(row.score.total))
+// "None on record" only when the prospect has no signal at all; a signal outside its window is on record.
 const topSignalCell = (row: ProspectRow): string =>
-  row.topSignal === undefined ? "None on record" : `${typeLabel(row.topSignal.signal.type)}, ${row.topSignal.signal.event_date}`
+  row.topSignal !== undefined
+    ? `${typeLabel(row.topSignal.signal.type)}, ${row.topSignal.signal.event_date}`
+    : row.timeline.length === 0
+    ? "None on record"
+    : "None in its window"
+
+// The as-of line: the date the signal windows are counted to, when the data gives one.
+const asOfNote = (h: H, asOf: string | undefined) =>
+  asOf === undefined ? undefined : h.p.class("prospects-meta").children(`Signal windows counted to ${asOf}`)
+
+// A filter's options: the board's values, and the value the URL names too, so a filter the URL sets is shown
+// in its control rather than read as "any".
+const optionsWith = (values: ReadonlyArray<string>, current: string | undefined): ReadonlyArray<string> =>
+  current === undefined || current === "" || values.includes(current) ? values : [...values, current]
 
 // The filter controls: each one writes its part of the URL's search through the page's messages.
 const Controls = (h: H, board: ProspectBoard, search: ProspectSearch) =>
@@ -99,14 +113,14 @@ const Controls = (h: H, board: ProspectBoard, search: ProspectSearch) =>
       "Area",
       h.select.value(search.area ?? "").on("change", ({ value }) => ProspectsMessage.ChangedArea({ area: value })).children(
         h.option.attr("value", "").children("Any area"),
-        board.areas.map((area) => h.option.key(area).attr("value", area).children(area))
+        optionsWith(board.areas, search.area).map((area) => h.option.key(area).attr("value", area).children(area))
       )
     ),
     h.label.children(
       "Sector",
       h.select.value(search.sector ?? "").on("change", ({ value }) => ProspectsMessage.ChangedSector({ sector: value })).children(
         h.option.attr("value", "").children("Any sector"),
-        board.sectors.map((sector) => h.option.key(sector).attr("value", sector).children(sector))
+        optionsWith(board.sectors, search.sector).map((sector) => h.option.key(sector).attr("value", sector).children(sector))
       )
     ),
     h.label.children(
@@ -119,7 +133,9 @@ const Controls = (h: H, board: ProspectBoard, search: ProspectSearch) =>
       "Signal type",
       h.select.value(search.signal ?? "").on("change", ({ value }) => ProspectsMessage.ChangedSignal({ signal: value })).children(
         h.option.attr("value", "").children("Any signal"),
-        board.signalTypes.map((signal) => h.option.key(signal.type).attr("value", signal.type).children(typeLabel(signal.type)))
+        optionsWith(board.signalTypes.map((signal) => signal.type), search.signal).map((type) =>
+          h.option.key(type).attr("value", type).children(typeLabel(type))
+        )
       )
     ),
     h.label.children(
@@ -212,7 +228,9 @@ const SourceList = (h: H, sources: ReadonlyArray<{ readonly source_id: string; r
     : h.ul.children(
       sources.map((source) =>
         h.li.key(source.source_id).children(
-          h.a.attr("href", source.canonical_locator).attr("target", "_blank").attr("rel", "noopener").children(source.title)
+          h.a.attr("href", source.canonical_locator).attr("target", "_blank").attr("rel", "noopener").children(
+          `${source.title} (opens in a new tab)`
+        )
         )
       )
     )
@@ -230,7 +248,7 @@ const UnrankedBody = (h: H, prospect: ProspectBoard["unranked"][number]) =>
   )
 
 // The drawer for one prospect: its score, its signal timeline, its ties, and its sources.
-const DrawerBody = (h: H, row: ProspectRow) =>
+const DrawerBody = (h: H, row: ProspectRow, asOf: string | undefined) =>
   h.div.children(
     h.p.class("prospects-lede").children(
       [row.prospect.area, row.prospect.sector, row.prospect.address].join(" · ")
@@ -241,6 +259,7 @@ const DrawerBody = (h: H, row: ProspectRow) =>
     Block(
       h,
       "Switch signals",
+      asOfNote(h, asOf),
       row.timeline.length === 0
         ? h.p.children("No switch signals on record for this prospect yet.")
         : h.ol.class("prospects-timeline").children(
@@ -342,17 +361,15 @@ export const ProspectsView = (h: H, props: { readonly route: ProspectsRoute; rea
             : pending > 0
             ? h.p.class("prospects-note").children(`${pending} ${pending === 1 ? "prospect has" : "prospects have"} no score yet.`)
             : undefined,
-          h.p.class("prospects-note").attr("aria-live", "polite").children(
-            `${rows.length} of ${props.board.rows.length} shown` +
-              (props.board.excluded > 0 ? `. ${props.board.excluded} likely existing ${props.board.excluded === 1 ? "account is" : "accounts are"} left out.` : ".")
-          ),
+          h.p.class("prospects-note").attr("aria-live", "polite").children(`${rows.length} of ${props.board.rows.length} shown`),
+          asOfNote(h, props.board.asOf),
           rows.length === 0
             ? h.p.class("prospects-note").children("No prospect matches these filters.")
             : Table(h, rows, search),
           Drawer(
             h,
             drawerRow !== undefined
-              ? { name: drawerRow.prospect.name, body: DrawerBody(h, drawerRow) }
+              ? { name: drawerRow.prospect.name, body: DrawerBody(h, drawerRow, props.board.asOf) }
               : drawerProspect !== undefined
               ? { name: drawerProspect.name, body: UnrankedBody(h, drawerProspect) }
               : undefined
