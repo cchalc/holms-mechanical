@@ -133,10 +133,14 @@ const haversineKm = (a: { lat: number; lon: number }, b: { lat: number; lon: num
 
 // The probable-customer guard, applied to one link. Inline fixtures call it directly, so the branch
 // is exercised whether or not the ledger holds a probable customer yet.
-const probableCustomerProblem = (link: Link): string | undefined =>
-  link.kind === "probable_customer" && link.basis === "proximity"
-    ? `${link.prospect_id} probable_customer on proximity alone`
-    : undefined
+const PUBLIC_MENTION = /\b(review|case study|sponsorship|vehicle photo)\b/i
+
+const probableCustomerProblem = (link: Link): string | undefined => {
+  if (link.kind !== "probable_customer") return undefined
+  if (link.basis === "proximity") return `${link.prospect_id} probable_customer on proximity alone`
+  if (!PUBLIC_MENTION.test(link.basis)) return `${link.prospect_id} probable_customer without a public mention`
+  return undefined
+}
 
 describe("switch-signal ledger", () => {
   it("is not empty: sources, evidence, claims, catalogue and signals all have rows", () => {
@@ -258,6 +262,22 @@ describe("switch-signal ledger", () => {
     }
   })
 
+  it("applies the probable-customer guard to inline fixtures", () => {
+    const fixture = (basis: string): Link => ({
+      prospect_id: "fp-fixture",
+      competitor_id: "fc-fixture",
+      kind: "probable_customer",
+      basis,
+      confidence: "low",
+      claim_ids: ["claim-fixture"],
+    })
+    assert.isUndefined(probableCustomerProblem(fixture("case study of the shop's fleet work")))
+    assert.isUndefined(probableCustomerProblem(fixture("sponsorship of a local event")))
+    assert.isDefined(probableCustomerProblem(fixture("proximity")))
+    assert.isDefined(probableCustomerProblem(fixture("same dispatch yard")))
+    assert.isUndefined(probableCustomerProblem({ ...fixture("proximity"), kind: "nearby_fleet" }))
+  })
+
   it("gives every probable customer a basis other than proximity, and a confidence level", () => {
     const claimIds = new Set(ids(claims, "claim_id"))
     for (const link of links) {
@@ -265,7 +285,7 @@ describe("switch-signal ledger", () => {
       assert.isNotEmpty(link.basis, `${link.prospect_id} basis`)
       assert.include(["high", "medium", "low"], link.confidence, `${link.prospect_id} confidence`)
       if (link.kind === "probable_customer") {
-        assert.notStrictEqual(link.basis, "proximity", `${link.prospect_id} probable_customer on proximity alone`)
+        assert.isUndefined(probableCustomerProblem(link), link.prospect_id)
       } else {
         assert.strictEqual(link.basis, "proximity", `${link.prospect_id} nearby_fleet basis`)
       }
@@ -342,7 +362,7 @@ describe("switch-signal ledger", () => {
 
   // Strict expected failures: each marks a review finding that the ledger does not yet meet. The
   // fixing commit removes the `.fails` and the test must then pass.
-  it.fails("rejects a probable customer whose basis names no public mention", () => {
+  it("rejects a probable customer whose basis names no public mention", () => {
     const fixture: Link = {
       prospect_id: "fp-fixture",
       competitor_id: "fc-fixture",
