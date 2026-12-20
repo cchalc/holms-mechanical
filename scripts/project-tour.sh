@@ -184,8 +184,9 @@ finish() {
 # Replace the example below. Set TOTAL_STAGES to match the stages you write.
 # ──────────────────────────────────────────────────────────────────────────
 
-# Where the Project room is served. `just preview` serves it locally on the dev port.
-PROJECT_ROOM_URL="${PROJECT_ROOM_URL:-http://localhost:5173/project}"
+# Where the Project room is served: the public site by default. To tour a local build, run `just preview`
+# and set PROJECT_ROOM_URL=http://localhost:5173/project.
+PROJECT_ROOM_URL="${PROJECT_ROOM_URL:-https://cchalc.github.io/holms-mechanical/project}"
 GITHUB_NEW_ISSUE_URL="https://github.com/cchalc/holms-mechanical/issues/new?labels=needs-triage"
 
 TOTAL_STAGES=8
@@ -196,26 +197,26 @@ banner "Project room tour"
 stage "Open the Project room"
 say "This tour walks you through the Project room, one screen at a time."
 note "The room is served at $PROJECT_ROOM_URL."
-note "Running it on your own machine? Start it with \`just preview\`, then open that address."
+note "To tour a build on your own machine, start it with \`just preview\` and set PROJECT_ROOM_URL=http://localhost:5173/project."
 open_url "$PROJECT_ROOM_URL"
-step "Wait for the page to load. The heading should read Project room."
+step "Wait for the page to load. A navy band says PROJECT ROOM, with the heading Keep moving. See everything."
 pause "Press Enter once the Project room is showing"
 
 # ── Stage 2: the Story screen ─────────────────────────────────────────────
-stage "Story: the whole effort on one page"
-say "Story is the overview. It shows the hero line, the headline numbers and the five lanes."
+stage "Overview: the whole effort on one page"
+say "Overview is the first screen. It shows the headline numbers, the five lanes and what is next."
 open_url "$PROJECT_ROOM_URL"
-step "Read the hero line and the five lane cards: research, marketing, operations, platform, collaboration."
-step "Check the numbers in the top row. Each one links to the screen that explains it."
+step "Read the five lane cards: research, marketing, operations, platform, collaboration."
+step "Read The numbers: pages, goals done, decisions, actions done, open issues and pull requests merged."
 step "Look at What's next. Those are the items still open."
-pause "Press Enter when you have read Story"
+pause "Press Enter when you have read the overview"
 
 # ── Stage 3: the Timeline screen ──────────────────────────────────────────
 stage "Timeline: what happened, and when"
 say "Timeline lists every dated event, newest first."
 open_url "$PROJECT_ROOM_URL/timeline"
-step "Use the workstream filter to show one lane at a time. Turn them all back on to see everything."
-step "Open any event to see its detail. Close it again before moving on."
+step "Press a lane button (Research, Marketing and so on) to show only that lane. Press All lanes to see everything again."
+step "Open the detail under any event. The count line tells you how many events are showing."
 pause "Press Enter when you have filtered and opened an event"
 
 # ── Stage 4: the Workstreams tabs ─────────────────────────────────────────
@@ -223,16 +224,16 @@ stage "Workstreams: one tab per lane"
 say "Each tab is one lane. It shows the pages, issues and decisions in that lane, and how far along it is."
 open_url "$PROJECT_ROOM_URL/workstreams"
 step "Click through the five tabs: research, marketing, operations, platform, collaboration."
-step "For each tab, note the progress bar (done out of total) and the open items."
+step "For each tab, note the progress bar (done out of total), its pages, its issues and its decisions."
 pause "Press Enter when you have visited all five tabs"
 
 # ── Stage 5: the Decisions screen ─────────────────────────────────────────
 stage "Decisions: how the work was chosen"
-say "Each goal lists the options we weighed. Chosen options and turned-down options are marked differently."
+say "Each goal lists the options we weighed. Every option is marked Chosen or Rejected, with the reason."
 open_url "$PROJECT_ROOM_URL/decisions"
-step "Open one goal. Read the options: the check mark is what we chose, the cross is what we turned down."
-step "Open a rationale (the small popover) to read why the choice was made."
-step "Read the How the agents work section: how the AI agents, the decision record, GitHub issues and the Fizzy board fit together."
+step "Open one goal. Read its options: Chosen is what we did, Rejected is what we turned down on purpose."
+step "Read the Why line under an option: it is the reason that was recorded when the choice was made."
+step "Read How the agents work: goal, options, decision, actions, outcomes. Every step is recorded as the work happens."
 pause "Press Enter when you have read a goal and the agents section"
 
 # ── Stage 6: the Choose screen ────────────────────────────────────────────
@@ -242,7 +243,7 @@ open_url "$PROJECT_ROOM_URL/choose"
 step "For each initiative, pick Proceed, Not now or Discuss."
 step "Add a short note where it helps. Notes are limited to 500 characters."
 step "Reload the page. Your choices should still be there."
-note "Reset all clears every choice. Only press it if you mean it."
+note "Clear answer removes one choice. Reset all clears every choice, and asks first."
 pause "Press Enter when your choices are set"
 
 # ── Stage 7: send the choices to the owner ────────────────────────────────
@@ -262,7 +263,7 @@ fi
 
 # ── Stage 8: report a technical problem ───────────────────────────────────
 stage "Report a technical problem"
-say "If something on the site is broken, tell us through GitHub. Opening the form now."
+say "If something on the site is broken, tell us through GitHub. The Choose screen has a Report a technical problem link; this opens the same form."
 note "Describe what you did and what you saw. Do not paste notes, names, phone numbers or account details."
 open_url "$GITHUB_NEW_ISSUE_URL"
 step "Fill in the title and the steps, then submit the issue. The shop owner and the team see it there."
