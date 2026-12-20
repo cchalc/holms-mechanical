@@ -25,25 +25,25 @@ const refuses = async (html: string): Promise<boolean> => {
 }
 
 describe("the build check's attribute matching", () => {
-  it.fails("refuses an unquoted root-relative href", async () => {
+  it("refuses an unquoted root-relative href", async () => {
     expect(await refuses(`<a href=/research>r</a>`)).toBe(true)
   })
-  it.fails("refuses a single-quoted root-relative href", async () => {
+  it("refuses a single-quoted root-relative href", async () => {
     expect(await refuses(`<a href='/research'>r</a>`)).toBe(true)
   })
-  it.fails("does not read data-href as an href", async () => {
+  it("does not read data-href as an href", async () => {
     expect(await refuses(`<a data-href="/research" href="${BASE}/x">r</a>`)).toBe(false)
   })
 })
 
 describe("the build check's other URL places", () => {
-  it.fails("refuses a root-relative srcset candidate", async () => {
+  it("refuses a root-relative srcset candidate", async () => {
     expect(await refuses(`<img src="${BASE}/a.png" srcset="${BASE}/a.png 1x, /img/b.png 2x">`)).toBe(true)
   })
-  it.fails("refuses a meta refresh target outside the base", async () => {
+  it("refuses a meta refresh target outside the base", async () => {
     expect(await refuses(`<meta http-equiv="refresh" content="0; url=/research">`)).toBe(true)
   })
-  it.fails("refuses a canonical link that is the bare base", async () => {
+  it("refuses a canonical link that is the bare base", async () => {
     expect(await refuses(`<link rel="canonical" href="${BASE}">`)).toBe(true)
   })
   it("passes a canonical link with the base and its slash", async () => {

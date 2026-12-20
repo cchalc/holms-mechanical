@@ -1,7 +1,8 @@
 // The build check on the static site that GitHub Pages publishes (`dist/`). It is not a law: it reads the built
-// HTML, so it judges the links that the routes/base-path law does not (the Markdown body's links, and every
-// `src` a page names). A page must not link outside the base path, and the artifact must carry the files Pages
-// needs: 404.html (served for every unknown path) and .nojekyll (so Pages does not run Jekyll).
+// HTML, so it judges the links that the routes/base-path law does not (the Markdown body's links, and every `src`,
+// `srcset` and meta refresh a page names). A page must not link outside the base path, a canonical link must name
+// a page under it, and the artifact must carry the files Pages needs: 404.html (served for every unknown path) and
+// .nojekyll (so Pages does not run Jekyll).
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { pathToFileURL } from "node:url"
@@ -12,11 +13,43 @@ import { sitePathOf } from "./base-path.mjs"
 // own URL, which already carries the base path, so it is not judged here.
 export const isLocalUrl = (url) => url.startsWith("/") && !url.startsWith("//")
 
-// Every `href` and `src` attribute in an HTML document, as written.
+// Every start tag in an HTML document, as written.
+const tagsIn = (html) => [...html.matchAll(/<[a-zA-Z][^>]*>/g)].map((match) => match[0])
+
+// The attributes of one start tag: lower-case name to value. Double-quoted, single-quoted and unquoted values are
+// read, and a name is matched whole, so `data-href` is not `href`.
+export const attributesOf = (tag) => {
+  const attributes = new Map()
+  const body = tag.replace(/^<[a-zA-Z][^\s/>]*/, "")
+  for (const match of body.matchAll(/([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g)) {
+    attributes.set(match[1].toLowerCase(), match[2] ?? match[3] ?? match[4] ?? "")
+  }
+  return attributes
+}
+
+// Every URL an HTML document names: each `href` and `src`, each `srcset` candidate, and the target of a meta refresh.
 export const urlsIn = (html) =>
-  [...html.matchAll(/<[a-z][^>]*>/gi)].flatMap((match) =>
-    [...match[0].matchAll(/\b(?:href|src)="([^"]*)"/g)].map((attr) => attr[1] ?? "")
-  )
+  tagsIn(html).flatMap((tag) => {
+    const attributes = attributesOf(tag)
+    const urls = ["href", "src"].filter((name) => attributes.has(name)).map((name) => attributes.get(name) ?? "")
+    for (const candidate of (attributes.get("srcset") ?? "").split(",")) {
+      const url = candidate.trim().split(/\s+/)[0] ?? ""
+      if (url !== "") urls.push(url)
+    }
+    if ((attributes.get("http-equiv") ?? "").toLowerCase() === "refresh") {
+      const target = /url\s*=\s*['"]?([^'";\s]+)/i.exec(attributes.get("content") ?? "")
+      if (target !== null) urls.push(target[1] ?? "")
+    }
+    return urls
+  })
+
+// The canonical links of an HTML document: the `href` of each link whose `rel` names `canonical`.
+export const canonicalsIn = (html) =>
+  tagsIn(html).flatMap((tag) => {
+    const attributes = attributesOf(tag)
+    const rel = (attributes.get("rel") ?? "").toLowerCase().split(/\s+/)
+    return rel.includes("canonical") && attributes.has("href") ? [attributes.get("href") ?? ""] : []
+  })
 
 const htmlFiles = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -33,10 +66,15 @@ export const problemsIn = (dist, base) => {
   }
   for (const file of htmlFiles(dist)) {
     const where = file.slice(dist.length)
-    for (const url of urlsIn(readFileSync(file, "utf8"))) {
+    const html = readFileSync(file, "utf8")
+    for (const url of urlsIn(html)) {
       if (!isLocalUrl(url)) continue
       const under = url === (base || "/") || url.startsWith(`${base}/`)
       if (!under) problems.push(`${where}: ${url} is outside the base path ${base || "/"}`)
+    }
+    // A canonical link names a page, so it must be under the base with its slash (`/name/`, or `/` at the root).
+    for (const url of canonicalsIn(html)) {
+      if (!url.startsWith(`${base}/`)) problems.push(`${where}: canonical ${url} must be under ${base}/`)
     }
   }
   return problems
