@@ -1,6 +1,6 @@
 ---
 title: "Switch signals: which nearby fleets might change provider"
-summary: "What public data can and cannot say about fleets about to switch maintenance provider: the catalogue of signal types, the dated signals found by 2026-12-20, the fleets near a changed competitor, and the limits."
+summary: "What public data can and cannot say about fleets about to switch maintenance provider: the catalogue of signal types, the dated signals found by 2026-12-20, the fleets near a listed competitor, and the limits."
 date: 2026-12-20
 tags: [fleet, switch-signals, prospects, holms-mechanical]
 draft: false
@@ -10,7 +10,7 @@ draft: false
 
 The question was whether public data can find companies about to change their maintenance
 provider, for example when a fleet shop closes and its customers need another. Honestly, only
-partly. Public sources can show dated events near a fleet: a listing for sale, a driver or mechanic
+partly. Public sources can show dated events near a fleet: a listing for sale, a driver or manager
 posting, a licence or CVSE notice. They cannot show who used a shop. The only public link from a
 fleet to a provider is a mention (a review, case study, sponsorship or vehicle photo), and none was
 found for any prospect in this run. So the answer is a list of nearby fleets, not of customers.
@@ -18,11 +18,12 @@ found for any prospect in this run. So the answer is a list of nearby fleets, no
 ## The short answer
 
 In 2025 and 2026, no fleet shop in Delta, Richmond or Surrey was confirmed closed, and none of the
-33 competitors is confirmed to have lost its CVSE inspection status. The one changed
-competitor is a truck and trailer repair shop in the Newton district of Surrey, listed for sale in
-July 2026 (the buyer and the outcome are unknown). Around it are 20 fleets within 5 km. Those are
-nearby, not customers. The signals that did turn up are mostly job postings from carriers that are
-hiring drivers and mechanics, plus one prospect acquisition. Hiring says a fleet is growing or
+33 competitors is confirmed to have lost its CVSE inspection status. The one competitor with a
+signal is a truck and trailer repair shop in the Newton district of Surrey that is listed for sale.
+A broker listing that may be the same business was first seen on 2026-07-21; the buyer and the
+outcome are unknown. Around it are 20 fleets within 5 km. Those are
+nearby, not customers. The ten signals that did turn up are eight job postings from five carriers hiring drivers and
+a transportation manager, plus one prospect acquisition and the Newton listing. Hiring says a fleet is growing or
 restaffing; it does not say it is shopping for a shop. Use the list to time calls and to find
 nearby fleets, not to predict switches.
 
@@ -31,7 +32,8 @@ nearby fleets, not to predict switches.
 Eleven signal types, each with its window as of 2026-12-20. Windows follow the owner's rules in
 CONTEXT.md: 24 months for a competitor closing, being sold or losing CVSE status; 12 months for a
 complaint; 6 months for hiring, a new tenant or location, or a permit. Three windows were not set
-by the owner and are marked as proposals in the data.
+by the owner. Each is a proposal to confirm: prospect_ownership_change (a new type, 24 months),
+registry_change (24 months) and in_house_mechanic_role (6 months, as for hiring).
 
 | Type | Counts when | Window | Public source, and whether it could be detected |
 | :--- | :--- | ---: | :--- |
@@ -41,31 +43,29 @@ by the owner and are marked as proposals in the data.
 | competitor_lost_cvse | A DIF loses status for cause | 24 mo | CVSE bulletin 02-2026 (published 2026-07-07). It names no city, and none of the 33 matched by name. The DIF finder is a JavaScript app and was not read. |
 | new_business_or_location | A new fleet business or site | 6 mo | Richmond licence PDF (no extractable text) and Surrey Business Licenses (title only). Not detectable in this run. |
 | fleet_hiring | A prospect posts a driver, fleet or transport manager role | 6 mo | Job Bank postings, checked by name. The monthly CSV was not downloaded. |
-| in_house_mechanic_role | A prospect posts (or drops) a mechanic role | 6 mo | Job Bank postings. Drops need repeat snapshots, so none counted. |
+| in_house_mechanic_role | A prospect drops a mechanic role it had posted | 6 mo | Not available: a drop needs repeat Job Bank snapshots, and one snapshot was taken. Posted roles are context only. |
 | provider_complaint | A dated public complaint names a maintenance provider | 12 mo | Not detectable free and dated. Google and Yelp are barred by their terms; local news was paywalled or blocked. Undated reviews of ATI, Freeway and Walker were not counted. |
 | development_or_permit | A development or permit near a prospect | 6 mo | Surrey Development Applications has no date field, so it cannot be placed in a window. Richmond and Delta council agendas were not read. |
-| registry_change | A dated change to a provider's registration | 24 mo | FMCSA SAFER (free for a USDOT number). BC dissolutions and amalgamations are credential-gated and not sourced. |
+| registry_change | A fleet competitor's registration change: operating authority suspended or revoked, amalgamation, or dissolution | 24 mo | FMCSA SAFER (free for a USDOT number). BC dissolutions and amalgamations are credential-gated and not sourced. |
 | prospect_ownership_change | A prospect is bought or merged | 24 mo | Company updates and SEC filings. Added this run; the window is a proposal for the owner to confirm. |
 
 ## The signals found
 
-Twelve signals fall inside their windows as of 2026-12-20. Strength is shown as weak, moderate or
+Ten signals fall inside their windows as of 2026-12-20. Strength is shown as weak, moderate or
 strong, the evidence grade behind each signal. It is not a prospect score; that is ticket #37.
 
 | Date (first seen or posted) | Subject | Type | Evidence | Source |
 | :--- | :--- | :--- | :--- | :--- |
-| 2026-06-29 | Kapa Logistics (prospect, Delta) | fleet_hiring: long haul driver | moderate | Job Bank posting, via search summary |
+| 2026-06-29 | Kapa Logistics (prospect, Delta) | fleet_hiring: long haul driver | weak | Job Bank posting, via search summary |
 | 2026-07-21 | Truck and trailer repair shop, Newton, Surrey (competitor, name not published) | competitor_sold_or_listed | weak, unconfirmed | DealStream listing (blocked) and Commercial Sutton listing (read) |
-| 2026-07-22 | Supreme Chain Logistics (prospect, Surrey) | fleet_hiring: transportation manager | moderate | Job Bank posting, via search summary |
-| 2026-08-01 | Acme Transport (prospect, Surrey) | in_house_mechanic_role: truck and trailer mechanic | moderate | Job Bank employer page, via search summary |
+| 2026-07-22 | Supreme Chain Logistics (prospect, Surrey) | fleet_hiring: transportation manager | weak | Job Bank posting, via search summary |
 | 2026-08-10 | MCL McGill Carriers (prospect, Delta) | prospect_ownership_change: agreed sale to Proficient Auto Logistics | strong | Company update (read); SEC filing note (read) |
-| 2026-08-17 | Supersonic Transport (prospect, Surrey) | fleet_hiring: long haul driver | moderate | Job Bank employer page, via search summary |
-| 2026-09-24 | Acme Transport (prospect, Surrey) | in_house_mechanic_role: truck and trailer mechanic | moderate | Job Bank employer page, via search summary |
-| 2026-10-28 | Kapa Logistics (prospect, Delta) | fleet_hiring: long haul driver | moderate | Job Bank posting, via search summary |
-| 2026-11-13 | Lenmark Trucklines (prospect, Surrey) | fleet_hiring: long haul driver | moderate | Job Bank employer page, via search summary |
-| 2026-11-19 | Supreme Chain Logistics (prospect, Surrey) | fleet_hiring: transportation manager | moderate | Job Bank posting, via search summary |
-| 2026-11-23 | HAP Trucking (prospect, Delta) | fleet_hiring: long haul driver, LMIA requested | moderate | Job Bank posting, via search summary |
-| 2026-12-15 | Supersonic Transport (prospect, Surrey) | fleet_hiring: long haul driver | moderate | Job Bank employer page, via search summary |
+| 2026-08-17 | Supersonic Transport (prospect, Surrey) | fleet_hiring: long haul driver | weak | Job Bank employer page, via search summary |
+| 2026-10-28 | Kapa Logistics (prospect, Delta) | fleet_hiring: long haul driver | weak | Job Bank posting, via search summary |
+| 2026-11-13 | Lenmark Truckline (prospect, Surrey; Job Bank lists it as Lenmark Trucklines Ltd) | fleet_hiring: long haul driver | weak | Job Bank employer page, via search summary |
+| 2026-11-19 | Supreme Chain Logistics (prospect, Surrey) | fleet_hiring: transportation manager | weak | Job Bank posting, via search summary |
+| 2026-11-23 | HAP Trucking (prospect, Delta) | fleet_hiring: long haul driver, LMIA requested | weak | Job Bank posting, via search summary |
+| 2026-12-15 | Supersonic Transport (prospect, Surrey) | fleet_hiring: long haul driver | weak | Job Bank employer page, via search summary |
 
 Notes on the rows:
 
@@ -78,13 +78,13 @@ Notes on the rows:
   says the MCL McGill name stays in Canada and announces no location or service change. The SEC
   note says the acquisition closed on 2026-08-13. A new owner can consolidate maintenance; nothing
   public says it has.
-- Job Bank posting pages returned HTTP 410 when fetched directly, so the posting dates above come
-  from search summaries of Job Bank. They are marked as paraphrases in the ledger, and each should
-  be checked on Job Bank before a call.
+- Three Job Bank pages fetched for leads that were not counted returned HTTP 410. The counted
+  postings were not fetched; their dates come from search summaries of Job Bank, are marked as
+  paraphrases in the ledger, and should be checked on Job Bank before a call.
 - Where a prospect posts more than one role, each posting is its own signal. Prospects with
-  signals: seven.
+  signals: six.
 
-## Fleets near the changed competitor
+## Fleets near the listed competitor
 
 The Newton listing has no street address, so distances are measured from the Newton area centroid
 (49.140911, -122.850655), an OpenStreetMap point for the district. Distances are straight-line and
@@ -121,26 +121,29 @@ its basis.
 
 ## What was checked and not counted
 
-- **Prospect checks.** All 53 prospects in the fleet universe got a public news, expansion,
-  acquisition and complaint search. Five carriers got a second, Job Bank-restricted hiring search.
+- **Prospect checks.** All 53 prospects in the fleet universe were checked for public news,
+  expansion, acquisition and complaints: 52 by a search of their own name, and Stryder Motorfreight
+  from the Pillars-Stryder search results (a derivation, step 030). Five carriers got a second,
+  Job Bank-restricted hiring search.
   Every check is a step in the run manifest, with its outcome.
 - **Competitor sweep.** Five general searches looked for closures, sales and CVSE losses across the
   33 shops. The CVSE bulletin was then read in full and its 16 entries compared by name with the
   33. None matched. The bulletin gives no city, so a local match cannot be ruled out, only a name
   match.
+- **Mechanic postings (context only).** Acme Transport's truck and trailer mechanic postings,
+  dated 2026-08-01 and 2026-09-24, suggest restaffing or building an in-house shop, which points
+  away from an outside provider. They are not counted.
 - **Expired or out-of-window items.** An Acme mechanic posting dated 2026-05-15 is outside the
   six-month window. Earlier 2026 items are also outside it: LMIA approvals for Wagon Transport in
   Q1 2026, and a driver posting for Ancor Transport reported in March 2026.
-- **Not a catalogue type.** Gulzar Transport's 2025 regulatory complaint concerns owner-operators'
-  pay, not a maintenance provider, so it is not counted as a provider complaint. Supersonic
-  Transport's April 2025 grounding is a safety action and outside six months.
+- **Not a catalogue type.** Two 2025 items about prospects concern pay or a regulator, not a
+  maintenance provider. Neither fits a catalogue type, so neither is counted.
 - **Not counted for lack of a dated, free source.** An Atlantic Truck Lines posting dated 2026-10-27
   came from a job aggregator, not Job Bank, so it is not counted. A Nijjar Trucking posting from
   "August 2026" and an Acme assistant transportation manager posting from "November 2026" have
   month-only dates, so they are not placed. Blue Land and Trican postings have no dates.
-- **Registry.** Transworld Xpress appears in two aggregators as suspended (2026-07-10) or revoked
-  (2026-12-12). FMCSA's own snapshot, with data as of 2026-12-18, shows its authority active. No
-  registry change is counted.
+- **Registry.** FMCSA's snapshot for Transworld Xpress, with data as of 2026-12-18, shows its
+  authority active. No registry change is counted.
 
 ## Leads for a future universe refresh
 
@@ -167,7 +170,7 @@ the universe belongs to its own topic:
 logins, forms or contact with any business. Every check is a step in `research/switch-signals/run_manifest.json`,
 with its source and outcome. Timings are recorded as they were taken: per-batch timings are
 bracketed by the timestamps taken before and after each batch and are marked as reconstructed.
-Totals: 83 steps: 66 searches, 9 fetches or parses that succeeded, 7 that failed, and one derivation.
+Totals: 83 steps: 65 searches, 9 fetches or parses that succeeded, 7 that failed, and two derivations.
 Signals and links are in `research/switch-signals/`, and every claim cites a source in that
 ledger. The ledger is self-contained; it copies the Newton listing from the fleet competitor ledger.
 
@@ -178,8 +181,9 @@ outside the window are left out of the signal file and noted above.
 
 - Job Bank monthly CSV was not downloaded. Hiring was checked by name, so a posting from a
   prospect that did not surface in search will be missing.
-- The Job Bank posting pages fetched directly (three) returned HTTP 410. Posting dates come from
-  search summaries and are marked as paraphrase in the ledger.
+- The three Job Bank pages fetched directly were for uncounted leads and returned HTTP 410. The
+  counted postings were not fetched; their dates come from search summaries and are marked as
+  paraphrase in the ledger.
 - The Richmond 2026 licence PDF and the CVSE DIF finder could not be read. Surrey's licence dataset
   rendered its title only, so the new-tenant check was not completed.
 - The Surrey development layer has no date field, so development and permit signals were not placed.
@@ -187,5 +191,6 @@ outside the window are left out of the signal file and noted above.
 - Business names only. No individual is named, and no contact detail is recorded.
 - Two sources were read through search summaries (the DealStream listing and some carrier records).
   They are marked as such.
-- The eleventh type (prospect ownership change) and the 24-month window for registry changes are
-  proposals. The owner should confirm them before the ranking in ticket #37 uses them.
+- Three proposals await the owner: the eleventh type, prospect ownership change (24 months), the
+  24-month window for registry changes, and the 6-month window for in-house mechanic roles. Each
+  should be confirmed before the ranking in ticket #37 uses it.

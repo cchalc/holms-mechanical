@@ -30,3 +30,17 @@ describe("content store", () => {
     assert.deepStrictEqual(headings, [2, 2, 2])
   })
 })
+
+// The loader's refusal of a reserved slug, driven with a fixture module. No file is written into content/:
+// the build reads that folder, so a fixture file there would change the site.
+describe("reserved slugs", () => {
+  const fixture = { default: { blocks: [] }, frontmatter: { title: "Fixture", summary: "A fixture page." } }
+
+  it("makes the loader throw for a content file named findings", () => {
+    assert.throws(() => Content.toEntry("/content/findings.md", fixture), /reserved slug "findings"/)
+  })
+
+  it("loads a content file whose name only starts with findings", () => {
+    assert.strictEqual(Content.toEntry("/content/findings-2.md", fixture).page.slug, "findings-2")
+  })
+})
