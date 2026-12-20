@@ -121,7 +121,6 @@ describe("draft opener", () => {
   })
 })
 
-// RED for #37: these are expected to fail until the fixing commit removes the `.fails` marker.
 describe("catalogue types that are not available publicly", () => {
   const complaint: ScoringSignal = {
     type: "provider_complaint",
@@ -132,11 +131,11 @@ describe("catalogue types that are not available publicly", () => {
     availability: "not_available"
   }
 
-  it.fails("count nothing in the score when availability is not_available", () => {
+  it("count nothing in the score when availability is not_available", () => {
     expect(score(fleet({}), [complaint], REFERENCE_DATE).signal).toBe(0)
   })
 
-  it.fails("are dropped from the ranking too, so they add no signal points", () => {
+  it("are dropped from the ranking too, so they add no signal points", () => {
     const signal: SwitchSignal = {
       signal_id: "sig-test-complaint",
       type: "provider_complaint",
@@ -158,7 +157,7 @@ describe("catalogue types that are not available publicly", () => {
 })
 
 describe("the ranking gives every row a draft opener", () => {
-  it.fails("gives a non-empty opener to every ranked prospect, not only the top 15", () => {
+  it("gives a non-empty opener to every ranked prospect, not only the top 15", () => {
     const prospects = Array.from({ length: 16 }, (_, i) => fleet({ prospect_id: `p-${i}`, distance_km: i }))
     const ranked = rankProspects({ prospects, signals: [], catalogue: [], links: [], reference_date: REFERENCE_DATE })
     expect(ranked).toHaveLength(16)

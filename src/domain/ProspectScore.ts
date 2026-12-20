@@ -10,11 +10,14 @@
 // words, and the fit weighting is an owner decision. The score says what a prospect looks like on
 // paper. It does not know that a fleet is shopping for a shop.
 
+import type { CatalogueEntry as CatalogueRecord, Link, Prospect, Signal } from "./Findings"
+
 // The date the committed ranking is computed on. Scores move with the calendar, so the ranking
 // is always computed on this date and re-run when it changes.
 export const REFERENCE_DATE = "2026-12-20"
 
-// How many top prospects get a draft opener.
+// How many top prospects the Switch signals page lists, with their drafts. Every ranked row carries
+// an opener anyway, because the data contract types opener as text.
 export const TOP_OPENERS = 15
 
 export const WEIGHTS = {
@@ -57,20 +60,23 @@ export const WEIGHTS = {
   }
 } as const
 
-// A prospect as the research records it. The score reads only these fields.
-export interface ProspectInput {
-  readonly prospect_id: string
-  readonly name: string
-  readonly area: string
-  readonly sector: string
-  readonly distance_km: number
-  readonly fleet_size: { readonly min: number; readonly max: number; readonly confidence: string }
-  readonly vehicle_types: ReadonlyArray<string>
-  readonly cvse_likelihood: string
-  readonly likely_existing_account: boolean
-  // Set by the ranking from a nearby_fleet link to a competitor that has an in-window listing.
-  readonly near_listed_competitor?: boolean
-}
+// The records below are the decoder's types (src/domain/Findings.ts), so the score can only read
+// what the decoder accepts. The score reads only the fields named here.
+
+// A prospect. Set near_listed_competitor by the ranking, from a nearby_fleet link to a competitor
+// that has an in-window listing.
+export type ProspectInput = Pick<
+  Prospect,
+  | "prospect_id"
+  | "name"
+  | "area"
+  | "sector"
+  | "distance_km"
+  | "fleet_size"
+  | "vehicle_types"
+  | "cvse_likelihood"
+  | "likely_existing_account"
+> & { readonly near_listed_competitor?: boolean }
 
 // A signal the score can use: its type's catalogue values joined to the signal itself.
 export interface ScoringSignal {
@@ -79,32 +85,16 @@ export interface ScoringSignal {
   readonly strength: number
   readonly base_strength: number
   readonly window_months: number
-  readonly availability?: string
+  readonly availability?: CatalogueRecord["availability"]
 }
 
 // A signal as the research records it (research/switch-signals/signals.json).
-export interface SwitchSignal {
-  readonly signal_id: string
-  readonly type: string
-  readonly subject: { readonly kind: string; readonly id: string }
-  readonly event_date: string
-  readonly observed_at: string
-  readonly strength: number
-  readonly claim_ids: ReadonlyArray<string>
-}
+export type SwitchSignal = Signal
 
-export interface CatalogueEntry {
-  readonly type: string
-  readonly base_strength: number
-  readonly window_months: number
-  readonly availability?: string
-}
+// A catalogue type, with the values the score uses. A type marked not_available is never counted.
+export type CatalogueEntry = Pick<CatalogueRecord, "type" | "base_strength" | "window_months" | "availability">
 
-export interface ProspectLink {
-  readonly prospect_id: string
-  readonly competitor_id: string
-  readonly kind: string
-}
+export type ProspectLink = Pick<Link, "prospect_id" | "competitor_id" | "kind">
 
 export interface ScoreResult {
   readonly total: number
@@ -121,7 +111,7 @@ export interface RankedProspect {
   readonly signal: number
   readonly proximity: number
   readonly why_now: string
-  readonly opener: string | null
+  readonly opener: string
   readonly reasons: ReadonlyArray<string>
 }
 
@@ -230,7 +220,7 @@ const evaluate = (
         : ``)
   )
 
-  const cvsePoints = WEIGHTS.fit.cvsePoints[prospect.cvse_likelihood as keyof typeof WEIGHTS.fit.cvsePoints] ?? 0
+  const cvsePoints = WEIGHTS.fit.cvsePoints[prospect.cvse_likelihood]
   reasons.push(`CVSE inspection likelihood ${prospect.cvse_likelihood}: ${cvsePoints} of ${WEIGHTS.fit.cvseMax} points.`)
 
   const fit = fleetPoints + vehiclePoints + cvsePoints
@@ -241,6 +231,10 @@ const evaluate = (
   for (const signal of signals) {
     const v = signalValue(signal, referenceDate)
     const label = labelOf(signal.type)
+    if (signal.availability === "not_available") {
+      reasons.push(`${label} is not available from public sources, so it counts 0.`)
+      continue
+    }
     if (!v.inWindow) {
       const reason = v.ageDays < 0
         ? `${label} on ${signal.event_date} is after the reference date and does not count.`
@@ -334,8 +328,8 @@ const whyNow = (prospect: ProspectInput, evaluation: Evaluation, referenceDate: 
 }
 
 // Ranks the prospects that are not likely existing accounts, highest total first. A tie goes to
-// the nearer prospect, then to the id. Each row carries its parts, its reasons, a why-now line, and
-// for the top prospects a draft opener.
+// the nearer prospect, then to the id. Each row carries its parts, its reasons, a why-now line and a
+// draft opener. A catalogue type marked not_available scores nothing anywhere in the ranking.
 export const rankProspects = (input: RankInput): ReadonlyArray<RankedProspect> => {
   const catalogue = new Map(input.catalogue.map((entry) => [entry.type, entry]))
   const toScoring = (signal: SwitchSignal): ScoringSignal => {
@@ -346,14 +340,18 @@ export const rankProspects = (input: RankInput): ReadonlyArray<RankedProspect> =
       event_date: signal.event_date,
       strength: signal.strength,
       base_strength: entry.base_strength,
-      window_months: entry.window_months
+      window_months: entry.window_months,
+      availability: entry.availability
     }
   }
 
   const listedCompetitors = new Set(
     input.signals
       .filter((s) => s.subject.kind === "competitor" && s.type === "competitor_sold_or_listed")
-      .filter((s) => signalValue(toScoring(s), input.reference_date).inWindow)
+      .filter((s) => {
+        const scoring = toScoring(s)
+        return scoring.availability !== "not_available" && signalValue(scoring, input.reference_date).inWindow
+      })
       .map((s) => s.subject.id)
   )
   const nearListed = (prospectId: string): boolean =>
@@ -379,14 +377,14 @@ export const rankProspects = (input: RankInput): ReadonlyArray<RankedProspect> =
       (a.prospect.prospect_id < b.prospect.prospect_id ? -1 : a.prospect.prospect_id > b.prospect.prospect_id ? 1 : 0)
   )
 
-  return scored.map(({ prospect, evaluation }, index) => ({
+  return scored.map(({ prospect, evaluation }) => ({
     prospect_id: prospect.prospect_id,
     total: evaluation.total,
     fit: evaluation.fit,
     signal: evaluation.signal,
     proximity: evaluation.proximity,
     why_now: whyNow(prospect, evaluation, input.reference_date),
-    opener: index < TOP_OPENERS ? draftOpener(prospect) : null,
+    opener: draftOpener(prospect),
     reasons: evaluation.reasons
   }))
 }
