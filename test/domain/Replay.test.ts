@@ -2,7 +2,7 @@ import { decodeFindings } from "#domain/Findings"
 import { cardViewsAt, hostOf, replayInputOf, stepTarget, tallyAt, timelineOf, topicsOf } from "#domain/Replay"
 import { describe, expect, it } from "vitest"
 import { fixtureTopic } from "./findings-fixture.ts"
-import { methodInput, reconstructedRun, richRun } from "./method-fixture.ts"
+import { methodInput, richRun } from "./method-fixture.ts"
 
 // The rich run, at 1x on its own: a 20 second run stretched to the replay's 9 seconds, so its scale is 0.45.
 // Its steps, in order, with their replay times in milliseconds:
@@ -12,12 +12,12 @@ import { methodInput, reconstructedRun, richRun } from "./method-fixture.ts"
 //   parse-listing-rows       4050 to 5400  success
 //   derive-segments          5400 to 9000  success
 describe("timelineOf", () => {
-  it("gives one card per step of the topic's runs, with its label and host", () => {
+  it("gives one card per step of the topic's runs, in order of start, with its label and host", () => {
     const timeline = timelineOf(methodInput(), "fixture")
     expect(timeline.cards.map((card) => card.label)).toEqual([
       "Search the example directory",
-      "Fetch the fleet directory listing",
       "Fetch the second page of the listing",
+      "Fetch the fleet directory listing",
       "Parse the listing rows",
       "Derive the segments from the rows"
     ])

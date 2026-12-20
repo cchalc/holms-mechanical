@@ -1,0 +1,268 @@
+import { type Findings, RunManifest, type RunStep } from "#domain/Findings"
+import { Schema } from "effect"
+
+// The replay of the research run, as pure data. A timeline is made from the run manifests' steps: each
+// step is a card with a start and an end on one replay clock, its lane, and its events (started, one
+// retry for each attempt after the first, finished). Card states and ledger counts are read off the
+// timeline at any moment, so the component only moves one number, `elapsed`, and Effect's clock drives
+// that. Nothing here reads a clock, a DOM or the network.
+
+// The topic that gives every run together.
+export const ALL_TOPICS = "all"
+
+// The replay's length at 1x for the longest real run, in milliseconds. Real runs are scaled to it.
+export const TARGET_MS = 9000
+// The shortest a card is, so a one-second step is still readable.
+export const MIN_STEP_MS = 700
+// The pause after the last card, before the replay stops.
+export const END_MS = 600
+// The clock ticks this often, and each tick moves the replay by this much at 1x.
+export const TICK_MS = 100
+// A run whose times are reconstructed has its steps staggered by order: each starts this much after the last.
+export const STAGGER_MS = 900
+export const RECONSTRUCTED_STEP_MS = 1500
+
+// A run is reconstructed when a step's note says its times were rebuilt rather than recorded.
+const RECONSTRUCTED = /reconstruct/i
+
+// The ledger the counts read: the sources (with the host of each locator only), the evidence and claims that
+// cite them, and the records, each as the ids of the claims it states. Built by `replayInputOf`.
+export const ReplaySource = Schema.Struct({ source_id: Schema.String, host: Schema.String })
+export const ReplayEvidence = Schema.Struct({ evidence_id: Schema.String, source_id: Schema.String })
+export const ReplayClaim = Schema.Struct({
+  claim_id: Schema.String,
+  cited_source_ids: Schema.Array(Schema.String)
+})
+export const ReplayInput = Schema.Struct({
+  manifests: Schema.Array(RunManifest),
+  sources: Schema.Array(ReplaySource),
+  evidence: Schema.Array(ReplayEvidence),
+  claims: Schema.Array(ReplayClaim),
+  records: Schema.Array(Schema.Array(Schema.String))
+})
+export type ReplayInput = typeof ReplayInput.Type
+
+// The state a card shows. `queued` before its start; `running` and `retrying` while it runs (`retrying`
+// between its attempts); then the final state its outcome gives.
+export type CardStatus = "queued" | "running" | "retrying" | "success" | "retried" | "failure"
+
+export interface Card {
+  readonly id: string
+  readonly topic: string
+  readonly label: string
+  readonly kind: RunStep["kind"]
+  readonly host: string | undefined
+  readonly sourceId: string | undefined
+  readonly attempts: number
+  readonly outcome: RunStep["outcome"]
+  readonly lane: number
+  readonly startMs: number
+  readonly endMs: number
+  readonly reconstructed: boolean
+}
+
+export interface ReplayEvent {
+  readonly at: number
+  readonly card: string
+  readonly kind: "started" | "retried" | "finished"
+  readonly attempt: number
+}
+
+export interface Timeline {
+  readonly cards: ReadonlyArray<Card>
+  readonly events: ReadonlyArray<ReplayEvent>
+  readonly durationMs: number
+  readonly lanes: number
+  readonly reconstructed: boolean
+}
+
+export interface CardView {
+  readonly card: Card
+  readonly status: CardStatus
+  // The attempt in progress: 0 before the start, and the run's attempts once final.
+  readonly attempt: number
+  readonly progress: number
+}
+
+export interface Tally {
+  readonly sources: number
+  readonly evidence: number
+  readonly claims: number
+  readonly records: number
+}
+
+// The topics the replay offers: all of them first, then each topic that has a run, in name order.
+export const topicsOf = (input: ReplayInput): ReadonlyArray<string> => [
+  ALL_TOPICS,
+  ...[...new Set(input.manifests.map((run) => run.topic))].sort()
+]
+
+// The host of a locator: its domain only, without a leading www. Never a path or a query.
+export const hostOf = (locator: string): string => {
+  try {
+    return new URL(locator).hostname.replace(/^www\./, "")
+  } catch {
+    return ""
+  }
+}
+
+// The ledger the replay counts, from the decoded findings. A source keeps its host, and nothing else
+// of its locator reaches the view.
+export const replayInputOf = (findings: Findings): ReplayInput => ({
+  manifests: findings.manifests,
+  sources: findings.sources.map((source) => ({ source_id: source.source_id, host: hostOf(source.canonical_locator) })),
+  evidence: findings.evidence.map((item) => ({ evidence_id: item.evidence_id, source_id: item.source_id })),
+  claims: findings.claims.map((claim) => ({ claim_id: claim.claim_id, cited_source_ids: claim.cited_source_ids })),
+  records: [
+    ...findings.segments.map((segment) => [
+      ...(segment.size?.claim_ids ?? []),
+      ...segment.drivers.flatMap((driver) => driver.claim_ids)
+    ]),
+    ...findings.channelPlays.map((play) => play.claim_ids),
+    ...findings.competitors.map((competitor) => competitor.claim_ids),
+    ...findings.prospects.map((prospect) => prospect.claim_ids),
+    ...findings.signals.map((signal) => signal.claim_ids),
+    ...findings.links.map((link) => link.claim_ids)
+  ]
+})
+
+const millis = (iso: string): number => Date.parse(iso)
+
+// The scale from real time to replay time: the longest real run that is not reconstructed fits TARGET_MS.
+const scaleOf = (runs: ReadonlyArray<RunManifest>): number => {
+  const spans = runs
+    .filter((run) => !run.steps.some((step) => RECONSTRUCTED.test(step.note ?? "")))
+    .map((run) => millis(run.finished_at) - millis(run.started_at))
+    .filter((span) => span > 0)
+  return spans.length === 0 ? 1 : TARGET_MS / Math.max(...spans)
+}
+
+// Greedy lanes: cards sorted by start take the first lane that is free by their start. That is the fewest
+// lanes any layout can use, and no two cards in one lane overlap.
+const laneCards = (cards: ReadonlyArray<Omit<Card, "lane">>): { cards: Array<Card>; lanes: number } => {
+  const laneEnds: Array<number> = []
+  const placed = cards.map((card): Card => {
+    const free = laneEnds.findIndex((end) => end <= card.startMs)
+    if (free === -1) {
+      laneEnds.push(card.endMs)
+      return { ...card, lane: laneEnds.length - 1 }
+    }
+    laneEnds[free] = card.endMs
+    return { ...card, lane: free }
+  })
+  return { cards: placed, lanes: laneEnds.length }
+}
+
+const finalStatus = (outcome: RunStep["outcome"]): CardStatus =>
+  outcome === "success" ? "success" : outcome === "retry" ? "retried" : "failure"
+
+const KIND_ORDER = { started: 0, retried: 1, finished: 2 } as const
+
+// The timeline of the runs of one topic (or of all of them): cards on one replay clock, with their events.
+// A topic with no runs has an empty timeline.
+export const timelineOf = (input: ReplayInput, topic: string): Timeline => {
+  const runs = input.manifests.filter((run) => topic === ALL_TOPICS || run.topic === topic)
+  if (runs.length === 0) return { cards: [], events: [], durationMs: 0, lanes: 0, reconstructed: false }
+  const hosts = new Map(input.sources.map((source) => [source.source_id, source.host]))
+  const scale = scaleOf(runs)
+
+  const plain: Array<Omit<Card, "lane">> = runs.flatMap((run) => {
+    const reconstructed = run.steps.some((step) => RECONSTRUCTED.test(step.note ?? ""))
+    const origin = millis(run.started_at)
+    return run.steps.map((step, index): Omit<Card, "lane"> => {
+      const startMs = reconstructed
+        ? index * STAGGER_MS
+        : Math.max(0, Math.round((millis(step.started_at) - origin) * scale))
+      const spanMs = reconstructed
+        ? RECONSTRUCTED_STEP_MS
+        : Math.max(MIN_STEP_MS, Math.round((millis(step.finished_at) - millis(step.started_at)) * scale))
+      const sourceId = step.source_id
+      return {
+        id: `${run.topic}/${run.run_id}/${step.step_id}`,
+        topic: run.topic,
+        label: step.label,
+        kind: step.kind,
+        host: sourceId === undefined ? undefined : hosts.get(sourceId),
+        sourceId,
+        attempts: step.attempts,
+        outcome: step.outcome,
+        startMs,
+        endMs: startMs + spanMs,
+        reconstructed
+      }
+    })
+  })
+
+  const sorted = [...plain].sort((a, b) => a.startMs - b.startMs || a.endMs - b.endMs || (a.id < b.id ? -1 : 1))
+  const { cards, lanes } = laneCards(sorted)
+
+  const events: Array<ReplayEvent> = cards.flatMap((card) => {
+    const span = card.endMs - card.startMs
+    const retries = Array.from({ length: card.attempts - 1 }, (_, index): ReplayEvent => ({
+      at: card.startMs + Math.round((span * (index + 1)) / card.attempts),
+      card: card.id,
+      kind: "retried",
+      attempt: index + 2
+    }))
+    return [
+      { at: card.startMs, card: card.id, kind: "started", attempt: 1 },
+      ...retries,
+      { at: card.endMs, card: card.id, kind: "finished", attempt: card.attempts }
+    ]
+  })
+  events.sort((a, b) =>
+    a.at - b.at || KIND_ORDER[a.kind] - KIND_ORDER[b.kind] || (a.card < b.card ? -1 : a.card > b.card ? 1 : 0)
+  )
+
+  const end = Math.max(...cards.map((card) => card.endMs))
+  return {
+    cards,
+    events,
+    durationMs: end + END_MS,
+    lanes,
+    reconstructed: cards.some((card) => card.reconstructed)
+  }
+}
+
+// Each card at `elapsed`: queued before its start, running from it, retrying while between its attempts
+// (the attempt counter counts up through them), and its final state from its end.
+export const cardViewsAt = (timeline: Timeline, elapsed: number): ReadonlyArray<CardView> =>
+  timeline.cards.map((card): CardView => {
+    if (elapsed < card.startMs) return { card, status: "queued", attempt: 0, progress: 0 }
+    if (elapsed >= card.endMs) return { card, status: finalStatus(card.outcome), attempt: card.attempts, progress: 1 }
+    const retries = timeline.events.filter((event) =>
+      event.card === card.id && event.kind === "retried" && event.at <= elapsed
+    ).length
+    const attempt = 1 + retries
+    const progress = (elapsed - card.startMs) / (card.endMs - card.startMs)
+    return { card, status: attempt > 1 ? "retrying" : "running", attempt, progress }
+  })
+
+// The ledger counts at `elapsed`. A step that succeeds (or succeeds on a retry) fetches its source when it
+// finishes; a failed step fetches nothing. A claim is in once every source it cites is fetched, and a record
+// is in once every claim it states is in.
+export const tallyAt = (input: ReplayInput, timeline: Timeline, elapsed: number): Tally => {
+  const fetched = new Set(
+    timeline.cards
+      .filter((card) => card.sourceId !== undefined && card.endMs <= elapsed && card.outcome !== "failure")
+      .map((card) => card.sourceId)
+  )
+  const sources = input.sources.filter((source) => fetched.has(source.source_id)).length
+  const evidence = input.evidence.filter((item) => fetched.has(item.source_id)).length
+  const claims = new Set(
+    input.claims
+      .filter((claim) => claim.cited_source_ids.every((id) => fetched.has(id)))
+      .map((claim) => claim.claim_id)
+  )
+  const records = input.records.filter((ids) => ids.every((id) => claims.has(id))).length
+  return { sources, evidence, claims: claims.size, records }
+}
+
+// The moments a step can stop at: the start, each event, and the end. `next` is the first one after
+// `elapsed`, and `previous` the last one before it; at the ends they stay put.
+export const stepTarget = (timeline: Timeline, elapsed: number, direction: "next" | "previous"): number => {
+  const moments = [...new Set([0, ...timeline.events.map((event) => event.at), timeline.durationMs])].sort((a, b) => a - b)
+  if (direction === "next") return moments.find((moment) => moment > elapsed) ?? timeline.durationMs
+  const earlier = moments.filter((moment) => moment < elapsed)
+  return earlier[earlier.length - 1] ?? 0
+}
