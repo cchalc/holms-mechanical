@@ -399,8 +399,13 @@ describe("switch-signal ledger", () => {
     }
   })
 
-  it.fails("keeps a posted mechanic role out of the signals", () => {
+  it("keeps a posted mechanic role out of the signals", () => {
     assert.strictEqual(signals.filter((s) => s.type === "in_house_mechanic_role").length, 0)
+  })
+
+  it("has no signal for a type whose availability is not_available", () => {
+    const unavailable = new Set(catalogue.filter((c) => c.availability === "not_available").map((c) => c.type))
+    for (const s of signals) assert.isFalse(unavailable.has(s.type), `${s.signal_id} type ${s.type} is not_available`)
   })
 
   it("grades every Job Bank claim weak, since it rests on search summaries", () => {

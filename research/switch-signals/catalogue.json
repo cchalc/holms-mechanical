@@ -74,15 +74,14 @@
   },
   {
     "type": "in_house_mechanic_role",
-    "definition": "A prospect posts a truck, trailer or fleet mechanic role (a sign it is building an in-house shop), or drops one (a sign it may be outsourcing). Only posted roles are counted in this run.",
+    "definition": "A prospect drops a truck, trailer or fleet mechanic role it had posted, a sign it may be outsourcing repair. Only a dropped role counts; a posted role is context, not a signal.",
     "sources": [
-      "src-jobbank-acme-employer",
-      "src-jobbank-supersonic-employer"
+      "src-jobbank-acme-employer"
     ],
     "base_strength": 0.4,
     "window_months": 6,
-    "availability": "partial",
-    "notes": "Posting is detectable from Job Bank. Dropping a role is not detectable from a single snapshot; it needs repeated postings over time. The 6-month window is a proposal to confirm, as the owner set none for mechanic roles."
+    "availability": "not_available",
+    "notes": "Not available in this run: a dropped role needs repeat Job Bank snapshots, and only one snapshot was taken. Acme Transport's posted mechanic roles (2026-08-01 and 2026-09-24) suggest restaffing or building an in-house shop, which points away from an outside provider, so they are context and not counted. The 6-month window is a proposal to confirm, as the owner set none for mechanic roles."
   },
   {
     "type": "provider_complaint",
