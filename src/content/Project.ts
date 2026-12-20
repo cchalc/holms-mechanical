@@ -31,7 +31,7 @@ const file = (name: string): unknown => {
 
 export const snapshot: Snapshot = Schema.decodeUnknownSync(Snapshot)(file("snapshot.json"), StrictDecode)
 
-export const initiatives: ReadonlyArray<Initiative> = Schema.decodeUnknownSync(Initiatives)(file("initiatives.json"))
+export const initiatives: ReadonlyArray<Initiative> = Schema.decodeUnknownSync(Initiatives)(file("initiatives.json"), StrictDecode)
 
 // An initiative cites the page that proposes it. A citation to a missing or draft page is a broken link.
 for (const item of initiatives) {
