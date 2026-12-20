@@ -167,7 +167,7 @@ describe("area map points", () => {
     }))
 
   // A badge marks a closed, changed or sold competitor as well as a listing, so the key names all of them.
-  it.effect.fails("names every badged competitor in the key, closed ones too", () =>
+  it.effect("names every badged competitor in the key, closed ones too", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(ProspectsPage, { route: list, board })
       s.expect(Locator.inside(

@@ -134,7 +134,6 @@ export const AreaMap = <M>(
   const areaLabels = placed.slice(1 + badged.length)
   const shownAreas = props.rows.map((row) => row.prospect.area)
   const competitorAreas = board.competitors.map((competitor) => competitor.area)
-  const listed = board.competitors.filter((competitor) => competitor.listing !== undefined)
 
   const labelAttrs = (label: MapLabel, className: string) => ({
     class: className,
@@ -218,9 +217,10 @@ export const AreaMap = <M>(
       h.li.key("key-areas").children(`Areas: ${areaRequests.map((request) => request.text).join(", ")}.`),
       h.li.key("key-rings").children(`Rings: ${RING_KM.join(", ")} km, straight-line from the shop.`),
       h.li.key("key-shape").children("Circles are prospects, diamonds are fleet competitors, and the square is the shop."),
-      listed.length === 0
+      // Every badged competitor, a listing or a status other than open, named in full.
+      badged.length === 0
         ? undefined
-        : h.li.key("key-listed").children(`Fleet competitors with a listing: ${listed.map(competitorText).join("; ")}.`)
+        : h.li.key("key-badged").children(`Badged fleet competitors: ${badged.map(competitorText).join("; ")}.`)
     ),
     h.figcaption.class("area-map-caption").children(
       "Positions are approximate (geocoded addresses; some are street centroids). Rings are straight-line distance."
