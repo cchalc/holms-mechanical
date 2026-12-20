@@ -37,7 +37,6 @@ def run_scan(content: str, files: dict[str, str] | None = None) -> subprocess.Co
 
 
 class FizzyTokenPattern(unittest.TestCase):
-    @unittest.expectedFailure
     def test_flags_a_fizzy_personal_access_token(self) -> None:
         token = "fizzy" + "_pat_" + "A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8S9t0"
         result = run_scan(f"FIZZY_API_TOKEN={token}")
