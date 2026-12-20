@@ -425,7 +425,7 @@ describe("switch-signal ledger", () => {
   })
 
   it("cites the read listing price for the listed-for-sale claim", () => {
-    const claim = claims.find((c) => c.claim_id === "claim-newton-truck-trailer-listing-for-sale")
+    const claim = claims.find((c) => c.claim_id === "claim-ss-newton-listing-for-sale")
     assert.include(claim?.evidence_ids as ReadonlyArray<string>, "ev-112")
   })
 
