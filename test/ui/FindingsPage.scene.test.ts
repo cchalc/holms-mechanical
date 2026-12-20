@@ -35,7 +35,21 @@ describe("FindingsPage", () => {
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(FindingsPage, { overview: withoutData })
       s.expect(HtmlLocator.role("heading", { name: "Who to target" })).toExist()
-        .expect(Locator.text("Research in progress")).toHaveCount(2)
+        // Two questions and three headline figures, each with no data behind it.
+        .expect(Locator.text("Research in progress")).toHaveCount(5)
+    }))
+
+  it.effect("shows a dash, not zero, for a headline figure with no data", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(FindingsPage, { overview: withoutData })
+      s.expect(Locator.text("—")).toHaveCount(3)
+        .expect(HtmlLocator.role("listitem")).toHaveCount(5)
+    }))
+
+  it.effect("labels the prospect count as excluding likely existing accounts", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(FindingsPage, { overview: withData })
+      s.expect(Locator.text("excluding likely existing accounts")).toExist()
     }))
 
   it.effect("shows a segment with no public size as not sized", () =>
