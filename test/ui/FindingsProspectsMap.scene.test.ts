@@ -156,7 +156,7 @@ describe("area map points", () => {
     }))
 
   // The key names the areas the map labels, which are the whole board's, whatever the filter keeps.
-  it.effect.fails("keys every area the map labels, under a filter", () =>
+  it.effect("keys every area the map labels, under a filter", () =>
     Effect.gen(function*() {
       const search = { sort: "score" as const, area: "Tilbury" as const }
       const s = yield* HtmlScene.make(ProspectsPage, { route: AppRoute.FindingsProspects({ search }), board: prospectBoard })

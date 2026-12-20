@@ -118,13 +118,15 @@ export const AreaMap = <M>(
 
   // The labels: the shop's first, then each listed competitor's badge, then each area's, each clear of the rest.
   const badged = board.competitors.filter((competitor) => badgeOf(competitor) !== undefined)
+  // The areas are the whole board's, so a filter changes neither the labels nor the key's list of them.
+  const areaRequests = areaRequestsOf([
+    ...board.rows.map((row) => ({ area: row.prospect.area, location: row.prospect.location })),
+    ...board.competitors.map((competitor) => ({ area: competitor.area, location: competitor.location }))
+  ])
   const requests: ReadonlyArray<LabelRequest> = [
     { text: "Holm's Mechanical", at: SHOP },
     ...badged.map((competitor) => ({ text: mapBadgeOf(competitor) ?? "", at: competitor.location })),
-    ...areaRequestsOf([
-      ...board.rows.map((row) => ({ area: row.prospect.area, location: row.prospect.location })),
-      ...board.competitors.map((competitor) => ({ area: competitor.area, location: competitor.location }))
-    ])
+    ...areaRequests
   ]
   const { rings: ringLabels, placed } = placeLabels(requests, frame.concat([SHOP]), projection)
   const shopLabel = placed[0]
@@ -152,7 +154,7 @@ export const AreaMap = <M>(
         layout.rings.map(({ km, path }) => h.path.key(`ring-${km}`).attrs({ class: "area-map-ring", d: path })),
         ringLabels.map((label) => h.svgText.key(`ring-label-${label.text}`).attrs(labelAttrs(label, "area-map-ring-label")).children(label.text)),
         areaLabels.flatMap((label, index) =>
-          label === undefined ? [] : [h.svgText.key(`area-${index}`).attrs(labelAttrs(label, "area-map-area")).children(requests[1 + badged.length + index]?.text ?? "")]
+          label === undefined ? [] : [h.svgText.key(`area-${index}`).attrs(labelAttrs(label, "area-map-area")).children(areaRequests[index]?.text ?? "")]
         ),
         badged.map((competitor, index) => {
           const at = projection.project(competitor.location)
@@ -213,7 +215,7 @@ export const AreaMap = <M>(
       )
     ),
     h.ul.class("area-map-legend").attr("aria-label", "Map key").children(
-      h.li.key("key-areas").children(`Areas: ${[...new Set([...shownAreas, ...competitorAreas])].sort().join(", ")}.`),
+      h.li.key("key-areas").children(`Areas: ${areaRequests.map((request) => request.text).join(", ")}.`),
       h.li.key("key-rings").children(`Rings: ${RING_KM.join(", ")} km, straight-line from the shop.`),
       h.li.key("key-shape").children("Circles are prospects, diamonds are fleet competitors, and the square is the shop."),
       listed.length === 0
