@@ -598,6 +598,7 @@ export const decodeFindings = (inputs: ReadonlyArray<TopicInput>): Findings => {
   unique("prospect", prospects.map((item) => item.prospect_id))
   unique("signal", signals.map((item) => item.signal_id))
   unique("signal type", catalogue.map((item) => item.type))
+  unique("ranking", rankings.map((item) => item.prospect_id))
 
   const competitorIds = idsOf(competitors, (item) => item.competitor_id)
   const prospectIds = idsOf(prospects, (item) => item.prospect_id)

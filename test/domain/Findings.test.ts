@@ -309,7 +309,7 @@ describe("switch-signal ranking", () => {
   })
 
   // Review finding 5: a prospect has one ranking, so a second ranking for it is refused, as other ids are.
-  it.fails("refuses two rankings for one prospect", () => {
+  it("refuses two rankings for one prospect", () => {
     expect(() => decodeFindings([universe(), switchSignals([ranking(), ranking()])])).toThrow(/ranking/)
   })
 })
