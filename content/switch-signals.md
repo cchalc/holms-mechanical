@@ -78,9 +78,9 @@ Notes on the rows:
   says the MCL McGill name stays in Canada and announces no location or service change. The SEC
   note says the acquisition closed on 2026-08-13. A new owner can consolidate maintenance; nothing
   public says it has.
-- Job Bank posting pages returned HTTP 410 when fetched directly, so the posting dates above come
-  from search summaries of Job Bank. They are marked as paraphrases in the ledger, and each should
-  be checked on Job Bank before a call.
+- Three Job Bank pages fetched for leads that were not counted returned HTTP 410. The counted
+  postings were not fetched; their dates come from search summaries of Job Bank, are marked as
+  paraphrases in the ledger, and should be checked on Job Bank before a call.
 - Where a prospect posts more than one role, each posting is its own signal. Prospects with
   signals: seven.
 
@@ -177,8 +177,9 @@ outside the window are left out of the signal file and noted above.
 
 - Job Bank monthly CSV was not downloaded. Hiring was checked by name, so a posting from a
   prospect that did not surface in search will be missing.
-- The Job Bank posting pages fetched directly (three) returned HTTP 410. Posting dates come from
-  search summaries and are marked as paraphrase in the ledger.
+- The three Job Bank pages fetched directly were for uncounted leads and returned HTTP 410. The
+  counted postings were not fetched; their dates come from search summaries and are marked as
+  paraphrase in the ledger.
 - The Richmond 2026 licence PDF and the CVSE DIF finder could not be read. Surrey's licence dataset
   rendered its title only, so the new-tenant check was not completed.
 - The Surrey development layer has no date field, so development and permit signals were not placed.

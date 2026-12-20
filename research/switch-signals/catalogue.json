@@ -64,7 +64,7 @@
     ],
     "base_strength": 0.3,
     "window_months": 6,
-    "notes": "Detectable from Job Bank, which is open for these purposes. The monthly Job Bank CSV was not downloaded in this run. Postings were checked by name through search results, and most posting pages returned HTTP 410 when fetched directly, so dates come from search summaries and are marked paraphrase. Indeed and LinkedIn are barred by their terms, and aggregator pages were not counted."
+    "notes": "Detectable from Job Bank, which is open for these purposes. The monthly Job Bank CSV was not downloaded in this run. Postings were checked by name through search results. Posting pages were not fetched, so dates come from search summaries and are marked paraphrase. Indeed and LinkedIn are barred by their terms, and aggregator pages were not counted."
   },
   {
     "type": "in_house_mechanic_role",

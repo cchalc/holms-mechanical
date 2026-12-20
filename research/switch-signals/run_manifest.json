@@ -742,7 +742,7 @@
       "outcome": "success",
       "attempts": 1,
       "source_id": "src-jobbank-acme-employer",
-      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; direct fetch returned HTTP 410"
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; posting page not fetched"
     },
     {
       "step_id": "step-074",
@@ -753,7 +753,7 @@
       "outcome": "success",
       "attempts": 1,
       "source_id": "src-jobbank-supreme-chain",
-      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; direct fetch returned HTTP 410"
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; posting page not fetched"
     },
     {
       "step_id": "step-075",
@@ -764,7 +764,7 @@
       "outcome": "success",
       "attempts": 1,
       "source_id": "src-jobbank-kapa",
-      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; direct fetch returned HTTP 410"
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; posting page not fetched"
     },
     {
       "step_id": "step-076",
@@ -775,7 +775,7 @@
       "outcome": "success",
       "attempts": 1,
       "source_id": "src-jobbank-hap",
-      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; direct fetch returned HTTP 410"
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; posting page not fetched"
     },
     {
       "step_id": "step-077",
@@ -786,7 +786,7 @@
       "outcome": "success",
       "attempts": 1,
       "source_id": "src-jobbank-supersonic-employer",
-      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; direct fetch returned HTTP 410"
+      "note": "timing reconstructed: bracketed by timestamps taken before and after the batch; individual call times were not recorded; postings read from search summaries; posting page not fetched"
     },
     {
       "step_id": "step-078",
