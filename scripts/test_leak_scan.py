@@ -36,6 +36,19 @@ def run_scan(content: str, files: dict[str, str] | None = None) -> subprocess.Co
         )
 
 
+class FizzyTokenPattern(unittest.TestCase):
+    def test_flags_a_fizzy_personal_access_token(self) -> None:
+        token = "fizzy" + "_pat_" + "A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8S9t0"
+        result = run_scan(f"FIZZY_API_TOKEN={token}")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("possible credential", result.stdout)
+
+    def test_flags_a_fizzy_token_with_dashes_or_underscores(self) -> None:
+        token = "fizzy" + "_pat_" + "Ab3-de_fghijklmnopqrstuvwxyz0123"
+        result = run_scan(f"FIZZY_API_TOKEN={token}")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+
+
 class SkKeyPattern(unittest.TestCase):
     def test_flags_a_key_shaped_token(self) -> None:
         key = "s" + "k-" + "A1b2C3d4E5f6G7h8I9j0K1l2"
