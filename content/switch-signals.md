@@ -54,18 +54,18 @@ strong, the evidence grade behind each signal. It is not a prospect score; that 
 
 | Date (first seen or posted) | Subject | Type | Evidence | Source |
 | :--- | :--- | :--- | :--- | :--- |
-| 2026-06-29 | Kapa Logistics (prospect, Delta) | fleet_hiring: long haul driver | moderate | Job Bank posting, via search summary |
+| 2026-06-29 | Kapa Logistics (prospect, Delta) | fleet_hiring: long haul driver | weak | Job Bank posting, via search summary |
 | 2026-07-21 | Truck and trailer repair shop, Newton, Surrey (competitor, name not published) | competitor_sold_or_listed | weak, unconfirmed | DealStream listing (blocked) and Commercial Sutton listing (read) |
-| 2026-07-22 | Supreme Chain Logistics (prospect, Surrey) | fleet_hiring: transportation manager | moderate | Job Bank posting, via search summary |
-| 2026-08-01 | Acme Transport (prospect, Surrey) | in_house_mechanic_role: truck and trailer mechanic | moderate | Job Bank employer page, via search summary |
+| 2026-07-22 | Supreme Chain Logistics (prospect, Surrey) | fleet_hiring: transportation manager | weak | Job Bank posting, via search summary |
+| 2026-08-01 | Acme Transport (prospect, Surrey) | in_house_mechanic_role: truck and trailer mechanic | weak | Job Bank employer page, via search summary |
 | 2026-08-10 | MCL McGill Carriers (prospect, Delta) | prospect_ownership_change: agreed sale to Proficient Auto Logistics | strong | Company update (read); SEC filing note (read) |
-| 2026-08-17 | Supersonic Transport (prospect, Surrey) | fleet_hiring: long haul driver | moderate | Job Bank employer page, via search summary |
-| 2026-09-24 | Acme Transport (prospect, Surrey) | in_house_mechanic_role: truck and trailer mechanic | moderate | Job Bank employer page, via search summary |
-| 2026-10-28 | Kapa Logistics (prospect, Delta) | fleet_hiring: long haul driver | moderate | Job Bank posting, via search summary |
-| 2026-11-13 | Lenmark Trucklines (prospect, Surrey) | fleet_hiring: long haul driver | moderate | Job Bank employer page, via search summary |
-| 2026-11-19 | Supreme Chain Logistics (prospect, Surrey) | fleet_hiring: transportation manager | moderate | Job Bank posting, via search summary |
-| 2026-11-23 | HAP Trucking (prospect, Delta) | fleet_hiring: long haul driver, LMIA requested | moderate | Job Bank posting, via search summary |
-| 2026-12-15 | Supersonic Transport (prospect, Surrey) | fleet_hiring: long haul driver | moderate | Job Bank employer page, via search summary |
+| 2026-08-17 | Supersonic Transport (prospect, Surrey) | fleet_hiring: long haul driver | weak | Job Bank employer page, via search summary |
+| 2026-09-24 | Acme Transport (prospect, Surrey) | in_house_mechanic_role: truck and trailer mechanic | weak | Job Bank employer page, via search summary |
+| 2026-10-28 | Kapa Logistics (prospect, Delta) | fleet_hiring: long haul driver | weak | Job Bank posting, via search summary |
+| 2026-11-13 | Lenmark Trucklines (prospect, Surrey) | fleet_hiring: long haul driver | weak | Job Bank employer page, via search summary |
+| 2026-11-19 | Supreme Chain Logistics (prospect, Surrey) | fleet_hiring: transportation manager | weak | Job Bank posting, via search summary |
+| 2026-11-23 | HAP Trucking (prospect, Delta) | fleet_hiring: long haul driver, LMIA requested | weak | Job Bank posting, via search summary |
+| 2026-12-15 | Supersonic Transport (prospect, Surrey) | fleet_hiring: long haul driver | weak | Job Bank employer page, via search summary |
 
 Notes on the rows:
 

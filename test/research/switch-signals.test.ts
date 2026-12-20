@@ -246,6 +246,18 @@ describe("switch-signal ledger", () => {
     }
   })
 
+  it("scores each signal as its type's base strength times its weakest claim's grade factor", () => {
+    // strong 1.0, moderate 0.7, weak 0.4: the factors the scored signals already imply.
+    const factor: Record<string, number> = { strong: 1, moderate: 0.7, weak: 0.4 }
+    const base = new Map(catalogue.map((c) => [c.type, c.base_strength]))
+    const claimById = new Map(claims.map((c) => [String(c.claim_id), c]))
+    for (const s of signals) {
+      const grades = s.claim_ids.map((id) => factor[String(claimById.get(id)?.evidence_strength)] ?? Number.NaN)
+      const expected = (base.get(s.type) ?? Number.NaN) * Math.min(...grades)
+      assert.isTrue(Math.abs(s.strength - expected) < 1e-9, `${s.signal_id} strength ${s.strength}, expected ${expected}`)
+    }
+  })
+
   it("gives every probable customer a basis other than proximity, and a confidence level", () => {
     const claimIds = new Set(ids(claims, "claim_id"))
     for (const link of links) {
@@ -352,7 +364,7 @@ describe("switch-signal ledger", () => {
     assert.strictEqual(signals.filter((s) => s.type === "in_house_mechanic_role").length, 0)
   })
 
-  it.fails("grades every Job Bank claim weak, since it rests on search summaries", () => {
+  it("grades every Job Bank claim weak, since it rests on search summaries", () => {
     for (const claim of claims) {
       const cited = claim.cited_source_ids as ReadonlyArray<string>
       if (cited.some((id) => id.startsWith("src-jobbank-"))) {
