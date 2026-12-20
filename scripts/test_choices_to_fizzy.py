@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -55,6 +56,7 @@ class FakeFizzy:
         self.next_number = first_number
         self.calls: list[tuple] = []  # (method, path, payload, key)
         self.fail_on: str | None = None  # a call path tail to fail on, for crash tests
+        self.omit_location = False  # a create answer with no Location header
 
     def seed(self, number: int, title: str, tags: tuple[str, ...] = ()) -> None:
         self.cards[number] = {"title": title, "description": "", "tags": set(tags), "comments": []}
@@ -75,7 +77,8 @@ class FakeFizzy:
                 "tags": set(),
                 "comments": [],
             }
-            return 201, {"Location": f"{base}/cards/{number}"}, None
+            headers = {} if self.omit_location else {"Location": f"{base}/cards/{number}"}
+            return 201, headers, None
         match = re.fullmatch(rf"{re.escape(base)}/cards/(\d+)(/taggings|/comments)?", path)
         if match is None:
             raise AssertionError(f"unexpected call {method} {path}")
@@ -189,6 +192,10 @@ class DescriptionTests(unittest.TestCase):
         self.assertIn("&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; more", html)
         self.assertNotIn("<script>", html)
 
+    def test_not_now_says_not_now_in_the_description(self) -> None:
+        item = cf.load_catalogue()[NOT_NOW_ID]
+        self.assertIn("Client choice: Not now", cf.card_description(item, "not-now", ""))
+
     def test_discuss_and_no_issue(self) -> None:
         item = cf.load_catalogue()[PLAIN_ID]
         html = cf.card_description(item, "discuss", "")
@@ -300,11 +307,21 @@ class CheckSheetTests(ChoicesTestCase):
         self.assertEqual(answers, {PROCEED_ID: {"choice": "proceed", "note": None}})
         self.assertEqual(unknown, ["not-a-real-id"])
 
-    def test_proto_key_is_unknown_and_skipped(self) -> None:
+    def test_proto_key_refuses_the_sheet(self) -> None:
         raw = json.loads('{"version": 1, "entries": {"__proto__": {"choice": "proceed"}}}')
-        answers, unknown = cf.check_sheet(raw, self.catalogue())
-        self.assertEqual(answers, {})
-        self.assertEqual(unknown, ["__proto__"])
+        with self.assertRaisesRegex(cf.Fail, "initiative id"):
+            cf.check_sheet(raw, self.catalogue())
+
+    def test_non_kebab_ids_refuse_the_sheet(self) -> None:
+        for key in ("Mkt_Reels", "mkt reels", "mkt--reels", "-mkt", "mkt-"):
+            raw = {"version": 1, "entries": {key: {"choice": "discuss"}}}
+            with self.subTest(key=key), self.assertRaises(cf.Fail):
+                cf.check_sheet(raw, self.catalogue())
+
+    def test_lone_surrogate_note_is_refused(self) -> None:
+        raw = {"version": 1, "entries": {PLAIN_ID: {"choice": "proceed", "note": "bad \ud800 text"}}}
+        with self.assertRaises(cf.Fail):
+            cf.check_sheet(raw, self.catalogue())
 
     def test_unknown_choice_is_refused_even_for_an_unknown_id(self) -> None:
         raw = {"version": 1, "entries": {"not-a-real-id": {"choice": "maybe"}}}
@@ -461,7 +478,8 @@ class NotNowTests(ChoicesTestCase):
         card = self.fizzy.cards[42]
         self.assertEqual(card["tags"], {"choice-not-now", "project-room"})
         self.assertEqual(card["comments"], ["<p>Client marked Not now</p>"])
-        self.assertEqual(self.fizzy.cards[42]["title"], "x")  # not-now does not rewrite the card
+        self.assertEqual(self.fizzy.cards[42]["title"], cf.load_catalogue()[NOT_NOW_ID]["title"])
+        self.assertIn("Client choice: Not now", self.fizzy.cards[42]["description"])
 
         self.sync_main([sheet])  # a second sync adds no second comment
         self.assertEqual(len(self.fizzy.cards[42]["comments"]), 1)
@@ -525,12 +543,18 @@ class SkipReportTests(ChoicesTestCase):
         self.assertIn("not-a-real-id", self.out.getvalue())
         self.assertEqual(list(json.loads(self.map_path.read_text(encoding="utf-8"))), [PLAIN_ID])
 
-    def test_hostile_proto_key_is_reported_and_creates_nothing(self) -> None:
+    def test_hostile_proto_key_refuses_and_creates_nothing(self) -> None:
         path = self.dir / "proto.json"
         path.write_text('{"version": 1, "entries": {"__proto__": {"choice": "proceed"}}}', encoding="utf-8")
-        self.assertEqual(self.run_main(["--dry-run", str(path)]), 0)
-        self.assertIn("__proto__", self.out.getvalue())
+        self.assertEqual(self.run_main(["--dry-run", str(path)]), 1)
+        self.assertIn("initiative id", self.err.getvalue())
         self.assertEqual(self.fizzy.calls, [])
+
+    def test_lone_surrogate_note_makes_no_post_on_a_real_run(self) -> None:
+        path = self.sheet_file({PROCEED_ID: {"choice": "proceed", "note": "bad \ud800 text"}})
+        self.assertEqual(self.sync_main([path]), 1)
+        self.assertEqual(self.fizzy.calls, [])
+        self.assertEqual(json.loads(self.map_path.read_text(encoding="utf-8")), {})
 
     def test_unknown_choice_refuses_the_whole_sheet(self) -> None:
         code = self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}, PLAIN_ID: {"choice": "maybe"}})])
@@ -633,6 +657,202 @@ class ApiTests(ChoicesTestCase):
         message = self.err.getvalue()
         self.assertNotIn(ACCOUNT, message)
         self.assertNotIn(TOKEN, message)
+
+
+# --- items from the review: delivery, redaction, tokens, and the mutants that must die ----
+
+
+class RealApiTestCase(ChoicesTestCase):
+    """Runs the real api() against a urlopen stand-in, with the honoured-key state reset."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        patch = mock.patch.object(cf, "api", REAL_API)
+        patch.start()
+        self.addCleanup(patch.stop)
+        cf._KEY_HONORED[:] = [False]
+
+
+class Router:
+    """A urlopen stand-in. GET and PUT answer from the card's tags; POSTs follow a script.
+
+    A script step is a status code (raised as an HTTP error), an exception to raise, a FakeResponse
+    to return, or None for the normal success answer.
+    """
+
+    def __init__(self, post_script=(), tags=(), honored: bool = False) -> None:
+        self.post_script = list(post_script)
+        self.tags = list(tags)
+        self.honored = honored
+        self.calls: list[tuple[str, str]] = []
+        self.post_keys: list[str | None] = []
+        self.auth: str | None = None
+
+    def posts(self, tail: str = "") -> list[tuple[str, str]]:
+        return [c for c in self.calls if c[0] == "POST" and c[1].endswith(tail)]
+
+    def __call__(self, req, timeout=None):
+        method = req.get_method()
+        path = req.full_url[len(cf.BASE):]
+        self.calls.append((method, path))
+        self.auth = req.get_header("Authorization")
+        if method == "GET":
+            headers = {"Idempotency-Key-Honored": "?1"} if self.honored else {}
+            return FakeResponse(200, headers, json.dumps({"number": 42, "tags": self.tags}).encode())
+        if method == "PUT":
+            return FakeResponse(200, {}, b"{}")
+        self.post_keys.append(req.get_header("Idempotency-key"))
+        step = self.post_script.pop(0) if self.post_script else None
+        if isinstance(step, int):
+            raise http_error(step)
+        if isinstance(step, BaseException):
+            raise step
+        if isinstance(step, FakeResponse):
+            return step
+        return FakeResponse(201, {"Location": f"/{ACCOUNT}/cards/101"}, b"{}")
+
+
+class DeliveryTests(RealApiTestCase):
+    """Item 1 and 4: a write whose answer was lost is not sent again unless the server keeps keys."""
+
+    def test_502_on_create_makes_one_post_and_fails_clearly(self) -> None:
+        router = Router(post_script=[502])
+        with mock.patch("urllib.request.urlopen", router):
+            code = self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}})])
+        self.assertEqual(code, 1)
+        self.assertEqual(len(router.posts("/cards")), 1)
+        self.assertIn("may have gone through", self.err.getvalue())
+
+    def test_502_on_toggle_makes_one_post_and_names_the_card(self) -> None:
+        self.write_map({DISCUSS_ID: {"card_number": 42, "note_sha": ""}})
+        router = Router(post_script=[502], tags=())
+        with mock.patch("urllib.request.urlopen", router):
+            code = self.sync_main([self.sheet_file({DISCUSS_ID: {"choice": "discuss"}})])
+        self.assertEqual(code, 1)
+        self.assertEqual(len(router.posts("/taggings")), 1)
+        self.assertIn("check card 42", self.err.getvalue())
+
+    def test_502_on_comment_makes_one_post_and_names_the_card(self) -> None:
+        self.write_map({PROCEED_ID: {"card_number": 42, "note_sha": digest("old")}})
+        router = Router(post_script=[502], tags=("choice-proceed", "project-room"))
+        with mock.patch("urllib.request.urlopen", router):
+            code = self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed", "note": "new"}})])
+        self.assertEqual(code, 1)
+        self.assertEqual(len(router.posts("/comments")), 1)
+        self.assertIn("check card 42", self.err.getvalue())
+
+    def test_502_is_retried_only_when_the_server_said_it_keeps_keys(self) -> None:
+        self.write_map({DISCUSS_ID: {"card_number": 42, "note_sha": ""}})
+        router = Router(post_script=[502], tags=(), honored=True)
+        with mock.patch("urllib.request.urlopen", router):
+            code = self.sync_main([self.sheet_file({DISCUSS_ID: {"choice": "discuss"}})])
+        self.assertEqual(code, 0)
+        self.assertEqual(len(router.posts("/taggings")), 3)  # one failed, its retry, and the second toggle
+        self.assertEqual(router.post_keys[0], router.post_keys[1])
+
+    def test_429_is_still_retried_without_the_header(self) -> None:
+        self.write_map({DISCUSS_ID: {"card_number": 42, "note_sha": ""}})
+        router = Router(post_script=[429], tags=())
+        with mock.patch("urllib.request.urlopen", router):
+            code = self.sync_main([self.sheet_file({DISCUSS_ID: {"choice": "discuss"}})])
+        self.assertEqual(code, 0)
+        self.assertEqual(len(router.posts("/taggings")), 3)
+
+    def test_timeout_on_create_says_the_card_may_already_exist(self) -> None:
+        router = Router(post_script=[urllib.error.URLError("timed out")])
+        with mock.patch("urllib.request.urlopen", router):
+            code = self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}})])
+        self.assertEqual(code, 1)
+        self.assertEqual(len(router.posts("/cards")), 1)
+        self.assertIn("may already exist", self.err.getvalue())
+        self.assertIn("check the board before re-running", self.err.getvalue())
+
+
+class TokenTests(RealApiTestCase):
+    """Item 3: a token with a stray carriage return is stripped, and never printed in a failure."""
+
+    def test_a_token_with_a_trailing_return_is_stripped(self) -> None:
+        router = Router()
+        with mock.patch.dict(os.environ, {"FIZZY_API_TOKEN": TOKEN + "\r"}), mock.patch(
+            "urllib.request.urlopen", router
+        ):
+            code = self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}})])
+        self.assertEqual(code, 0)
+        self.assertEqual(router.auth, f"Bearer {TOKEN}")
+
+    def test_a_bad_header_error_never_prints_the_token(self) -> None:
+        def bad_header(req, timeout=None):
+            raise ValueError(f"Invalid header value b'Bearer {TOKEN}\\r'")
+
+        with mock.patch("urllib.request.urlopen", bad_header):
+            with self.assertRaises(cf.Fail) as caught:
+                REAL_API("GET", f"/{ACCOUNT}/cards/9", TOKEN + "\r")
+        self.assertNotIn(TOKEN, str(caught.exception))
+
+    def test_a_dropped_connection_is_a_clean_failure(self) -> None:
+        def dropped(req, timeout=None):
+            raise http.client.RemoteDisconnected("gone")
+
+        with mock.patch("urllib.request.urlopen", dropped):
+            with self.assertRaises(cf.Fail):
+                REAL_API("GET", f"/{ACCOUNT}/cards/9", TOKEN)
+
+
+class MutantKillerTests(RealApiTestCase):
+    """Item 6: each test fails when one named piece of the code is removed or moved."""
+
+    def test_urls_in_error_bodies_are_redacted(self) -> None:  # (A) redact() without its URL rule
+        def refuse(req, timeout=None):
+            raise http_error(400, b"see https://example.com/private/path for details")
+
+        with mock.patch("urllib.request.urlopen", refuse):
+            self.assertEqual(self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}})]), 1)
+        self.assertNotIn("https://", self.err.getvalue())
+        self.assertIn("<url>", self.err.getvalue())
+
+    def test_a_failed_comment_keeps_the_old_note_digest(self) -> None:  # (B) map saved before the comment
+        self.write_map({PROCEED_ID: {"card_number": 42, "note_sha": digest("old")}})
+        router = Router(post_script=[502], tags=("choice-proceed", "project-room"))
+        with mock.patch("urllib.request.urlopen", router):
+            self.assertEqual(self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed", "note": "new"}})]), 1)
+        saved = json.loads(self.map_path.read_text(encoding="utf-8"))
+        self.assertEqual(saved[PROCEED_ID]["note_sha"], digest("old"))
+
+    def test_not_now_comments_before_the_tag_toggles(self) -> None:  # (C) comment moved after the toggles
+        self.fizzy_fake_for_mutants()
+        self.fizzy.fail_on = "/taggings"
+        self.fizzy.seed(42, "x", ("choice-proceed", "project-room"))
+        self.write_map({NOT_NOW_ID: {"card_number": 42, "note_sha": ""}})
+        self.sync_main([self.sheet_file({NOT_NOW_ID: {"choice": "not-now"}})])
+        self.assertEqual(self.fizzy.cards[42]["comments"], ["<p>Client marked Not now</p>"])
+
+    def test_a_cleared_note_adds_no_comment(self) -> None:  # (D) note_changed without the bool(note) guard
+        self.fizzy_fake_for_mutants()
+        self.fizzy.seed(42, "x", ("choice-proceed", "project-room"))
+        self.write_map({PROCEED_ID: {"card_number": 42, "note_sha": digest("old")}})
+        self.assertEqual(self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}})]), 0)
+        self.assertEqual(self.fizzy.cards[42]["comments"], [])
+
+    def test_a_boolean_version_is_refused(self) -> None:  # (E) version: true accepted
+        with self.assertRaises(cf.Fail):
+            cf.check_sheet({"version": True, "entries": {}}, cf.load_catalogue())
+
+    def test_a_create_without_a_location_is_refused_and_recorded_nowhere(self) -> None:  # (F)
+        self.fizzy_fake_for_mutants()
+        self.fizzy.omit_location = True
+        self.assertEqual(self.sync_main([self.sheet_file({PROCEED_ID: {"choice": "proceed"}})]), 1)
+        self.assertIn("Location", self.err.getvalue())
+        self.assertEqual(json.loads(self.map_path.read_text(encoding="utf-8")), {})
+
+    def fizzy_fake_for_mutants(self) -> None:
+        patch = mock.patch.object(cf, "api", self.fake_api)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.fake_api = FakeFizzy()
+        self.fizzy = self.fake_api
 
 
 if __name__ == "__main__":
