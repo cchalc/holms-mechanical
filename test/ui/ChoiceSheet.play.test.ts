@@ -128,6 +128,46 @@ describe("choose screen", () => {
         yield* play.expect(Locator.text("Loaded your choices from the link")).toExist()
       })))
 
+  it.effect("saves a link opened with nothing saved", () =>
+    onChoose(`${CHOOSE}#${Sheet.encode(reels)}`, {}, (ctx) =>
+      Effect.gen(function*() {
+        yield* ctx.mount()
+        assert.strictEqual(ctx.map.get(STORE_KEY), Sheet.encode(reels))
+      })))
+
+  it.effect("does not ask when the link equals the saved choices", () =>
+    onChoose(`${CHOOSE}#${Sheet.encode(reels)}`, { [STORE_KEY]: Sheet.encode(reels) }, (ctx) =>
+      Effect.gen(function*() {
+        const play = yield* ctx.mount()
+        yield* play.expect(alertDialog).toBeAbsent()
+        yield* play.expect(radio("mkt-reels", "Proceed")).toHaveAttribute("aria-checked", "true")
+      })))
+
+  it.effect("a bad hash with nothing saved is cleared from the address bar", () =>
+    onChoose(`${CHOOSE}#v1.not-a-sheet!`, {}, (ctx) =>
+      Effect.gen(function*() {
+        yield* ctx.mount()
+        const router = yield* Router.Router
+        assert.strictEqual(router.location().hash, "")
+        assert.strictEqual(ctx.map.get(STORE_KEY), "")
+      })))
+
+  it.effect("stays under the site's base path after a choice", () =>
+    Effect.gen(function*() {
+      AppRoute.setBase("/holms-mechanical")
+      return yield* onChoose(`/holms-mechanical${CHOOSE}`, {}, (ctx) =>
+        Effect.gen(function*() {
+          const play = yield* ctx.mount()
+          yield* play.click(radio("mkt-reels", "Proceed"))
+          const router = yield* Router.Router
+          const proceed = Sheet.set(Sheet.empty(), "mkt-reels", "proceed")
+          assert.strictEqual(router.location().url, `/holms-mechanical${CHOOSE}#${Sheet.encode(proceed)}`)
+          assert.strictEqual(router.location().route._tag, "ProjectSection")
+          yield* play.click(button("Copy share link"))
+          assert.strictEqual(ctx.copied[0]?.path, `/holms-mechanical${CHOOSE}`)
+        }))
+    }).pipe(Effect.ensuring(Effect.sync(() => AppRoute.setBase(""))))),
+
   it.effect("asks before a differing link replaces the saved choices", () =>
     onChoose(`${CHOOSE}#${Sheet.encode(reels)}`, { [STORE_KEY]: Sheet.encode(board) }, (ctx) =>
       Effect.gen(function*() {
