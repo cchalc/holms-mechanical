@@ -129,6 +129,8 @@ const settleSave = (cell: Cell): void => {
 // A mount of the screen: the load reports what the browser holds, and a differing link is answered with the
 // given decision. Every mount settles the save it causes, so the state after each step is settled.
 const mount = (cell: Cell, link: string | null, decision: Decision | null): void => {
+  // The browser opened this hash: it is in the address bar until the screen rewrites it.
+  if (link !== null) cell.hash = link
   cell.story = Story.start(ChoiceSheet, { initiatives })
   cell.story.send(ChoiceMessage.Loaded({ link, saved: cell.store === "" ? null : cell.store }))
   if (cell.story.model.ask !== null) {

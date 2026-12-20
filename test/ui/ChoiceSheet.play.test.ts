@@ -152,8 +152,9 @@ describe("choose screen", () => {
         assert.strictEqual(ctx.map.get(STORE_KEY), "")
       })))
 
-  it.effect("stays under the site's base path after a choice", () =>
-    Effect.gen(function*() {
+  it.effect("stays under the site's base path after a choice", () => {
+    const previous = AppRoute.base()
+    return Effect.gen(function*() {
       AppRoute.setBase("/holms-mechanical")
       return yield* onChoose(`/holms-mechanical${CHOOSE}`, {}, (ctx) =>
         Effect.gen(function*() {
@@ -167,7 +168,8 @@ describe("choose screen", () => {
           yield* play.click(button("Copy share link"))
           assert.strictEqual(ctx.copied[0]?.path, `/holms-mechanical${CHOOSE}`)
         }))
-    }).pipe(Effect.ensuring(Effect.sync(() => AppRoute.setBase(""))))),
+    }).pipe(Effect.ensuring(Effect.sync(() => AppRoute.setBase(previous))))
+  }),
 
   it.effect("asks before a differing link replaces the saved choices", () =>
     onChoose(`${CHOOSE}#${Sheet.encode(reels)}`, { [STORE_KEY]: Sheet.encode(board) }, (ctx) =>
