@@ -67,6 +67,7 @@ a.project-card:hover { background: var(--pale); }
 /* The site chrome above the room (Layout's header and page list). It is styled only while a room page is
    mounted: the selector needs the room inside the site, so it stops applying the moment the room is gone.
    The links stay in the DOM and in the accessibility tree; only their presentation changes. */
+.site:has(.project) { --navy: #0a0094; --yellow: #ffc836; --ink: #111827; --white: #ffffff; --line: 2px solid #111827; }
 .site:has(.project) > .site-header { background: var(--white); color: var(--ink); border-bottom: var(--line); padding: .5rem 1.25rem; font-family: Poppins, "Segoe UI", Helvetica, Arial, sans-serif; }
 .site:has(.project) > .site-header .site-title { display: inline-block; color: var(--navy); font-weight: 700; text-decoration: none; margin-right: 1rem; font-size: .95rem; }
 .site:has(.project) > .site-header .nav-list { display: flex; flex-wrap: wrap; gap: .15rem .7rem; list-style: none; margin: .35rem 0 0; padding: 0; }

@@ -1635,9 +1635,9 @@ oracleProperty<ReservedHistory, boolean, ReservedHistory>({
   law: {
     statement: "For every slug, the reserved-slug test is true exactly for `findings` and `project`, the slugs that no content file may use.",
     authority:
-      "Decided by Christopher Chalcraft (cchalc), 2026-12-20: \"findings\" is a reserved slug: no content file may use it. Slugs are case-sensitive (routes/case-sensitive-slugs), so `Findings` is not reserved by this law.",
+      "Decided by Christopher Chalcraft (cchalc), 2026-12-20: \"findings\" is a reserved slug: no content file may use it. Decided by Christopher Chalcraft (cchalc), 2026-12-20, for the Project room: \"For every path in the client-app route table, the server returns 200, the page has exactly one canonical link and one h1, and the nav links to it. Its name is a reserved slug, and unknown paths under it return 404.\" So `project` is reserved too. Slugs are case-sensitive (routes/case-sensitive-slugs), so `Findings` and `Project` are not reserved by this law.",
     limits:
-      "The model restates the predicate's one name, so this law checks only that the predicate names exactly that slug. The guard against a content file is the loader's check, `toEntry` in src/content/Content.ts, which reads files with import.meta.glob and so is not driven here. test/content/Content.test.ts drives `toEntry` on a fixture module: a file named findings throws the reserved-slug message, and no file is written into content/."
+      "The model restates the predicate's one name, so this law checks only that the predicate names exactly that slug. It names both reserved slugs, `findings` and `project`. The guard against a content file is the loader's check, `toEntry` in src/content/Content.ts, which reads files with import.meta.glob and so is not driven here. test/content/Content.test.ts drives `toEntry` on a fixture module: a file named findings throws the reserved-slug message, and no file is written into content/."
   },
   histories: {
     arbitrary: fc.record({ slug: fc.constantFrom("findings", "project", "Findings", "Project", "findings-2", "projects", "finding", "index", "a", "") }),
