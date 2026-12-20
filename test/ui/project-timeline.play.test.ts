@@ -16,7 +16,7 @@ layer(playLayer)("project timeline", (it) => {
     Effect.gen(function*() {
       const total = projectData.timeline.length
       const research = filterTimeline(projectData.timeline, ["research"]).length
-      const play = yield* HtmlPlay.make(ProjectPage, { section: "timeline" as const })
+      const play = yield* HtmlPlay.make(ProjectPage, { section: "timeline" as const, data: projectData })
       yield* play.expect(Locator.tag("h1")).toHaveCount(1)
       yield* play.expect(Locator.text(`Showing ${total} of ${total} events.`)).toExist()
 
@@ -33,7 +33,7 @@ layer(playLayer)("project timeline", (it) => {
       const pair = filterTimeline(projectData.timeline, ["research", "marketing"])
       const first = pair[0]
       if (first === undefined) throw new Error("the research and marketing lanes have no events")
-      const play = yield* HtmlPlay.make(ProjectPage, { section: "timeline" as const })
+      const play = yield* HtmlPlay.make(ProjectPage, { section: "timeline" as const, data: projectData })
       yield* play.click(HtmlLocator.role("button", { name: /^Research/ }))
       yield* play.click(HtmlLocator.role("button", { name: /^Marketing/ }))
       yield* play.expect(Locator.text(`Showing ${pair.length} of ${total} events.`)).toExist()

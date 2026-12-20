@@ -13,7 +13,7 @@ const escape = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\
 layer(playLayer)("project workstreams", (it) => {
   it.effect("selects the first lane first, and a clicked tab selects its own panel", () =>
     Effect.gen(function*() {
-      const play = yield* HtmlPlay.make(ProjectPage, { section: "workstreams" as const })
+      const play = yield* HtmlPlay.make(ProjectPage, { section: "workstreams" as const, data: projectData })
       yield* play.expect(Locator.tag("h1")).toHaveCount(1)
       yield* play.expect(HtmlLocator.role("tab")).toHaveCount(5)
       yield* play.expect(HtmlLocator.role("heading", { name: "Research" })).toExist()
@@ -32,7 +32,7 @@ layer(playLayer)("project workstreams", (it) => {
       const page = research?.pages[0]
       const decision = research?.decisions[0]
       if (page === undefined || decision === undefined) throw new Error("research has no page or no decision")
-      const play = yield* HtmlPlay.make(ProjectPage, { section: "workstreams" as const })
+      const play = yield* HtmlPlay.make(ProjectPage, { section: "workstreams" as const, data: projectData })
       // Research is the first lane, so its panel is open on load.
       yield* play.expect(HtmlLocator.role("link", { name: new RegExp(`^${escape(page.title)}`) })).toExist()
       yield* play.expect(Locator.text(decision.title)).toExist()

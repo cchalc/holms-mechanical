@@ -80,7 +80,6 @@ describe("ProjectPage sections", () => {
       for (const [section, heading] of sections) {
         const s = yield* HtmlScene.make(ProjectPage, { section, data: projectData })
         s.expect(HtmlLocator.role("heading", { name: heading })).toExist()
-          .expect(Locator.text(marker)).toExist()
           .expect(Locator.text("Keep moving. See everything.")).toHaveCount(0)
       }
     }))

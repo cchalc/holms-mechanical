@@ -23,7 +23,7 @@ layer(playLayer)("project decisions", (it) => {
       const rejected = chain.options.filter((option) => option.verdict === "rejected").length
       const asOf = projectData.asOf.slice(0, 10)
 
-      const play = yield* HtmlPlay.make(ProjectPage, { section: "decisions" as const })
+      const play = yield* HtmlPlay.make(ProjectPage, { section: "decisions" as const, data: projectData })
       yield* play.expect(Locator.tag("h1")).toHaveCount(1)
       yield* play.expect(HtmlLocator.role("heading", { name: "How the agents work" })).toExist()
       yield* play.expect(HtmlLocator.role("list", { name: "The path through the decision graph" })).toExist()
