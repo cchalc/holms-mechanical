@@ -1,0 +1,1723 @@
+[
+  {
+    "prospect_id": "fp-r-s-gill-express",
+    "name": "R S Gill Express",
+    "area": "Tilbury",
+    "sector": "Trucking and freight",
+    "address": "7583 Vantage Place, Delta, BC",
+    "location": {
+      "lat": 49.1403,
+      "lon": -123.0087
+    },
+    "distance_km": 0.2,
+    "fleet_size": {
+      "min": 31,
+      "max": 31,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-r-s-gill-express-identity",
+      "cl-r-s-gill-express-location",
+      "cl-r-s-gill-express-distance",
+      "cl-r-s-gill-express-fleet",
+      "cl-r-s-gill-express-vehicles",
+      "cl-r-s-gill-express-cvse",
+      "cl-r-s-gill-express-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-pjb-mechanical-plumbing-heating-and-cooling",
+    "name": "PJB Mechanical Plumbing, Heating and Cooling",
+    "area": "Tilbury",
+    "sector": "Plumbing, heating and service trades",
+    "address": "Unit 108, 7402 Progress Way, Delta, BC",
+    "location": {
+      "lat": 49.134,
+      "lon": -123.0185
+    },
+    "distance_km": 1.4,
+    "fleet_size": {
+      "min": 3,
+      "max": 15,
+      "confidence": "low"
+    },
+    "vehicle_types": [
+      "service vans",
+      "vac trucks"
+    ],
+    "cvse_likelihood": "medium",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-pjb-mechanical-plumbing-heating-and-cooling-identity",
+      "cl-pjb-mechanical-plumbing-heating-and-cooling-location",
+      "cl-pjb-mechanical-plumbing-heating-and-cooling-distance",
+      "cl-pjb-mechanical-plumbing-heating-and-cooling-fleet",
+      "cl-pjb-mechanical-plumbing-heating-and-cooling-vehicles",
+      "cl-pjb-mechanical-plumbing-heating-and-cooling-cvse",
+      "cl-pjb-mechanical-plumbing-heating-and-cooling-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-marpole-transport",
+    "name": "Marpole Transport",
+    "area": "Tilbury",
+    "sector": "Trucking and freight",
+    "address": "7086 Brown Street, Delta, BC",
+    "location": {
+      "lat": 49.1312,
+      "lon": -123.0151
+    },
+    "distance_km": 1.5,
+    "fleet_size": {
+      "min": 24,
+      "max": 24,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-marpole-transport-identity",
+      "cl-marpole-transport-location",
+      "cl-marpole-transport-distance",
+      "cl-marpole-transport-fleet",
+      "cl-marpole-transport-vehicles",
+      "cl-marpole-transport-cvse",
+      "cl-marpole-transport-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-bobell-express",
+    "name": "Bobell Express",
+    "area": "Tilbury",
+    "sector": "Trucking and freight",
+    "address": "7086 Brown Street, Delta, BC",
+    "location": {
+      "lat": 49.1312,
+      "lon": -123.0151
+    },
+    "distance_km": 1.5,
+    "fleet_size": {
+      "min": 22,
+      "max": 22,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-bobell-express-identity",
+      "cl-bobell-express-location",
+      "cl-bobell-express-distance",
+      "cl-bobell-express-fleet",
+      "cl-bobell-express-vehicles",
+      "cl-bobell-express-cvse",
+      "cl-bobell-express-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-hap-trucking",
+    "name": "HAP Trucking",
+    "area": "Tilbury",
+    "sector": "Container drayage and trucking",
+    "address": "7954 Webster Road, Delta, BC",
+    "location": {
+      "lat": 49.1473,
+      "lon": -122.9942
+    },
+    "distance_km": 1.6,
+    "fleet_size": {
+      "min": 95,
+      "max": 95,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-hap-trucking-identity",
+      "cl-hap-trucking-location",
+      "cl-hap-trucking-distance",
+      "cl-hap-trucking-fleet",
+      "cl-hap-trucking-vehicles",
+      "cl-hap-trucking-cvse",
+      "cl-hap-trucking-existing-screen",
+      "cl-hap-trucking-deltaport-link"
+    ]
+  },
+  {
+    "prospect_id": "fp-kapa-logistics",
+    "name": "Kapa Logistics",
+    "area": "Tilbury",
+    "sector": "Trucking and freight",
+    "address": "7954 Webster Road, Delta, BC",
+    "location": {
+      "lat": 49.1473,
+      "lon": -122.9942
+    },
+    "distance_km": 1.6,
+    "fleet_size": {
+      "min": 17,
+      "max": 17,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-kapa-logistics-identity",
+      "cl-kapa-logistics-location",
+      "cl-kapa-logistics-distance",
+      "cl-kapa-logistics-fleet",
+      "cl-kapa-logistics-vehicles",
+      "cl-kapa-logistics-cvse",
+      "cl-kapa-logistics-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-thunder-bal-distributors",
+    "name": "Thunder Bal Distributors",
+    "area": "Tilbury",
+    "sector": "Trucking and freight",
+    "address": "7954 Webster Road, Delta, BC",
+    "location": {
+      "lat": 49.1473,
+      "lon": -122.9942
+    },
+    "distance_km": 1.6,
+    "fleet_size": {
+      "min": 24,
+      "max": 24,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-thunder-bal-distributors-identity",
+      "cl-thunder-bal-distributors-location",
+      "cl-thunder-bal-distributors-distance",
+      "cl-thunder-bal-distributors-fleet",
+      "cl-thunder-bal-distributors-vehicles",
+      "cl-thunder-bal-distributors-cvse",
+      "cl-thunder-bal-distributors-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-blue-trans-logistics",
+    "name": "Blue Trans Logistics",
+    "area": "Tilbury",
+    "sector": "Trucking and freight",
+    "address": "6901 72 Street, Delta, BC",
+    "location": {
+      "lat": 49.1288,
+      "lon": -123.0265
+    },
+    "distance_km": 2.5,
+    "fleet_size": {
+      "min": 20,
+      "max": 20,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-blue-trans-logistics-identity",
+      "cl-blue-trans-logistics-location",
+      "cl-blue-trans-logistics-distance",
+      "cl-blue-trans-logistics-fleet",
+      "cl-blue-trans-logistics-vehicles",
+      "cl-blue-trans-logistics-cvse",
+      "cl-blue-trans-logistics-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-blue-land-transportation",
+    "name": "Blue Land Transportation",
+    "area": "Tilbury",
+    "sector": "Trucking and freight",
+    "address": "6901 72 Street, Delta, BC",
+    "location": {
+      "lat": 49.1288,
+      "lon": -123.0265
+    },
+    "distance_km": 2.5,
+    "fleet_size": {
+      "min": 20,
+      "max": 20,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-blue-land-transportation-identity",
+      "cl-blue-land-transportation-location",
+      "cl-blue-land-transportation-distance",
+      "cl-blue-land-transportation-fleet",
+      "cl-blue-land-transportation-vehicles",
+      "cl-blue-land-transportation-cvse",
+      "cl-blue-land-transportation-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-gulzar-transport",
+    "name": "Gulzar Transport",
+    "area": "Tilbury",
+    "sector": "Trucking and freight",
+    "address": "8760 River Road, Delta, BC",
+    "location": {
+      "lat": 49.1523,
+      "lon": -122.9805
+    },
+    "distance_km": 3.1,
+    "fleet_size": {
+      "min": 67,
+      "max": 67,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-gulzar-transport-identity",
+      "cl-gulzar-transport-location",
+      "cl-gulzar-transport-distance",
+      "cl-gulzar-transport-fleet",
+      "cl-gulzar-transport-vehicles",
+      "cl-gulzar-transport-cvse",
+      "cl-gulzar-transport-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-triple-s-logistics",
+    "name": "Triple S Logistics",
+    "area": "Tilbury",
+    "sector": "Trucking and freight",
+    "address": "8760 River Road, Delta, BC",
+    "location": {
+      "lat": 49.1523,
+      "lon": -122.9805
+    },
+    "distance_km": 3.1,
+    "fleet_size": {
+      "min": 36,
+      "max": 36,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-triple-s-logistics-identity",
+      "cl-triple-s-logistics-location",
+      "cl-triple-s-logistics-distance",
+      "cl-triple-s-logistics-fleet",
+      "cl-triple-s-logistics-vehicles",
+      "cl-triple-s-logistics-cvse",
+      "cl-triple-s-logistics-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-pillars-stryder-transport",
+    "name": "Pillars-Stryder Transport",
+    "area": "East Richmond",
+    "sector": "Trucking and freight",
+    "address": "7271 Nelson Road, Richmond, BC",
+    "location": {
+      "lat": 49.164,
+      "lon": -123.0128
+    },
+    "distance_km": 3.5,
+    "fleet_size": {
+      "min": 177,
+      "max": 177,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-pillars-stryder-transport-identity",
+      "cl-pillars-stryder-transport-location",
+      "cl-pillars-stryder-transport-distance",
+      "cl-pillars-stryder-transport-fleet",
+      "cl-pillars-stryder-transport-vehicles",
+      "cl-pillars-stryder-transport-cvse",
+      "cl-pillars-stryder-transport-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-stryder-motorfreight",
+    "name": "Stryder Motorfreight Canada",
+    "area": "East Richmond",
+    "sector": "Trucking and freight",
+    "address": "7271 Nelson Road, Richmond, BC",
+    "location": {
+      "lat": 49.164,
+      "lon": -123.0128
+    },
+    "distance_km": 3.5,
+    "fleet_size": {
+      "min": 20,
+      "max": 20,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-stryder-motorfreight-identity",
+      "cl-stryder-motorfreight-location",
+      "cl-stryder-motorfreight-distance",
+      "cl-stryder-motorfreight-fleet",
+      "cl-stryder-motorfreight-vehicles",
+      "cl-stryder-motorfreight-cvse",
+      "cl-stryder-motorfreight-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-pacific-blue-cold-storage",
+    "name": "Pacific Blue Cold Storage",
+    "area": "Tilbury",
+    "sector": "Cold storage and warehousing",
+    "address": "9076 River Road, Delta, BC",
+    "location": {
+      "lat": 49.1545,
+      "lon": -122.9715
+    },
+    "distance_km": 3.9,
+    "fleet_size": {
+      "min": 20,
+      "max": 20,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-pacific-blue-cold-storage-identity",
+      "cl-pacific-blue-cold-storage-location",
+      "cl-pacific-blue-cold-storage-distance",
+      "cl-pacific-blue-cold-storage-fleet",
+      "cl-pacific-blue-cold-storage-vehicles",
+      "cl-pacific-blue-cold-storage-cvse",
+      "cl-pacific-blue-cold-storage-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-bronco-transportation-systems",
+    "name": "Bronco Transportation Systems",
+    "area": "Tilbury",
+    "sector": "Trucking and freight",
+    "address": "9076 River Road, Delta, BC",
+    "location": {
+      "lat": 49.1545,
+      "lon": -122.9715
+    },
+    "distance_km": 3.9,
+    "fleet_size": {
+      "min": 25,
+      "max": 25,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-bronco-transportation-systems-identity",
+      "cl-bronco-transportation-systems-location",
+      "cl-bronco-transportation-systems-distance",
+      "cl-bronco-transportation-systems-fleet",
+      "cl-bronco-transportation-systems-vehicles",
+      "cl-bronco-transportation-systems-cvse",
+      "cl-bronco-transportation-systems-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-sistema-transport",
+    "name": "Sistema Transport",
+    "area": "Ladner",
+    "sector": "Trucking and freight",
+    "address": "6760 62B Street, Delta, BC",
+    "location": {
+      "lat": 49.126,
+      "lon": -123.049
+    },
+    "distance_km": 4.5,
+    "fleet_size": {
+      "min": 34,
+      "max": 34,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-sistema-transport-identity",
+      "cl-sistema-transport-location",
+      "cl-sistema-transport-distance",
+      "cl-sistema-transport-fleet",
+      "cl-sistema-transport-vehicles",
+      "cl-sistema-transport-cvse",
+      "cl-sistema-transport-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-transource-freightways",
+    "name": "Transource Freightways",
+    "area": "Annacis Island",
+    "sector": "Trucking and freight",
+    "address": "1659 Fosters Way, Delta, BC",
+    "location": {
+      "lat": 49.1635,
+      "lon": -122.9745
+    },
+    "distance_km": 4.6,
+    "fleet_size": {
+      "min": 254,
+      "max": 254,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-transource-freightways-identity",
+      "cl-transource-freightways-location",
+      "cl-transource-freightways-distance",
+      "cl-transource-freightways-fleet",
+      "cl-transource-freightways-vehicles",
+      "cl-transource-freightways-cvse",
+      "cl-transource-freightways-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-trans-can-movers",
+    "name": "Trans Can Movers",
+    "area": "Annacis Island",
+    "sector": "Moving and logistics",
+    "address": "1080 Cliveden Avenue, Delta, BC",
+    "location": {
+      "lat": 49.1712,
+      "lon": -122.9465
+    },
+    "distance_km": 7.3,
+    "fleet_size": {
+      "min": 16,
+      "max": 16,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-trans-can-movers-identity",
+      "cl-trans-can-movers-location",
+      "cl-trans-can-movers-distance",
+      "cl-trans-can-movers-fleet",
+      "cl-trans-can-movers-vehicles",
+      "cl-trans-can-movers-cvse",
+      "cl-trans-can-movers-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-freightlink-express-617436",
+    "name": "Freightlink Express (617436 BC)",
+    "area": "Richmond",
+    "sector": "Trucking and freight",
+    "address": "10611 Seamount Road, Richmond, BC",
+    "location": {
+      "lat": 49.1349,
+      "lon": -123.0937
+    },
+    "distance_km": 8.2,
+    "fleet_size": {
+      "min": 16,
+      "max": 16,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-freightlink-express-617436-identity",
+      "cl-freightlink-express-617436-location",
+      "cl-freightlink-express-617436-distance",
+      "cl-freightlink-express-617436-fleet",
+      "cl-freightlink-express-617436-vehicles",
+      "cl-freightlink-express-617436-cvse",
+      "cl-freightlink-express-617436-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-mcl-mcgill-carriers",
+    "name": "MCL McGill Carriers",
+    "area": "Annacis Island",
+    "sector": "Trucking and freight",
+    "address": "827 Belgrave Way, Delta, BC",
+    "location": {
+      "lat": 49.1804,
+      "lon": -122.9335
+    },
+    "distance_km": 9.1,
+    "fleet_size": {
+      "min": 214,
+      "max": 214,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-mcl-mcgill-carriers-identity",
+      "cl-mcl-mcgill-carriers-location",
+      "cl-mcl-mcgill-carriers-distance",
+      "cl-mcl-mcgill-carriers-fleet",
+      "cl-mcl-mcgill-carriers-vehicles",
+      "cl-mcl-mcgill-carriers-cvse",
+      "cl-mcl-mcgill-carriers-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-wagon-transport",
+    "name": "Wagon Transport",
+    "area": "North Delta",
+    "sector": "Trucking and freight",
+    "address": "11417 76A Avenue, Delta, BC",
+    "location": {
+      "lat": 49.1425,
+      "lon": -122.9063
+    },
+    "distance_km": 9.5,
+    "fleet_size": {
+      "min": 19,
+      "max": 19,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-wagon-transport-identity",
+      "cl-wagon-transport-location",
+      "cl-wagon-transport-distance",
+      "cl-wagon-transport-fleet",
+      "cl-wagon-transport-vehicles",
+      "cl-wagon-transport-cvse",
+      "cl-wagon-transport-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-culver-city-transport",
+    "name": "Culver City Transport",
+    "area": "Annacis Island",
+    "sector": "Trucking and freight",
+    "address": "1588 Derwent Way, Delta, BC",
+    "location": {
+      "lat": 49.1815,
+      "lon": -122.929
+    },
+    "distance_km": 9.5,
+    "fleet_size": {
+      "min": 5,
+      "max": 30,
+      "confidence": "low"
+    },
+    "vehicle_types": [
+      "vans",
+      "5-ton trucks",
+      "tractors",
+      "trailers"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-culver-city-transport-identity",
+      "cl-culver-city-transport-location",
+      "cl-culver-city-transport-distance",
+      "cl-culver-city-transport-fleet",
+      "cl-culver-city-transport-vehicles",
+      "cl-culver-city-transport-cvse",
+      "cl-culver-city-transport-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-pillars-transport-2015",
+    "name": "Pillars Transport (2015)",
+    "area": "Annacis Island",
+    "sector": "Trucking and freight",
+    "address": "1425 Derwent Way, Delta, BC",
+    "location": {
+      "lat": 49.1822,
+      "lon": -122.929
+    },
+    "distance_km": 9.6,
+    "fleet_size": {
+      "min": 40,
+      "max": 40,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-pillars-transport-2015-identity",
+      "cl-pillars-transport-2015-location",
+      "cl-pillars-transport-2015-distance",
+      "cl-pillars-transport-2015-fleet",
+      "cl-pillars-transport-2015-vehicles",
+      "cl-pillars-transport-2015-cvse",
+      "cl-pillars-transport-2015-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-numode-delivery-solutions",
+    "name": "NuMode Delivery Solutions",
+    "area": "Richmond",
+    "sector": "Courier and delivery",
+    "address": "12855 Clarke Place, Richmond, BC",
+    "location": {
+      "lat": 49.1856,
+      "lon": -123.0816
+    },
+    "distance_km": 9.7,
+    "fleet_size": {
+      "min": 5,
+      "max": 20,
+      "confidence": "low"
+    },
+    "vehicle_types": [
+      "cargo vans",
+      "sprinter vans",
+      "5-ton trucks"
+    ],
+    "cvse_likelihood": "medium",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-numode-delivery-solutions-identity",
+      "cl-numode-delivery-solutions-location",
+      "cl-numode-delivery-solutions-distance",
+      "cl-numode-delivery-solutions-fleet",
+      "cl-numode-delivery-solutions-vehicles",
+      "cl-numode-delivery-solutions-cvse",
+      "cl-numode-delivery-solutions-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-arsh-gill-trucking",
+    "name": "Arsh Gill Trucking",
+    "area": "North Delta",
+    "sector": "Trucking and freight",
+    "address": "7876 116A Street, Delta, BC",
+    "location": {
+      "lat": 49.1463,
+      "lon": -122.8998
+    },
+    "distance_km": 10.2,
+    "fleet_size": {
+      "min": 60,
+      "max": 60,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-arsh-gill-trucking-identity",
+      "cl-arsh-gill-trucking-location",
+      "cl-arsh-gill-trucking-distance",
+      "cl-arsh-gill-trucking-fleet",
+      "cl-arsh-gill-trucking-vehicles",
+      "cl-arsh-gill-trucking-cvse",
+      "cl-arsh-gill-trucking-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-universal-coach-line",
+    "name": "Universal Coach Line",
+    "area": "Richmond",
+    "sector": "Passenger transport",
+    "address": "5910 No. 6 Road, Richmond, BC",
+    "location": {
+      "lat": 49.2024,
+      "lon": -123.0667
+    },
+    "distance_km": 10.7,
+    "fleet_size": {
+      "min": 32,
+      "max": 32,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "buses"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-universal-coach-line-identity",
+      "cl-universal-coach-line-location",
+      "cl-universal-coach-line-distance",
+      "cl-universal-coach-line-fleet",
+      "cl-universal-coach-line-vehicles",
+      "cl-universal-coach-line-cvse",
+      "cl-universal-coach-line-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-envision-transport",
+    "name": "Envision Transport",
+    "area": "North Delta",
+    "sector": "Trucking and freight",
+    "address": "9390 116 Street, Delta, BC",
+    "location": {
+      "lat": 49.1793,
+      "lon": -122.9012
+    },
+    "distance_km": 11.5,
+    "fleet_size": {
+      "min": 21,
+      "max": 21,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-envision-transport-identity",
+      "cl-envision-transport-location",
+      "cl-envision-transport-distance",
+      "cl-envision-transport-fleet",
+      "cl-envision-transport-vehicles",
+      "cl-envision-transport-cvse",
+      "cl-envision-transport-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-herc-rentals",
+    "name": "Herc Rentals",
+    "area": "Surrey",
+    "sector": "Equipment and vehicle rental",
+    "address": "12135 86 AVE, Surrey, BC",
+    "location": {
+      "lat": 49.1598,
+      "lon": -122.886
+    },
+    "distance_km": 11.8,
+    "fleet_size": {
+      "min": 2,
+      "max": 10,
+      "confidence": "low"
+    },
+    "vehicle_types": [
+      "rental trucks and equipment (category only)"
+    ],
+    "cvse_likelihood": "medium",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-herc-rentals-identity",
+      "cl-herc-rentals-location",
+      "cl-herc-rentals-distance",
+      "cl-herc-rentals-fleet",
+      "cl-herc-rentals-vehicles",
+      "cl-herc-rentals-cvse",
+      "cl-herc-rentals-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-harry-towing",
+    "name": "Harry Towing Ltd",
+    "area": "Surrey",
+    "sector": "Towing and recovery",
+    "address": "Unit 1, 12372 84 AVE, Surrey, BC",
+    "location": {
+      "lat": 49.1556,
+      "lon": -122.8798
+    },
+    "distance_km": 12.2,
+    "fleet_size": {
+      "min": 1,
+      "max": 5,
+      "confidence": "low"
+    },
+    "vehicle_types": [
+      "tow trucks (category only)"
+    ],
+    "cvse_likelihood": "medium",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-harry-towing-identity",
+      "cl-harry-towing-location",
+      "cl-harry-towing-distance",
+      "cl-harry-towing-fleet",
+      "cl-harry-towing-vehicles",
+      "cl-harry-towing-cvse",
+      "cl-harry-towing-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-united-rentals-of",
+    "name": "United Rentals of Canada",
+    "area": "Surrey",
+    "sector": "Equipment and vehicle rental",
+    "address": "10088 GRACE RD, Surrey, BC",
+    "location": {
+      "lat": 49.1862,
+      "lon": -122.8985
+    },
+    "distance_km": 12.2,
+    "fleet_size": {
+      "min": 2,
+      "max": 10,
+      "confidence": "low"
+    },
+    "vehicle_types": [
+      "rental trucks and equipment (category only)"
+    ],
+    "cvse_likelihood": "medium",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-united-rentals-of-identity",
+      "cl-united-rentals-of-location",
+      "cl-united-rentals-of-distance",
+      "cl-united-rentals-of-fleet",
+      "cl-united-rentals-of-vehicles",
+      "cl-united-rentals-of-cvse",
+      "cl-united-rentals-of-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-a-hook-n-go-towing",
+    "name": "A Hook N Go Towing Ltd",
+    "area": "Surrey",
+    "sector": "Towing and recovery",
+    "address": "Unit 210, 12451 82 AVE, Surrey, BC",
+    "location": {
+      "lat": 49.1522,
+      "lon": -122.8778
+    },
+    "distance_km": 12.3,
+    "fleet_size": {
+      "min": 1,
+      "max": 5,
+      "confidence": "low"
+    },
+    "vehicle_types": [
+      "tow trucks (category only)"
+    ],
+    "cvse_likelihood": "medium",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-a-hook-n-go-towing-identity",
+      "cl-a-hook-n-go-towing-location",
+      "cl-a-hook-n-go-towing-distance",
+      "cl-a-hook-n-go-towing-fleet",
+      "cl-a-hook-n-go-towing-vehicles",
+      "cl-a-hook-n-go-towing-cvse",
+      "cl-a-hook-n-go-towing-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-hilltop-towing",
+    "name": "Hilltop Towing Ltd",
+    "area": "Surrey",
+    "sector": "Towing and recovery",
+    "address": "Unit 405, 12507 80 AVE, Surrey, BC",
+    "location": {
+      "lat": 49.1485,
+      "lon": -122.876
+    },
+    "distance_km": 12.4,
+    "fleet_size": {
+      "min": 1,
+      "max": 5,
+      "confidence": "low"
+    },
+    "vehicle_types": [
+      "tow trucks (category only)"
+    ],
+    "cvse_likelihood": "medium",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-hilltop-towing-identity",
+      "cl-hilltop-towing-location",
+      "cl-hilltop-towing-distance",
+      "cl-hilltop-towing-fleet",
+      "cl-hilltop-towing-vehicles",
+      "cl-hilltop-towing-cvse",
+      "cl-hilltop-towing-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-acme-transport",
+    "name": "Acme Transport",
+    "area": "Surrey",
+    "sector": "Trucking and freight",
+    "address": "10170 Grace Road, Surrey, BC",
+    "location": {
+      "lat": 49.1876,
+      "lon": -122.8967
+    },
+    "distance_km": 12.5,
+    "fleet_size": {
+      "min": 124,
+      "max": 124,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-acme-transport-identity",
+      "cl-acme-transport-location",
+      "cl-acme-transport-distance",
+      "cl-acme-transport-fleet",
+      "cl-acme-transport-vehicles",
+      "cl-acme-transport-cvse",
+      "cl-acme-transport-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-asap-towing",
+    "name": "ASAP Towing Ltd",
+    "area": "Surrey",
+    "sector": "Towing and recovery",
+    "address": "Unit 1, 12511 82 AVE, Surrey, BC",
+    "location": {
+      "lat": 49.1522,
+      "lon": -122.8761
+    },
+    "distance_km": 12.5,
+    "fleet_size": {
+      "min": 1,
+      "max": 5,
+      "confidence": "low"
+    },
+    "vehicle_types": [
+      "tow trucks (category only)"
+    ],
+    "cvse_likelihood": "medium",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-asap-towing-identity",
+      "cl-asap-towing-location",
+      "cl-asap-towing-distance",
+      "cl-asap-towing-fleet",
+      "cl-asap-towing-vehicles",
+      "cl-asap-towing-cvse",
+      "cl-asap-towing-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-natt-enterprises",
+    "name": "Natt Enterprises",
+    "area": "Surrey",
+    "sector": "Trucking and freight",
+    "address": "12565 88 Avenue, Surrey, BC",
+    "location": {
+      "lat": 49.1643,
+      "lon": -122.8755
+    },
+    "distance_km": 12.9,
+    "fleet_size": {
+      "min": 70,
+      "max": 70,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-natt-enterprises-identity",
+      "cl-natt-enterprises-location",
+      "cl-natt-enterprises-distance",
+      "cl-natt-enterprises-fleet",
+      "cl-natt-enterprises-vehicles",
+      "cl-natt-enterprises-cvse",
+      "cl-natt-enterprises-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-garuda-transport",
+    "name": "Garuda Transport",
+    "area": "Surrey",
+    "sector": "Trucking and freight",
+    "address": "12257 98 Avenue, Surrey, BC",
+    "location": {
+      "lat": 49.1809,
+      "lon": -122.883
+    },
+    "distance_km": 13.1,
+    "fleet_size": {
+      "min": 41,
+      "max": 41,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-garuda-transport-identity",
+      "cl-garuda-transport-location",
+      "cl-garuda-transport-distance",
+      "cl-garuda-transport-fleet",
+      "cl-garuda-transport-vehicles",
+      "cl-garuda-transport-cvse",
+      "cl-garuda-transport-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-hustle-delivery",
+    "name": "Hustle Delivery",
+    "area": "Surrey",
+    "sector": "Courier and delivery",
+    "address": "Unit 205, 8028 128 ST, Surrey, BC",
+    "location": {
+      "lat": 49.1485,
+      "lon": -122.8676
+    },
+    "distance_km": 13.2,
+    "fleet_size": {
+      "min": 1,
+      "max": 10,
+      "confidence": "low"
+    },
+    "vehicle_types": [
+      "courier vans (category only)"
+    ],
+    "cvse_likelihood": "low",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-hustle-delivery-identity",
+      "cl-hustle-delivery-location",
+      "cl-hustle-delivery-distance",
+      "cl-hustle-delivery-fleet",
+      "cl-hustle-delivery-vehicles",
+      "cl-hustle-delivery-cvse",
+      "cl-hustle-delivery-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-trans-logic-freight-systems",
+    "name": "Trans-Logic Freight Systems",
+    "area": "Surrey",
+    "sector": "Trucking and freight",
+    "address": "12992 76 Avenue, Surrey, BC",
+    "location": {
+      "lat": 49.1408,
+      "lon": -122.8625
+    },
+    "distance_km": 13.6,
+    "fleet_size": {
+      "min": 56,
+      "max": 56,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-trans-logic-freight-systems-identity",
+      "cl-trans-logic-freight-systems-location",
+      "cl-trans-logic-freight-systems-distance",
+      "cl-trans-logic-freight-systems-fleet",
+      "cl-trans-logic-freight-systems-vehicles",
+      "cl-trans-logic-freight-systems-cvse",
+      "cl-trans-logic-freight-systems-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-trican-transport",
+    "name": "Trican Transport",
+    "area": "Surrey",
+    "sector": "Trucking and freight",
+    "address": "12123 103A Avenue, Surrey, BC",
+    "location": {
+      "lat": 49.1908,
+      "lon": -122.8863
+    },
+    "distance_km": 13.6,
+    "fleet_size": {
+      "min": 44,
+      "max": 44,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-trican-transport-identity",
+      "cl-trican-transport-location",
+      "cl-trican-transport-distance",
+      "cl-trican-transport-fleet",
+      "cl-trican-transport-vehicles",
+      "cl-trican-transport-cvse",
+      "cl-trican-transport-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-pacific-west-coach-lines",
+    "name": "Pacific West Coach Lines",
+    "area": "Richmond",
+    "sector": "Passenger transport",
+    "address": "7280 River Road, Richmond, BC",
+    "location": {
+      "lat": 49.1979,
+      "lon": -123.1248
+    },
+    "distance_km": 14.0,
+    "fleet_size": {
+      "min": 23,
+      "max": 23,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "buses"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-pacific-west-coach-lines-identity",
+      "cl-pacific-west-coach-lines-location",
+      "cl-pacific-west-coach-lines-distance",
+      "cl-pacific-west-coach-lines-fleet",
+      "cl-pacific-west-coach-lines-vehicles",
+      "cl-pacific-west-coach-lines-cvse",
+      "cl-pacific-west-coach-lines-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-transworld-xpress",
+    "name": "Transworld Xpress",
+    "area": "Surrey",
+    "sector": "Trucking and freight",
+    "address": "15055 54A Avenue, Surrey, BC",
+    "location": {
+      "lat": 49.1017,
+      "lon": -122.8641
+    },
+    "distance_km": 14.6,
+    "fleet_size": {
+      "min": 116,
+      "max": 116,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-transworld-xpress-identity",
+      "cl-transworld-xpress-location",
+      "cl-transworld-xpress-distance",
+      "cl-transworld-xpress-fleet",
+      "cl-transworld-xpress-vehicles",
+      "cl-transworld-xpress-cvse",
+      "cl-transworld-xpress-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-denver-transport",
+    "name": "Denver Transport",
+    "area": "Surrey",
+    "sector": "Trucking and freight",
+    "address": "7404 King George Boulevard, Surrey, BC",
+    "location": {
+      "lat": 49.1376,
+      "lon": -122.8453
+    },
+    "distance_km": 15.3,
+    "fleet_size": {
+      "min": 45,
+      "max": 45,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-denver-transport-identity",
+      "cl-denver-transport-location",
+      "cl-denver-transport-distance",
+      "cl-denver-transport-fleet",
+      "cl-denver-transport-vehicles",
+      "cl-denver-transport-cvse",
+      "cl-denver-transport-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-rev-courier-services",
+    "name": "Rev Courier Services Ltd",
+    "area": "Surrey",
+    "sector": "Courier and delivery",
+    "address": "Unit 402, 7327 137 ST, Surrey, BC",
+    "location": {
+      "lat": 49.1351,
+      "lon": -122.8452
+    },
+    "distance_km": 15.3,
+    "fleet_size": {
+      "min": 1,
+      "max": 10,
+      "confidence": "low"
+    },
+    "vehicle_types": [
+      "courier vans (category only)"
+    ],
+    "cvse_likelihood": "low",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-rev-courier-services-identity",
+      "cl-rev-courier-services-location",
+      "cl-rev-courier-services-distance",
+      "cl-rev-courier-services-fleet",
+      "cl-rev-courier-services-vehicles",
+      "cl-rev-courier-services-cvse",
+      "cl-rev-courier-services-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-sop-logistics",
+    "name": "SOP Logistics Ltd",
+    "area": "Surrey",
+    "sector": "Courier and delivery",
+    "address": "Unit 200, 7404 KING GEORGE BLVD, Surrey, BC",
+    "location": {
+      "lat": 49.1385,
+      "lon": -122.8453
+    },
+    "distance_km": 15.3,
+    "fleet_size": {
+      "min": 1,
+      "max": 10,
+      "confidence": "low"
+    },
+    "vehicle_types": [
+      "courier vans (category only)"
+    ],
+    "cvse_likelihood": "low",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-sop-logistics-identity",
+      "cl-sop-logistics-location",
+      "cl-sop-logistics-distance",
+      "cl-sop-logistics-fleet",
+      "cl-sop-logistics-vehicles",
+      "cl-sop-logistics-cvse",
+      "cl-sop-logistics-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-ready-to-haul-transportation",
+    "name": "Ready to Haul Transportation",
+    "area": "Surrey",
+    "sector": "Trucking and freight",
+    "address": "13629 81A Avenue, Surrey, BC",
+    "location": {
+      "lat": 49.1512,
+      "lon": -122.8448
+    },
+    "distance_km": 15.4,
+    "fleet_size": {
+      "min": 149,
+      "max": 149,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-ready-to-haul-transportation-identity",
+      "cl-ready-to-haul-transportation-location",
+      "cl-ready-to-haul-transportation-distance",
+      "cl-ready-to-haul-transportation-fleet",
+      "cl-ready-to-haul-transportation-vehicles",
+      "cl-ready-to-haul-transportation-cvse",
+      "cl-ready-to-haul-transportation-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-western-pacific-transport",
+    "name": "Western Pacific Transport",
+    "area": "Surrey",
+    "sector": "Trucking and freight",
+    "address": "7360 137 Street, Surrey, BC",
+    "location": {
+      "lat": 49.1364,
+      "lon": -122.8426
+    },
+    "distance_km": 15.5,
+    "fleet_size": {
+      "min": 148,
+      "max": 148,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-western-pacific-transport-identity",
+      "cl-western-pacific-transport-location",
+      "cl-western-pacific-transport-distance",
+      "cl-western-pacific-transport-fleet",
+      "cl-western-pacific-transport-vehicles",
+      "cl-western-pacific-transport-cvse",
+      "cl-western-pacific-transport-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-lenmark-truckline",
+    "name": "Lenmark Truckline",
+    "area": "Surrey",
+    "sector": "Trucking and freight",
+    "address": "13922 90A Avenue, Surrey, BC",
+    "location": {
+      "lat": 49.1673,
+      "lon": -122.8368
+    },
+    "distance_km": 16.5,
+    "fleet_size": {
+      "min": 50,
+      "max": 50,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-lenmark-truckline-identity",
+      "cl-lenmark-truckline-location",
+      "cl-lenmark-truckline-distance",
+      "cl-lenmark-truckline-fleet",
+      "cl-lenmark-truckline-vehicles",
+      "cl-lenmark-truckline-cvse",
+      "cl-lenmark-truckline-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-nijjar-trucking",
+    "name": "Nijjar Trucking",
+    "area": "Surrey",
+    "sector": "Trucking and freight",
+    "address": "12829 116 Avenue, Surrey, BC",
+    "location": {
+      "lat": 49.2137,
+      "lon": -122.8666
+    },
+    "distance_km": 17.0,
+    "fleet_size": {
+      "min": 50,
+      "max": 50,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-nijjar-trucking-identity",
+      "cl-nijjar-trucking-location",
+      "cl-nijjar-trucking-distance",
+      "cl-nijjar-trucking-fleet",
+      "cl-nijjar-trucking-vehicles",
+      "cl-nijjar-trucking-cvse",
+      "cl-nijjar-trucking-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-atlantic-truck-lines",
+    "name": "Atlantic Truck Lines",
+    "area": "Surrey",
+    "sector": "Trucking and freight",
+    "address": "6638 152A Street, Surrey, BC",
+    "location": {
+      "lat": 49.1232,
+      "lon": -122.7993
+    },
+    "distance_km": 19.8,
+    "fleet_size": {
+      "min": 97,
+      "max": 97,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-atlantic-truck-lines-identity",
+      "cl-atlantic-truck-lines-location",
+      "cl-atlantic-truck-lines-distance",
+      "cl-atlantic-truck-lines-fleet",
+      "cl-atlantic-truck-lines-vehicles",
+      "cl-atlantic-truck-lines-cvse",
+      "cl-atlantic-truck-lines-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-supersonic-transport",
+    "name": "Supersonic Transport",
+    "area": "Surrey",
+    "sector": "Trucking and freight",
+    "address": "12582 82 Avenue, Surrey, BC",
+    "location": {
+      "lat": 49.1518,
+      "lon": -122.7844
+    },
+    "distance_km": 21.1,
+    "fleet_size": {
+      "min": 97,
+      "max": 97,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-supersonic-transport-identity",
+      "cl-supersonic-transport-location",
+      "cl-supersonic-transport-distance",
+      "cl-supersonic-transport-fleet",
+      "cl-supersonic-transport-vehicles",
+      "cl-supersonic-transport-cvse",
+      "cl-supersonic-transport-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-ancor-transport",
+    "name": "Ancor Transport",
+    "area": "Surrey",
+    "sector": "Trucking and freight",
+    "address": "12582 82 Avenue, Surrey, BC",
+    "location": {
+      "lat": 49.1518,
+      "lon": -122.7844
+    },
+    "distance_km": 21.1,
+    "fleet_size": {
+      "min": 70,
+      "max": 70,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-ancor-transport-identity",
+      "cl-ancor-transport-location",
+      "cl-ancor-transport-distance",
+      "cl-ancor-transport-fleet",
+      "cl-ancor-transport-vehicles",
+      "cl-ancor-transport-cvse",
+      "cl-ancor-transport-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-supreme-chain-logistics",
+    "name": "Supreme Chain Logistics",
+    "area": "Surrey",
+    "sector": "Trucking and freight",
+    "address": "12582 82 Avenue, Surrey, BC",
+    "location": {
+      "lat": 49.1518,
+      "lon": -122.7844
+    },
+    "distance_km": 21.1,
+    "fleet_size": {
+      "min": 56,
+      "max": 56,
+      "confidence": "high"
+    },
+    "vehicle_types": [
+      "tractors",
+      "trailers",
+      "straight trucks"
+    ],
+    "cvse_likelihood": "high",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-supreme-chain-logistics-identity",
+      "cl-supreme-chain-logistics-location",
+      "cl-supreme-chain-logistics-distance",
+      "cl-supreme-chain-logistics-fleet",
+      "cl-supreme-chain-logistics-vehicles",
+      "cl-supreme-chain-logistics-cvse",
+      "cl-supreme-chain-logistics-existing-screen"
+    ]
+  },
+  {
+    "prospect_id": "fp-atkinson-landscaping",
+    "name": "Atkinson Landscaping",
+    "area": "Surrey",
+    "sector": "Landscaping and snow services",
+    "address": "5833 Angus Place, Surrey, BC",
+    "location": {
+      "lat": 49.1085,
+      "lon": -122.749
+    },
+    "distance_km": 24.8,
+    "fleet_size": {
+      "min": 5,
+      "max": 15,
+      "confidence": "low"
+    },
+    "vehicle_types": [
+      "trucks",
+      "trailers",
+      "landscape equipment"
+    ],
+    "cvse_likelihood": "medium",
+    "likely_existing_account": false,
+    "claim_ids": [
+      "cl-atkinson-landscaping-identity",
+      "cl-atkinson-landscaping-location",
+      "cl-atkinson-landscaping-distance",
+      "cl-atkinson-landscaping-fleet",
+      "cl-atkinson-landscaping-vehicles",
+      "cl-atkinson-landscaping-cvse",
+      "cl-atkinson-landscaping-existing-screen"
+    ]
+  }
+]
