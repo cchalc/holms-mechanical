@@ -75,7 +75,7 @@
     ],
     "base_strength": 0.4,
     "window_months": 6,
-    "notes": "Posting is detectable from Job Bank. Dropping a role is not detectable from a single snapshot; it needs repeated postings over time."
+    "notes": "Posting is detectable from Job Bank. Dropping a role is not detectable from a single snapshot; it needs repeated postings over time. The 6-month window is a proposal to confirm, as the owner set none for mechanic roles."
   },
   {
     "type": "provider_complaint",
@@ -103,7 +103,7 @@
     ],
     "base_strength": 0.6,
     "window_months": 24,
-    "notes": "Partly available. FMCSA's SAFER snapshot is public and free for a USDOT number. BC dissolutions and amalgamations are not sourced: the BC Registries API needs a key and an Account ID, and entity search is fee-based. The 24-month window follows the competitor-closure rule; the owner did not set a window for registry changes."
+    "notes": "Partly available. FMCSA's SAFER snapshot is public and free for a USDOT number. BC dissolutions and amalgamations are not sourced: the BC Registries API needs a key and an Account ID, and entity search is fee-based. The 24-month window is a proposal to confirm: it follows the competitor-closure rule, as the owner set no window for registry changes."
   },
   {
     "type": "prospect_ownership_change",

@@ -31,7 +31,8 @@ nearby fleets, not to predict switches.
 Eleven signal types, each with its window as of 2026-12-20. Windows follow the owner's rules in
 CONTEXT.md: 24 months for a competitor closing, being sold or losing CVSE status; 12 months for a
 complaint; 6 months for hiring, a new tenant or location, or a permit. Three windows were not set
-by the owner and are marked as proposals in the data.
+by the owner. Each is a proposal to confirm: prospect_ownership_change (a new type, 24 months),
+registry_change (24 months) and in_house_mechanic_role (6 months, as for hiring).
 
 | Type | Counts when | Window | Public source, and whether it could be detected |
 | :--- | :--- | ---: | :--- |
@@ -189,5 +190,6 @@ outside the window are left out of the signal file and noted above.
 - Business names only. No individual is named, and no contact detail is recorded.
 - Two sources were read through search summaries (the DealStream listing and some carrier records).
   They are marked as such.
-- The eleventh type (prospect ownership change) and the 24-month window for registry changes are
-  proposals. The owner should confirm them before the ranking in ticket #37 uses them.
+- Three proposals await the owner: the eleventh type, prospect ownership change (24 months), the
+  24-month window for registry changes, and the 6-month window for in-house mechanic roles. Each
+  should be confirmed before the ranking in ticket #37 uses it.
