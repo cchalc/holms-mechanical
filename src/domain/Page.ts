@@ -4,14 +4,34 @@ import { Option, Schema } from "effect"
 // route renders its body above the listing of every other page.
 export const HomeSlug = "index"
 
+// A date names a real day of the proleptic Gregorian calendar. Year 0000 is a leap year, as in ISO 8601.
+// The pattern check runs first, so the text is YYYY-MM-DD here.
+const isCalendarDate = (text: string): boolean => {
+  const parts = text.split("-")
+  const year = Number(parts[0])
+  const month = Number(parts[1])
+  const day = Number(parts[2])
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0)
+  const daysInMonth = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1] ?? 0
+  return month >= 1 && month <= 12 && day >= 1 && day <= daysInMonth
+}
+
 // Flat `key: value` frontmatter. The Markdown plugin checks the block against this struct and hands
 // over strings only, so `draft` is the literal "true" or "false" and `tags` a comma-separated list.
 // A field the struct does not know fails the build.
+// A title or summary is stored trimmed, and a blank one is refused: an empty <title> or <h1> is not a page.
+const Text = Schema.Trim.check(Schema.isNonEmpty())
+
 export const PageFrontmatter = Schema.Struct({
-  title: Schema.String,
-  summary: Schema.String,
-  // YYYY-MM-DD, so string order is date order.
-  date: Schema.optionalKey(Schema.String.check(Schema.isPattern(/^\d{4}-\d{2}-\d{2}$/))),
+  title: Text,
+  summary: Text,
+  // YYYY-MM-DD, so string order is date order, and a real day: 2026-02-30 is not a date.
+  date: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(/^\d{4}-\d{2}-\d{2}$/),
+      Schema.makeFilter((text: string) => isCalendarDate(text))
+    )
+  ),
   tags: Schema.optionalKey(Schema.String),
   draft: Schema.optionalKey(Schema.Literals(["true", "false"]))
 })
@@ -34,10 +54,19 @@ export const slugFromFileName = (path: string): Option.Option<string> => {
   return slug === undefined ? Option.none() : Option.some(slug)
 }
 
-export const parseTags = (raw: string | undefined): ReadonlyArray<string> =>
-  raw === undefined
-    ? []
-    : raw.split(",").map((tag) => tag.trim()).filter((tag) => tag.length > 0)
+// Comma-separated, trimmed, empty entries dropped, a repeat kept at its first place only and
+// case-sensitive. Eight files in content/ write the list as YAML flow syntax, `[a, b]`, so one pair
+// of surrounding brackets is removed first.
+export const parseTags = (raw: string | undefined): ReadonlyArray<string> => {
+  if (raw === undefined) return []
+  const list = raw.trim().replace(/^\[(.*)\]$/s, "$1")
+  const tags: Array<string> = []
+  for (const part of list.split(",")) {
+    const tag = part.trim()
+    if (tag.length > 0 && !tags.includes(tag)) tags.push(tag)
+  }
+  return tags
+}
 
 export const pageFromFrontmatter = (slug: string, frontmatter: PageFrontmatter): Page => ({
   slug,
