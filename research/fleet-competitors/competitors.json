@@ -363,31 +363,6 @@
     ]
   },
   {
-    "competitor_id": "fc-fraser-river-paint-body",
-    "name": "Fraser River Paint & Body",
-    "area": "New Westminster",
-    "address": "Unit 103 - 71 Braid Street, New Westminster, BC V3L 3P2",
-    "location": {
-      "lat": 49.230671,
-      "lon": -122.880073
-    },
-    "services": [
-      "full-size commercial trailer repair",
-      "frame and structural trailer repair",
-      "trailer brakes, axles and suspension",
-      "collision and auto body (ICBC accredited)"
-    ],
-    "cvse_facility": "unknown",
-    "status": "open",
-    "claim_ids": [
-      "claim-fraser-river-paint-body-address",
-      "claim-fraser-river-paint-body-services",
-      "claim-fraser-river-paint-body-location",
-      "claim-fraser-river-paint-body-cvse",
-      "claim-fraser-river-paint-body-status"
-    ]
-  },
-  {
     "competitor_id": "fc-arl-truck-repairs",
     "name": "ARL Truck Repairs",
     "area": "Surrey",
