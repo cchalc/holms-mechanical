@@ -8,6 +8,11 @@ import { Schema } from "effect"
 import { Head, Router, UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
 
+// A small grey square with rounded corners, inline as a data URI.
+const favicon = `data:image/svg+xml,${
+  encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#444"/></svg>')
+}`
+
 export const AppMessage = UiSchema.TaggedEnum({
   ChangedRoute: { route: AppRoute }
 })
@@ -28,10 +33,12 @@ export const App = Html.component({
   subscriptions: ({ model }) => [
     Router.subscription(AppRoute, model.route, (route) => AppMessage.ChangedRoute({ route }))
   ],
-  // Each page sets its own title, and this template wraps it.
+  // Each page sets its own title, and this template wraps it. The icon is inline, so browsers do not
+  // request /favicon.ico, which the server would answer with the not-found page.
   head: () => [
     Head.titleTemplate((title) => `${title} · ${siteTitle}`),
-    HtmlHead.lang("en")
+    HtmlHead.lang("en"),
+    HtmlHead.link({ rel: "icon", type: "image/svg+xml", href: favicon })
   ],
   view: (h, { route }) =>
     Layout(h, {
