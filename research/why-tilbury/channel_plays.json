@@ -101,9 +101,9 @@
     "play_id": "p-south-radio",
     "segment_id": "south-delta-households",
     "channel": "Local radio",
-    "play": "30-second spots on a Lower Mainland station, with a South of Fraser reach request. Cost range from a rate card: 20 spots a week at C$70 to C$90, for four weeks. Radio is Metro-wide, so the fit for Delta alone is weak. Paid: for when the owner is ready.",
+    "play": "30-second spots on Fairchild Radio, a Chinese-language station, from its Vancouver rate card. 80 spots (20 a week for four weeks) at C$70 to C$90 a spot is C$5,600 to C$7,200. At the C$200 to C$700 drive-time estimate for Vancouver, the same 80 spots is C$16,000 to C$56,000. Radio is Metro-wide, so the fit for Delta alone is weak. Paid: for when the owner is ready.",
     "cost_tier": "paid",
-    "cost_range": {"min": 5600, "max": 7200, "currency": "CAD", "period": "month"},
+    "cost_range": {"min": 5600, "max": 56000, "currency": "CAD", "period": "month"},
     "evidence_strength": "weak",
     "claim_ids": ["clm-radio-vancouver-estimate", "clm-fairchild-rates"]
   },

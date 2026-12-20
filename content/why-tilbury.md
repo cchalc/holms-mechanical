@@ -157,7 +157,7 @@ postage, spots), the basis is in the notes.
 | Search ads on "car repair near me" and Tilbury or Delta terms | Tilbury workers | Google Search ads | 100 to 300 a month | Weak | none |
 | Nextdoor test ad in Ladner and Tsawwassen | Ladner, Tsawwassen, North Delta | Nextdoor ads | 60 to 160 a test | Weak | none |
 | Postal drop of about 2,000 pieces to South Delta postal walks | Ladner, Tsawwassen, North Delta | Canada Post Neighbourhood Mail | 374 to 414, postage only | Weak | none |
-| 30-second spots on a Lower Mainland station | Ladner, Tsawwassen, North Delta | Local radio | 5,600 to 7,200 a month | Weak | none |
+| 30-second spots on Fairchild Radio, a Chinese-language station that is Metro-wide | Ladner, Tsawwassen, North Delta | Local radio | 5,600 to 56,000 a month | Weak | none |
 | Signage at the Vantage Place entrance and from the Tilbury roads | Commuters | Signage | No sourced range; get two quotes | Weak | none |
 | Radius ad around Ladner and Tsawwassen for commuters | Commuters | Meta | 150 to 260 a test | Weak | none |
 | Search ads on motorhome and diesel repair terms | RV, diesel and hard-to-serve | Google Search ads | 100 to 300 a month | Weak | none |
@@ -166,7 +166,9 @@ postage, spots), the basis is in the notes.
 **Notes on the derived ranges.** Meta and Nextdoor: 10,000 impressions at the stated CPM
 (C$15 to C$26 for Meta, $6 to $16 for Nextdoor, which is a generic benchmark and not Nextdoor's
 own rate). Search: about 50 clicks a month at C$2 to C$6. Postage: 2,000 pieces at 18.7 to 20.7
-cents, before print. Radio: 20 spots a week for four weeks at C$70 to C$90. Canada Post's
+cents, before print. Radio: 80 spots (20 a week for four weeks). Fairchild's rate card of C$70 to C$90 a spot gives
+C$5,600 to C$7,200; the Vancouver drive-time estimate of C$200 to C$700 a spot gives C$16,000 to
+C$56,000. Radio is Metro-wide, so the fit for Delta alone is weak. Canada Post's
 September 2025 Neighbourhood Mail delivery ban was announced in the news, and its current status
 was not confirmed, so check before planning a postal drop.
 
