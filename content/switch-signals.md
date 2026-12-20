@@ -1,6 +1,6 @@
 ---
 title: "Switch signals: which nearby fleets might change provider"
-summary: "What public data can and cannot say about fleets about to switch maintenance provider: the catalogue of signal types, the dated signals found by 2026-12-20, the fleets near a changed competitor, and the limits."
+summary: "What public data can and cannot say about fleets about to switch maintenance provider: the catalogue of signal types, the dated signals found by 2026-12-20, the fleets near a listed competitor, and the limits."
 date: 2026-12-20
 tags: [fleet, switch-signals, prospects, holms-mechanical]
 draft: false
@@ -18,9 +18,10 @@ found for any prospect in this run. So the answer is a list of nearby fleets, no
 ## The short answer
 
 In 2025 and 2026, no fleet shop in Delta, Richmond or Surrey was confirmed closed, and none of the
-33 competitors is confirmed to have lost its CVSE inspection status. The one changed
-competitor is a truck and trailer repair shop in the Newton district of Surrey, listed for sale in
-July 2026 (the buyer and the outcome are unknown). Around it are 20 fleets within 5 km. Those are
+33 competitors is confirmed to have lost its CVSE inspection status. The one competitor with a
+signal is a truck and trailer repair shop in the Newton district of Surrey that is listed for sale.
+A broker listing that may be the same business was first seen on 2026-07-21; the buyer and the
+outcome are unknown. Around it are 20 fleets within 5 km. Those are
 nearby, not customers. The signals that did turn up are mostly job postings from carriers that are
 hiring drivers and mechanics, plus one prospect acquisition. Hiring says a fleet is growing or
 restaffing; it does not say it is shopping for a shop. Use the list to time calls and to find
@@ -85,7 +86,7 @@ Notes on the rows:
 - Where a prospect posts more than one role, each posting is its own signal. Prospects with
   signals: seven.
 
-## Fleets near the changed competitor
+## Fleets near the listed competitor
 
 The Newton listing has no street address, so distances are measured from the Newton area centroid
 (49.140911, -122.850655), an OpenStreetMap point for the district. Distances are straight-line and
