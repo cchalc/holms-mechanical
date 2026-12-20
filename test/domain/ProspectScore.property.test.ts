@@ -171,7 +171,9 @@ describe("prospect score (properties)", () => {
         windowMonths,
         gen.int(0, 400),
         (prospect, signals, months, extraDays) => {
-          const windowDays = Math.floor(months * DAYS_PER_MONTH)
+          // The window is fractional days (6 months is 182.625). An age is whole days, so the first
+          // expired age is the next whole day up: a floor would leave an age inside the window.
+          const windowDays = Math.ceil(months * DAYS_PER_MONTH)
           const expired: ScoringSignal = {
             type: "fleet_hiring",
             event_date: daysBefore(REFERENCE_DATE, windowDays + extraDays),
