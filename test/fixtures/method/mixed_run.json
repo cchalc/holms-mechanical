@@ -1,0 +1,39 @@
+{
+  "run_id": "fixture-mixed-run",
+  "topic": "fixture-mixed",
+  "started_at": "2026-12-19T10:00:00Z",
+  "finished_at": "2026-12-19T10:00:15Z",
+  "steps": [
+    {
+      "step_id": "search-first-directory",
+      "label": "Search for the first directory",
+      "kind": "search",
+      "started_at": "2026-12-19T10:00:00Z",
+      "finished_at": "2026-12-19T10:00:04Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "Timings reconstructed after the run"
+    },
+    {
+      "step_id": "fetch-listing-page",
+      "label": "Fetch the listing page",
+      "kind": "fetch",
+      "source_id": "fixture-source-1",
+      "started_at": "2026-12-19T10:00:10Z",
+      "finished_at": "2026-12-19T10:00:14Z",
+      "outcome": "success",
+      "attempts": 1
+    },
+    {
+      "step_id": "derive-segments",
+      "label": "Derive the segments from the rows",
+      "kind": "derive",
+      "started_at": "2026-12-19T10:00:14Z",
+      "finished_at": "2026-12-19T10:00:15Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "Dropped 7 companies beyond the 25 km driving estimate"
+    }
+  ],
+  "note": "Timings for search-first-directory were reconstructed after the run; the other steps were measured."
+}

@@ -26,6 +26,18 @@ dev:
 build:
     pnpm exec vite build
 
+# Static site for GitHub Pages in dist/: the server render path writes each prerender path as a page, and
+# the not-found page as 404.html (any other status fails the build). BASE_PATH sets the URL prefix; the
+# Pages project site is BASE_PATH=/holms-mechanical/.
+prerender:
+    pnpm exec vite build
+    test -f dist/index.html && test -f dist/404.html && test -f dist/.nojekyll
+
+# The build check on dist/, the artifact Pages publishes: every local URL carries BASE_PATH, and the files Pages
+# needs are present. It reads the built HTML, so it covers the Markdown body's links that routes/base-path does not.
+check-pages:
+    BASE_PATH="${BASE_PATH:-/holms-mechanical/}" node scripts/check-pages.mjs dist
+
 # Serve the production build with the server-rendering host (http://localhost:{{port}})
 preview: build
     NODE_ENV=production HM_PORT={{port}} node scripts/serve.mjs
@@ -40,9 +52,11 @@ stream name:
 typecheck:
     pnpm exec tsc --noEmit -p tsconfig.json
 
-# Unit, component (Effect UI Story/Scene/Play) and property tests. Offline, no credentials
+# Unit, component (Effect UI Story/Scene/Play) and property tests. Offline, no credentials. The
+# base-path cases run again under the GitHub Pages base path (see routes.oracle.test.ts).
 test:
     pnpm exec vitest run --passWithNoTests
+    BASE_PATH=/holms-mechanical/ pnpm exec vitest run test/oracles/routes.oracle.test.ts test/build
 
 # Offline unit tests for scripts/fizzy_sync.py (stdlib unittest; no network, no gh)
 test-scripts:
@@ -81,6 +95,32 @@ test-ui time="1m":
       --time-limit={{time}} --output-path bombadil-output/trace.bin --output-path-overwrite \
       "http://localhost:{{port}}/" bombadil/specification.ts
 
+# Bombadil against the static build, as GitHub Pages serves it: dist/ under the Pages base path, and 404.html
+# for any other path (scripts/serve-static.mjs). Builds the prerendered site with BASE_PATH=/holms-mechanical/.
+test-ui-static time="1m":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ ! -f bombadil/specification.ts ]; then echo "test-ui-static: no bombadil/specification.ts yet"; exit 0; fi
+    chrome="${CHROME:-}"
+    if [ -z "$chrome" ]; then
+        chrome=$(find "$HOME/.cache/puppeteer/chrome-headless-shell" -type f -name chrome-headless-shell 2>/dev/null | sort -V | tail -n 1 || true)
+    fi
+    if [ -z "$chrome" ]; then echo "test-ui-static: no chrome-headless-shell found; run 'just browsers' or set CHROME" >&2; exit 3; fi
+    export CHROME="$chrome"
+    BASE_PATH=/holms-mechanical/ just prerender
+    mkdir -p bombadil-output
+    BASE_PATH=/holms-mechanical/ HM_PORT={{port}} node scripts/serve-static.mjs >/dev/null 2>&1 &
+    server=$!
+    trap 'kill $server 2>/dev/null || true' EXIT
+    site="http://127.0.0.1:{{port}}/holms-mechanical/"
+    for _ in $(seq 1 50); do curl -fsS "$site" >/dev/null 2>&1 && break; sleep 0.2; done
+    # CI (ubuntu runners restrict the Chrome sandbox) runs without it; it only ever loads this site.
+    sandbox=""
+    if [ -n "${CI:-}" ]; then sandbox="--no-sandbox"; fi
+    pnpm exec bombadil browser test --headless --chrome-variant headless-shell $sandbox --exit-on-violation \
+      --time-limit={{time}} --output-path bombadil-output/static-trace.bin --output-path-overwrite \
+      "$site" bombadil/specification.ts
+
 # Download chrome-headless-shell (the browser `test-ui` drives) into ~/.cache/puppeteer, outside the repo.
 # Used locally and in CI; the Chrome that ships on ubuntu-latest is not used.
 browsers:
@@ -88,7 +128,7 @@ browsers:
 
 # Every production file an oracle owns (src/content/Content.ts is left out: the gap check's
 # instrumenter breaks import.meta.glob; reported upstream in the feedback log).
-oracle_sources := "src/domain/Page.ts,src/routes.ts,src/entry.server.ts,src/App.ts,src/components/Layout.ts,src/pages/ContentPage.ts,src/pages/HomePage.ts,src/pages/NotFoundPage.ts,src/pages/FindingsPage.ts,scripts/request-target.mjs"
+oracle_sources := "src/domain/Page.ts,src/routes.ts,src/entry.server.ts,src/App.ts,src/components/Layout.ts,src/pages/ContentPage.ts,src/pages/HomePage.ts,src/pages/NotFoundPage.ts,src/pages/FindingsPage.ts,src/pages/MethodPage.ts,scripts/request-target.mjs"
 
 # TanStack Oracles gap check: run the oracles, mutate the owned code, report each change no law notices.
 # With no arguments it checks every owned file; pass files to narrow it, extra flags after `--`.
