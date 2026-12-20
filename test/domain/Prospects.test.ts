@@ -91,7 +91,7 @@ describe("visibleRows", () => {
 })
 
 describe("the prospects the ranking leaves out", () => {
-  it.fails("lists a likely existing account as unranked, so its page can say why it has no row", () => {
+  it("lists a likely existing account as unranked, so its page can say why it has no row", () => {
     expect(unscored().unranked.map((prospect) => prospect.prospect_id)).toEqual(["echo-existing"])
   })
 })

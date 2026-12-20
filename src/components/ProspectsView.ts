@@ -5,6 +5,7 @@ import {
   ProspectSort,
   findRow,
   isFiltered,
+  prospectOf,
   typeLabel,
   visibleRows
 } from "#domain/Prospects"
@@ -216,6 +217,18 @@ const SourceList = (h: H, sources: ReadonlyArray<{ readonly source_id: string; r
       )
     )
 
+// The drawer for a prospect that the ranking leaves out: it says why, and has no score or signals to show.
+const UnrankedBody = (h: H, prospect: ProspectBoard["unranked"][number]) =>
+  h.div.children(
+    h.p.class("prospects-lede").children(
+      [prospect.area, prospect.sector, prospect.address].join(" · ")
+    ),
+    h.p.class("prospects-note").children("Not ranked: likely an existing account."),
+    h.p.children(
+      "Public fleet reviews of the shop suggest this business is already a customer, so it is left out of the ranking."
+    )
+  )
+
 // The drawer for one prospect: its score, its signal timeline, its ties, and its sources.
 const DrawerBody = (h: H, row: ProspectRow) =>
   h.div.children(
@@ -280,9 +293,9 @@ const DrawerBody = (h: H, row: ProspectRow) =>
 
 // The drawer is a modal dialog the route opens: the table behind it is inert, Escape asks to close, and
 // focus returns to the link that opened it. Closing asks the page to go back to the list.
-const Drawer = (h: H, row: ProspectRow | undefined) =>
+const Drawer = (h: H, open: { readonly name: string; readonly body: ReturnType<typeof DrawerBody> } | undefined) =>
   Dialog(h, {
-    props: { open: row !== undefined },
+    props: { open: open !== undefined },
     onEmit: {
       RequestedOpen: () => undefined,
       RequestedClose: ({ reason }) => ProspectsMessage.RequestedCloseDrawer({ reason }),
@@ -290,13 +303,13 @@ const Drawer = (h: H, row: ProspectRow | undefined) =>
     },
     view: (dialog) =>
       h.div(
-        row === undefined
+        open === undefined
           ? undefined
           : dialog.portal(h.div)?.children(
             dialog.viewport(h.div.class("prospects-viewport")).children(
               dialog.popup(h.div.class("prospects-drawer")).children(
-                dialog.title(h.h2).children(row.prospect.name),
-                DrawerBody(h, row),
+                dialog.title(h.h2).children(open.name),
+                open.body,
                 dialog.close(h.button.attr("type", "button").class("prospects-close")).children("Close")
               )
             )
@@ -309,6 +322,7 @@ export const ProspectsView = (h: H, props: { readonly route: ProspectsRoute; rea
   const search = props.route.search
   const rows = visibleRows(props.board, search)
   const drawerRow = props.route._tag === "FindingsProspect" ? findRow(props.board, props.route.params.id) : undefined
+  const drawerProspect = props.route._tag === "FindingsProspect" ? prospectOf(props.board, props.route.params.id) : undefined
   const pending = props.board.rows.filter((row) => row.score === undefined).length
   return h.div.class("findings findings-prospects").children(
     h.header.class("findings-band").children(
@@ -335,7 +349,14 @@ export const ProspectsView = (h: H, props: { readonly route: ProspectsRoute; rea
           rows.length === 0
             ? h.p.class("prospects-note").children("No prospect matches these filters.")
             : Table(h, rows, search),
-          Drawer(h, drawerRow)
+          Drawer(
+            h,
+            drawerRow !== undefined
+              ? { name: drawerRow.prospect.name, body: DrawerBody(h, drawerRow) }
+              : drawerProspect !== undefined
+              ? { name: drawerProspect.name, body: UnrankedBody(h, drawerProspect) }
+              : undefined
+          )
         ),
       h.p.class("findings-links").children(h.a.attr("href", AppRoute.Findings.href()).children("Back to the findings"))
     )

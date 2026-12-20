@@ -228,7 +228,9 @@ export const boardOf = (findings: Findings, inputs: ProspectInputs = {}): Prospe
     areas: Areas.filter((area) => rows.some((row) => row.prospect.area === area)),
     sectors: [...new Set(rows.map((row) => row.prospect.sector))].sort(compareText),
     signalTypes: findings.catalogue.map((entry) => ({ type: entry.type, label: entry.definition })),
-    unranked: [],
+    unranked: findings.prospects
+      .filter((prospect) => prospect.likely_existing_account)
+      .map((prospect) => prospect),
     excluded,
     ...withOptional("asOf", asOf),
     scored: rows.some((row) => row.score !== undefined)
@@ -280,6 +282,10 @@ export const isFiltered = (search: ProspectSearch): boolean =>
 
 export const findRow = (board: ProspectBoard, id: string): ProspectRow | undefined =>
   board.rows.find((row) => row.prospect.prospect_id === id)
+
+// The prospect an id names on the board, ranked or not, or none when the research has no record of it.
+export const prospectOf = (board: ProspectBoard, id: string): Prospect | undefined =>
+  findRow(board, id)?.prospect ?? board.unranked.find((prospect) => prospect.prospect_id === id)
 
 // A signal type's name as a reader sees it: "competitor_closed" reads "competitor closed". The catalogue names
 // its types in snake_case, and a fixture may use hyphens, so both separators read as spaces.

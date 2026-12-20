@@ -1,5 +1,5 @@
 import * as Content from "#content/Content"
-import { findingsOverview, isRankedProspect, prospectBoard } from "#content/Findings"
+import { findingsOverview, isKnownProspect, prospectBoard } from "#content/Findings"
 import { Layout, siteTitle } from "#components/Layout"
 import { ContentPage } from "#pages/ContentPage"
 import { FindingsPage } from "#pages/FindingsPage"
@@ -55,7 +55,7 @@ export const App = Html.component({
           FindingsProspects: (prospects) =>
             ProspectsPage(h, { key: "prospects", props: { route: prospects, board: prospectBoard } }),
           FindingsProspect: (prospect) =>
-            isRankedProspect(prospect.params.id)
+            isKnownProspect(prospect.params.id)
               ? ProspectsPage(h, { key: "prospects", props: { route: prospect, board: prospectBoard } })
               : NotFoundPage(h, { key: "not-found" }),
           Page: (page) =>

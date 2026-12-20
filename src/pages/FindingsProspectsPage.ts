@@ -1,7 +1,7 @@
 import { findingsCss } from "#components/FindingsView"
 import { ProspectsMessage, ProspectsRoute, ProspectsView, prospectsCss } from "#components/ProspectsView"
 import { Areas } from "#domain/Findings"
-import { ProspectBoard, findRow } from "#domain/Prospects"
+import { ProspectBoard, prospectOf } from "#domain/Prospects"
 import { AppRoute } from "#routes"
 import { Command, Head, Router } from "effect/ui"
 import { Schema } from "effect"
@@ -47,9 +47,9 @@ export const ProspectsPage = Html.component({
     })
   },
   head: ($) => {
-    const row = $.props.route._tag === "FindingsProspect" ? findRow($.props.board, $.props.route.params.id) : undefined
+    const prospect = $.props.route._tag === "FindingsProspect" ? prospectOf($.props.board, $.props.route.params.id) : undefined
     return [
-      Head.title(row === undefined ? "Fleet prospects" : `${row.prospect.name} · Fleet prospects`),
+      Head.title(prospect === undefined ? "Fleet prospects" : `${prospect.name} · Fleet prospects`),
       HtmlHead.link({
         rel: "canonical",
         href: $.props.route._tag === "FindingsProspect"
