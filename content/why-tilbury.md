@@ -86,13 +86,13 @@ are the people in the group, and the share who would bring a car is not measured
 - **Size:** about 106,000 people (North Delta 60,769, Ladner 23,047, Tsawwassen 22,160, 2021
   Census), which is about 37,800 households at the city's average of 2.8 people (a derived
   figure). Confidence medium. This is the largest group that can be reached for free.
-- **Why they would choose Holm's:** recommendations and price. 66% of owners cite recommendations
-  and 66% cite price as deciding factors in the 2023 AIA Canada and Quorus survey (2,090
-  owners). Reviews are read by 97% of consumers, and 31% will only use a business rated 4.5 stars
+- **Why they would choose Holm's:** recommendations and price. 66% of owners name recommendations
+  as a deciding factor, and price ties at 66%, in the 2023 AIA Canada and Quorus survey (2,090
+  completed surveys). Reviews are read by 97% of consumers, and 31% will only use a business rated 4.5 stars
   or more, so the rating and the answer to each review both count.
 - **Do this first:** keep the review ask going the day after each pickup, and let the trust post
-  explain what the work does to reliability. The survey found that explanation by staff raises
-  trust for 66% of owners.
+  explain what the work does to reliability. The survey found that 66% would trust their
+  technician and service manager more if the work was explained in terms of reliability.
 
 ### 3. Highway 17 and South Fraser Perimeter Road commuters
 

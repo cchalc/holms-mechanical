@@ -16,11 +16,11 @@
         "claim_ids": ["clm-deltaport-day-shift-0700", "clm-holms-hours-7"]
       },
       {
-        "text": "A loaner removes the ride problem. 54% of Canadian owners name a loaner or shuttle as a convenience factor, and transit to Tilbury is thin: 73 stops, only 13 with shelters.",
+        "text": "A loaner removes the ride problem. 54% of Canadian owners name access to a loaner or shuttle as a major factor, and transit to Tilbury is thin: 73 stops, only 13 with shelters.",
         "claim_ids": ["clm-survey-loaner-54", "clm-tilbury-transit-thin"]
       },
       {
-        "text": "Location decides for most owners. 62% of owners in the 2023 survey cite location as a deciding factor, close to price and recommendations at 66%.",
+        "text": "Location comes second for most owners. 62% of owners in the 2023 survey cite location, behind recommendations and price, which tie at 66%.",
         "claim_ids": ["clm-survey-drivers-2023"]
       },
       {
@@ -46,7 +46,7 @@
     },
     "drivers": [
       {
-        "text": "Recommendation and price come first. 66% cite recommendations and 66% price as deciding factors, and independents are seen as the price choice.",
+        "text": "Recommendation and price come first. 66% name recommendations as a deciding factor, and price ties at 66%.",
         "claim_ids": ["clm-survey-drivers-2023", "clm-desrosiers-2026-trust"]
       },
       {
@@ -54,11 +54,11 @@
         "claim_ids": ["clm-brightlocal-97-read", "clm-brightlocal-45-star-filter"]
       },
       {
-        "text": "Trust is built by explanation. 66% say staff explaining how work affects reliability would raise their trust, and 64% say planning help for short-, medium- and long-term work would.",
+        "text": "Trust is built by explanation. 66% say they would be far more likely to trust their technician and service manager if the work was explained in terms of reliability, and 64% say better help planning short, medium and long-term work would make them more likely to trust the shop.",
         "claim_ids": ["clm-survey-trust-staff"]
       },
       {
-        "text": "Trust in the quality of work is among the leading reasons for choosing a provider in the 2026 DesRosiers study, which found independents drew the largest share for the most recent oil change.",
+        "text": "Trust in the quality of work is among the leading reasons for choosing a provider in the 2026 DesRosiers study, along with good service, competitive prices and convenient locations.",
         "claim_ids": ["clm-desrosiers-2026-trust"]
       }
     ]
