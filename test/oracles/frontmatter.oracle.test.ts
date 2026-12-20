@@ -3,7 +3,8 @@
 // `pageFromFrontmatter` make of the frontmatter block. It is checked where the site reads that
 // promise: the slug, each of title, summary, date and draft decoded on its own, the tag list, the
 // whole page, and whether the Markdown build accepts the file. It owns
-// `src/domain/Page.ts#slugFromFileName`, `#PageFrontmatter`, `#parseTags` and `#pageFromFrontmatter`.
+// `src/domain/Page.ts#slugFromFileName`, `#PageFrontmatter` (with the calendar check it uses,
+// `#isCalendarDate`), `#parseTags` and `#pageFromFrontmatter`.
 //
 // The contract at a glance:
 //
