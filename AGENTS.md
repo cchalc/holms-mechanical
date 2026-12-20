@@ -5,6 +5,9 @@ Markdown content and research as HTML.
 
 This file is canonical. `CLAUDE.md` imports it and adds the deciduous decision-graph block.
 
+Start each session by reading `checkpoint.md` (where things stand and what is next); overwrite it
+at the end of a session.
+
 Run `just` for the recipes and use them rather than the underlying tools: CI calls the same
 recipes. `just check` must pass before work is reported finished.
 
