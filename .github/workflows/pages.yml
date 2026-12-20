@@ -26,6 +26,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # the leak scan reads unpushed commit messages
+          persist-credentials: false # nothing in the build pushes, so the token is not left in .git/config
       - uses: pnpm/action-setup@v6
         with:
           version: 12
