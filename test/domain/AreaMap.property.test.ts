@@ -2,11 +2,16 @@ import { describe, expect, it } from "vitest"
 import { checkProperty, gen, type PropertyReport } from "@anomaly/tear/pbt"
 import {
   type AreaPoint,
+  type Box,
   type LatLon,
+  type MapLabel,
   MAP_VIEWPORT,
   areaLabelsOf,
   destinationOf,
   haversineKm,
+  labelBoxOf,
+  mapLayoutOf,
+  placeLabels,
   projectionOf,
   ringPoints,
   SHOP
@@ -69,6 +74,19 @@ describe("area map geometry (properties)", () => {
     )
   })
 
+  it("every ring vertex is within 0.5% of its true distance from the shop", () => {
+    verified(
+      checkProperty(gen.array(pointGen, { maxLength: 3 }), ringKm, (data, km) => {
+        const projection = projectionOf(data)
+        const center = projection.project(SHOP)
+        for (const point of ringPoints(projection, km)) {
+          const radius = Math.hypot(point.x - center.x, point.y - center.y)
+          expect(Math.abs(radius / (km * projection.pixelsPerKm) - 1), "vertex-true-to-scale").toBeLessThan(0.005)
+        }
+      })
+    )
+  })
+
   it("the ring radius scales with km, and each ring is true to scale", () => {
     verified(
       checkProperty(gen.array(pointGen, { maxLength: 3 }), ringKm, ringKm, (data, k1, k2) => {
@@ -97,6 +115,56 @@ describe("area map geometry (properties)", () => {
         for (const label of areaLabelsOf(points, projection)) {
           expect(label.x >= 0 && label.x <= MAP_VIEWPORT.width, "label-x-in-viewbox").toBe(true)
           expect(label.y >= 0 && label.y <= MAP_VIEWPORT.height, "label-y-in-viewbox").toBe(true)
+        }
+      })
+    )
+  })
+})
+
+// The labels and the frame, after the #93 review. A label never sits on another label or a marker, and a filter
+// never moves the frame: a point's position and a ring's path are the same with any subset of the points plotted.
+describe("area map labels and frame (properties)", () => {
+  it.fails("placed label boxes never overlap each other or a marker", () => {
+    const markerGen = gen.array(pointGen, { minLength: 1, maxLength: 12 })
+    const requestGen = gen.array(
+      gen.tuple(gen.constantFrom("Tilbury", "Annacis Island", "Surrey", "North Delta", "Richmond"), pointGen)
+        .map(([text, at]) => ({ text, at })),
+      { minLength: 1, maxLength: 6 }
+    )
+    verified(
+      checkProperty(markerGen, requestGen, (markers, requests) => {
+        const projection = projectionOf([...markers, ...requests.map((r) => r.at)])
+        const { rings, placed } = placeLabels(requests, markers, projection)
+        const shown = [...rings, ...placed].filter((label): label is MapLabel => label !== undefined)
+        const boxes = shown.map(labelBoxOf)
+        const markerBoxes = markers.map((marker) => {
+          const at = projection.project(marker)
+          return { x0: at.x - 6, y0: at.y - 6, x1: at.x + 6, y1: at.y + 6 }
+        })
+        const overlaps = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1
+        for (let i = 0; i < boxes.length; i++) {
+          for (let j = i + 1; j < boxes.length; j++) {
+            expect(overlaps(boxes[i]!, boxes[j]!), "label-overlaps-label").toBe(false)
+          }
+        }
+        for (const label of placed) {
+          if (label === undefined) continue
+          for (const marker of markerBoxes) expect(overlaps(labelBoxOf(label), marker), "label-overlaps-marker").toBe(false)
+        }
+      })
+    )
+  })
+
+  it.fails("the frame and the ring paths do not move when a filter removes points", () => {
+    verified(
+      checkProperty(gen.array(pointGen, { minLength: 2, maxLength: 6 }), gen.int(0, 5), (points, keep) => {
+        const plotted = points.map((location, index) => ({ id: `p${index}`, location }))
+        const subset = plotted.slice(0, keep % plotted.length)
+        const full = mapLayoutOf(points, plotted)
+        const filtered = mapLayoutOf(points, subset)
+        expect(filtered.rings, "rings-unchanged").toEqual(full.rings)
+        for (const point of filtered.points) {
+          expect(full.points.find((p) => p.id === point.id)?.at, "point-unchanged").toEqual(point.at)
         }
       })
     )

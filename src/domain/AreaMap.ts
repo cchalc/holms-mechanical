@@ -148,3 +148,56 @@ export const areaLabelsOf = (points: ReadonlyArray<AreaPoint>, projection: Proje
       }
     })
 }
+
+// ---------------------------------------------------------------------------------------------------
+// Label placement and the frame's layout (#93 review). Stubs: built in the next commit.
+// ---------------------------------------------------------------------------------------------------
+
+export interface Box {
+  readonly x0: number
+  readonly y0: number
+  readonly x1: number
+  readonly y1: number
+}
+
+export interface MapLabel {
+  readonly text: string
+  readonly x: number
+  readonly y: number
+  readonly anchor: "start" | "middle" | "end"
+}
+
+export interface LabelRequest {
+  readonly text: string
+  readonly at: LatLon
+}
+
+export interface PlacedLabels {
+  readonly rings: ReadonlyArray<MapLabel>
+  readonly placed: ReadonlyArray<MapLabel | undefined>
+}
+
+export interface PlottedPoint {
+  readonly id: string
+  readonly location: LatLon
+}
+
+export interface MapLayout {
+  readonly rings: ReadonlyArray<{ readonly km: number; readonly path: string }>
+  readonly points: ReadonlyArray<{ readonly id: string; readonly at: Point }>
+}
+
+const notBuiltYet = (name: string): never => {
+  throw new Error(`AreaMap.${name} is not built yet`)
+}
+
+export const labelBoxOf = (_label: MapLabel): Box => notBuiltYet("labelBoxOf")
+
+export const placeLabels = (
+  _requests: ReadonlyArray<LabelRequest>,
+  _markers: ReadonlyArray<LatLon>,
+  _projection: Projection
+): PlacedLabels => notBuiltYet("placeLabels")
+
+export const mapLayoutOf = (_frame: ReadonlyArray<LatLon>, _plotted: ReadonlyArray<PlottedPoint>): MapLayout =>
+  notBuiltYet("mapLayoutOf")
