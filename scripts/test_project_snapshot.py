@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from io import StringIO
 from pathlib import Path
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 
 import project_snapshot as ps
 
@@ -235,7 +235,7 @@ class SnapshotTest(unittest.TestCase):
 
     def test_missing_graph_is_an_error(self) -> None:
         self.graph.unlink()
-        with redirect_stdout(StringIO()):
+        with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
             code = ps.main(["--graph", str(self.graph), "--github-json", str(self.github), "--out", str(self.out)])
         self.assertEqual(code, 1)
         self.assertFalse(self.out.exists())
