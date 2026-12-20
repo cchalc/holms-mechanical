@@ -22,12 +22,17 @@ const { AppRoute } = (await vite.ssrLoadModule("/src/routes.ts")) as typeof Rout
 
 // A navigation the test can make. The slugs are the seeded content: one routable page, one that has no
 // page, and the home route.
-type Nav = { readonly to: "page"; readonly slug: string } | { readonly to: "home" } | { readonly to: "findings" }
+type Nav =
+  | { readonly to: "page"; readonly slug: string }
+  | { readonly to: "home" }
+  | { readonly to: "findings" }
+  | { readonly to: "project" }
+  | { readonly to: "project-section"; readonly section: "timeline" | "workstreams" | "decisions" | "choose" }
 
 // What the test sent, in the shape the app's route takes. Only the test knows this: the app does not
 // keep a log of the messages it was sent.
 interface Expected {
-  readonly tag: "Home" | "Page" | "Findings"
+  readonly tag: "Home" | "Page" | "Findings" | "Project" | "ProjectSection"
   readonly slug: string | null
 }
 
@@ -36,6 +41,10 @@ const expectedFor = (nav: Nav): Expected =>
     ? { tag: "Home", slug: null }
     : nav.to === "findings"
     ? { tag: "Findings", slug: null }
+    : nav.to === "project"
+    ? { tag: "Project", slug: null }
+    : nav.to === "project-section"
+    ? { tag: "ProjectSection", slug: null }
     : { tag: "Page", slug: nav.slug }
 
 const navigation = host({
@@ -45,6 +54,10 @@ const navigation = host({
       ? AppRoute.Home()
       : nav.to === "findings"
       ? AppRoute.Findings()
+      : nav.to === "project"
+      ? AppRoute.Project()
+      : nav.to === "project-section"
+      ? AppRoute.ProjectSection({ params: { section: nav.section } })
       : AppRoute.Page({ params: { slug: nav.slug } })
     story.send(AppMessage.ChangedRoute({ route }))
     return null
@@ -65,7 +78,9 @@ export default test<Nav, { expected: Expected }, { navigation: typeof navigation
     choice<Nav>({ to: "page", slug: "example" }),
     choice<Nav>({ to: "page", slug: "no-such-page" }),
     choice<Nav>({ to: "home" }),
-    choice<Nav>({ to: "findings" })
+    choice<Nav>({ to: "findings" }),
+    choice<Nav>({ to: "project" }),
+    choice<Nav>({ to: "project-section", section: "timeline" })
   ],
   act(w, nav) {
     w.state.expected = expectedFor(nav)
