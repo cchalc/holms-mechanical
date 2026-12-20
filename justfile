@@ -26,9 +26,9 @@ dev:
 build:
     pnpm exec vite build
 
-# Serve the production build (http://localhost:{{port}})
+# Serve the production build with the server-rendering host (http://localhost:{{port}})
 preview: build
-    pnpm exec vite preview --port {{port}} --strictPort
+    NODE_ENV=production HM_PORT={{port}} node scripts/serve.mjs
 
 # Start a stream: a new Worktrunk worktree + branch beside this one (see parallel-streams)
 stream name:
@@ -62,7 +62,7 @@ test-ui time="1m":
     set -euo pipefail
     if [ ! -f bombadil/specification.ts ]; then echo "test-ui: no bombadil/specification.ts yet"; exit 0; fi
     pnpm exec vite build
-    pnpm exec vite preview --port {{port}} --strictPort >/dev/null 2>&1 &
+    NODE_ENV=production HM_PORT={{port}} node scripts/serve.mjs >/dev/null 2>&1 &
     server=$!
     trap 'kill $server 2>/dev/null || true' EXIT
     for _ in $(seq 1 50); do curl -fsS "http://localhost:{{port}}/" >/dev/null 2>&1 && break; sleep 0.2; done
