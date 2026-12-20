@@ -46,16 +46,16 @@ describe("timelineOf", () => {
     expect(retries.map((event) => event.attempt)).toEqual([2, 3])
   })
 
-  it("staggers the steps of a run whose times are reconstructed, and flags the timeline", () => {
+  it("staggers the steps of a run whose times are reconstructed, and counts them", () => {
     const timeline = timelineOf(methodInput(), "fleet-competitors")
-    expect(timeline.reconstructed).toBe(true)
+    expect(timeline.reconstructedSteps).toBe(3)
     expect(timeline.cards.map((card) => card.startMs)).toEqual([0, 900, 1800])
     expect(timeline.cards.every((card) => card.reconstructed)).toBe(true)
   })
 
   it("does not flag a run whose steps carry no reconstruction note", () => {
     const timeline = timelineOf({ ...methodInput(), manifests: [richRun()] }, "fixture")
-    expect(timeline.reconstructed).toBe(false)
+    expect(timeline.reconstructedSteps).toBe(0)
   })
 
   it("scopes to one topic, and gives every topic together under all", () => {
@@ -96,10 +96,10 @@ describe("replay layout", () => {
     expect(timeline.cards.map((card) => card.endMs)).toEqual([900, 1800, 2700])
   })
 
-  it("flags a run whose own note says its times were reconstructed", () => {
+  it("reconstructs the steps with no note of their own when a run's note says the whole run was", () => {
     const input = methodInput()
     const noted = { ...input, manifests: [{ ...richRun(), note: "Timings reconstructed after the run" }] }
-    expect(timelineOf(noted, "fixture").reconstructed).toBe(true)
+    expect(timelineOf(noted, "fixture").reconstructedSteps).toBe(3)
   })
 })
 
@@ -182,13 +182,12 @@ describe("replayInputOf", () => {
 // Per-step reconstruction. A step is reconstructed when its own note says its times were rebuilt, or when the run's
 // note says the whole run was and the step has no note of its own. A measured step keeps its real times.
 describe("per-step reconstruction", () => {
-  // Red until the rule is per step: today one reconstructed step flags the whole run.
-  it.fails("flags each step of a mixed run by its own note, so its measured steps stay measured", () => {
+    it("flags each step of a mixed run by its own note, so its measured steps stay measured", () => {
     const timeline = timelineOf(mixedInput(), "fixture-mixed")
     expect(timeline.cards.map((card) => card.reconstructed)).toEqual([true, false, false])
   })
 
-  it.fails("draws the measured steps of a mixed run at their real times, on one scale", () => {
+  it("draws the measured steps of a mixed run at their real times, on one scale", () => {
     const timeline = timelineOf(mixedInput(), "fixture-mixed")
     const [, fetch, derive] = timeline.cards
     // Measured from the first measured start (10:00:10): 5 s of real time fits TARGET_MS, so the scale is 1.8.
@@ -196,13 +195,16 @@ describe("per-step reconstruction", () => {
     expect(derive).toMatchObject({ startMs: 7200, endMs: 9000 })
   })
 
-  it("reconstructs every step with no note of its own when the run's note says the whole run was", () => {
+  // The rich run has notes on two steps that say nothing about timing. Those steps keep their own word: the run's
+  // note reaches only the steps with no note of their own.
+  it("reconstructs each step with no note of its own when the run's note says the whole run was", () => {
     const run = { ...richRun(), note: "Timings reconstructed after the run" }
     const timeline = timelineOf({ ...methodInput(), manifests: [run] }, "fixture")
-    expect(timeline.cards.every((card) => card.reconstructed)).toBe(true)
+    expect(timeline.reconstructedSteps).toBe(3)
+    expect(timeline.cards.find((card) => card.id.endsWith("fetch-fixture-source"))?.reconstructed).toBe(false)
   })
 
-  it.fails("keeps a step measured when its own note says nothing about timing, even under a whole-run note", () => {
+  it("keeps a step measured when its own note says nothing about timing, even under a whole-run note", () => {
     const [first, ...rest] = richRun().steps
     const run = { ...richRun(), note: "Timings reconstructed after the run", steps: [{ ...first!, note: "Crane dump ok" }, ...rest] }
     const timeline = timelineOf({ ...methodInput(), manifests: [run] }, "fixture")
@@ -212,7 +214,7 @@ describe("per-step reconstruction", () => {
 
 // A claim or a record with no source or no claim is not yet in: an empty list is not a ledger entry.
 describe("tallyAt with empty lists", () => {
-  it.fails("never counts an empty claim or an empty record as in", () => {
+  it("never counts an empty claim or an empty record as in", () => {
     const input = methodInput()
     const timeline = timelineOf(input, "fixture")
     const padded = {

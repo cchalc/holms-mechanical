@@ -124,10 +124,15 @@ describe("replay timeline properties", () => {
           expect(a.endMs <= b.startMs || b.endMs <= a.startMs).toBe(true)
         }
       }
-      // The deepest overlap: the most cards running at any start time.
-      const depth = Math.max(0, ...timeline.cards.map((card) =>
-        timeline.cards.filter((other) => other.startMs <= card.startMs && card.startMs < other.endMs).length
-      ))
+      // The deepest overlap: the most cards that must share an instant. Two cards overlap when each starts before the
+      // other ends. A step of no duration overlaps only the cards that run strictly through its instant.
+      const depth = Math.max(0, ...timeline.cards.map((card) => {
+        const at = card.startMs
+        const covering = timeline.cards.filter((other) => other.startMs <= at && at < other.endMs).length
+        const through = timeline.cards.filter((other) => other.startMs < at && at < other.endMs).length
+        const instant = card.endMs === card.startMs && card.startMs === at
+        return instant ? Math.max(covering, through + 1) : covering
+      }))
       expect(timeline.lanes).toBe(depth)
     }))
   })
@@ -170,8 +175,7 @@ describe("replay timeline properties", () => {
     }))
   })
 
-  // Red until a measured step is drawn exactly: today the shortest card is floored, and a mixed run is staggered.
-  it.fails("draws every measured step at its real start and duration, on one scale", () => {
+  it("draws every measured step at its real start and duration, on one scale", () => {
     fc.assert(fc.property(manifestsArb, fc.constantFrom(...TOPICS), (manifests, topic) => {
       const timeline = timelineOf(ledgerFor(manifests), topic)
       const real = new Map<string, { start: number; finish: number }>()
@@ -199,10 +203,11 @@ describe("replay timeline properties", () => {
       }, undefined)
       if (longest === undefined || longest.span <= 0) return
       const scale = (longest.card.endMs - longest.card.startMs) / longest.span
+      // Each drawn edge is rounded to the millisecond, and the scale is read off a rounded span: two ms of slack.
       for (const card of measured) {
         const { start, finish } = real.get(card.id)!
-        expect(Math.abs((card.endMs - card.startMs) - scale * (finish - start))).toBeLessThanOrEqual(1)
-        expect(Math.abs(card.startMs - scale * (start - origin.get(runOf(card.id))!))).toBeLessThanOrEqual(1)
+        expect(Math.abs((card.endMs - card.startMs) - scale * (finish - start))).toBeLessThanOrEqual(2)
+        expect(Math.abs(card.startMs - scale * (start - origin.get(runOf(card.id))!))).toBeLessThanOrEqual(2)
       }
     }))
   })

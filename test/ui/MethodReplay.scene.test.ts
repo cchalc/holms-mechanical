@@ -1,4 +1,5 @@
 import { MethodReplay } from "#components/MethodReplay"
+import { timelineOf } from "#domain/Replay"
 import { describe, it } from "@effect/vitest"
 import { Effect } from "effect"
 import { HtmlLocator, HtmlScene } from "effect/ui/html/testing"
@@ -6,10 +7,16 @@ import { Locator } from "effect/ui/testing"
 import { methodInput } from "../domain/method-fixture.ts"
 
 // What a user sees: each card by its label and its status, the ledger counts by name, and the
-// controls by role. Scenes run no clock, so the replay stays where the test leaves it.
+// controls by role. Scenes run no clock, so the replay stays where the test leaves it. A card and a tally are
+// found by their test id (the card's id, the tally's name): a list item has no name of its own to find it by.
 const input = methodInput()
-const card = (label: string, status: string) => HtmlLocator.role("listitem", { name: `${label}: ${status}` })
-const tally = (name: string) => HtmlLocator.role("listitem", { name })
+const idOf = (label: string): string => {
+  const found = timelineOf(input, "all").cards.find((item) => item.label === label)
+  if (found === undefined) throw new Error(`no card labelled ${label}`)
+  return found.id
+}
+const card = (label: string, status: string) => Locator.inside(Locator.testId(idOf(label)), Locator.text(status))
+const tally = (name: string) => Locator.testId(name)
 
 describe("MethodReplay", () => {
   it.effect("shows every card's label and final status on all topics", () =>
@@ -32,18 +39,20 @@ describe("MethodReplay", () => {
   it.effect("counts the ledger by name, at the end of the run", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(MethodReplay, input)
-      s.expect(tally("Sources fetched: 1")).toExist()
-        .expect(tally("Evidence captured: 1")).toExist()
-        .expect(tally("Claims: 1")).toExist()
-        .expect(tally("Records: 4")).toExist()
+      s.expect(tally("Sources fetched")).toHaveText("1Sources fetched")
+        .expect(tally("Evidence captured")).toHaveText("1Evidence captured")
+        .expect(tally("Claims")).toHaveText("1Claims")
+        .expect(tally("Records")).toHaveText("4Records")
     }))
 
-  it.effect("says the times are reconstructed when a run's note says so", () =>
+  it.effect("says how many steps have reconstructed times, and marks each one, on the page", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(MethodReplay, input)
-      s.expect(Locator.text("Times reconstructed")).toExist()
+      s.expect(Locator.text("3 of 8 steps have reconstructed times", { exact: false })).toExist()
+        .expect(Locator.text("Reconstructed time")).toHaveCount(3)
         .click(HtmlLocator.role("button", { name: "fixture" }))
-        .expect(Locator.text("Times reconstructed")).toHaveCount(0)
+        .expect(Locator.text("steps have reconstructed times", { exact: false })).toHaveCount(0)
+        .expect(Locator.text("Reconstructed time")).toHaveCount(0)
     }))
 
   it.effect("has the playback, speed, step and topic controls, with the chosen speed pressed", () =>
@@ -76,26 +85,14 @@ describe("MethodReplay", () => {
         .expect(HtmlLocator.role("button", { name: "Play" })).toExist()
     }))
 
-  // Red until the page says how many steps are reconstructed, marks each one, and drops the empty host line.
-  it.effect.fails("states how many steps have reconstructed times, on the page", () =>
-    Effect.gen(function*() {
-      const s = yield* HtmlScene.make(MethodReplay, input)
-      s.expect(Locator.text("3 of 8 steps have reconstructed times", { exact: false })).toExist()
-    }))
-
-  it.effect.fails("marks each reconstructed card on the page", () =>
-    Effect.gen(function*() {
-      const s = yield* HtmlScene.make(MethodReplay, input)
-      s.expect(Locator.text("Reconstructed time")).toHaveCount(3)
-    }))
-
-  it.effect.fails("gives cards no aria-label, so their text is what a reader gets", () =>
+  // A card and a tally have no aria-label: their text is what a reader gets.
+  it.effect("gives cards and tallies no aria-label, so their text is what a reader gets", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(MethodReplay, input)
       s.expect(Locator.and(Locator.tag("li"), Locator.attr("aria-label"))).toBeAbsent()
     }))
 
-  it.effect.fails("draws no host line when a source has no host", () =>
+  it.effect("draws no host line when a source has no host", () =>
     Effect.gen(function*() {
       const blank = { ...input, sources: input.sources.map((source) => ({ ...source, host: "" })) }
       const s = yield* HtmlScene.make(MethodReplay, blank)

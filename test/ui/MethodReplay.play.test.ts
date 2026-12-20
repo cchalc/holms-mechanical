@@ -1,16 +1,23 @@
 import { MethodReplay } from "#components/MethodReplay"
+import { timelineOf } from "#domain/Replay"
 import { layer } from "@effect/vitest"
 import { Effect, Layer } from "effect"
 import { TestClock } from "effect/testing"
 import { HtmlLocator, HtmlPlay, TestMediaQueries } from "effect/ui/html/testing"
-import { TestHost } from "effect/ui/testing"
+import { Locator, TestHost } from "effect/ui/testing"
 import { methodInput } from "../domain/method-fixture.ts"
 
 // The replay on TestHost: the clock is TestClock, so each step below moves time by an exact amount and
 // the cards must change state in order. The replay's own clock ticks every 100 ms, so each checkpoint
 // falls on a tick.
 const input = methodInput()
-const card = (label: string, status: string) => HtmlLocator.role("listitem", { name: `${label}: ${status}` })
+// A card is found by its id, its test id, since a list item has no name of its own.
+const idOf = (label: string): string => {
+  const found = timelineOf(input, "all").cards.find((item) => item.label === label)
+  if (found === undefined) throw new Error(`no card labelled ${label}`)
+  return found.id
+}
+const card = (label: string, status: string) => Locator.inside(Locator.testId(idOf(label)), Locator.text(status))
 const SEARCH = "Search the example directory"
 const FETCH = "Fetch the fleet directory listing"
 const SECOND = "Fetch the second page of the listing"
@@ -44,7 +51,7 @@ layer(Layer.merge(TestHost.layer(), TestMediaQueries.layer), { buildPerTest: tru
       // 4100 ms: the fetch is finished, and the ledger has its first source.
       yield* TestClock.adjust("1100 millis")
       yield* play.expect(card(FETCH, "Retried after 3 attempts")).toExist()
-      yield* play.expect(HtmlLocator.role("listitem", { name: "Sources fetched: 1" })).toExist()
+      yield* play.expect(Locator.testId("Sources fetched")).toHaveText("1Sources fetched")
 
       // The end of the run: the replay stops, and Play is offered again.
       yield* TestClock.adjust("5500 millis")
@@ -94,11 +101,12 @@ layer(Layer.merge(TestHost.layer(), TestMediaQueries.layer), { buildPerTest: tru
     }))
 
   // Red until the arrow keys act only from inside the replay. With focus outside it, ArrowRight must not step.
-  it.effect.fails("arrow keys step the replay only when focus is inside it", () =>
+  it.effect("arrow keys step the replay only when focus is inside it", () =>
     Effect.gen(function*() {
       const play = yield* HtmlPlay.make(MethodReplay, input)
       yield* play.press("r")
       yield* play.press("ArrowRight")
+      yield* play.expectIgnored()
       yield* play.expect(card(SECOND, "Queued")).toExist()
     }))
 

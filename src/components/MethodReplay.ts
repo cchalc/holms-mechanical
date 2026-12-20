@@ -187,7 +187,7 @@ const CardItem = <Msg>(h: Html.H<Msg>, view: CardView) => {
   const text = statusText(view)
   return h.li.key(card.id)
     .class(`replay-card is-${status}`)
-    .attr("aria-label", `${card.label}: ${text}`)
+    .attr("data-testid", card.id)
     .style({
       "--row": String(card.lane + 1),
       "--col": String(card.slot + 1),
@@ -199,14 +199,15 @@ const CardItem = <Msg>(h: Html.H<Msg>, view: CardView) => {
     .children(
       Icon(h, KIND_ICON[card.kind]).class("replay-kind"),
       h.p.class("replay-card-label").children(card.label),
-      card.host !== undefined && h.p.class("replay-card-host").children(card.host),
+      card.host !== undefined && card.host !== "" && h.p.class("replay-card-host").children(card.host),
+      card.reconstructed && h.p.class("replay-card-flag").children("Reconstructed time"),
       h.p.class("replay-card-status").children(Icon(h, STATUS_ICON[status]), h.span.children(text)),
       h.div.class("replay-card-progress").attr("aria-hidden", "true")
     )
 }
 
 const TallyItem = <Msg>(h: Html.H<Msg>, label: string, value: number) =>
-  h.li.class("replay-tally").attr("aria-label", `${label}: ${value}`).children(
+  h.li.class("replay-tally").attr("data-testid", label).children(
     h.strong.children(String(value)),
     h.span.children(label)
   )
@@ -227,6 +228,15 @@ const statusLine = (model: Model, timeline: Timeline): string => {
   return model.elapsed >= timeline.durationMs ? "Finished" : `Paused at ${where}`
 }
 
+// The arrow keys step the replay only from inside it: a keydown reaches the section from any focused control in it,
+// and a key pressed elsewhere on the page is not the replay's. P and R stay page-wide.
+const stepForKey = (key: string): typeof MethodReplayMessage.Type | undefined =>
+  key === "ArrowRight"
+    ? MethodReplayMessage.SteppedReplay({ direction: "next" })
+    : key === "ArrowLeft"
+    ? MethodReplayMessage.SteppedReplay({ direction: "previous" })
+    : undefined
+
 // The replay: its tallies, its controls, and the cards in rows by lane, each row in order of start.
 export const MethodReplay = Html.component({
   name: "MethodReplay",
@@ -243,9 +253,7 @@ export const MethodReplay = Html.component({
   subscriptions: ({ model }) => [
     HtmlSubscription.keySequences([
       { key: "p", message: MethodReplayMessage.ToggledPlayback() },
-      { key: "r", message: MethodReplayMessage.RestartedReplay() },
-      { key: "ArrowRight", message: MethodReplayMessage.SteppedReplay({ direction: "next" }) },
-      { key: "ArrowLeft", message: MethodReplayMessage.SteppedReplay({ direction: "previous" }) }
+      { key: "r", message: MethodReplayMessage.RestartedReplay() }
     ]),
     model.playing &&
     Subscription.make("clock", Stream.tick(TICK_MS).pipe(Stream.as(MethodReplayMessage.TickedClock()))),
@@ -260,15 +268,18 @@ export const MethodReplay = Html.component({
     const empty = timeline.cards.length === 0
     const atStart = model.elapsed <= 0
     const atEnd = model.elapsed >= timeline.durationMs
-    return h.section.class("replay").attr("aria-labelledby", "replay-title").children(
+    return h.section.class("replay").attr("aria-labelledby", "replay-title")
+      .on("keydown", ({ key }) => stepForKey(key))
+      .children(
       h.h2.attr("id", "replay-title").children("The research run, replayed"),
       h.p.class("replay-lede").children(
         "Each card is one step of the run. Cards that overlap run in parallel lanes. A retry pulses and counts " +
           "its attempts. A failure stays failed, and the counts only include what the run captured."
       ),
-      timeline.reconstructed &&
+      timeline.reconstructedSteps > 0 &&
       h.p.class("replay-note").children(
-        "Times reconstructed: some steps of this run record no real times, so they are staggered by order, not drawn to scale."
+        `${timeline.reconstructedSteps} of ${timeline.cards.length} steps have reconstructed times. Those have no real ` +
+          "times, so they are staggered by order; the others are drawn at their real times, to one scale."
       ),
       model.reducedMotion &&
       h.p.class("replay-note").children(
@@ -338,6 +349,7 @@ export const replayCss = `
 .findings .replay-card p { margin: 0; line-height: 1.2; }
 .findings .replay-card-label { font-size: 0.8125rem; font-weight: 700; }
 .findings .replay-card-host, .findings .replay-card-status { font-size: 0.75rem; font-weight: 600; }
+.findings .replay-card-flag { font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
 .findings .replay-card-status { display: flex; align-items: center; gap: 0.25rem; }
 .findings .replay-card-progress { position: absolute; left: 0; bottom: 0; height: 0.375rem; width: var(--progress); background: currentColor; opacity: 0.6; }
 .findings .replay-icon { width: 1rem; height: 1rem; flex: none; }

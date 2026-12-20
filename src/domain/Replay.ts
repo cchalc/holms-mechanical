@@ -12,21 +12,30 @@ export const ALL_TOPICS = "all"
 
 // The replay's length at 1x for the longest real run, in milliseconds. Real runs are scaled to it.
 export const TARGET_MS = 9000
-// The shortest a card is, so a one-second step is still readable.
-export const MIN_STEP_MS = 700
 // The pause after the last card, before the replay stops.
 export const END_MS = 600
 // The clock ticks this often, and each tick moves the replay by this much at 1x.
 export const TICK_MS = 100
-// A run whose times are reconstructed is staggered by order, one step after another, each STAGGER_MS long
-// (less when the run has many steps, so the whole run still fits the replay).
+// A reconstructed step is staggered by order, one after another, each STAGGER_MS long (less when the run has
+// many reconstructed steps, so they still fit the replay).
 export const STAGGER_MS = 900
 
-// A run is reconstructed when its own note, or any step's note, says its times were rebuilt rather than
-// recorded. Real runs say so in both places.
-const RECONSTRUCTED = /reconstruct/i
-const isReconstructed = (run: RunManifest): boolean =>
-  RECONSTRUCTED.test(run.note ?? "") || run.steps.some((step) => RECONSTRUCTED.test(step.note ?? ""))
+// Reconstruction, per step. A step's times are reconstructed when:
+//   1. its own note makes a timing claim: one sentence of it says a time was reconstructed, estimated,
+//      approximated or rebuilt (case-insensitive), and names a time (timing, time, timestamp, started, ...).
+//      The sentence test keeps "a 25 km driving estimate" from flagging a distance as a time;
+//   2. or the run's note makes that claim about the whole run, and the step has no note of its own. A run note
+//      that names a step by its id ("s001-s060") speaks about those steps, which carry their own notes, so it is
+//      not a whole-run claim.
+// A step with neither is measured, and keeps the start and finish its manifest records.
+const RECONSTRUCTION = /reconstruct|estimat|approximat|rebuilt/i
+const TIMING = /\btimings?\b|\btimes?\b|\btimestamps?\b|\bstart(ed|s)?\b|\bfinish(ed|es)?\b|\bclock\b/i
+const claimsReconstruction = (note: string | undefined): boolean =>
+  note !== undefined && note.split(/[.;!?]/).some((sentence) => RECONSTRUCTION.test(sentence) && TIMING.test(sentence))
+const namesAStep = (run: RunManifest): boolean =>
+  run.steps.some((step) => (run.note ?? "").includes(step.step_id))
+export const isReconstructedStep = (run: RunManifest, step: RunStep): boolean =>
+  step.note !== undefined ? claimsReconstruction(step.note) : claimsReconstruction(run.note) && !namesAStep(run)
 
 // The ledger the counts read: the sources (with the host of each locator only), the evidence and claims that
 // cite them, and the records, each as the ids of the claims it states. Built by `replayInputOf`.
@@ -78,7 +87,8 @@ export interface Timeline {
   readonly events: ReadonlyArray<ReplayEvent>
   readonly durationMs: number
   readonly lanes: number
-  readonly reconstructed: boolean
+  // How many of the cards are reconstructed. The page says "N of M steps have reconstructed times".
+  readonly reconstructedSteps: number
 }
 
 export interface CardView {
@@ -142,11 +152,20 @@ export const labelOf = (label: string): string =>
 
 const millis = (iso: string): number => Date.parse(iso)
 
-// The scale from real time to replay time: the longest real run that is not reconstructed fits TARGET_MS.
+// The measured steps of a run: those whose times are not reconstructed.
+const measuredSteps = (run: RunManifest): ReadonlyArray<RunStep> =>
+  run.steps.filter((step) => !isReconstructedStep(run, step))
+
+// The scale from real time to replay time: the longest measured span of a run (from its first measured start to
+// its last measured finish) fits TARGET_MS. One scale serves every measured step of the timeline.
 const scaleOf = (runs: ReadonlyArray<RunManifest>): number => {
   const spans = runs
-    .filter((run) => !isReconstructed(run))
-    .map((run) => millis(run.finished_at) - millis(run.started_at))
+    .map((run) => {
+      const measured = measuredSteps(run)
+      if (measured.length === 0) return 0
+      return Math.max(...measured.map((step) => millis(step.finished_at))) -
+        Math.min(...measured.map((step) => millis(step.started_at)))
+    })
     .filter((span) => span > 0)
   return spans.length === 0 ? 1 : TARGET_MS / Math.max(...spans)
 }
@@ -181,21 +200,27 @@ const KIND_ORDER = { started: 0, retried: 1, finished: 2 } as const
 // A topic with no runs has an empty timeline.
 export const timelineOf = (input: ReplayInput, topic: string): Timeline => {
   const runs = input.manifests.filter((run) => topic === ALL_TOPICS || run.topic === topic)
-  if (runs.length === 0) return { cards: [], events: [], durationMs: 0, lanes: 0, reconstructed: false }
+  if (runs.length === 0) return { cards: [], events: [], durationMs: 0, lanes: 0, reconstructedSteps: 0 }
   const hosts = new Map(input.sources.map((source) => [source.source_id, source.host]))
   const scale = scaleOf(runs)
 
   const plain: Array<Omit<Card, "lane" | "slot">> = runs.flatMap((run) => {
-    const reconstructed = isReconstructed(run)
-    const origin = millis(run.started_at)
-    const stagger = Math.max(1, Math.round(Math.min(STAGGER_MS, TARGET_MS / run.steps.length)))
-    return run.steps.map((step, index): Omit<Card, "lane" | "slot"> => {
+    // A measured step sits at its real offset from the run's first measured start, drawn at the scale, with its
+    // real duration. A reconstructed step takes the next place in order, and a fixed short span.
+    const measured = measuredSteps(run)
+    const origin = measured.length === 0 ? 0 : Math.min(...measured.map((step) => millis(step.started_at)))
+    const reconstructedCount = run.steps.length - measured.length
+    const stagger = Math.max(1, Math.round(Math.min(STAGGER_MS, TARGET_MS / Math.max(1, reconstructedCount))))
+    let nextStagger = 0
+    return run.steps.map((step): Omit<Card, "lane" | "slot"> => {
+      const reconstructed = isReconstructedStep(run, step)
       const startMs = reconstructed
-        ? index * stagger
-        : Math.max(0, Math.round((millis(step.started_at) - origin) * scale))
+        ? nextStagger * stagger
+        : Math.round((millis(step.started_at) - origin) * scale)
       const spanMs = reconstructed
         ? stagger
-        : Math.max(MIN_STEP_MS, Math.round((millis(step.finished_at) - millis(step.started_at)) * scale))
+        : Math.round((millis(step.finished_at) - millis(step.started_at)) * scale)
+      if (reconstructed) nextStagger += 1
       const sourceId = step.source_id
       return {
         id: `${run.topic}/${run.run_id}/${step.step_id}`,
@@ -240,7 +265,7 @@ export const timelineOf = (input: ReplayInput, topic: string): Timeline => {
     events,
     durationMs: end + END_MS,
     lanes,
-    reconstructed: cards.some((card) => card.reconstructed)
+    reconstructedSteps: cards.filter((card) => card.reconstructed).length
   }
 }
 
@@ -269,12 +294,13 @@ export const tallyAt = (input: ReplayInput, timeline: Timeline, elapsed: number)
   )
   const sources = input.sources.filter((source) => fetched.has(source.source_id)).length
   const evidence = input.evidence.filter((item) => fetched.has(item.source_id)).length
+  // An empty list is not a claim with sources, nor a record with claims, so it never counts as in.
   const claims = new Set(
     input.claims
-      .filter((claim) => claim.cited_source_ids.every((id) => fetched.has(id)))
+      .filter((claim) => claim.cited_source_ids.length > 0 && claim.cited_source_ids.every((id) => fetched.has(id)))
       .map((claim) => claim.claim_id)
   )
-  const records = input.records.filter((ids) => ids.every((id) => claims.has(id))).length
+  const records = input.records.filter((ids) => ids.length > 0 && ids.every((id) => claims.has(id))).length
   return { sources, evidence, claims: claims.size, records }
 }
 
