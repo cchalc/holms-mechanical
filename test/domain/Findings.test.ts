@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { decodeFindings, emptyFindings, overviewOf, topicInputs } from "#domain/Findings"
+import { decodeFindings, emptyFindings, overviewOf, type TopicInput, topicInputs } from "#domain/Findings"
 import { fixtureTopic } from "./findings-fixture.ts"
 
 describe("decodeFindings", () => {
@@ -14,6 +14,73 @@ describe("decodeFindings", () => {
     expect(findings.competitors).toHaveLength(1)
     expect(findings.prospects).toHaveLength(1)
     expect(findings.manifests).toHaveLength(1)
+  })
+
+  it("keeps a run-level note in the run manifest, and still refuses other unknown keys", () => {
+    const topic = fixtureTopic()
+    const manifest = JSON.parse(topic.files["run_manifest.json"]!) as Record<string, unknown>
+    const noted = { ...topic, files: { ...topic.files, "run_manifest.json": JSON.stringify({ ...manifest, note: "Timings reconstructed after the run" }) } }
+    expect(decodeFindings([noted]).manifests[0]?.note).toBe("Timings reconstructed after the run")
+    const extra = { ...topic, files: { ...topic.files, "run_manifest.json": JSON.stringify({ ...manifest, notes: "typo" }) } }
+    expect(() => decodeFindings([extra])).toThrow(/run_manifest\.json/)
+  })
+
+  it("decodes switch-signal types in snake_case, with catalogue notes", () => {
+    const topic = fixtureTopic()
+    const catalogue = [{
+      type: "competitor_closed",
+      definition: "A fleet competitor closes.",
+      sources: ["fixture-source-1"],
+      base_strength: 0.8,
+      window_months: 24,
+      notes: "Found by diffing directory snapshots."
+    }]
+    const signals = [{
+      signal_id: "fixture-signal-1",
+      type: "competitor_closed",
+      subject: { kind: "prospect", id: "fixture-prospect" },
+      event_date: "2026-12-01",
+      observed_at: "2026-12-19",
+      strength: 0.6,
+      claim_ids: ["fixture-claim-1"]
+    }]
+    const withSignals = {
+      ...topic,
+      files: { ...topic.files, "catalogue.json": JSON.stringify(catalogue), "signals.json": JSON.stringify(signals) }
+    }
+    const findings = decodeFindings([withSignals])
+    expect(findings.catalogue[0]?.notes).toBe("Found by diffing directory snapshots.")
+    expect(findings.signals.map((signal) => signal.type)).toEqual(["competitor_closed"])
+    const spaced = { ...withSignals, files: { ...withSignals.files, "catalogue.json": JSON.stringify([{ ...catalogue[0], type: "Competitor closed" }]) } }
+    expect(() => decodeFindings([spaced])).toThrow(/catalogue\.json/)
+  })
+
+  it("accepts a catalogue type with no sources only when its notes say why", () => {
+    const topic = fixtureTopic()
+    const entry = { type: "provider_complaint", definition: "A dated public complaint.", sources: [], base_strength: 0.5, window_months: 12 }
+    const explained = { ...topic, files: { ...topic.files, "catalogue.json": JSON.stringify([{ ...entry, notes: "No free, dated source." }]) } }
+    expect(decodeFindings([explained]).catalogue[0]?.sources).toEqual([])
+    const silent = { ...topic, files: { ...topic.files, "catalogue.json": JSON.stringify([entry]) } }
+    expect(() => decodeFindings([silent])).toThrow(/provider_complaint has no sources and no notes/)
+  })
+
+  it("keeps one copy of a record two topics share, and refuses two different records with one id", () => {
+    const first = fixtureTopic()
+    const second = { ...fixtureTopic(), topic: "fixture-two" }
+    const onlyLedger = (topic: TopicInput): TopicInput => ({
+      ...topic,
+      files: Object.fromEntries(Object.entries(topic.files).filter(([name]) => name.endsWith(".jsonl") || name === "run_manifest.json"))
+    })
+    const renamedRun = (topic: TopicInput): TopicInput => ({
+      ...topic,
+      files: { ...topic.files, "run_manifest.json": topic.files["run_manifest.json"]!.replaceAll('"fixture"', '"fixture-two"').replace(/"run_id": "[^"]+"/, '"run_id": "fixture-two-run"') }
+    })
+    const shared = decodeFindings([first, renamedRun(onlyLedger(second))])
+    expect(shared.sources.map((source) => source.source_id)).toEqual(["fixture-source-1"])
+    expect(shared.claims).toHaveLength(1)
+    const changed = renamedRun(onlyLedger(second))
+    const differing = { ...changed, files: { ...changed.files, "sources.jsonl": changed.files["sources.jsonl"]!.replace("Example fleet directory", "Another title") } }
+    expect(() => decodeFindings([first, differing])).toThrow(/source id "fixture-source-1" is used by more than one record/)
   })
 
   it("gives empty findings when no topic is present", () => {
