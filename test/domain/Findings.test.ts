@@ -195,6 +195,17 @@ describe("overviewOf", () => {
       "1 prospect in the fleet universe is not a likely existing account. 1 likely existing account is left out of this count."
     )
   })
+
+  // Review finding 4: when every prospect is a likely existing account, the calls answer says so, and does
+  // not read "research in progress".
+  it.fails("says so, rather than research in progress, when every prospect is a likely existing account", () => {
+    const prospect = JSON.parse(fixtureTopic().files["prospects.json"] ?? "[]")[0]
+    const overview = overviewOf(
+      decodeFindings([withFile("prospects.json", JSON.stringify([{ ...prospect, likely_existing_account: true }]))])
+    )
+    expect(overview.calls.state).toBe("ready")
+    expect(overview.calls.text).toContain("likely existing account")
+  })
 })
 
 // The data contract makes a segment's size optional: public data cannot size every segment, and a
@@ -295,5 +306,28 @@ describe("switch-signal ranking", () => {
   it("refuses ranking.json outside switch-signals", () => {
     const misplaced: TopicInput = { topic: "why-tilbury", files: { "ranking.json": JSON.stringify([ranking()]) } }
     expect(() => decodeFindings([universe(), misplaced])).toThrow(/ranking\.json/)
+  })
+
+  // Review finding 5: a prospect has one ranking, so a second ranking for it is refused, as other ids are.
+  it.fails("refuses two rankings for one prospect", () => {
+    expect(() => decodeFindings([universe(), switchSignals([ranking(), ranking()])])).toThrow(/ranking/)
+  })
+})
+
+// Review finding 6: an unknown folder under research/ whose name is near a contract topic, and that holds
+// a contract file, is refused rather than dropped. A folder with an unrelated name is an earlier run's, and
+// is left out (research/industry-operations).
+describe("research folders", () => {
+  it.fails("refuses a misnamed topic folder that holds a contract file", () => {
+    expect(() => topicInputs({ "research/fleet-universes/prospects.json": "[]" })).toThrow(/fleet-universes/)
+  })
+
+  it.fails("refuses a numbered copy of a topic folder that holds a contract file", () => {
+    expect(() => topicInputs({ "research/fleet-universe-2/prospects.json": "[]" })).toThrow(/fleet-universe-2/)
+  })
+
+  it("leaves out an earlier run's folder that has another name", () => {
+    const inputs = topicInputs({ "research/industry-operations/claims.jsonl": "", "research/why-tilbury/segments.json": "[]" })
+    expect(inputs.map((input) => input.topic)).toEqual(["why-tilbury"])
   })
 })
