@@ -1,5 +1,5 @@
 import { decodeFindings } from "#domain/Findings"
-import { cardViewsAt, hostOf, replayInputOf, stepTarget, tallyAt, timelineOf, topicsOf } from "#domain/Replay"
+import { type Card, cardViewsAt, hostOf, replayInputOf, stepTarget, tallyAt, timelineOf, topicsOf } from "#domain/Replay"
 import { describe, expect, it } from "vitest"
 import { fixtureTopic } from "./findings-fixture.ts"
 import { methodInput, richRun } from "./method-fixture.ts"
@@ -69,6 +69,38 @@ describe("timelineOf", () => {
   it("gives an empty timeline for a topic with no runs", () => {
     const timeline = timelineOf(methodInput(), "no-such-topic")
     expect(timeline).toMatchObject({ cards: [], events: [], durationMs: 0, lanes: 0 })
+  })
+})
+
+// A card's slot: its place in its lane, in order of start. Read through an intersection so the test states the
+// property the layout needs without widening Card for every caller.
+const slotOf = (card: Card) => (card as Card & { readonly slot?: number }).slot
+
+// Expected-failure markers: each test below states what the layout and the run notes must do. Each fails
+// today, and the implementing commit removes the marker.
+describe("replay layout", () => {
+  it.fails("gives each card a slot in its lane, in order of start", () => {
+    const timeline = timelineOf(methodInput(), "fixture")
+    const lane = (index: number) => timeline.cards.filter((card) => card.lane === index)
+    expect(lane(0).map((card) => [card.label, slotOf(card)])).toEqual([
+      ["Search the example directory", 0],
+      ["Fetch the fleet directory listing", 1],
+      ["Parse the listing rows", 2],
+      ["Derive the segments from the rows", 3]
+    ])
+    expect(lane(1).map((card) => slotOf(card))).toEqual([0])
+  })
+
+  it.fails("runs a reconstructed run one step after another, in a single lane", () => {
+    const timeline = timelineOf(methodInput(), "fleet-competitors")
+    expect(timeline.lanes).toBe(1)
+    expect(timeline.cards.map((card) => card.endMs)).toEqual([900, 1800, 2700])
+  })
+
+  it.fails("flags a run whose own note says its times were reconstructed", () => {
+    const input = methodInput()
+    const noted = { ...input, manifests: [{ ...richRun(), note: "Timings reconstructed after the run" }] }
+    expect(timelineOf(noted, "fixture").reconstructed).toBe(true)
   })
 })
 
