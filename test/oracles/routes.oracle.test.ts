@@ -614,6 +614,7 @@ const LAW_SAFE_TARGET = "safe-target"
 const LAW_FINDINGS = "findings-route"
 const LAW_RESERVED = "reserved-slug"
 const LAW_BASE_PATH = "base-path"
+const LAW_WHY_TILBURY = "why-tilbury-route"
 
 // The findings overview: a 200 at its own path, with its title, its one h1 and exactly one canonical link.
 const checkFindingsRoute = (_target: string, trace: ReadonlyArray<Observation>, expected: Expected): Verdict => {
@@ -1553,4 +1554,92 @@ oracleProperty<ReservedHistory, boolean, ReservedHistory>({
     }
   ],
   owns: ["src/domain/Page.ts#isReservedSlug"]
+})
+
+// Approved by Christopher Chalcraft (cchalc), 2026-12-20, for #34: `/findings/why-tilbury` returns 200 with exactly
+// one canonical link, to that path. Under a deploy base path, its canonical, nav and asset links carry the prefix
+// (law 4, `routes/base-path`). The approval names no title or h1, so none is judged here.
+const WHY_TILBURY = "/findings/why-tilbury"
+interface WhyTilburyExpected {
+  readonly status: number
+  readonly canonical: ReadonlyArray<string>
+}
+oracleProperty<Target, WhyTilburyExpected, string>({
+  id: "routes/why-tilbury-route",
+  law: {
+    statement:
+      "For the request `/findings/why-tilbury`, the answer has status 200 and exactly one canonical link, to `/findings/why-tilbury`. Under a base path, every local canonical, nav and asset link in its document begins with the base path.",
+    authority:
+      "Approved by Christopher Chalcraft (cchalc), 2026-12-20: `/findings/why-tilbury` returns 200 with one canonical link; base-path law (4) applies to its links.",
+    limits:
+      "No title or h1 is judged, since the approval names none. The view's content is judged by its own story, scene and domain tests, not here."
+  },
+  histories: [at(["findings", "why-tilbury"])],
+  label: (target) => targetText(target),
+  resolve: (target) => targetText(target),
+  model: (): WhyTilburyExpected => ({ status: 200, canonical: [link(WHY_TILBURY)] }),
+  driver: (plan, observe) => observeResponse(plan, observe),
+  check: (_plan, trace, expected) => {
+    const outside = (docOf(trace)?.urls ?? []).filter((url) => isLocalUrl(url) && !underBasePath(url))
+    return noError(LAW_WHY_TILBURY, trace) ??
+      differs("status", LAW_WHY_TILBURY, observed(trace, "status"), expected.status) ??
+      differs("canonical", LAW_WHY_TILBURY, docOf(trace)?.canonical ?? null, expected.canonical) ??
+      differs("urls", LAW_WHY_TILBURY, outside, []) ??
+      pass
+  },
+  calibrations: [
+    {
+      name: "why-tilbury page without its canonical link",
+      law: LAW_WHY_TILBURY,
+      history: { enumerated: 0 },
+      corrupt: (trace) => corruptFinal(trace, (final) => withDoc(final, (doc) => ({ ...doc, canonical: [] })))
+    },
+    {
+      name: "why-tilbury page with two canonical links",
+      law: LAW_WHY_TILBURY,
+      history: { enumerated: 0 },
+      corrupt: (trace) =>
+        corruptFinal(trace, (final) => withDoc(final, (doc) => ({ ...doc, canonical: [link(WHY_TILBURY), link(WHY_TILBURY)] })))
+    },
+    {
+      name: "why-tilbury answered as not found",
+      law: LAW_WHY_TILBURY,
+      history: { enumerated: 0 },
+      corrupt: (trace) => corruptCheckpoint(corruptFinal(trace, (final) => ({ ...final, status: 404 })), "status", 404)
+    },
+    ...(BASE === ""
+      ? []
+      : [
+        {
+          name: "why-tilbury link without the base path",
+          law: LAW_WHY_TILBURY,
+          history: { enumerated: 0 },
+          corrupt: (trace: ReadonlyArray<Observation>) =>
+            corruptFinal(trace, (final) =>
+              withDoc(final, (doc) => ({ ...doc, urls: doc.urls.map((url) => (url === link(WHY_TILBURY) ? WHY_TILBURY : url)) }))
+            )
+        },
+        {
+          name: "why-tilbury link with a relative spelling",
+          law: LAW_WHY_TILBURY,
+          history: { enumerated: 0 },
+          corrupt: (trace: ReadonlyArray<Observation>) =>
+            corruptFinal(trace, (final) =>
+              withDoc(final, (doc) => ({ ...doc, urls: doc.urls.map((url) => (url === link(WHY_TILBURY) ? WHY_TILBURY.slice(1) : url)) }))
+            )
+        }
+      ]),
+  ],
+  owns: [
+    "src/routes.ts",
+    "src/entry.server.ts",
+    "src/App.ts",
+    "src/pages/ContentPage.ts",
+    "src/pages/HomePage.ts",
+    "src/pages/NotFoundPage.ts",
+    "src/pages/FindingsPage.ts",
+    "src/components/Layout.ts",
+    "src/content/Content.ts#findEntry",
+    "scripts/request-target.mjs"
+  ]
 })
