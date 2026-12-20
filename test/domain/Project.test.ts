@@ -16,6 +16,35 @@ import { fixturePages, fixtureSnapshot } from "./project-fixture.ts"
 const snapshot = fixtureSnapshot()
 const pages = fixturePages()
 
+type Node = Snapshot["graph"]["nodes"][number]
+type Edge = Snapshot["graph"]["edges"][number]
+type Item = Snapshot["github"][number]
+
+// The fixture with extra nodes and edges added, for the cases the fixture does not hold.
+const extended = (nodes: ReadonlyArray<Node>, edges: ReadonlyArray<Edge>): Snapshot => ({
+  ...snapshot,
+  graph: { nodes: [...snapshot.graph.nodes, ...nodes], edges: [...snapshot.graph.edges, ...edges] }
+})
+const optionNode = (id: string, status: Node["status"]): Node => ({
+  id,
+  type: "option",
+  title: `Option ${id}`,
+  status,
+  created_at: "2026-12-19T22:30:00Z",
+  workstream: "marketing"
+})
+const mergedPr = (number: number, title: string, workstream: Item["workstream"]): Item => ({
+  number,
+  kind: "pr",
+  title,
+  state: "merged",
+  labels: [],
+  workstream,
+  created_at: "2026-12-19T09:00:00Z",
+  closed_at: "2026-12-19T10:00:00Z",
+  merged_at: "2026-12-19T10:00:00Z"
+})
+
 describe("Snapshot schema", () => {
   it("refuses a private field at any level of the snapshot", () => {
     const raw = JSON.parse(JSON.stringify(snapshot)) as Record<string, unknown>
@@ -100,6 +129,60 @@ describe("decisionChains", () => {
     expect(kickstart.actions.map((node) => node.commit)).toEqual(["abc1234"])
     expect(kickstart.outcomes.map((node) => node.title)).toEqual(["Buffer connected"])
     expect(chains[0]!.observations.map((node) => node.title)).toEqual(["Fizzy ignores comments"])
+  })
+})
+
+describe("decision chains (edge cases)", () => {
+  it("stops at another goal and keeps only the decisions the goal reaches", () => {
+    // a1 leads to goal g2, and o1 is rejected by an outcome, not by a decision.
+    const tangled = extended([], [
+      { from: "a1", to: "g2", type: "leads_to" },
+      { from: "o1", to: "out1", type: "rejected" }
+    ])
+    const kickstart = decisionChains(tangled).find((chain) => chain.goal.id === "g1")!
+    expect(kickstart.observations).toEqual([])
+    expect(kickstart.options.map((choice) => choice.option.title)).toEqual(["Use free tools", "Hire a marketer"])
+  })
+
+  it("takes an option's verdict from its own status when no decision edge says it", () => {
+    const withOptions = extended(
+      [optionNode("o3", "rejected"), optionNode("o4", "completed"), optionNode("o5", "pending")],
+      [
+        { from: "g1", to: "o3", type: "leads_to" },
+        { from: "g1", to: "o4", type: "leads_to" },
+        { from: "g1", to: "o5", type: "leads_to" },
+        { from: "o4", to: "d1", type: "leads_to" }
+      ]
+    )
+    const verdicts = Object.fromEntries(
+      decisionChains(withOptions)
+        .find((chain) => chain.goal.id === "g1")!
+        .options.map((choice) => [choice.option.id, choice.verdict])
+    )
+    expect(verdicts).toEqual({ o1: "chosen", o2: "rejected", o3: "rejected", o4: "chosen", o5: "open" })
+  })
+
+  it("accepts the blocks, requires and took_from edge types", () => {
+    const linked = extended([], [
+      { from: "g1", to: "g2", type: "blocks" },
+      { from: "g2", to: "g1", type: "requires" },
+      { from: "a1", to: "ob1", type: "took_from" }
+    ])
+    expect(Option.isSome(Schema.decodeUnknownOption(Snapshot)(linked, StrictDecode))).toBe(true)
+  })
+})
+
+describe("timeline order (edge cases)", () => {
+  it("orders two merged pull requests that share a title and a day by number, whatever the input order", () => {
+    const first = mergedPr(30, "Same title", "marketing")
+    const second = mergedPr(31, "Same title", "operations")
+    const forward = timelineOf({ ...snapshot, github: [first, second] }, [])
+    const backward = timelineOf({ ...snapshot, github: [second, first] }, [])
+    expect(forward.filter((event) => event.kind === "pr").map((event) => event.href)).toEqual([
+      "https://github.com/cchalc/holms-mechanical/pull/30",
+      "https://github.com/cchalc/holms-mechanical/pull/31"
+    ])
+    expect(backward).toStrictEqual(forward)
   })
 })
 

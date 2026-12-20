@@ -59,6 +59,15 @@ describe("ChoiceSheet encode and decode", () => {
     expect(Option.isNone(decode(extraKey))).toBe(true)
   })
 
+  it("refuses a __proto__ key, or any key the sheet does not name, even when it is the only oddity", () => {
+    const protoTop = "v1." + Buffer.from('{"__proto__":{"x":1},"version":1,"entries":{}}').toString("base64url")
+    expect(Option.isNone(decode(protoTop))).toBe(true)
+    const protoEntry = "v1." + Buffer.from('{"version":1,"entries":{"__proto__":{"choice":"proceed"}}}').toString("base64url")
+    expect(Option.isNone(decode(protoEntry))).toBe(true)
+    const extraEntryKey = "v1." + Buffer.from('{"version":1,"entries":{"mkt-reels":{"choice":"proceed","author":"x"}}}').toString("base64url")
+    expect(Option.isNone(decode(extraEntryKey))).toBe(true)
+  })
+
   it("drops ids the catalogue does not name", () => {
     const text = encode(set(set(empty(), "mkt-reels", "proceed"), "retired-idea", "proceed"))
     expect(decode(text, ["mkt-reels"])).toEqual(Option.some(set(empty(), "mkt-reels", "proceed")))
@@ -74,6 +83,20 @@ describe("toMarkdown", () => {
     expect(markdown).toContain("Start in January.")
     expect(markdown).toContain("CVSE compliance calendar")
     expect(markdown).toContain("No answer yet")
+  })
+})
+
+describe("note cap and issue link (edge cases)", () => {
+  it("does not leave a trailing space where the cap cut the text", () => {
+    const stored = note(empty(), "mkt-reels", "a".repeat(499) + " b").entries["mkt-reels"]?.note
+    expect(stored).toBe("a".repeat(499))
+  })
+
+  it("cuts a long title to 100 characters, and a path with a query never reaches the link", () => {
+    const url = issueUrl({ path: "/x?note=secret", title: "t".repeat(300) })
+    expect(new URL(url).searchParams.get("title")?.length).toBe(100)
+    expect(url).not.toContain("secret")
+    expect(new URL(url).searchParams.get("body")).toContain("/project")
   })
 })
 
