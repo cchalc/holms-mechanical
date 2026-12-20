@@ -1,0 +1,139 @@
+import { decodeFindings } from "#domain/Findings"
+import { cardViewsAt, hostOf, replayInputOf, stepTarget, tallyAt, timelineOf, topicsOf } from "#domain/Replay"
+import { describe, expect, it } from "vitest"
+import { fixtureTopic } from "./findings-fixture.ts"
+import { methodInput, reconstructedRun, richRun } from "./method-fixture.ts"
+
+// The rich run, at 1x on its own: a 20 second run stretched to the replay's 9 seconds, so its scale is 0.45.
+// Its steps, in order, with their replay times in milliseconds:
+//   search-directory         0 to 900      success, one attempt
+//   fetch-fixture-source     900 to 4050   retry, three attempts (pulses at 1950 and 3000)
+//   fetch-second-page        450 to 1800   failure, two attempts (pulse at 1125), on fixture-source-1
+//   parse-listing-rows       4050 to 5400  success
+//   derive-segments          5400 to 9000  success
+describe("timelineOf", () => {
+  it("gives one card per step of the topic's runs, with its label and host", () => {
+    const timeline = timelineOf(methodInput(), "fixture")
+    expect(timeline.cards.map((card) => card.label)).toEqual([
+      "Search the example directory",
+      "Fetch the fleet directory listing",
+      "Fetch the second page of the listing",
+      "Parse the listing rows",
+      "Derive the segments from the rows"
+    ])
+    const fetch = timeline.cards.find((card) => card.id.endsWith("fetch-fixture-source"))
+    expect(fetch?.host).toBe("example.com")
+    expect(fetch?.kind).toBe("fetch")
+  })
+
+  it("lays concurrent cards in lanes, and the lanes never overlap", () => {
+    const timeline = timelineOf(methodInput(), "fixture")
+    expect(timeline.lanes).toBe(2)
+    for (const a of timeline.cards) {
+      for (const b of timeline.cards) {
+        if (a === b || a.lane !== b.lane) continue
+        expect(a.endMs <= b.startMs || b.endMs <= a.startMs).toBe(true)
+      }
+    }
+  })
+
+  it("ends a retried card at its outcome and counts its attempts", () => {
+    const timeline = timelineOf(methodInput(), "fixture")
+    const fetch = timeline.cards.find((card) => card.id.endsWith("fetch-fixture-source"))
+    expect(fetch).toMatchObject({ attempts: 3, outcome: "retry", startMs: 900, endMs: 4050 })
+    const retries = timeline.events.filter((event) => event.card === fetch?.id && event.kind === "retried")
+    expect(retries.map((event) => event.at)).toEqual([1950, 3000])
+    expect(retries.map((event) => event.attempt)).toEqual([2, 3])
+  })
+
+  it("staggers the steps of a run whose times are reconstructed, and flags the timeline", () => {
+    const timeline = timelineOf(methodInput(), "fleet-competitors")
+    expect(timeline.reconstructed).toBe(true)
+    expect(timeline.cards.map((card) => card.startMs)).toEqual([0, 900, 1800])
+    expect(timeline.cards.every((card) => card.reconstructed)).toBe(true)
+  })
+
+  it("does not flag a run whose steps carry no reconstruction note", () => {
+    const timeline = timelineOf({ ...methodInput(), manifests: [richRun()] }, "fixture")
+    expect(timeline.reconstructed).toBe(false)
+  })
+
+  it("scopes to one topic, and gives every topic together under all", () => {
+    const input = methodInput()
+    expect(topicsOf(input)).toEqual(["all", "fixture", "fleet-competitors"])
+    expect(timelineOf(input, "fixture").cards).toHaveLength(5)
+    expect(timelineOf(input, "fleet-competitors").cards).toHaveLength(3)
+    expect(timelineOf(input, "all").cards).toHaveLength(8)
+  })
+
+  it("gives an empty timeline for a topic with no runs", () => {
+    const timeline = timelineOf(methodInput(), "no-such-topic")
+    expect(timeline).toMatchObject({ cards: [], events: [], durationMs: 0, lanes: 0 })
+  })
+})
+
+describe("cardViewsAt", () => {
+  it("shows a card queued before its start, running from its start, and final once finished", () => {
+    const timeline = timelineOf(methodInput(), "fixture")
+    const statusOf = (elapsed: number, id: string) =>
+      cardViewsAt(timeline, elapsed).find((view) => view.card.id.endsWith(id))?.status
+    expect(statusOf(0, "search-directory")).toBe("running")
+    expect(statusOf(450, "fetch-second-page")).toBe("running")
+    expect(statusOf(400, "fetch-second-page")).toBe("queued")
+    expect(statusOf(1800, "fetch-second-page")).toBe("failure")
+    expect(statusOf(4050, "fetch-fixture-source")).toBe("retried")
+  })
+
+  it("pulses a card as retrying between its attempts, with the attempt counter", () => {
+    const timeline = timelineOf(methodInput(), "fixture")
+    const view = (elapsed: number) =>
+      cardViewsAt(timeline, elapsed).find((item) => item.card.id.endsWith("fetch-fixture-source"))
+    expect(view(1949)).toMatchObject({ status: "running", attempt: 1 })
+    expect(view(2000)).toMatchObject({ status: "retrying", attempt: 2 })
+    expect(view(3000)).toMatchObject({ status: "retrying", attempt: 3 })
+    expect(view(4050)).toMatchObject({ status: "retried", attempt: 3, progress: 1 })
+  })
+})
+
+describe("tallyAt", () => {
+  it("counts nothing from a failed fetch, and counts the ledger once a fetch succeeds", () => {
+    const input = methodInput()
+    const timeline = timelineOf(input, "fixture")
+    expect(tallyAt(input, timeline, 1800)).toEqual({ sources: 0, evidence: 0, claims: 0, records: 0 })
+    expect(tallyAt(input, timeline, 4049)).toEqual({ sources: 0, evidence: 0, claims: 0, records: 0 })
+    expect(tallyAt(input, timeline, 4050)).toEqual({ sources: 1, evidence: 1, claims: 1, records: 4 })
+  })
+
+  it("reaches the ledger totals at the end of the run and never falls back", () => {
+    const input = methodInput()
+    const timeline = timelineOf(input, "fixture")
+    const end = tallyAt(input, timeline, timeline.durationMs)
+    expect(end).toEqual({ sources: 1, evidence: 1, claims: 1, records: 4 })
+    expect(tallyAt(input, timeline, 0)).toEqual({ sources: 0, evidence: 0, claims: 0, records: 0 })
+  })
+})
+
+describe("stepTarget", () => {
+  it("moves to the next event time, and to the previous one, and stops at the ends", () => {
+    const timeline = timelineOf(methodInput(), "fixture")
+    expect(stepTarget(timeline, 0, "next")).toBe(450)
+    expect(stepTarget(timeline, 450, "previous")).toBe(0)
+    expect(stepTarget(timeline, timeline.durationMs, "next")).toBe(timeline.durationMs)
+    expect(stepTarget(timeline, 0, "previous")).toBe(0)
+  })
+})
+
+describe("hostOf", () => {
+  it("keeps the host only, never the path or the query", () => {
+    expect(hostOf("https://www.example.org/listing/page-2?token=abc")).toBe("example.org")
+    expect(hostOf("https://example.com/fleet-directory")).toBe("example.com")
+  })
+})
+
+describe("replayInputOf", () => {
+  it("keeps the sources as hosts, so no full locator reaches the view", () => {
+    const input = replayInputOf(decodeFindings([fixtureTopic()]))
+    expect(input.sources).toEqual([{ source_id: "fixture-source-1", host: "example.com" }])
+    expect(Object.keys(input.sources[0] ?? {}).sort()).toEqual(["host", "source_id"])
+  })
+})

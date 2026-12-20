@@ -1,0 +1,38 @@
+{
+  "run_id": "fixture-competitor-run",
+  "topic": "fleet-competitors",
+  "started_at": "2026-12-19T10:00:00Z",
+  "finished_at": "2026-12-19T10:00:03Z",
+  "steps": [
+    {
+      "step_id": "search-competitor-list",
+      "label": "Search for fleet shops in Delta",
+      "kind": "search",
+      "started_at": "2026-12-19T10:00:00Z",
+      "finished_at": "2026-12-19T10:00:01Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "Times reconstructed from the run log"
+    },
+    {
+      "step_id": "fetch-competitor-site",
+      "label": "Fetch a competitor's service page",
+      "kind": "fetch",
+      "started_at": "2026-12-19T10:00:01Z",
+      "finished_at": "2026-12-19T10:00:02Z",
+      "outcome": "success",
+      "attempts": 1,
+      "note": "Times reconstructed from the run log"
+    },
+    {
+      "step_id": "fetch-review-listing",
+      "label": "Fetch the public review listing",
+      "kind": "fetch",
+      "started_at": "2026-12-19T10:00:02Z",
+      "finished_at": "2026-12-19T10:00:03Z",
+      "outcome": "failure",
+      "attempts": 2,
+      "note": "Times reconstructed from the run log"
+    }
+  ]
+}
