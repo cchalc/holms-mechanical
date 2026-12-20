@@ -4,6 +4,7 @@ import { Areas, decodeFindings, overviewOf } from "#domain/Findings"
 import {
   areaOf,
   boardOf,
+  inputsOf,
   isKnownProspect,
   type FilterEdit,
   isFiltered,
@@ -29,6 +30,28 @@ const scored = (): ProspectBoard => boardOf(decodeFindings([prospectsTopic()]), 
 const ids = (board: ProspectBoard, search: Parameters<typeof visibleRows>[1]) =>
   visibleRows(board, search).map((row) => row.prospect.prospect_id)
 const ANY = { sort: "score" as const }
+
+describe("inputsOf", () => {
+  it("takes each ranked prospect's parts and its brief from the ranking", () => {
+    const ranking = {
+      prospect_id: "bravo-construction",
+      total: 71,
+      fit: 40,
+      signal: 15,
+      proximity: 16,
+      why_now: "Why now, in words.",
+      opener: "Hi, a draft opener.",
+      reasons: ["A reason."]
+    }
+    const board = boardOf(decodeFindings([prospectsTopic()]), inputsOf([ranking]))
+    const row = board.rows.find((item) => item.prospect.prospect_id === "bravo-construction")
+    expect(row?.score).toStrictEqual({ total: 71, fit: 40, signal: 15, proximity: 16 })
+    expect(row?.whyNow).toBe("Why now, in words.")
+    expect(row?.opener).toBe("Hi, a draft opener.")
+    expect(board.scored).toBe(true)
+    expect(board.rows.filter((item) => item.score !== undefined)).toHaveLength(1)
+  })
+})
 
 describe("boardOf", () => {
   it("leaves out the likely existing account and counts it", () => {

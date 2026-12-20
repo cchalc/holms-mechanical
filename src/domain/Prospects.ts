@@ -1,5 +1,5 @@
 import { Effect, Schema } from "effect"
-import { Areas, Prospect, Signal, Source, type Findings } from "#domain/Findings"
+import { Areas, Prospect, Ranking, Signal, Source, type Findings } from "#domain/Findings"
 
 // The fleet prospects view: the ranked table, its filters and sort, and the drawer. The board is built
 // from the decoded Findings and the scores, and the table is a function of the board and the URL's search.
@@ -7,8 +7,8 @@ import { Areas, Prospect, Signal, Source, type Findings } from "#domain/Findings
 //
 // A prospect's score (CONTEXT.md) is 0 to 100 and is made of three parts: fit, switch signals with their
 // recency, and proximity. Each part is shown, and the score bar is their split. The total is the scorer's
-// (#37) and is shown as it is written. Until the scorer writes scores, `scores` is empty and each row reads
-// "score pending".
+// (#37) and is shown as it is written. A prospect the committed ranking does not list has no score, and its row
+// reads "score pending".
 
 // ---------------------------------------------------------------------------------------------------
 // Scores
@@ -108,6 +108,19 @@ export interface ProspectInputs {
   readonly scores?: Readonly<Record<string, ScoreBreakdown>>
   readonly briefs?: Readonly<Record<string, { readonly whyNow?: string; readonly opener?: string }>>
 }
+
+// The scores and briefs the committed ranking writes (research/switch-signals/ranking.json), keyed by prospect id.
+export const inputsOf = (rankings: ReadonlyArray<Ranking>): ProspectInputs => ({
+  scores: Object.fromEntries(
+    rankings.map((ranking) => [
+      ranking.prospect_id,
+      { total: ranking.total, fit: ranking.fit, signal: ranking.signal, proximity: ranking.proximity }
+    ])
+  ),
+  briefs: Object.fromEntries(
+    rankings.map((ranking) => [ranking.prospect_id, { whyNow: ranking.why_now, opener: ranking.opener }])
+  )
+})
 
 // ---------------------------------------------------------------------------------------------------
 // Building the board

@@ -1,4 +1,4 @@
-import { boardOf, type ProspectBoard } from "#domain/Prospects"
+import { boardOf, inputsOf, type ProspectBoard } from "#domain/Prospects"
 import { decodeFindings, type Findings, overviewOf, type Overview, topicInputs } from "#domain/Findings"
 import { replayInputOf, type ReplayInput } from "#domain/Replay"
 
@@ -17,9 +17,8 @@ export const findings: Findings = decodeFindings(topicInputs(research))
 // The numbers and answers on /findings, computed once.
 export const findingsOverview: Overview = overviewOf(findings)
 
-// The ranked prospects on /findings/prospects. No scores are written yet (the scorer is #37), so every row
-// reads "score pending" until they are.
-export const prospectBoard: ProspectBoard = boardOf(findings)
+// The ranked prospects on /findings/prospects, with the scores and briefs of the committed ranking (#37).
+export const prospectBoard: ProspectBoard = boardOf(findings, inputsOf(findings.rankings))
 
 // The runs and ledger counts the replay on /findings/method reads, computed once.
 export const findingsReplay: ReplayInput = replayInputOf(findings)
