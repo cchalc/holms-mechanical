@@ -65,7 +65,7 @@ Pick the cheapest layer that can catch the bug.
 | Unit / component | vitest + `@effect/vitest`, Effect UI `Story`/`Scene`/`Play` | `just test` |
 | Properties (rule holds for every input) | tear `@anomaly/tear/pbt` | `just test` |
 | Models (history, concurrency, state) | tear `tear test *.tear.ts` | `just test-tear` |
-| Whole site in a real browser | Bombadil against the production host (`scripts/serve.mjs`) | `just test-ui` |
+| Whole site in a real browser | Bombadil against the production host (`scripts/serve.mjs`), with chrome-headless-shell from `just browsers` (once per machine) | `just test-ui` |
 | Do the tests catch real bugs? | TanStack Oracles (`oracle-gaps`) | `just oracles` |
 
 Bug fixes start with a failing test at the lowest layer that reproduces the bug.

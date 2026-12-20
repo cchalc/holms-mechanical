@@ -16,3 +16,11 @@ All notable changes to this project are documented here. The format is based on
   `.fizzy-map.json` is committed so collaborators do not get duplicate cards.
 - Hosted Fizzy MCP server in `.mcp.json`, and the `fizzy` CLI documented for collaborators in
   `docs/agents/issue-tracker.md`.
+- tear property tests for the page rules (slug, frontmatter, tags, listing order) in
+  `test/domain/Page.property.test.ts`, run by `just test`.
+- tear model test for the root App's navigation in `test/ui/App.tear.ts`, run by `just test-tear`.
+- Bombadil specification `bombadil/specification.ts`: every page has a title and exactly one h1, the
+  nav is present, and no link lands on the not-found page, plus the default error properties.
+  `just test-ui` runs it against the production host with chrome-headless-shell (`just browsers`),
+  and a `ui` job in `.github/workflows/check.yml` runs it on pushes to main and on pull requests.
+- Inline SVG icon in the App head, so browsers do not request a `/favicon.ico` that answers 404.
