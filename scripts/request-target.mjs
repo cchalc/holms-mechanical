@@ -7,15 +7,11 @@
 export function safeTarget(target) {
   const cut = target.indexOf("?")
   const path = cut < 0 ? target : target.slice(0, cut)
-  if (decodes(path)) return target
-  return path.replaceAll("%", "%25") + (cut < 0 ? "" : target.slice(cut))
-}
-
-function decodes(path) {
   try {
     decodeURI(path)
-    return true
+    return target
   } catch {
-    return false
+    // The path is a prefix of the target, so the rest of the target is its query string.
+    return path.replaceAll("%", "%25") + target.slice(path.length)
   }
 }
