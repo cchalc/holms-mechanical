@@ -146,12 +146,20 @@ describe("decision chains (edge cases)", () => {
 
   it("takes an option's verdict from its own status when no decision edge says it", () => {
     const withOptions = extended(
-      [optionNode("o3", "rejected"), optionNode("o4", "completed"), optionNode("o5", "pending")],
+      [
+        optionNode("o3", "rejected"),
+        optionNode("o4", "completed"),
+        optionNode("o5", "pending"),
+        optionNode("o6", "abandoned"),
+        optionNode("o7", "superseded")
+      ],
       [
         { from: "g1", to: "o3", type: "leads_to" },
         { from: "g1", to: "o4", type: "leads_to" },
         { from: "g1", to: "o5", type: "leads_to" },
-        { from: "o4", to: "d1", type: "leads_to" }
+        { from: "o4", to: "d1", type: "leads_to" },
+        { from: "g1", to: "o6", type: "leads_to" },
+        { from: "g1", to: "o7", type: "leads_to" }
       ]
     )
     const verdicts = Object.fromEntries(
@@ -159,7 +167,7 @@ describe("decision chains (edge cases)", () => {
         .find((chain) => chain.goal.id === "g1")!
         .options.map((choice) => [choice.option.id, choice.verdict])
     )
-    expect(verdicts).toEqual({ o1: "chosen", o2: "rejected", o3: "rejected", o4: "chosen", o5: "open" })
+    expect(verdicts).toEqual({ o1: "chosen", o2: "rejected", o3: "rejected", o4: "chosen", o5: "open", o6: "rejected", o7: "rejected" })
   })
 
   it("accepts the blocks, requires and took_from edge types", () => {
@@ -173,7 +181,7 @@ describe("decision chains (edge cases)", () => {
 })
 
 describe("timeline order (edge cases)", () => {
-  it("orders two merged pull requests that share a title and a day by number, whatever the input order", () => {
+  it("orders two merged pull requests that share a title and a day by link, whatever the input order", () => {
     const first = mergedPr(30, "Same title", "marketing")
     const second = mergedPr(31, "Same title", "operations")
     const forward = timelineOf({ ...snapshot, github: [first, second] }, [])
@@ -182,6 +190,25 @@ describe("timeline order (edge cases)", () => {
       "https://github.com/cchalc/holms-mechanical/pull/30",
       "https://github.com/cchalc/holms-mechanical/pull/31"
     ])
+    expect(backward).toStrictEqual(forward)
+  })
+})
+
+describe("timeline lane tie-break", () => {
+  it("orders two goals that share a title, a day and a time by lane, whatever the input order", () => {
+    const twin = (id: string, workstream: Node["workstream"]): Node => ({
+      id,
+      type: "goal",
+      title: "Twin goal",
+      status: "pending",
+      created_at: "2026-12-19T22:40:00Z",
+      workstream
+    })
+    const marketing = twin("twin-a", "marketing")
+    const operations = twin("twin-b", "operations")
+    const forward = timelineOf({ ...snapshot, graph: { nodes: [marketing, operations], edges: [] }, github: [] }, [])
+    const backward = timelineOf({ ...snapshot, graph: { nodes: [operations, marketing], edges: [] }, github: [] }, [])
+    expect(forward.map((event) => event.workstream)).toEqual(["marketing", "operations"])
     expect(backward).toStrictEqual(forward)
   })
 })
