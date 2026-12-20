@@ -205,6 +205,8 @@ const ALPHABET: ReadonlyArray<string> = [
     ...ROUTABLE.map((file) => percentFirst(file.slug)),
     "findings",
     "FINDINGS",
+    "method",
+    "METHOD",
     "nope",
     "",
     "%zz",
@@ -255,7 +257,7 @@ interface Doc {
   readonly listing: Listing | null
 }
 interface Final {
-  readonly kind: "home" | "page" | "findings" | "not-found"
+  readonly kind: "home" | "page" | "findings" | "method" | "not-found"
   readonly status: number
   readonly doc: Doc
 }
@@ -271,6 +273,9 @@ const ICON: Icon = { type: "image/svg+xml", inlineSvg: true }
 // The findings overview is a reserved route that links from the header nav (decided 2026-12-20).
 const FINDINGS_TITLE = pageTitle("Findings")
 const FINDINGS_H1 = "Findings"
+// The method page at /findings/method: its own title and h1 (decided with the owner's 2026-12-20 amendment).
+const METHOD_TITLE = pageTitle("How it was found")
+const METHOD_H1 = "How it was found"
 // The site title is the header's anchor to the home page (src/components/Layout.ts).
 const TITLE_HREF = "/"
 const NAV: ReadonlyArray<string> = ["/", "/findings", ...ROUTABLE.map((file) => `/${file.slug}`)].sort()
@@ -317,6 +322,26 @@ const finalFor = (parts: ReadonlyArray<string>): Final => {
         title: FINDINGS_TITLE,
         h1: [FINDINGS_H1],
         canonical: ["/findings"],
+        summary: null,
+        description: null,
+        headings: null,
+        opening: null,
+        lang: "en",
+        icon: ICON,
+        nav: NAV,
+        titleHref: TITLE_HREF,
+        listing: null
+      }
+    }
+  }
+  if (parts.length === 2 && decodeSegment(parts[0] ?? "") === "findings" && decodeSegment(parts[1] ?? "") === "method") {
+    return {
+      kind: "method",
+      status: 200,
+      doc: {
+        title: METHOD_TITLE,
+        h1: [METHOD_H1],
+        canonical: ["/findings/method"],
         summary: null,
         description: null,
         headings: null,
@@ -391,6 +416,7 @@ const STATES = [
   "home",
   "page",
   "findings",
+  "method",
   "redirect",
   "query",
   "percent-encoded",
@@ -596,16 +622,21 @@ const LAW_SAFE_TARGET = "safe-target"
 const LAW_FINDINGS = "findings-route"
 const LAW_RESERVED = "reserved-slug"
 
-// The findings overview: a 200 at its own path, with its title, its one h1 and exactly one canonical link.
+// The findings pages: a 200 at their own path, with their title, their one h1 and exactly one canonical link.
 const checkFindingsRoute = (_target: string, trace: ReadonlyArray<Observation>, expected: Expected): Verdict => {
   const final = finalOf(trace)
+  const method = expected.final.kind === "method"
   return noError(LAW_FINDINGS, trace) ??
     differs("status", LAW_FINDINGS, observed(trace, "status"), 200) ??
     differs(
       "final",
       LAW_FINDINGS,
       { title: final?.doc?.title ?? null, h1: final?.doc?.h1 ?? null, canonical: final?.doc?.canonical ?? null },
-      { title: FINDINGS_TITLE, h1: [FINDINGS_H1], canonical: expected.final.doc.canonical }
+      {
+        title: method ? METHOD_TITLE : FINDINGS_TITLE,
+        h1: [method ? METHOD_H1 : FINDINGS_H1],
+        canonical: expected.final.doc.canonical
+      }
     ) ??
     pass
 }
@@ -743,6 +774,7 @@ const constructed: ReadonlyArray<ConstructedHistory<Target>> = [
   { name: "home", enters: ["home"], build: (): Target => at([]) },
   { name: "page", enters: ["page"], build: (): Target => at([page.slug]) },
   { name: "findings", enters: ["findings"], build: (): Target => at(["findings"]) },
+  { name: "method", enters: ["method"], build: (): Target => at(["findings", "method"]) },
   { name: "trailing slash", enters: ["redirect", "page"], build: (): Target => at([page.slug], { trailing: true }) },
   { name: "double slash", enters: ["redirect", "page"], build: (): Target => at([page.slug], { lead: "//" }) },
   { name: "percent-encoded slug", enters: ["percent-encoded", "page"], build: (): Target => at([percentFirst(page.slug)]) },
@@ -1375,13 +1407,13 @@ oracleProperty<Target, Expected, string>({
   id: "routes/findings-route",
   law: {
     statement:
-      "For the request `/findings`, the answer is the findings overview with status 200, its title `Findings · Project notes`, one h1 `Findings`, and exactly one canonical link to `/findings`.",
+      "For the request `/findings`, the answer is the findings overview with status 200, its title `Findings · Project notes`, one h1 `Findings`, and exactly one canonical link to `/findings`. For the request `/findings/method`, the answer is the method page with status 200, its title `How it was found · Project notes`, one h1 `How it was found`, and exactly one canonical link to `/findings/method`.",
     authority:
-      "Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings` renders a findings page with status 200 and exactly one canonical link, like every other page of the site.",
+      "Decided by Christopher Chalcraft (cchalc), 2026-12-20: `/findings` renders a findings page with status 200 and exactly one canonical link, like every other page of the site. The method page is `/findings/method`, under the same decision (ticket #33). Its title and h1 come from the ticket's title, a judgement call for the owner to confirm.",
     limits:
-      "Only `/findings` is checked here. `/findings/why-tilbury`, `/findings/prospects`, `/findings/prospects/<id>` and `/findings/method` are added as their tickets land, and each unknown prospect id then answers the not-found page with 404. The overview's numbers and answers are checked by the unit and scene tests, not here."
+      "Only `/findings` and `/findings/method` are checked here. `/findings/why-tilbury`, `/findings/prospects` and `/findings/prospects/<id>` are added as their tickets land, and each unknown prospect id then answers the not-found page with 404. The overview's numbers and answers, and the replay's cards and counts, are checked by the unit, scene and play tests, not here."
   },
-  histories: [at(["findings"])],
+  histories: [at(["findings"]), at(["findings", "method"])],
   label: (target) => targetText(target),
   resolve: (target) => targetText(target),
   model: (plan) => expectedFor(plan),
@@ -1405,6 +1437,24 @@ oracleProperty<Target, Expected, string>({
       name: "findings answered as not found",
       law: LAW_FINDINGS,
       history: { enumerated: 0 },
+      corrupt: (trace) => corruptCheckpoint(corruptFinal(trace, (final) => ({ ...final, status: 404 })), "status", 404)
+    },
+    {
+      name: "method page without its canonical link",
+      law: LAW_FINDINGS,
+      history: { enumerated: 1 },
+      corrupt: (trace) => corruptFinal(trace, (final) => withDoc(final, (doc) => ({ ...doc, canonical: [] })))
+    },
+    {
+      name: "method page with the overview's title",
+      law: LAW_FINDINGS,
+      history: { enumerated: 1 },
+      corrupt: (trace) => corruptFinal(trace, (final) => withDoc(final, (doc) => ({ ...doc, title: FINDINGS_TITLE })))
+    },
+    {
+      name: "method page answered as not found",
+      law: LAW_FINDINGS,
+      history: { enumerated: 1 },
       corrupt: (trace) => corruptCheckpoint(corruptFinal(trace, (final) => ({ ...final, status: 404 })), "status", 404)
     }
   ],
