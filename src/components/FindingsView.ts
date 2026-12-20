@@ -1,4 +1,5 @@
 import type { Headline, Overview } from "#domain/Findings"
+import { AppRoute } from "#routes"
 import type { Html } from "effect/ui/html"
 
 // The findings theme: the brand tokens (Poppins, navy, yellow, ink on light grey), scoped to `.findings`,
@@ -56,6 +57,9 @@ export const FindingsView = <Msg>(h: Html.H<Msg>, overview: Overview) =>
       h.ul.class("findings-answers").children(
         Answer(h, "Who to target", overview.targets),
         Answer(h, "Which fleets to call", overview.calls)
+      ),
+      h.p.class("findings-link").children(
+        h.a.attr("href", AppRoute.WhyTilbury.href()).children("Why Tilbury: the segments and the channel-play matrix")
       ),
       h.ul.class("findings-numbers").children(
         Figure(h, "Prospects, excluding likely existing accounts", overview.prospects),

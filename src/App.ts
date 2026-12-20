@@ -1,10 +1,11 @@
 import * as Content from "#content/Content"
-import { findingsOverview } from "#content/Findings"
+import { findingsOverview, whyTilbury } from "#content/Findings"
 import { Layout, siteTitle } from "#components/Layout"
 import { ContentPage } from "#pages/ContentPage"
 import { FindingsPage } from "#pages/FindingsPage"
 import { HomePage } from "#pages/HomePage"
 import { NotFoundPage } from "#pages/NotFoundPage"
+import { WhyTilburyPage } from "#pages/WhyTilburyPage"
 import { AppRoute } from "#routes"
 import { Schema } from "effect"
 import { Head, Router, UiSchema } from "effect/ui"
@@ -49,6 +50,7 @@ export const App = Html.component({
         AppRoute.match(route, {
           Home: () => HomePage(h, { key: "home" }),
           Findings: () => FindingsPage(h, { key: "findings", props: { overview: findingsOverview } }),
+          WhyTilbury: () => WhyTilburyPage(h, { key: "why-tilbury", props: { view: whyTilbury } }),
           Page: (page) =>
             ContentPage(h, { key: AppRoute.printPath(page), props: { slug: page.params.slug } }),
           NotFound: () => NotFoundPage(h, { key: "not-found" })

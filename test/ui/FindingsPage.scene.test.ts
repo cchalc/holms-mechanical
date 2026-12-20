@@ -57,4 +57,10 @@ describe("FindingsPage", () => {
       const s = yield* HtmlScene.make(FindingsPage, { overview: unsized() })
       s.expect(Locator.text("not sized")).toExist()
     }))
+
+  it.effect("links to the Why Tilbury view", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(FindingsPage, { overview: withData })
+      s.expect(HtmlLocator.role("link", { name: "Why Tilbury: the segments and the channel-play matrix" })).toExist()
+    }))
 })
