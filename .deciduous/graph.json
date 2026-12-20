@@ -22,6 +22,16 @@
       "to_change_id": "b28e8331-8c44-4ef9-a7e3-99704a967443",
       "weight": 1.0
     },
+    "059f405749f37aeaaa2f": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:08:59.070634-07:00",
+      "edge_id": "059f405749f37aeaaa2f",
+      "edge_type": "leads_to",
+      "from_change_id": "2d64ad5d-c729-4990-9b0f-a90f29ec6e13",
+      "rationale": "result",
+      "to_change_id": "bab86d81-42ad-4bb1-9710-aa6029f13059",
+      "weight": 1.0
+    },
     "087801a96ffa316f5f93": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:23:50.874777-07:00",
@@ -340,6 +350,16 @@
       "to_change_id": "2eace5b0-4bad-489c-b157-60a84cc9f38c",
       "weight": 1.0
     },
+    "7bc5c83760aba289e51a": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:11:53.284368-07:00",
+      "edge_id": "7bc5c83760aba289e51a",
+      "edge_type": "leads_to",
+      "from_change_id": "1b64cdea-d5f9-456e-87e6-a17c35c4ff59",
+      "rationale": "Mirror step pending",
+      "to_change_id": "8e23f614-a9cd-42e5-a1ce-e461a653512d",
+      "weight": 1.0
+    },
     "7bf7da1cf9795535c2e9": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:03:22.276415-07:00",
@@ -482,6 +502,16 @@
       "to_change_id": "9bf2674d-e59c-48f8-80e6-e182fd54172e",
       "weight": 1.0
     },
+    "afe8d24ab4414a65d7c7": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:05:48.217009-07:00",
+      "edge_id": "afe8d24ab4414a65d7c7",
+      "edge_type": "leads_to",
+      "from_change_id": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
+      "rationale": "unblocks vendoring the marketing skills",
+      "to_change_id": "2c49336e-b4c3-4ecc-a454-885e7478a14a",
+      "weight": 1.0
+    },
     "b06c8265c636bc0991dc": {
       "author": "Christopher Chalcraft",
       "created_at": "2026-12-19T22:27:55.841308-07:00",
@@ -502,6 +532,16 @@
       "from_change_id": "4a85c370-96a6-4135-a52b-da183fb37589",
       "rationale": "eight research pages already cover facts, personas and channels",
       "to_change_id": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
+      "weight": 1.0
+    },
+    "b9fd0d3e9ad05650969e": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:05:48.452700-07:00",
+      "edge_id": "b9fd0d3e9ad05650969e",
+      "edge_type": "leads_to",
+      "from_change_id": "2c49336e-b4c3-4ecc-a454-885e7478a14a",
+      "rationale": "result",
+      "to_change_id": "75747335-4db6-4870-a6fd-8c2d644a3a2e",
       "weight": 1.0
     },
     "ba048624b5b69039b518": {
@@ -658,6 +698,36 @@
       "from_change_id": "9bf2674d-e59c-48f8-80e6-e182fd54172e",
       "rationale": "Declined work is the top revenue lever",
       "to_change_id": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+      "weight": 1.0
+    },
+    "ea83f6bb3aa6faa2f7a6": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:08:58.813571-07:00",
+      "edge_id": "ea83f6bb3aa6faa2f7a6",
+      "edge_type": "leads_to",
+      "from_change_id": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
+      "rationale": "stream 1: brain",
+      "to_change_id": "2d64ad5d-c729-4990-9b0f-a90f29ec6e13",
+      "weight": 1.0
+    },
+    "eaea146fdb048d89ae11": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:08:59.350675-07:00",
+      "edge_id": "eaea146fdb048d89ae11",
+      "edge_type": "leads_to",
+      "from_change_id": "2d64ad5d-c729-4990-9b0f-a90f29ec6e13",
+      "rationale": "merge gotcha",
+      "to_change_id": "bc2ab278-8267-418f-bc08-b3d48b7ecb86",
+      "weight": 1.0
+    },
+    "ee0c50fd6c6cb77a6b2c": {
+      "author": "Christopher Chalcraft",
+      "created_at": "2026-12-19T23:11:52.873102-07:00",
+      "edge_id": "ee0c50fd6c6cb77a6b2c",
+      "edge_type": "leads_to",
+      "from_change_id": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+      "rationale": "Turns the prioritised portfolio into trackable tasks",
+      "to_change_id": "1b64cdea-d5f9-456e-87e6-a17c35c4ff59",
       "weight": 1.0
     },
     "efc162ea288630e4cefe": {
@@ -868,6 +938,19 @@
       "title": "Eight research pages and evidence store committed; gate green",
       "updated_at": "2026-12-19T22:33:05.575633-07:00"
     },
+    "1b64cdea-d5f9-456e-87e6-a17c35c4ff59": {
+      "author": "Christopher Chalcraft",
+      "change_id": "1b64cdea-d5f9-456e-87e6-a17c35c4ff59",
+      "created_at": "2026-12-19T23:11:52.779887-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 90
+      },
+      "node_type": "action",
+      "status": "completed",
+      "title": "Open GitHub issues #1-#8: roadmap map, owner questions, Tier 0 DMS research, synthetic dataset, four Tier 1 prototypes",
+      "updated_at": "2026-12-19T23:11:52.966978-07:00"
+    },
     "26c75667-af42-46fd-abb3-6e04f1d04dd4": {
       "author": "Christopher Chalcraft",
       "change_id": "26c75667-af42-46fd-abb3-6e04f1d04dd4",
@@ -911,6 +994,42 @@
       "status": "completed",
       "title": "Documents: supplier invoice-to-RO margin check, price alerts, warranty and contract extraction",
       "updated_at": "2026-12-19T22:23:51.746190-07:00"
+    },
+    "2c49336e-b4c3-4ecc-a454-885e7478a14a": {
+      "author": "Christopher Chalcraft",
+      "change_id": "2c49336e-b4c3-4ecc-a454-885e7478a14a",
+      "created_at": "2026-12-19T23:05:48.125216-07:00",
+      "metadata": {
+        "branch": "main",
+        "commit": "b3300ee8fd5246931b08aa9d0dc0433f861e9e9d23568fbf2fdd0bf29dc00286",
+        "confidence": 90,
+        "files": [
+          "scripts/leak-scan.sh",
+          "scripts/test_leak_scan.py"
+        ]
+      },
+      "node_type": "action",
+      "status": "completed",
+      "title": "Fix leak-scan sk- pattern to match only at a token start (false positive in vendored marketing skill)",
+      "updated_at": "2026-12-19T23:05:48.540105-07:00"
+    },
+    "2d64ad5d-c729-4990-9b0f-a90f29ec6e13": {
+      "author": "Christopher Chalcraft",
+      "change_id": "2d64ad5d-c729-4990-9b0f-a90f29ec6e13",
+      "created_at": "2026-12-19T23:08:58.713614-07:00",
+      "metadata": {
+        "branch": "main",
+        "commit": "26e8ed599dbc48ba43fc047211cb292df5ab151c6f390e27956b2747410c15d7",
+        "confidence": 90,
+        "files": [
+          "skills-lock.json",
+          ".agents/product-marketing.md"
+        ]
+      },
+      "node_type": "action",
+      "status": "completed",
+      "title": "Vendor 12 marketingskills skills and write .agents/product-marketing.md brain context",
+      "updated_at": "2026-12-19T23:08:59.162038-07:00"
     },
     "2eace5b0-4bad-489c-b157-60a84cc9f38c": {
       "author": "Christopher Chalcraft",
@@ -1169,6 +1288,19 @@
       "title": "Fresh owner intake questionnaire before any drafts",
       "updated_at": "2026-12-19T23:00:36.623463-07:00"
     },
+    "75747335-4db6-4870-a6fd-8c2d644a3a2e": {
+      "author": "Christopher Chalcraft",
+      "change_id": "75747335-4db6-4870-a6fd-8c2d644a3a2e",
+      "created_at": "2026-12-19T23:05:48.346273-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 95
+      },
+      "node_type": "outcome",
+      "status": "completed",
+      "title": "leak-scan tests pass; just check clean; merged to main",
+      "updated_at": "2026-12-19T23:05:48.346273-07:00"
+    },
     "799bb3d3-b0cc-4ee3-849c-53a958a9ff7c": {
       "author": "Christopher Chalcraft",
       "change_id": "799bb3d3-b0cc-4ee3-849c-53a958a9ff7c",
@@ -1265,6 +1397,20 @@
       "status": "completed",
       "title": "Write automation roadmap content pages, data model and CONTEXT.md glossary",
       "updated_at": "2026-12-19T22:58:07.452514-07:00"
+    },
+    "8e23f614-a9cd-42e5-a1ce-e461a653512d": {
+      "author": "Christopher Chalcraft",
+      "change_id": "8e23f614-a9cd-42e5-a1ce-e461a653512d",
+      "created_at": "2026-12-19T23:11:53.164529-07:00",
+      "description": "just fizzy-dry lists issues 1-8; just fizzy-sync needs FIZZY_API_TOKEN entered by the owner",
+      "metadata": {
+        "branch": "main",
+        "confidence": 95
+      },
+      "node_type": "observation",
+      "status": "completed",
+      "title": "Fizzy mirror blocked: owner token not yet in .env.local; dry run shows 8 cards ready",
+      "updated_at": "2026-12-19T23:11:53.164529-07:00"
     },
     "96c91d06-6f28-42d5-b76a-bfd52f8497b4": {
       "author": "Christopher Chalcraft",
@@ -1398,6 +1544,19 @@
       "title": "Publish public shop facts; build strategy and drafts on the existing market research; four deliverables (pages, issues, skills, first-week drafts)",
       "updated_at": "2026-12-19T23:00:36.932977-07:00"
     },
+    "bab86d81-42ad-4bb1-9710-aa6029f13059": {
+      "author": "Christopher Chalcraft",
+      "change_id": "bab86d81-42ad-4bb1-9710-aa6029f13059",
+      "created_at": "2026-12-19T23:08:58.968203-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 90
+      },
+      "node_type": "outcome",
+      "status": "completed",
+      "title": "Skills pinned at 90606af, reviewed (Markdown + eval JSON only); brain doc v1 merged with [confirm] flags",
+      "updated_at": "2026-12-19T23:08:58.968203-07:00"
+    },
     "bad905ca-4904-485c-8887-73f05d9b1163": {
       "author": "Christopher Chalcraft",
       "change_id": "bad905ca-4904-485c-8887-73f05d9b1163",
@@ -1410,6 +1569,19 @@
       "status": "completed",
       "title": "Effect UI (effect/ui in effect 4.2) with Vite SSR + MarkdownVite",
       "updated_at": "2026-12-19T22:03:31.593279-07:00"
+    },
+    "bc2ab278-8267-418f-bc08-b3d48b7ecb86": {
+      "author": "Christopher Chalcraft",
+      "change_id": "bc2ab278-8267-418f-bc08-b3d48b7ecb86",
+      "created_at": "2026-12-19T23:08:59.260176-07:00",
+      "metadata": {
+        "branch": "main",
+        "confidence": 90
+      },
+      "node_type": "observation",
+      "status": "completed",
+      "title": "wt merge squash fails the commit-msg hook (generated 'Changes to N files' header); use --no-squash for multi-commit streams",
+      "updated_at": "2026-12-19T23:08:59.260176-07:00"
     },
     "c2e03ff2-3537-497b-aede-f7d5f4a8927a": {
       "author": "Christopher Chalcraft",
