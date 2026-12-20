@@ -2,14 +2,86 @@
   "1": {
     "card_number": 63
   },
+  "10": {
+    "card_number": 72
+  },
+  "11": {
+    "card_number": 73
+  },
+  "12": {
+    "card_number": 74
+  },
+  "13": {
+    "card_number": 75
+  },
+  "14": {
+    "card_number": 76
+  },
+  "15": {
+    "card_number": 77
+  },
   "2": {
     "card_number": 64
+  },
+  "22": {
+    "card_number": 78
+  },
+  "23": {
+    "card_number": 79
+  },
+  "24": {
+    "card_number": 80
+  },
+  "25": {
+    "card_number": 81
+  },
+  "26": {
+    "card_number": 82
+  },
+  "27": {
+    "card_number": 83
+  },
+  "28": {
+    "card_number": 84
+  },
+  "29": {
+    "card_number": 85
   },
   "3": {
     "card_number": 65
   },
+  "30": {
+    "card_number": 86
+  },
+  "31": {
+    "card_number": 87
+  },
+  "32": {
+    "card_number": 88
+  },
+  "33": {
+    "card_number": 89
+  },
+  "34": {
+    "card_number": 90
+  },
+  "35": {
+    "card_number": 91
+  },
+  "36": {
+    "card_number": 92
+  },
+  "37": {
+    "card_number": 93
+  },
+  "38": {
+    "card_number": 94
+  },
   "4": {
     "card_number": 66
+  },
+  "40": {
+    "card_number": 95
   },
   "5": {
     "card_number": 67
@@ -22,5 +94,8 @@
   },
   "8": {
     "card_number": 70
+  },
+  "9": {
+    "card_number": 71
   }
 }
