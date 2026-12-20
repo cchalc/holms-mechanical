@@ -346,7 +346,7 @@ const finalFor = (parts: ReadonlyArray<string>): Final => {
       doc: {
         title: null,
         h1: null,
-        canonical: ["/findings/method"],
+        canonical: [link("/findings/method")],
         summary: null,
         description: null,
         headings: null,
