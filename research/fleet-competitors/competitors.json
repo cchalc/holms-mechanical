@@ -13,7 +13,7 @@
       "engine repair",
       "body and collision repair"
     ],
-    "cvse_facility": "unknown",
+    "cvse_facility": "yes",
     "status": "open",
     "claim_ids": [
       "claim-ati-truck-repair-address",
@@ -425,7 +425,7 @@
       "driveline and axle modifications",
       "fleet inspections (per a customer testimonial)"
     ],
-    "cvse_facility": "unknown",
+    "cvse_facility": "yes",
     "status": "open",
     "claim_ids": [
       "claim-vancouver-axle-frame-address",
