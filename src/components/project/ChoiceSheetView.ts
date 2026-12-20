@@ -478,7 +478,7 @@ const live = ChoiceSheetLive(browserStorage, CopyLink.layer)
 // The choose section of the room. Its initiatives come from the room's data.
 export const ChoiceSheetView = <Msg>(h: Html.H<Msg>, data: ProjectData) =>
   h.div.class("choose").attr("data-view", "choose").children(
-    h.p.class("project-lede").children(`${data.initiatives.length} initiatives are waiting for a choice.`),
+    h.p.class("project-lede").children(`${data.initiatives.length} initiatives to choose from.`),
     h.p.children("For each one, pick Proceed, Not now or Discuss, and add a note if you like. Nothing is sent anywhere."),
     live(h, { key: "choice-sheet", props: { initiatives: data.initiatives } })
   )
