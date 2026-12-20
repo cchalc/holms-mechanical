@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest"
-import { decodeFindings, emptyFindings, overviewOf, type TopicInput, topicInputs } from "#domain/Findings"
+import {
+  type ChannelPlay,
+  decodeFindings,
+  emptyFindings,
+  type Findings,
+  overviewOf,
+  type Segment,
+  segmentSize,
+  type TopicInput,
+  topicInputs
+} from "#domain/Findings"
 import { fixtureTopic } from "./findings-fixture.ts"
 
 // The fixture topic with one of its files replaced.
@@ -329,5 +339,85 @@ describe("research folders", () => {
   it("leaves out an earlier run's folder that has another name", () => {
     const inputs = topicInputs({ "research/industry-operations/claims.jsonl": "", "research/why-tilbury/segments.json": "[]" })
     expect(inputs.map((input) => input.topic)).toEqual(["why-tilbury"])
+  })
+})
+
+// The target rule reads the records it is given, so these cases build them directly and state only what each tests.
+const segment = (id: string, name: string, size?: Segment["size"]): Segment => ({
+  segment_id: id,
+  name,
+  summary: `${name} summary`,
+  ...(size === undefined ? {} : { size }),
+  drivers: []
+})
+const play = (
+  id: string,
+  segmentId: string,
+  tier: "free" | "paid",
+  strength: "strong" | "moderate" | "weak"
+): ChannelPlay => ({
+  play_id: id,
+  segment_id: segmentId,
+  channel: "Channel",
+  play: "Play",
+  cost_tier: tier,
+  evidence_strength: strength,
+  claim_ids: []
+})
+const recordsOf = (segments: ReadonlyArray<Segment>, channelPlays: ReadonlyArray<ChannelPlay>): Findings => ({
+  ...emptyFindings,
+  segments,
+  channelPlays
+})
+
+// Red tests for #34, item 4: the target is the segment with the most free plays backed by at least moderate
+// evidence, ties going to the earlier segment in segments.json. Each `it.fails` documents today's behaviour and
+// is turned into a plain `it` by the fixing commit.
+describe("the overview's target rule (#34, red)", () => {
+  it.fails("names the segment with the most free plays backed by at least moderate evidence", () => {
+    const overview = overviewOf(recordsOf(
+      [segment("paid-heavy", "Paid heavy"), segment("free-first", "Free first"), segment("free-second", "Free second")],
+      [
+        play("a1", "paid-heavy", "paid", "strong"),
+        play("a2", "paid-heavy", "paid", "moderate"),
+        play("a3", "paid-heavy", "free", "weak"),
+        play("b1", "free-first", "free", "moderate"),
+        play("b2", "free-first", "free", "strong"),
+        play("c1", "free-second", "free", "moderate"),
+        play("c2", "free-second", "free", "moderate"),
+        play("c3", "free-second", "paid", "strong")
+      ]
+    ))
+    // Two qualifying plays each for the second and third segments: the earlier one in the file wins the tie.
+    expect(overview.targets.text).toContain("Free first")
+  })
+
+  it.fails("does not name a target whose only plays are paid or weak", () => {
+    const overview = overviewOf(recordsOf(
+      [segment("only-paid", "Only paid")],
+      [play("a1", "only-paid", "paid", "strong"), play("a2", "only-paid", "free", "weak")]
+    ))
+    expect(overview.targets.state).toBe("researching")
+  })
+
+  it.fails("formats a size whose min equals its max as one number", () => {
+    const sized = segment("sized", "Sized", {
+      min: 105976,
+      max: 105976,
+      unit: "people living in North Delta (2021 Census); about 37,800 households (derived)",
+      confidence: "medium",
+      claim_ids: []
+    })
+    expect(segmentSize(sized)).toBe("about 105,976 people living in North Delta")
+  })
+
+  it.fails("formats a size range with thousands separators", () => {
+    const ranged = segment("ranged", "Ranged", { min: 8000, max: 9500, unit: "workers in Tilbury Industrial Park", confidence: "low", claim_ids: [] })
+    expect(segmentSize(ranged)).toBe("8,000 to 9,500 workers in Tilbury Industrial Park")
+  })
+
+  it("keeps a target not ready when no play supports the segment", () => {
+    const overview = overviewOf(recordsOf([segment("bare", "Bare", { min: 1, max: 1, unit: "people", confidence: "low", claim_ids: [] })], []))
+    expect(overview.targets.state).toBe("researching")
   })
 })
