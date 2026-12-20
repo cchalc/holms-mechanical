@@ -83,17 +83,47 @@
   "40": {
     "card_number": 95
   },
+  "45": {
+    "card_number": 96
+  },
   "5": {
     "card_number": 67
+  },
+  "51": {
+    "card_number": 97
+  },
+  "57": {
+    "card_number": 98
   },
   "6": {
     "card_number": 68
   },
+  "60": {
+    "card_number": 99
+  },
+  "63": {
+    "card_number": 100
+  },
+  "64": {
+    "card_number": 101
+  },
   "7": {
     "card_number": 69
   },
+  "70": {
+    "card_number": 102
+  },
+  "71": {
+    "card_number": 103
+  },
   "8": {
     "card_number": 70
+  },
+  "80": {
+    "card_number": 104
+  },
+  "81": {
+    "card_number": 105
   },
   "9": {
     "card_number": 71
