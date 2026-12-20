@@ -102,6 +102,11 @@ describe("evidence and cost words", () => {
     expect(costRangeText({ min: 100, max: 300, currency: "CAD", period: "month" })).toBe("C$100 to C$300 a month")
     expect(costRangeText({ min: 5600, max: 56000, currency: "CAD", period: "year" })).toBe("C$5,600 to C$56,000 a year")
   })
+
+  // A cost range whose low and high are the same amount is one amount (#38), as a fleet size is.
+  it.fails("writes a cost range of one amount as that amount", () => {
+    expect(costRangeText({ min: 150, max: 150, currency: "CAD", period: "one-off" })).toBe("C$150, one-off")
+  })
 })
 
 describe("whyTilburyOf", () => {
