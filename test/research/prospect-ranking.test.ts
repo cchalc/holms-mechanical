@@ -149,7 +149,7 @@ describe("the Switch signals page and ADR 0002 state the ranking's numbers", () 
     expect(adr).toContain(`${d.noTractors.n} run no tractors (median ${d.noTractors.median}`)
   })
 
-  it.fails("describes signal combination as a share of what is left, never past 40", () => {
+  it("describes signal combination as a share of what is left, never past 40", () => {
     expect(page).toContain("Each further signal adds a share of what is left, so the signals never pass 40.")
   })
 

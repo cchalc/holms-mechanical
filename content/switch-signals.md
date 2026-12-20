@@ -188,7 +188,7 @@ Each prospect scores up to 100 in three parts. The parts add up to the total.
   10: high 10, medium 5, low 0.
 - **Signal, up to 40.** Each dated signal inside its window counts for its catalogue base strength,
   times the strength of its evidence, times how recent it is. Recency falls in a straight line from
-  1 on the event date to 0 at the end of the window. Signals add together, but never past 40. A
+  1 on the event date to 0 at the end of the window. Each further signal adds a share of what is left, so the signals never pass 40. A
   prospect near a competitor that may be listed for sale gets 2 points, for distance alone. The listing is unconfirmed.
 - **Proximity, up to 20.** 20 points within 2 km, falling to 3 within 25 km, and none beyond that.
 
