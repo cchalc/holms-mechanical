@@ -67,7 +67,7 @@ export const clear = (sheet: Sheet, id: string): Sheet =>
 
 // Trims the text and caps it at NOTE_LIMIT. Blank text removes the note and keeps the choice.
 export const note = (sheet: Sheet, id: string, text: string): Sheet => {
-  const kept = capText(text.trim(), NOTE_LIMIT)
+  const kept = capText(text.trim(), NOTE_LIMIT).trimEnd()
   return withEntry(sheet, id, entryOf(sheet.entries[id]?.choice, kept === "" ? undefined : kept))
 }
 

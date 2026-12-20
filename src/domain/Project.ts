@@ -36,7 +36,7 @@ const Positive = Schema.Int.check(Schema.isGreaterThanOrEqualTo(1))
 // Vocabulary
 // ---------------------------------------------------------------------------------------------------
 
-// The seven sections of the room, in the order the sub-nav shows them.
+// The five sections of the room, in the order the sub-nav shows them.
 export const ProjectSections = ["overview", "timeline", "workstreams", "decisions", "choose"] as const
 export const ProjectSection = Schema.Literals(ProjectSections)
 export type ProjectSection = typeof ProjectSection.Type
@@ -52,7 +52,7 @@ export type NodeType = typeof NodeType.Type
 export const NodeStatus = Schema.Literals(["pending", "active", "completed", "rejected", "superseded", "abandoned"])
 export type NodeStatus = typeof NodeStatus.Type
 
-export const EdgeType = Schema.Literals(["leads_to", "chosen", "rejected", "enables"])
+export const EdgeType = Schema.Literals(["leads_to", "chosen", "rejected", "enables", "blocks", "requires", "took_from"])
 export type EdgeType = typeof EdgeType.Type
 
 // ---------------------------------------------------------------------------------------------------
@@ -268,12 +268,13 @@ export const workstreamOfTags = (tags: ReadonlyArray<string>): Workstream => {
 
 const dayOf = (instant: string): string => instant.slice(0, 10)
 
-// Newest date first; then kind; then title; then the link, so the order is total.
+// Newest date first; then kind; then title; then the link; then the lane, so the order is total.
 const byTimeline = (a: TimelineEvent, b: TimelineEvent): number =>
   compareText(b.date, a.date) ||
   compareText(a.kind, b.kind) ||
   compareText(a.title, b.title) ||
-  compareText(a.href ?? "", b.href ?? "")
+  compareText(a.href ?? "", b.href ?? "") ||
+  compareText(a.workstream, b.workstream)
 
 // Every dated thing the room shows: routable pages, goals, decisions and outcomes from the graph, merged
 // pull requests, and closed issues. Undated pages are left out. Returns a new, sorted array.
@@ -360,13 +361,22 @@ export const decisionChains = (snapshot: Snapshot): ReadonlyArray<DecisionChain>
       const verdicts = (outgoing.get(option.id) ?? []).filter(
         (edge) => (edge.type === "chosen" || edge.type === "rejected") && decisionIds.has(edge.to)
       )
-      if (verdicts.length === 0) return [{ option, verdict: "open", decision: undefined, rationale: undefined }]
-      return verdicts.map((edge): OptionChoice => ({
-        option,
-        verdict: edge.type === "chosen" ? "chosen" : "rejected",
-        decision: nodes.get(edge.to),
-        rationale: edge.rationale
-      }))
+      if (verdicts.length > 0) {
+        return verdicts.map((edge): OptionChoice => ({
+          option,
+          verdict: edge.type === "chosen" ? "chosen" : "rejected",
+          decision: nodes.get(edge.to),
+          rationale: edge.rationale
+        }))
+      }
+      // No decision edge says it, so the option's own status decides. A rejected option is rejected. A
+      // completed one was chosen only when it leads into a decision. Anything else is still open.
+      if (option.status === "rejected") return [{ option, verdict: "rejected", decision: undefined, rationale: undefined }]
+      const leadsTo = (outgoing.get(option.id) ?? []).find((edge) => edge.type === "leads_to" && decisionIds.has(edge.to))
+      if (option.status === "completed" && leadsTo !== undefined) {
+        return [{ option, verdict: "chosen", decision: nodes.get(leadsTo.to), rationale: undefined }]
+      }
+      return [{ option, verdict: "open", decision: undefined, rationale: undefined }]
     })
     return {
       goal,
