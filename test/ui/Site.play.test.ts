@@ -18,8 +18,9 @@ layer(siteAt("/"), { buildPerTest: true })("home page", (it) => {
       assert.strictEqual(play.root.head().title, "Home · Project notes")
 
       yield* play.expect(HtmlLocator.role("heading", { name: "Pages" })).toExist()
-      // The example page is linked from the nav and from the listing.
-      yield* play.expect(HtmlLocator.role("link", { name: "Example page" })).toHaveCount(2)
+      // The example page is linked from the nav (inside its All pages panel) and from the listing.
+      yield* play.expect(Locator.attr("href", "/example").pipe(Locator.inside(Locator.tag("nav")))).toHaveCount(1)
+      yield* play.expect(Locator.attr("href", "/example")).toHaveCount(2)
     }))
 })
 
