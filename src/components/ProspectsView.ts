@@ -10,6 +10,7 @@ import {
   typeLabel,
   visibleRows
 } from "#domain/Prospects"
+import { AreaMap, areaMapCss } from "#components/AreaMap"
 import { AppRoute } from "#routes"
 import { Schema } from "effect"
 import { UiSchema, type View } from "effect/ui"
@@ -38,7 +39,7 @@ type H = Html.H<ProspectsMessage>
 
 // The prospects theme. It is scoped to `.findings`, which the findings overview already sets, so the rest of
 // the site keeps its own look. Inline in the head, like the findings theme.
-export const prospectsCss = `
+const prospectsBaseCss = `
 .findings-prospects .prospects-controls { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   align-items: end; background: var(--white); padding: 1rem; border-top: 0.25rem solid var(--navy); }
 .findings-prospects label { display: grid; gap: 0.25rem; font-size: 0.875rem; font-weight: 600; }
@@ -76,6 +77,9 @@ export const prospectsCss = `
 }
 `
 
+// The prospects theme: the list's styles, then the area map's.
+export const prospectsCss = `${prospectsBaseCss}${areaMapCss}`
+
 const SORT_LABELS: ReadonlyArray<readonly [ProspectSort, string]> = [
   ["score", "Score"],
   ["distance", "Distance"],
@@ -88,11 +92,18 @@ const pointsText = (points: number): string => `${points} ${points === 1 ? "poin
 // A part's width in the score bar: its share of the three parts.
 const barWidth = (points: number, parts: number): string => (parts === 0 ? "0" : ((points / parts) * 100).toFixed(2))
 
-const fleetText = (row: ProspectRow): string => `${row.prospect.fleet_size.min} to ${row.prospect.fleet_size.max}`
+// A fleet of one size is one number ("24"), and a range is two ("5 to 9").
+const fleetText = (row: ProspectRow): string =>
+  row.prospect.fleet_size.min === row.prospect.fleet_size.max
+    ? `${row.prospect.fleet_size.min}`
+    : `${row.prospect.fleet_size.min} to ${row.prospect.fleet_size.max}`
 const scoreCell = (row: ProspectRow): string => (row.score === undefined ? "score pending" : String(row.score.total))
-// "None on record" only when the prospect has no signal at all; a signal outside its window is on record.
+// "None on record" only when the prospect has no signal at all; a signal outside its window is on record. The
+// points from a nearby listing are said in words, so the cell does not read as no signal (#36).
 const topSignalCell = (row: ProspectRow): string =>
-  row.topSignal !== undefined
+  row.signalNote !== undefined
+    ? row.signalNote
+    : row.topSignal !== undefined
     ? `${typeLabel(row.topSignal.signal.type)}, ${row.topSignal.signal.event_date}`
     : row.timeline.length === 0
     ? "None on record"
@@ -255,8 +266,12 @@ const DrawerBody = (h: H, row: ProspectRow, asOf: string | undefined) =>
       h,
       "Switch signals",
       asOfNote(h, asOf),
+      // The points from a nearby listing say so in place of "none on record", which would contradict them (#36).
+      row.signalNote === undefined ? undefined : h.p.children(row.signalNote),
       row.timeline.length === 0
-        ? h.p.children("No switch signals on record for this prospect yet.")
+        ? row.signalNote === undefined
+          ? h.p.children("No switch signals on record for this prospect yet.")
+          : undefined
         : h.ol.class("prospects-timeline").children(
           row.timeline.map((entry) =>
             h.li.key(entry.signal.signal_id).children(
@@ -375,6 +390,9 @@ export const ProspectsView = (
           rows.length === 0
             ? h.p.class("prospects-note").children("No prospect matches these filters.")
             : Table(h, rows, search),
+          // The map shows the same rows the table does, and its frame is the whole board, so it holds still as filters change.
+          h.h2.children("Area map"),
+          AreaMap(h, { board: props.board, rows, search }),
           Drawer(
             h,
             drawerRow !== undefined

@@ -74,8 +74,11 @@ export const strengthWord = (strength: Strength): string => WORD[strength]
 
 // A play's cost range in words: "C$150 to C$260, one-off", "C$100 to C$300 a month". Null when the range is not known.
 const PERIOD: Readonly<Record<"month" | "one-off" | "year", string>> = { month: " a month", "one-off": ", one-off", year: " a year" }
+// A range whose low and high are one amount reads as that amount.
 export const costRangeText = (range: NonNullable<ChannelPlay["cost_range"]>): string =>
-  `C$${countText(range.min)} to C$${countText(range.max)}${PERIOD[range.period]}`
+  range.min === range.max
+    ? `C$${countText(range.min)}${PERIOD[range.period]}`
+    : `C$${countText(range.min)} to C$${countText(range.max)}${PERIOD[range.period]}`
 
 // ---------------------------------------------------------------------------------------------------
 // The view's data. Every record the page shows is resolved here, so the page holds no lookups.
