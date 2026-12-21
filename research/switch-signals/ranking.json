@@ -670,14 +670,14 @@
     "fit": 22,
     "signal": 2,
     "proximity": 6,
-    "why_now": "No dated signal in its window. Fit 22 of 40 and 14.5 km away. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).",
+    "why_now": "No dated signal in its window. Fit 22 of 40 and 14.9 km away. It is also near a competitor that may be listed for sale (the listing is unconfirmed; proximity only).",
     "opener": "Hi Ready to Haul Transportation team. This is Holm's Mechanical, a NAPA AUTOPRO shop in Tilbury. We do CVSE inspections for trailers and trucks. Would a short call this week suit you?",
     "reasons": [
       "Fleet of 149 (high confidence): 4 of 15 fleet-size points.",
       "Vehicle types: tractors (4), trailers (12). 8 of 15 points, the average of each type's fit. Tractors fit least: Holm's is a general shop, not a heavy-duty tractor specialist.",
       "CVSE inspection likelihood high: 10 of 10 points.",
       "Signals combined: 0 of 40 points. Near a competitor that may be listed for sale (the listing is unconfirmed; proximity only): +2 points. A fleet near a shop is not evidence that it is a customer.",
-      "14.5 km from the shop: 6 of 20 points."
+      "14.9 km from the shop: 6 of 20 points."
     ]
   },
   {

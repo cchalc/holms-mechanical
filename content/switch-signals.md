@@ -98,7 +98,7 @@ the real distance by road will differ. These 20 prospects are within 5 km. Each 
 | Rev Courier Services Ltd | Surrey | 0.76 |
 | Western Pacific Transport | Surrey | 0.83 |
 | Trans-Logic Freight Systems | Surrey | 0.86 |
-| Ready to Haul Transportation | Surrey | 1.15 |
+| Ready to Haul Transportation | Surrey | about 1 |
 | Hustle Delivery | Surrey | 1.49 |
 | Supersonic Transport | Surrey | 2.02 |
 | Ancor Transport | Surrey | 2.02 |

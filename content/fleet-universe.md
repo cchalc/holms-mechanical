@@ -64,7 +64,7 @@ power units). Census figures are self-reported and may lag the carrier's current
 | Transource Freightways | Annacis Island | 254 | high | 4.6 |
 | MCL McGill Carriers | Annacis Island | 214 | high | 9.1 |
 | Pillars-Stryder Transport | East Richmond | 177 | high | 3.5 |
-| Ready to Haul Transportation | Surrey | 149 | high | 14.5 |
+| Ready to Haul Transportation | Surrey | 149 | high | 14.9 |
 | Western Pacific Transport | Surrey | 148 | high | 15.5 |
 | Acme Transport | Surrey | 62 to 124 | medium | 12.5 |
 | Transworld Xpress | Surrey | 116 | high | 19.8 |
