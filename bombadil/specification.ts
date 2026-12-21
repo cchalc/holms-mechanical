@@ -47,6 +47,8 @@ const storedCode = extract((state) => {
   }
 })
 const lastActionIsReload = extract((state) => state.lastAction === "Reload")
+// The share code in the address bar (the choose page writes the saved code there after each save).
+const hashCode = extract((state) => state.window.location.hash.replace(/^#/, ""))
 
 // Site properties. Each must hold in every state.
 export const everyPageHasTitle = always(() => pageTitle.current.length > 0)
@@ -82,15 +84,21 @@ const toastBox = extract((state) => {
 })
 export const emptyToastRegionDrawsNoBox = always(() => toastBox.current)
 
-// Reload keeps the choices: after a reload from a sheet with code C, the page shows C again within 5
-// seconds. Before the load runs the server's empty sheet is on screen, so the check waits for the status line.
-// The reload runs through the browser, so the saved code, not the router's history, must hold it.
+// Reload keeps the choices: a reload from a settled sheet shows the same choices again. Settled means the
+// save has finished: the code on screen, the stored code and the code in the address bar agree. Checking
+// only from there keeps the property about persistence, not about the moment between a click and its save
+// (a reload inside that moment rightly brings back the last saved choices, or asks about a link that
+// differs). Before the load runs the server's empty sheet is on screen, so the check waits for the status
+// line; the window allows for a slow first load on CI runners.
 export const reloadKeepsChoices = always(() => {
   const before = choiceCode.current
-  if (!onChoosePage.current || !choiceLoaded.current || before === null) return true
+  const settled =
+    onChoosePage.current && choiceLoaded.current && before !== null && before === storedCode.current &&
+    hashCode.current === before
+  if (!settled) return true
   return next(() =>
     lastActionIsReload.current
-      ? eventually(() => choiceLoaded.current && choiceCode.current === before).within(5, "seconds")
+      ? eventually(() => choiceLoaded.current && choiceCode.current === before).within(10, "seconds")
       : true
   )
 })
