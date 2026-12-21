@@ -17,13 +17,26 @@ const selectorsOf = (css: string): ReadonlyArray<string> =>
     .map((selector) => selector.trim())
     .filter((selector) => selector.length > 0)
 
-const SCOPES = [/^body\b/, /^\.site$/, /^\.site-header\b/, /^\.site > main > article\b/]
+const SCOPES = [/^body$/, /^\.site$/, /^\.site-header(\s|$|[.:[>])/, /^\.site > main > article(\s|$|[.:[>])/]
 
 describe("site theme CSS", () => {
   it("scopes every rule to the frame, the content article or the body", () => {
     const selectors = selectorsOf(siteCss)
     expect(selectors.length).toBeGreaterThan(10)
     expect(selectors.filter((selector) => !SCOPES.some((scope) => scope.test(selector)))).toEqual([])
+    // A sibling combinator would step out of the frame into the page's own views.
+    expect(selectors.filter((selector) => /[~+]/.test(selector))).toEqual([])
+  })
+  it("keeps the frame's line height off the views it wraps", () => {
+    const site = siteCss.match(/(^|\n)\.site\s*\{([^}]*)\}/)?.[2] ?? ""
+    expect(site).not.toMatch(/line-height/)
+  })
+  it("draws focus rings that show on white: navy, with a yellow halo", () => {
+    expect(siteCss).toMatch(/\.site > main > article a:focus-visible[^{]*\{[^}]*outline:\s*3px solid #0a0094/)
+    expect(siteCss).toMatch(/\.site-header \.site-index-list a:focus-visible[^{]*\{[^}]*outline:\s*3px solid #0a0094/)
+  })
+  it("keeps the panel's arrow out of the summary's accessible name", () => {
+    expect(siteCss).toMatch(/summary::after\s*\{\s*content:\s*" \\25BE"\s*\/\s*""/)
   })
   it("never styles the findings or Project room themes", () => {
     expect(selectorsOf(siteCss).filter((selector) => /\.(findings|project)\b/.test(selector))).toEqual([])
@@ -48,8 +61,10 @@ layer(siteAt("/"), { buildPerTest: true })("site frame", (it) => {
   it.effect("names the shop in the header, and keeps the main links up front", () =>
     Effect.gen(function*() {
       const play = yield* HtmlPlay.make(App, Router.props(AppRoute))
-      // The wordmark is its own text in the header, not part of a page title.
+      // The wordmark is its own text in the header, not part of a page title, and the title link reads as
+      // two words even where the stylesheet does not apply.
       yield* play.expect(Locator.text("Holm's Mechanical", { exact: true })).toExist()
+      yield* play.expect(HtmlLocator.role("link", { name: "Holm's Mechanical Project notes" })).toExist()
       for (const name of ["Home", "Findings", "Project room"]) {
         yield* play.expect(HtmlLocator.role("link", { name })).toExist()
       }
