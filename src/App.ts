@@ -2,6 +2,7 @@ import * as Content from "#content/Content"
 import { findings, findingsOverview, findingsReplay, prospectBoard, whyTilbury } from "#content/Findings"
 import { isKnownProspect } from "#domain/Prospects"
 import { Layout, siteTitle } from "#components/Layout"
+import { siteCss } from "#components/siteTheme"
 import { projectData } from "#content/Project"
 import { ContentPage } from "#pages/ContentPage"
 import { FindingsPage } from "#pages/FindingsPage"
@@ -16,9 +17,9 @@ import { Schema } from "effect"
 import { Head, Router, UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
 
-// A small grey square with rounded corners, inline as a data URI.
+// The shop's colours as an icon: a navy square with a yellow bar, inline as a data URI.
 const favicon = `data:image/svg+xml,${
-  encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#444"/></svg>')
+  encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#0a0094"/><rect x="3" y="10" width="10" height="3" fill="#ffc836"/></svg>')
 }`
 
 export const AppMessage = UiSchema.TaggedEnum({
@@ -46,7 +47,8 @@ export const App = Html.component({
   head: () => [
     Head.titleTemplate((title) => `${title} · ${siteTitle}`),
     HtmlHead.lang("en"),
-    HtmlHead.link({ rel: "icon", type: "image/svg+xml", href: favicon })
+    HtmlHead.link({ rel: "icon", type: "image/svg+xml", href: favicon }),
+    HtmlHead.style(siteCss, { key: "site-theme" })
   ],
   view: (h, { route }) =>
     Layout(h, {

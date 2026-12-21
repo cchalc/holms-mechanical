@@ -59,7 +59,14 @@ layer(siteAt("/"), { buildPerTest: true })("site frame", (it) => {
     Effect.gen(function*() {
       const play = yield* HtmlPlay.make(App, Router.props(AppRoute))
       yield* play.expect(Locator.text(`All pages (${Content.listed.length})`)).toExist()
-      // Each listed page is linked from the panel and from the home listing.
-      yield* play.expect(HtmlLocator.role("link", { name: "Example page" })).toHaveCount(2)
+      // Every listed page is linked from the panel, inside the nav; the panel is closed until opened, so its
+      // links are out of the accessibility tree and the home listing's link is the one a reader sees first.
+      const panel = Locator.className("site-index")
+      yield* play.expect(Locator.tag("summary").pipe(Locator.inside(panel))).toHaveCount(1)
+      for (const page of Content.listed) {
+        yield* play.expect(Locator.attr("href", `/${page.slug}`).pipe(Locator.inside(panel))).toHaveCount(1)
+      }
+      yield* play.expect(Locator.tag("details").pipe(Locator.inside(Locator.tag("nav")))).toHaveCount(1)
+      yield* play.expect(HtmlLocator.role("link", { name: "Example page" })).toHaveCount(1)
     }))
 })
