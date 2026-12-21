@@ -53,6 +53,7 @@ export const App = Html.component({
   view: (h, { route }) =>
     Layout(h, {
       listed: Content.listed,
+      path: AppRoute.printPath(route),
       children: [
         AppRoute.match(route, {
           Home: () => HomePage(h, { key: "home" }),
