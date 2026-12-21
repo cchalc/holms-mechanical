@@ -86,15 +86,16 @@ export const emptyToastRegionDrawsNoBox = always(() => toastBox.current)
 
 // Reload keeps the choices: a reload from a settled sheet shows the same choices again. Settled means the
 // save has finished: the code on screen, the stored code and the code in the address bar agree. Checking
-// only from there keeps the property about persistence, not about the moment between a click and its save
-// (a reload inside that moment rightly brings back the last saved choices, or asks about a link that
-// differs). Before the load runs the server's empty sheet is on screen, so the check waits for the status
-// line; the window allows for a slow first load on CI runners.
+// only from there keeps the property about persistence, not about the moment between a click and its save:
+// a reload inside that moment rightly brings back the last saved choices, or, after clearing the sheet, the
+// link's choices still in the address bar. An empty address bar also counts as settled, since the stored
+// code alone must then restore the sheet. Before the load runs the server's empty sheet is on screen, so the
+// check waits for the status line; the window allows for a slow first load on CI runners.
 export const reloadKeepsChoices = always(() => {
   const before = choiceCode.current
   const settled =
     onChoosePage.current && choiceLoaded.current && before !== null && before === storedCode.current &&
-    hashCode.current === before
+    (hashCode.current === before || hashCode.current === "")
   if (!settled) return true
   return next(() =>
     lastActionIsReload.current
