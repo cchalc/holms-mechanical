@@ -30,6 +30,7 @@ interface Catalogue {
   readonly sources: ReadonlyArray<string>
   readonly base_strength: number
   readonly window_months: number
+  readonly availability?: string
   readonly notes?: string
 }
 
@@ -130,13 +131,25 @@ const haversineKm = (a: { lat: number; lon: number }, b: { lat: number; lon: num
   return 2 * r * Math.asin(Math.min(1, Math.sqrt(h)))
 }
 
+// The probable-customer guard, applied to one link. Inline fixtures call it directly, so the branch
+// is exercised whether or not the ledger holds a probable customer yet.
+const PUBLIC_MENTION = /\b(review|case study|sponsorship|vehicle photo)\b/i
+
+const probableCustomerProblem = (link: Link): string | undefined => {
+  if (link.kind !== "probable_customer") return undefined
+  if (link.basis === "proximity") return `${link.prospect_id} probable_customer on proximity alone`
+  if (!PUBLIC_MENTION.test(link.basis)) return `${link.prospect_id} probable_customer without a public mention`
+  return undefined
+}
+
 describe("switch-signal ledger", () => {
-  it("is not empty: sources, evidence, claims, catalogue and signals all have rows", () => {
+  it("is not empty: sources, evidence, claims, catalogue, signals and links all have rows", () => {
     assert.isAtLeast(sources.length, 1)
     assert.isAtLeast(evidence.length, 1)
     assert.isAtLeast(claims.length, 1)
     assert.isAtLeast(catalogue.length, 1)
     assert.isAtLeast(signals.length, 1)
+    assert.isAtLeast(links.length, 1)
   })
 
   it("has unique ids in each ledger file", () => {
@@ -160,7 +173,7 @@ describe("switch-signal ledger", () => {
     }
   })
 
-  it("covers exactly the eleven catalogue types, each once, with the agreed windows", () => {
+  it("covers exactly the eleven catalogue types, each once, with the owner's windows and the proposed ones", () => {
     const types = catalogue.map((c) => c.type)
     assert.strictEqual(new Set(types).size, types.length, "duplicate catalogue type")
     assert.sameMembers(types, Object.keys(EXPECTED_WINDOWS))
@@ -213,12 +226,16 @@ describe("switch-signal ledger", () => {
     }
   })
 
-  it("keeps every signal inside its type's window as of 2026-12-20", () => {
+  it("dates every signal and keeps it inside its window as of 2026-12-20", () => {
     const windows = new Map(catalogue.map((c) => [c.type, c.window_months]))
     for (const s of signals) {
       const event = new Date(`${s.event_date}T00:00:00Z`)
       assert.isFalse(Number.isNaN(event.getTime()), `${s.signal_id} bad event_date`)
       assert.isAtMost(event.getTime(), TODAY.getTime(), `${s.signal_id} event after reference date`)
+      assert.match(s.observed_at, /^\d{4}-\d{2}-\d{2}$/, `${s.signal_id} observed_at format`)
+      const observed = new Date(`${s.observed_at}T00:00:00Z`)
+      assert.isAtMost(event.getTime(), observed.getTime(), `${s.signal_id} observed before its event`)
+      assert.isAtMost(observed.getTime(), TODAY.getTime(), `${s.signal_id} observed after reference date`)
       const cutoff = monthsBefore(TODAY, windows.get(s.type) ?? 0)
       assert.isAtLeast(event.getTime(), cutoff.getTime(), `${s.signal_id} expired (${s.event_date})`)
     }
@@ -238,6 +255,34 @@ describe("switch-signal ledger", () => {
     }
   })
 
+  it("scores each signal as its type's base strength times its weakest claim's grade factor", () => {
+    // strong 1.0, moderate 0.7, weak 0.4: the factors the scored signals already imply.
+    const factor: Record<string, number> = { strong: 1, moderate: 0.7, weak: 0.4 }
+    const base = new Map(catalogue.map((c) => [c.type, c.base_strength]))
+    const claimById = new Map(claims.map((c) => [String(c.claim_id), c]))
+    for (const s of signals) {
+      const grades = s.claim_ids.map((id) => factor[String(claimById.get(id)?.evidence_strength)] ?? Number.NaN)
+      const expected = (base.get(s.type) ?? Number.NaN) * Math.min(...grades)
+      assert.isTrue(Math.abs(s.strength - expected) < 1e-9, `${s.signal_id} strength ${s.strength}, expected ${expected}`)
+    }
+  })
+
+  it("applies the probable-customer guard to inline fixtures", () => {
+    const fixture = (basis: string): Link => ({
+      prospect_id: "fp-fixture",
+      competitor_id: "fc-fixture",
+      kind: "probable_customer",
+      basis,
+      confidence: "low",
+      claim_ids: ["claim-fixture"],
+    })
+    assert.isUndefined(probableCustomerProblem(fixture("case study of the shop's fleet work")))
+    assert.isUndefined(probableCustomerProblem(fixture("sponsorship of a local event")))
+    assert.isDefined(probableCustomerProblem(fixture("proximity")))
+    assert.isDefined(probableCustomerProblem(fixture("same dispatch yard")))
+    assert.isUndefined(probableCustomerProblem({ ...fixture("proximity"), kind: "nearby_fleet" }))
+  })
+
   it("gives every probable customer a basis other than proximity, and a confidence level", () => {
     const claimIds = new Set(ids(claims, "claim_id"))
     for (const link of links) {
@@ -245,7 +290,7 @@ describe("switch-signal ledger", () => {
       assert.isNotEmpty(link.basis, `${link.prospect_id} basis`)
       assert.include(["high", "medium", "low"], link.confidence, `${link.prospect_id} confidence`)
       if (link.kind === "probable_customer") {
-        assert.notStrictEqual(link.basis, "proximity", `${link.prospect_id} probable_customer on proximity alone`)
+        assert.isUndefined(probableCustomerProblem(link), link.prospect_id)
       } else {
         assert.strictEqual(link.basis, "proximity", `${link.prospect_id} nearby_fleet basis`)
       }
@@ -267,6 +312,20 @@ describe("switch-signal ledger", () => {
         assert.isAtMost(haversineKm(prospect.location, competitor.location), 5, `${link.prospect_id} > 5 km`)
       }
     }
+  })
+
+  it("links every eligible prospect within 5 km of the Newton listing as a nearby fleet", () => {
+    const newtonId = "fc-newton-truck-trailer-listing"
+    const newton = competitors.find((c) => c.competitor_id === newtonId)
+    assert.isDefined(newton, newtonId)
+    const linked = new Set(
+      links.filter((l) => l.kind === "nearby_fleet" && l.competitor_id === newtonId).map((l) => l.prospect_id),
+    )
+    const near = prospects.filter(
+      (p) => !p.likely_existing_account && newton !== undefined && haversineKm(p.location, newton.location) <= 5,
+    )
+    assert.isAtLeast(near.length, 1, "no eligible prospect within 5 km")
+    for (const p of near) assert.isTrue(linked.has(p.prospect_id), `${p.prospect_id} within 5 km but not linked`)
   })
 
   it("excludes prospects flagged as likely existing accounts from signals", () => {
@@ -318,5 +377,59 @@ describe("switch-signal ledger", () => {
       assert.notMatch(text, EMAIL, `email in ${path.basename(file)}`)
       assert.notMatch(text, PHONE, `phone number in ${path.basename(file)}`)
     }
+  })
+
+  // Strict expected failures: each marks a review finding that the ledger does not yet meet. The
+  // fixing commit removes the `.fails` and the test must then pass.
+  it("rejects a probable customer whose basis names no public mention", () => {
+    const fixture: Link = {
+      prospect_id: "fp-fixture",
+      competitor_id: "fc-fixture",
+      kind: "probable_customer",
+      basis: "same dispatch yard",
+      confidence: "low",
+      claim_ids: ["claim-fixture"],
+    }
+    assert.isDefined(probableCustomerProblem(fixture))
+  })
+
+  it("gives every catalogue type an availability", () => {
+    for (const entry of catalogue) {
+      assert.include(["detected", "partial", "not_available"], String(entry.availability), entry.type)
+    }
+  })
+
+  it("keeps a posted mechanic role out of the signals", () => {
+    assert.strictEqual(signals.filter((s) => s.type === "in_house_mechanic_role").length, 0)
+  })
+
+  it("has no signal for a type whose availability is not_available", () => {
+    const unavailable = new Set(catalogue.filter((c) => c.availability === "not_available").map((c) => c.type))
+    for (const s of signals) assert.isFalse(unavailable.has(s.type), `${s.signal_id} type ${s.type} is not_available`)
+  })
+
+  it("grades every Job Bank claim weak, since it rests on search summaries", () => {
+    for (const claim of claims) {
+      const cited = claim.cited_source_ids as ReadonlyArray<string>
+      if (cited.some((id) => id.startsWith("src-jobbank-"))) {
+        assert.strictEqual(claim.evidence_strength, "weak", String(claim.claim_id))
+      }
+    }
+  })
+
+  it("cites evidence rows for every distance claim", () => {
+    for (const claim of claims) {
+      if (!String(claim.text).startsWith("Straight-line distance")) continue
+      assert.isAtLeast((claim.evidence_ids as ReadonlyArray<string>).length, 1, String(claim.claim_id))
+    }
+  })
+
+  it("cites the read listing price for the listed-for-sale claim", () => {
+    const claim = claims.find((c) => c.claim_id === "claim-ss-newton-listing-for-sale")
+    assert.include(claim?.evidence_ids as ReadonlyArray<string>, "ev-112")
+  })
+
+  it("limits registry_change to a fleet competitor's registration change", () => {
+    assert.match(String(catalogue.find((c) => c.type === "registry_change")?.definition), /fleet competitor/)
   })
 })

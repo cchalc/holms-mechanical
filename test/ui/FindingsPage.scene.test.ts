@@ -29,18 +29,50 @@ describe("FindingsPage", () => {
         .expect(Locator.text("Research in progress")).toHaveCount(0)
         // Five list items: the two answers and the three headline numbers.
         .expect(HtmlLocator.role("listitem")).toHaveCount(5)
+        // The overview links to the replay of the research run, outside the answers and numbers.
+        .expect(HtmlLocator.role("link", { name: "How it was found" })).toHaveCount(1)
     }))
 
   it.effect("says research is in progress for each question when there is no data", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(FindingsPage, { overview: withoutData })
       s.expect(HtmlLocator.role("heading", { name: "Who to target" })).toExist()
-        .expect(Locator.text("Research in progress")).toHaveCount(2)
+        // Two questions and three headline figures, each with no data behind it.
+        .expect(Locator.text("Research in progress")).toHaveCount(5)
+    }))
+
+  it.effect("shows a dash, not zero, for a headline figure with no data", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(FindingsPage, { overview: withoutData })
+      s.expect(Locator.text("—")).toHaveCount(3)
+        .expect(HtmlLocator.role("listitem")).toHaveCount(5)
+    }))
+
+  it.effect("labels the prospect count as excluding likely existing accounts", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(FindingsPage, { overview: withData })
+      s.expect(Locator.text("excluding likely existing accounts")).toExist()
     }))
 
   it.effect("shows a segment with no public size as not sized", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(FindingsPage, { overview: unsized() })
       s.expect(Locator.text("not sized")).toExist()
+    }))
+
+  it.effect("links to the Why Tilbury view", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(FindingsPage, { overview: withData })
+      s.expect(HtmlLocator.role("link", { name: "Why Tilbury: the segments and the channel-play matrix" })).toExist()
+    }))
+})
+
+// The overview states the target rule and that the owner is to confirm it.
+describe("FindingsPage target rule (review)", () => {
+  it.effect("states the target rule, and that the owner is to confirm it", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(FindingsPage, { overview: withData })
+      s.expect(Locator.text("the segment with the most free channel plays backed by moderate or strong evidence")).toExist()
+        .expect(Locator.text("(rule to be confirmed by the owner)")).toExist()
     }))
 })

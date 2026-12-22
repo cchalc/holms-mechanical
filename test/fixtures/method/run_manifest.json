@@ -1,0 +1,57 @@
+{
+  "run_id": "fixture-method-run",
+  "topic": "fixture",
+  "started_at": "2026-12-19T09:00:00Z",
+  "finished_at": "2026-12-19T09:00:20Z",
+  "steps": [
+    {
+      "step_id": "search-directory",
+      "label": "Search the example directory",
+      "kind": "search",
+      "started_at": "2026-12-19T09:00:00Z",
+      "finished_at": "2026-12-19T09:00:02Z",
+      "outcome": "success",
+      "attempts": 1
+    },
+    {
+      "step_id": "fetch-fixture-source",
+      "label": "Fetch the fleet directory listing",
+      "kind": "fetch",
+      "source_id": "fixture-source-1",
+      "started_at": "2026-12-19T09:00:02Z",
+      "finished_at": "2026-12-19T09:00:09Z",
+      "outcome": "retry",
+      "attempts": 3,
+      "note": "Second and third attempts after a timeout"
+    },
+    {
+      "step_id": "fetch-second-page",
+      "label": "Fetch the second page of the listing",
+      "kind": "fetch",
+      "source_id": "fixture-source-1",
+      "started_at": "2026-12-19T09:00:01Z",
+      "finished_at": "2026-12-19T09:00:04Z",
+      "outcome": "failure",
+      "attempts": 2,
+      "note": "Refused after two attempts"
+    },
+    {
+      "step_id": "parse-listing-rows",
+      "label": "Parse the listing rows",
+      "kind": "parse",
+      "started_at": "2026-12-19T09:00:09Z",
+      "finished_at": "2026-12-19T09:00:12Z",
+      "outcome": "success",
+      "attempts": 1
+    },
+    {
+      "step_id": "derive-segments",
+      "label": "Derive the segments from the rows",
+      "kind": "derive",
+      "started_at": "2026-12-19T09:00:12Z",
+      "finished_at": "2026-12-19T09:00:20Z",
+      "outcome": "success",
+      "attempts": 1
+    }
+  ]
+}

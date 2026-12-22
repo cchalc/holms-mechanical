@@ -1,0 +1,25 @@
+[
+  {
+    "competitor_id": "beta-fleet-services",
+    "name": "Example Fleet Services Ltd.",
+    "area": "Richmond",
+    "address": "1000 Example Way, Richmond, BC",
+    "location": {"lat": 49.1666, "lon": -123.1336},
+    "services": ["heavy-duty repair", "box truck service"],
+    "cvse_facility": "yes",
+    "status": "open",
+    "claim_ids": ["pc-customer-link"]
+  },
+  {
+    "competitor_id": "gamma-truck-repair",
+    "name": "Example Truck Repair",
+    "area": "Surrey",
+    "address": "2200 Example Street, Surrey, BC",
+    "location": {"lat": 49.1913, "lon": -122.8490},
+    "services": ["heavy-duty repair"],
+    "cvse_facility": "no",
+    "status": "closed",
+    "status_date": "2026-09-15",
+    "claim_ids": ["pc-competitor-closed"]
+  }
+]

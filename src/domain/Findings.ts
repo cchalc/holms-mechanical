@@ -28,6 +28,27 @@ export const Areas = [
 // A business address or an email is public only as a business address: an email address anywhere in a
 // data file fails the build (see decodeFindings).
 export const EMAIL_ADDRESS = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/
+// A North American phone number in any usual spelling: (604)555-1234, 604-555-1234, 6045551234, +1 604 555 1234.
+// Any match fails the build, except the shop's own public business number, which is public and may appear.
+export const PHONE_NUMBER = /(?:\+?1[\s.-]?)?(?:\(\d{3}\)|\b\d{3})[\s.-]?\d{3}[\s.-]?\d{4}\b/g
+// The shop's public business number as ten digits (content/brand-profile.md).
+const SHOP_PUBLIC_DIGITS = "6049460354"
+// Contact details are text. A URL is not one (its digits are an id, such as /listing/1234567890), and
+// the locator keys hold URLs. Numbers are not text at all, so a coordinate or a distance is never read.
+const URL_KEYS: ReadonlySet<string> = new Set(["canonical_locator", "raw_url"])
+const URL_TEXT = /^https?:\/\//i
+const contactText = (value: unknown, key = ""): ReadonlyArray<string> => {
+  if (typeof value === "string") return URL_KEYS.has(key) || URL_TEXT.test(value.trim()) ? [] : [value]
+  if (Array.isArray(value)) return value.flatMap((item) => contactText(item, key))
+  if (value !== null && typeof value === "object") {
+    return Object.entries(value).flatMap(([name, item]) => contactText(item, name))
+  }
+  return []
+}
+const holdsPersonalPhone = (topic: string, file: string, text: string): boolean =>
+  parseFile(topic, file, text).flatMap((value) => contactText(value)).some((line) =>
+    [...line.matchAll(PHONE_NUMBER)].some((match) => match[0].replace(/\D/g, "").slice(-10) !== SHOP_PUBLIC_DIGITS)
+  )
 
 // ---------------------------------------------------------------------------------------------------
 // Scalar schemas
@@ -208,9 +229,25 @@ export const CatalogueEntry = Schema.Struct({
   base_strength: Unit,
   window_months: Positive,
   // How the type is detected, and its limits, in the researcher's words.
-  notes: Schema.optionalKey(Text)
+  notes: Schema.optionalKey(Text),
+  availability: Schema.optionalKey(Schema.Literals(["detected", "partial", "not_available"]))
 })
 export type CatalogueEntry = typeof CatalogueEntry.Type
+
+// Amendment 3: a prospect's switch-signal ranking. Fit, signal and proximity are whole points that sum to the total,
+// which is 0 to 100 (checked in decodeTopic, because a sum is a rule across fields).
+export const Ranking = Schema.Struct({
+  prospect_id: Kebab,
+  total: Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 100 })),
+  fit: Count,
+  signal: Count,
+  proximity: Count,
+  // The reason to call now and a draft opener for the owner, in words. Drafts are never sent.
+  why_now: Text,
+  opener: Text,
+  reasons: Schema.Array(Text)
+})
+export type Ranking = typeof Ranking.Type
 
 export const Signal = Schema.Struct({
   signal_id: Kebab,
@@ -244,7 +281,8 @@ export const RECORD_FILES: ReadonlyArray<string> = [
   "prospects.json",
   "catalogue.json",
   "signals.json",
-  "links.json"
+  "links.json",
+  "ranking.json"
 ]
 
 // One topic's files, by file name, with their texts.
@@ -268,6 +306,7 @@ export interface Findings {
   readonly catalogue: ReadonlyArray<CatalogueEntry>
   readonly signals: ReadonlyArray<Signal>
   readonly links: ReadonlyArray<Link>
+  readonly rankings: ReadonlyArray<Ranking>
 }
 
 export const emptyFindings: Findings = {
@@ -282,7 +321,8 @@ export const emptyFindings: Findings = {
   prospects: [],
   catalogue: [],
   signals: [],
-  links: []
+  links: [],
+  rankings: []
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -350,6 +390,7 @@ interface TopicData {
   readonly catalogue: ReadonlyArray<CatalogueEntry>
   readonly signals: ReadonlyArray<Signal>
   readonly links: ReadonlyArray<Link>
+  readonly rankings: ReadonlyArray<Ranking>
 }
 
 const decodeTopic = (input: TopicInput): TopicData => {
@@ -360,6 +401,7 @@ const decodeTopic = (input: TopicInput): TopicData => {
   }
   for (const [file, text] of Object.entries(files)) {
     if (EMAIL_ADDRESS.test(text)) refuse(topic, file, "holds an email address; only business addresses may appear")
+    if (holdsPersonalPhone(topic, file, text)) refuse(topic, file, "holds a phone number; only the shop's public number may appear")
   }
 
   // A file that is absent is an empty list: a topic may hold only some of its records yet.
@@ -382,6 +424,10 @@ const decodeTopic = (input: TopicInput): TopicData => {
   const catalogue = decodeList("catalogue.json", CatalogueEntry)
   const signals = decodeList("signals.json", Signal)
   const links = decodeList("links.json", Link)
+  const rankings = decodeList("ranking.json", Ranking)
+  if (rankings.length > 0 && topic !== "switch-signals") {
+    refuse(topic, "ranking.json", "is named by the data contract only under switch-signals")
+  }
 
   const sourceIds = idsOf(sources, (item) => item.source_id)
   const evidenceIds = idsOf(evidence, (item) => item.evidence_id)
@@ -449,6 +495,12 @@ const decodeTopic = (input: TopicInput): TopicData => {
     const owner = `link ${link.prospect_id} to ${link.competitor_id}`
     citesKnown(topic, "links.json", owner, "claim", link.claim_ids, claimIds)
   }
+  for (const entry of rankings) {
+    const parts = entry.fit + entry.signal + entry.proximity
+    if (parts !== entry.total) {
+      refuse(topic, "ranking.json", `prospect ${entry.prospect_id} has parts that do not sum to the total ${entry.total}`)
+    }
+  }
 
   return {
     topic,
@@ -462,21 +514,47 @@ const decodeTopic = (input: TopicInput): TopicData => {
     prospects,
     catalogue,
     signals,
-    links
+    links,
+    rankings
   }
 }
 
 // Groups `research/<topic>/<file>` paths (with or without a leading slash) by topic, keeping only the
 // contract topics. A path of any other shape, or in any other folder, is not part of the site.
+// A folder name with its case, underscores and spaces folded to hyphens: "Why_Tilbury" becomes "why-tilbury".
+const foldName = (name: string): string => name.trim().toLowerCase().replace(/[\s_]+/g, "-")
+
+// Hidden files (the Finder's .DS_Store, say) are not research and are left out.
 export const topicInputs = (files: Readonly<Record<string, string>>): ReadonlyArray<TopicInput> => {
   const byTopic = new Map<string, Record<string, string>>()
+  const elsewhere = new Map<string, string[]>()
   for (const [path, text] of Object.entries(files)) {
     const parts = path.split("/").filter((part) => part !== "")
-    if (parts.length !== 3 || parts[0] !== "research") continue
+    if (parts[0] !== "research") continue
+    if (parts.length > 3) throw new Error(`${path} is nested under a topic folder; nested files are not part of the data contract`)
+    if (parts.length < 3) throw new Error(`${path} sits directly under research/; only topic folders may`)
     const topic = parts[1] ?? ""
     const file = parts[2] ?? ""
-    if (!ContractTopics.includes(topic)) continue
+    if (file.startsWith(".")) continue
+    if (!ContractTopics.includes(topic)) {
+      elsewhere.set(topic, [...(elsewhere.get(topic) ?? []), file])
+      continue
+    }
     byTopic.set(topic, { ...byTopic.get(topic), [file]: text })
+  }
+  // A folder that is not a contract topic is an earlier run's, and is left out, unless its name is a near
+  // miss of a contract topic (a case, separator or numbered copy). Such a folder is refused when it holds a
+  // contract file name, because its records would otherwise vanish without a word.
+  const contractFiles: ReadonlyArray<string> = [...LEDGER_FILES, MANIFEST_FILE, ...RECORD_FILES]
+  for (const [topic, names] of elsewhere) {
+    const folded = foldName(topic)
+    const near = ContractTopics.find((name) => folded.startsWith(name))
+    if (near === undefined) continue
+    if (folded === near) throw new Error(`research/${topic} is not the contract topic; rename the folder to research/${near}`)
+    const held = names.find((name) => contractFiles.includes(name))
+    if (held !== undefined) {
+      throw new Error(`research/${topic} is a near miss of research/${near} and holds ${held}; rename the folder to research/${near}`)
+    }
   }
   return [...byTopic].map(([topic, topicFiles]) => ({ topic, files: topicFiles }))
 }
@@ -515,6 +593,7 @@ export const decodeFindings = (inputs: ReadonlyArray<TopicInput>): Findings => {
   const catalogue = topics.flatMap((topic) => topic.catalogue)
   const signals = topics.flatMap((topic) => topic.signals)
   const links = topics.flatMap((topic) => topic.links)
+  const rankings = topics.flatMap((topic) => topic.rankings)
 
   const unique = (kind: string, ids: ReadonlyArray<string>): void => {
     const seen = new Set<string>()
@@ -533,6 +612,7 @@ export const decodeFindings = (inputs: ReadonlyArray<TopicInput>): Findings => {
   unique("prospect", prospects.map((item) => item.prospect_id))
   unique("signal", signals.map((item) => item.signal_id))
   unique("signal type", catalogue.map((item) => item.type))
+  unique("ranking", rankings.map((item) => item.prospect_id))
 
   const competitorIds = idsOf(competitors, (item) => item.competitor_id)
   const prospectIds = idsOf(prospects, (item) => item.prospect_id)
@@ -556,6 +636,14 @@ export const decodeFindings = (inputs: ReadonlyArray<TopicInput>): Findings => {
       throw new Error(`research: link ${link.prospect_id} to ${link.competitor_id} names a record that does not exist`)
     }
   }
+  const universeIds = new Set(
+    topics.filter((topic) => topic.topic === "fleet-universe").flatMap((topic) => topic.prospects).map((prospect) => prospect.prospect_id)
+  )
+  for (const entry of rankings) {
+    if (!universeIds.has(entry.prospect_id)) {
+      throw new Error(`research: the ranking names the prospect "${entry.prospect_id}", which is not in fleet-universe`)
+    }
+  }
 
   return {
     topics: topics.map((topic) => topic.topic),
@@ -569,7 +657,8 @@ export const decodeFindings = (inputs: ReadonlyArray<TopicInput>): Findings => {
     prospects,
     catalogue,
     signals,
-    links
+    links,
+    rankings
   }
 }
 
@@ -585,12 +674,22 @@ export const Headline = Schema.Struct({
 })
 export type Headline = typeof Headline.Type
 
+// A source as a link: its title and the URL it opens.
+export const SourceLink = Schema.Struct({ title: Schema.String, url: Schema.String })
+export type SourceLink = typeof SourceLink.Type
+
 export const Overview = Schema.Struct({
-  prospects: Count,
+  // Null when the topic that the figure counts has no records: a figure with no data is not a zero finding.
+  prospects: Schema.NullOr(Count),
   existingAccounts: Count,
-  segments: Count,
-  plays: Count,
+  segments: Schema.NullOr(Count),
+  plays: Schema.NullOr(Count),
   targets: Headline,
+  // The rule the target follows, and the tie it may name. Always present, so the rule is shown before any target is.
+  targetRule: Schema.String,
+  // The sources the target's size cites, and whether a sized target has none registered.
+  targetSources: Schema.Array(SourceLink),
+  targetUnsourced: Schema.Boolean,
   calls: Headline
 })
 export type Overview = typeof Overview.Type
@@ -598,37 +697,115 @@ export type Overview = typeof Overview.Type
 const researching: Headline = { state: "researching", text: "" }
 const counted = (count: number, one: string, many: string): string => (count === 1 ? `1 ${one}` : `${count} ${many}`)
 
-// The segment with the most channel plays, ties broken by segment id.
-const leadSegment = (findings: Findings): Segment | undefined => {
-  const playsOf = (segmentId: string): number =>
-    findings.channelPlays.filter((play) => play.segment_id === segmentId).length
-  return [...findings.segments].sort((a, b) =>
-    playsOf(b.segment_id) - playsOf(a.segment_id) || compareText(a.segment_id, b.segment_id)
-  )[0]
+// The plays that back a target: the shop can start them free, and public evidence backs them at least moderately.
+// A paid play is not a free start, and weak evidence does not back a target.
+const backedFreePlays = (findings: Findings, segmentId: string): number =>
+  findings.channelPlays.filter((play) =>
+    play.segment_id === segmentId &&
+    play.cost_tier === "free" &&
+    (play.evidence_strength === "strong" || play.evidence_strength === "moderate")
+  ).length
+
+// The lead segments: those with the most backed free plays, in segments.json order. More than one is a tie. No
+// segment with zero backed plays leads, so a target is never named without a play behind it. The first lead is the
+// target the overview names; the rest are named as tied.
+export const leadSegment = (findings: Findings): ReadonlyArray<Segment> => {
+  const counted = findings.segments.map((segment) => ({ segment, count: backedFreePlays(findings, segment.segment_id) }))
+  const most = Math.max(0, ...counted.map((item) => item.count))
+  return most === 0 ? [] : counted.filter((item) => item.count === most).map((item) => item.segment)
 }
 
-// A segment's size as the views show it. A segment with no public size reads "not sized", never a number.
-export const segmentSize = (segment: Segment): string =>
-  segment.size === undefined ? "not sized" : `${segment.size.min} to ${segment.size.max} ${segment.size.unit}`
+// The rule the target follows, in words, and the tie it may name. The owner is to confirm the rule.
+export const TargetRule =
+  "The target is the segment with the most free channel plays backed by moderate or strong evidence (rule to be confirmed by the owner)."
+const namesOf = (names: ReadonlyArray<string>): string =>
+  names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1] ?? ""}`
+export const targetRuleOf = (findings: Findings): string => {
+  const leads = leadSegment(findings)
+  const first = leads[0]
+  if (first === undefined || leads.length < 2) return TargetRule
+  const count = backedFreePlays(findings, first.segment_id)
+  return `${TargetRule} ${namesOf(leads.map((segment) => segment.name))} tie on ${count} such plays each; the research lists ${first.name} first.`
+}
+
+// A count as text with thousands separators: 105976 reads 105,976.
+export const countText = (count: number): string => String(count).replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+
+// The head of a size's unit, before its source note or a derived figure: "people in North Delta (2021 Census); about
+// 37,800 households" reads "people in North Delta". A unit with no such note is read whole.
+const unitHead = (unit: string): string => {
+  const head = (unit.split(/\s*[(;]/)[0] ?? "").trim()
+  return head === "" ? unit : head
+}
+
+// A segment's size as the views show it. A size whose min equals its max is one number ("about 105,976 people");
+// a range is two. A segment with no public size reads "not sized", never a number.
+export const segmentSize = (segment: Segment): string => {
+  const size = segment.size
+  if (size === undefined) return "not sized"
+  const unit = unitHead(size.unit)
+  return size.min === size.max
+    ? `about ${countText(size.min)} ${unit}`
+    : `${countText(size.min)} to ${countText(size.max)} ${unit}`
+}
+
+// The sources a set of claims cites, each once, in the order the claims list them.
+export const sourceLinksOf = (findings: Findings, claimIds: ReadonlyArray<string>): ReadonlyArray<SourceLink> => {
+  const seen = new Set<string>()
+  const links: Array<SourceLink> = []
+  for (const claimId of claimIds) {
+    for (const claim of findings.claims.filter((item) => item.claim_id === claimId)) {
+      for (const sourceId of claim.cited_source_ids) {
+        const source = findings.sources.find((item) => item.source_id === sourceId)
+        if (source === undefined || seen.has(sourceId)) continue
+        seen.add(sourceId)
+        links.push({ title: source.title, url: source.canonical_locator })
+      }
+    }
+  }
+  return links
+}
+
+// A size's note as the target line words it: its confidence, then the notes in its unit's parentheses, such as
+// "low confidence; c. 2021, Delta Chamber count". The unit's head is not repeated here; segmentSize gives it.
+export const sizeNoteOf = (size: NonNullable<Segment["size"]>): string => {
+  const notes = [...size.unit.matchAll(/\(([^)]*)\)/g)].map((match) => match[1] ?? "")
+  return [`${size.confidence} confidence`, ...notes].join("; ")
+}
 
 export const overviewOf = (findings: Findings): Overview => {
-  // A prospect marked as a likely existing account is left out of the ranking, so it is not counted here.
-  const prospects = findings.prospects.filter((prospect) => !prospect.likely_existing_account).length
-  const existingAccounts = findings.prospects.length - prospects
-  const lead = leadSegment(findings)
+  // A prospect marked as a likely existing account is left out of the count of prospects.
+  const open = findings.prospects.filter((prospect) => !prospect.likely_existing_account).length
+  const existingAccounts = findings.prospects.length - open
+  const lead = leadSegment(findings)[0]
+  const targetSources = lead?.size === undefined ? [] : sourceLinksOf(findings, lead.size.claim_ids)
+  // A target is named only when a channel play supports the segment; a segment with no play is not a target yet.
   return {
-    prospects,
+    targetRule: targetRuleOf(findings),
+    targetSources,
+    targetUnsourced: lead?.size !== undefined && targetSources.length === 0,
+    prospects: findings.prospects.length === 0 ? null : open,
     existingAccounts,
-    segments: findings.segments.length,
-    plays: findings.channelPlays.length,
-    targets: lead === undefined ? researching : { state: "ready", text: `${lead.name} (${segmentSize(lead)}): ${lead.summary}` },
-    calls: prospects === 0
-      ? researching
-      : {
+    segments: findings.segments.length === 0 ? null : findings.segments.length,
+    plays: findings.channelPlays.length === 0 ? null : findings.channelPlays.length,
+    targets: lead !== undefined
+      ? {
         state: "ready",
-        text: `${counted(prospects, "business", "businesses")} in the fleet universe ${prospects === 1 ? "is" : "are"} ` +
-          `not a known fleet account. The ranked call list follows the prospect score. ` +
-          `${counted(existingAccounts, "likely existing account", "likely existing accounts")} left out.`
+        text: `${lead.name} (${segmentSize(lead)}${lead.size === undefined ? "" : `; ${sizeNoteOf(lead.size)}`}): ${lead.summary}`
       }
+      : researching,
+    // Every prospect a likely existing account is an answer too: there is no open call, and the text says so.
+    // The count of likely existing accounts stays in the data (`existingAccounts`), not in this public text.
+    calls: open === 0 && existingAccounts === 0
+      ? researching
+      : open === 0
+        ? {
+          state: "ready",
+          text: "Every prospect in the fleet universe is a likely existing account, so there is no open call to make."
+        }
+        : {
+          state: "ready",
+          text: `${counted(open, "prospect", "prospects")} in the fleet universe ${open === 1 ? "is" : "are"} not a likely existing account.`
+        }
   }
 }

@@ -23,7 +23,7 @@ The gates in this repo:
 - Logins and secrets: `/mcp` sign-in to Fizzy, `FIZZY_API_TOKEN` in `.env.local`, any
   `gh auth` scope change, a Codex or other provider login.
 - Outward writes: `git push` / `jj git push`, opening or merging a PR, `gh label create`,
-  `just fizzy-sync` (writes cards to a shared board), comments on issues.
+  `just fizzy-sync` and `just choices-sync` (write cards to a shared board), comments on issues.
 - Anything outside this repo: global agent config, other repos, `nix profile` changes.
 
 ## Decision

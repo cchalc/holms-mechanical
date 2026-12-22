@@ -1,4 +1,5 @@
 import type { Headline, Overview } from "#domain/Findings"
+import { AppRoute } from "#routes"
 import type { Html } from "effect/ui/html"
 
 // The findings theme: the brand tokens (Poppins, navy, yellow, ink on light grey), scoped to `.findings`,
@@ -23,7 +24,11 @@ export const findingsCss = `
 .findings-number { background: var(--navy); color: var(--white); padding: 1rem 1.25rem; }
 .findings-number strong { display: block; font-size: 2.25rem; font-weight: 700; }
 .findings-number span { font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.findings-rule { margin: 1rem 0 0; font-size: 0.9rem; }
+.findings-method { margin: 1.5rem 0 0; font-weight: 600; }
 .findings a:focus-visible { outline: 0.25rem solid var(--yellow); outline-offset: 2px; }
+.findings-links { margin: 1.5rem 0 0; }
+.findings-links a { color: var(--navy); font-weight: 700; }
 `
 
 // The answer to one question: its text when the data has one, and a research-in-progress note when not.
@@ -35,8 +40,30 @@ const Answer = <Msg>(h: Html.H<Msg>, question: string, answer: Headline) =>
       : h.p.class("findings-researching").children("Research in progress. The answer appears when the data is in.")
   )
 
-const Figure = <Msg>(h: Html.H<Msg>, label: string, value: number) =>
-  h.li.class("findings-number").children(h.strong.children(String(value)), h.span.children(label))
+// The target's size and its sources, under the answers: each source a link that opens in a new tab, or the note that
+// no source is registered. Empty when no target is sized.
+const TargetSources = <Msg>(h: Html.H<Msg>, overview: Overview) =>
+  h.div.class("findings-target-sources").children(
+    overview.targetUnsourced
+      ? h.p.class("findings-researching").children("No source is registered for this size.")
+      : overview.targetSources.length === 0
+      ? h.span()
+      : h.p.children(
+        "Source for the size: ",
+        ...overview.targetSources.flatMap((source, index) => [
+          ...(index === 0 ? [] : ["; "]),
+          h.a.attrs({ href: source.url, target: "_blank", rel: "noopener noreferrer" }).children(`${source.title} (opens in a new tab)`)
+        ])
+      )
+  )
+
+// A headline number. With no records behind it, it shows a dash and a research-in-progress note, never a zero.
+const Figure = <Msg>(h: Html.H<Msg>, label: string, value: number | null) =>
+  h.li.class("findings-number").children(
+    h.strong.children(value === null ? "—" : String(value)),
+    h.span.children(label),
+    ...(value === null ? [h.span.class("findings-researching").children("Research in progress")] : [])
+  )
 
 // The findings overview: its title band, the two answers, and the headline numbers. Its own layout, in
 // the brand theme, inside the site's main element.
@@ -52,10 +79,23 @@ export const FindingsView = <Msg>(h: Html.H<Msg>, overview: Overview) =>
         Answer(h, "Who to target", overview.targets),
         Answer(h, "Which fleets to call", overview.calls)
       ),
+      TargetSources(h, overview),
+      h.p.class("findings-rule").children(overview.targetRule),
+      h.p.class("findings-link").children(
+        h.a.attr("href", AppRoute.WhyTilbury.href()).children("Why Tilbury: the segments and the channel-play matrix")
+      ),
       h.ul.class("findings-numbers").children(
-        Figure(h, "Prospects", overview.prospects),
+        Figure(h, "Prospects, excluding likely existing accounts", overview.prospects),
         Figure(h, "Segments", overview.segments),
         Figure(h, "Channel plays", overview.plays)
+      ),
+      h.p.class("findings-links").children(
+        h.a.attr("href", AppRoute.FindingsProspects.href()).children("Fleet prospects, ranked for outreach")
+      ),
+      h.p.class("findings-method").children(
+        "See ",
+        h.a.attr("href", AppRoute.Method.href()).children("How it was found"),
+        " for the research run, replayed."
       )
     )
   )
