@@ -108,8 +108,14 @@ export const reloadKeepsChoices = always(() => {
 // and HTTP 400+ responses for the page.
 export { noConsoleErrors, noHttpErrorCodes, noUncaughtExceptions, noUnhandledPromiseRejections }
 
-// Navigation: weighted link clicks, with back, forward and reload.
-const linkClicks = clicks.filter((action) => isAction(action, "Click") && action.Click.fingerprint.tag === "a")
+// Navigation: weighted link clicks, with back, forward and reload. A link into /diagrams/ opens Archify's
+// generated viewer (scripts/diagrams.mjs), a third-party page with its own markup, so the site's properties
+// (one h1, the canonical link) do not describe it: those links stay out. Its file is checked by the prerender
+// test and the diagrams check.
+const isDiagramHref = (href: string | null | undefined): boolean => /\/diagrams\//.test(href ?? "")
+const linkClicks = clicks.filter((action) =>
+  isAction(action, "Click") && action.Click.fingerprint.tag === "a" && !isDiagramHref(action.Click.fingerprint.href)
+)
 // Room links: the sub-nav and the room's links into /project/*. Weighted above the other links.
 const roomLinks = clicks.filter((action) =>
   isAction(action, "Click") && action.Click.fingerprint.tag === "a" &&

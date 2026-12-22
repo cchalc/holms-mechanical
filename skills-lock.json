@@ -1,5 +1,13 @@
 {
   "skills": {
+    "archify": {
+      "computedHash": "a165a9da2d3ed84b4fa51b3a15fc26540490cc249c1b0a0eafe371749ab0738e",
+      "installMode": "copy",
+      "source": "archify.si",
+      "sourceType": "well-known",
+      "sourceUrl": "https://archify.si",
+      "wellKnownDigest": "sha256:556c969cc9fbf10e7a3197d1ce0591f9f627af3d2eb3a426b8f10b06e48b7ff3"
+    },
     "content-strategy": {
       "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
       "computedHash": "36d68269151f5cf18c122516124e9427a1034132a2eb4ba977cb96a6c5ab927c",

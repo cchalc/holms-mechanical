@@ -2,7 +2,7 @@
 // Effect UI plugin requests each one and writes its page, and a path that answers 404 is written as
 // 404.html, which GitHub Pages serves with status 404. Checked on the entry's own responses, under the
 // build's base path, so the files answer what a request to the deployed site gets.
-import { readdirSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { HttpRouter } from "effect/http"
@@ -43,6 +43,16 @@ const linkedPaths = (html: string): ReadonlyArray<string> =>
     .filter((href) => href === `${BASE}/` || href.startsWith(`${BASE}/`))
     .map((href) => href.slice(BASE.length).replace(/(?<=.)\/$/, ""))
 
+// A diagram is a static file, not a page: `/diagrams/<file>` is served from public/diagrams/ (see scripts/diagrams.mjs),
+// which Vite copies into dist/. A link to one passes only when that file exists, so a renamed diagram still fails here.
+const publicDir = join(fileURLToPath(new URL("../..", import.meta.url)), "public")
+const isDiagramFile = (href: string): boolean => {
+  const match = /^\/diagrams\/([a-z0-9-]+\.(?:html|svg))$/.exec(href)
+  if (match === null) return false
+  const file = join(publicDir, "diagrams", match[1] ?? "")
+  return existsSync(file) && statSync(file).isFile()
+}
+
 describe("prerendered site", () => {
   it("prerenders the home page, the findings overview and every listed page", async () => {
     const { prerender } = await server()
@@ -71,7 +81,7 @@ describe("prerendered site", () => {
       const response = await handler(new Request(`http://localhost${BASE}${path}`))
       if (response.status === 200) for (const href of linkedPaths(await response.text())) linked.add(href)
     }
-    const missing = [...linked].filter((href) => !prerender.includes(href)).sort()
+    const missing = [...linked].filter((href) => !prerender.includes(href) && !isDiagramFile(href)).sort()
     expect(missing).toEqual([])
   })
 })

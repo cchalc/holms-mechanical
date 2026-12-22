@@ -24,25 +24,9 @@ as hypotheses to check with the team.
 
 Every service visit passes through the same 14 steps. They are grouped into five phases.
 
-```mermaid
-flowchart LR
-  subgraph Before["Before the visit"]
-    A[1 Trigger] --> B[2 Search] --> C[3 Evaluate] --> D[4 Book]
-  end
-  subgraph Arrive["Arrival"]
-    D --> E[5 Get there / mobility] --> F[6 Check-in & write-up]
-  end
-  subgraph Decide["Diagnosis & decision"]
-    F --> G[7 Inspect - DVI] --> H[8 Estimate & prioritize] --> I[9 Approve]
-  end
-  subgraph Work["Work"]
-    I --> J[10 Parts & repair] --> K[11 QC & road test]
-  end
-  subgraph After["After the visit"]
-    K --> L[12 Ready, invoice & pay] --> M[13 Pickup / return] --> N[14 Follow-up, review, reminders]
-    N -.next service.-> A
-  end
-```
+![The generic journey: 14 steps in five phases, from the trigger through diagnosis, approval and repair to the follow-up that starts the next visit](/diagrams/customer-journey-generic.svg)
+
+[Open the interactive diagram](/diagrams/customer-journey-generic.html): select a step to trace its path, or open its explanation.
 
 | # | Step | What the customer wants | Holm's today | Main friction | Fix |
 | :--- | :--- | :--- | :--- | :--- | :--- |

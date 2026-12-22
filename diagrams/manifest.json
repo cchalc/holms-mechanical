@@ -1,0 +1,9 @@
+[
+  {
+    "slug": "customer-journey-generic",
+    "type": "workflow",
+    "title": "The generic service journey",
+    "summary": "Every service visit in 14 steps and five phases, from the trigger to the follow-up that starts the next visit.",
+    "page": "customer-journey"
+  }
+]

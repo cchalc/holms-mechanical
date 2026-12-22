@@ -1,0 +1,324 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "The generic service journey: 14 steps in five phases",
+    "locale": "en",
+    "output": "public/diagrams/customer-journey-generic.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Customer does"
+        },
+        "backend": {
+          "label": "Holm's does"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "lanes": [
+    {
+      "id": "before",
+      "label": "Before the visit"
+    },
+    {
+      "id": "arrival",
+      "label": "Arrival"
+    },
+    {
+      "id": "decide",
+      "label": "Diagnosis & decision"
+    },
+    {
+      "id": "work",
+      "label": "Work"
+    },
+    {
+      "id": "after",
+      "label": "After the visit"
+    }
+  ],
+  "mainPath": [
+    "trigger",
+    "search",
+    "evaluate",
+    "book",
+    "mobility",
+    "checkin",
+    "inspect",
+    "estimate",
+    "approve",
+    "repair",
+    "qc",
+    "ready",
+    "pickup",
+    "followup"
+  ],
+  "nodes": [
+    {
+      "id": "trigger",
+      "lane": "before",
+      "type": "external",
+      "label": "1 Trigger",
+      "sublabel": "light, noise, season, deadline",
+      "icon": "bell",
+      "col": 0,
+      "explanation": "Wants: know when something needs doing. Today: no reminder program is visible on the site. Friction: customers forget, and deferred items are lost. Fix [BPA]: reminders driven by time, mileage, season and deferred work."
+    },
+    {
+      "id": "search",
+      "lane": "before",
+      "type": "external",
+      "label": "2 Search",
+      "sublabel": "a trustworthy shop nearby",
+      "icon": "search",
+      "col": 1,
+      "explanation": "Today: strong local SEO, but 210 near-duplicate city pages carry risk. Friction: Holm's barely appears on Reddit or Nextdoor. Fix [MKT]: consistent listings, real local hubs, a referral ask."
+    },
+    {
+      "id": "evaluate",
+      "lane": "before",
+      "type": "external",
+      "label": "3 Evaluate",
+      "sublabel": "honest? can I get there?",
+      "icon": "eye",
+      "col": 2,
+      "explanation": "Today: 4.7 stars from 113 reviews, loaners, valet. No prices and no DVI proof on the site. Friction: fear of upselling, and no price anchors. Fix [MKT]: sample DVI report, three price anchors, credentials."
+    },
+    {
+      "id": "book",
+      "lane": "before",
+      "type": "external",
+      "label": "4 Book",
+      "sublabel": "a confirmed time, quickly",
+      "icon": "calendar",
+      "col": 3,
+      "explanation": "Today: request form plus phone, with no date or time field, so every request needs a callback. Friction: leads go cold before the callback; peak-season waits. Fix [BPA]: real-time slot booking for standard jobs, keeping the form for diagnostics."
+    },
+    {
+      "id": "mobility",
+      "lane": "arrival",
+      "type": "external",
+      "label": "5 Get there",
+      "sublabel": "loaner or valet",
+      "icon": "person",
+      "col": 0,
+      "explanation": "Wants: don't lose my day. Today: 15+ loaners, free valet within 30 km (72-hour minimum). Friction: loaner availability isn't visible when booking. Fix [BPA]: reserve a loaner or valet slot inside the booking flow."
+    },
+    {
+      "id": "checkin",
+      "lane": "arrival",
+      "type": "backend",
+      "label": "6 Check-in",
+      "sublabel": "write-up of the concern",
+      "icon": "edit",
+      "col": 1,
+      "explanation": "Today: opens 7:00 on weekdays; key-drop not mentioned. Friction: write-up time, and a vague concern. Fix [BPA]: pre-visit concern questionnaire, plus after-hours key-drop with digital check-in."
+    },
+    {
+      "id": "inspect",
+      "lane": "decide",
+      "type": "backend",
+      "label": "7 Inspect (DVI)",
+      "sublabel": "photos and video",
+      "icon": "eye",
+      "col": 0,
+      "explanation": "Wants: see what they see. Today: photo and video DVI by email (from reviews). Friction: quality varies between technicians. Fix [BPA]: a DVI template with required photos per job type."
+    },
+    {
+      "id": "estimate",
+      "lane": "decide",
+      "type": "backend",
+      "label": "8 Estimate",
+      "sublabel": "urgent / soon / later",
+      "icon": "doc",
+      "col": 1,
+      "explanation": "Today: the site promises prioritization. Friction: phone calls to explain. Fix [BPA]: an estimate sorted urgent / soon / later inside the DVI link."
+    },
+    {
+      "id": "approve",
+      "lane": "decide",
+      "type": "external",
+      "label": "9 Approve",
+      "sublabel": "from my phone",
+      "icon": "decision",
+      "emphasis": true,
+      "col": 2,
+      "explanation": "Today: not described. Friction: the bay sits idle until the customer calls back. Fix [BPA]: one-tap approval per line, and deferred lines saved automatically."
+    },
+    {
+      "id": "repair",
+      "lane": "work",
+      "type": "backend",
+      "label": "10 Parts & repair",
+      "sublabel": "NAPA/UAP parts",
+      "icon": "tool",
+      "col": 0,
+      "explanation": "Wants: done when promised. Friction: parts waits. Fix [BPA]: order parts on approval, and send an automatic ETA text if parts slip."
+    },
+    {
+      "id": "qc",
+      "lane": "work",
+      "type": "backend",
+      "label": "11 QC & road test",
+      "sublabel": "fixed right first time",
+      "icon": "success",
+      "col": 1,
+      "explanation": "Today: not described. Friction: comebacks. Fix [BPA]: QC checklist and road-test sign-off on the RO."
+    },
+    {
+      "id": "ready",
+      "lane": "after",
+      "type": "backend",
+      "label": "12 Ready & pay",
+      "sublabel": "invoice, then payment",
+      "icon": "mail",
+      "col": 0,
+      "explanation": "Wants: know it's ready, pay without waiting. Today: not described. Friction: calls asking 'is it ready?'. Fix [BPA]: 'ready' text with invoice and text-to-pay."
+    },
+    {
+      "id": "pickup",
+      "lane": "after",
+      "type": "external",
+      "label": "13 Pickup / return",
+      "sublabel": "quick, or delivered back",
+      "icon": "key",
+      "col": 1,
+      "explanation": "Today: valet return available. Friction: after-hours pickup. Fix [BPA]: after-hours key pickup, and a valet return slot."
+    },
+    {
+      "id": "followup",
+      "lane": "after",
+      "type": "backend",
+      "label": "14 Follow-up",
+      "sublabel": "review, reminders, thanks",
+      "icon": "star",
+      "col": 2,
+      "explanation": "Today: the owner replies to Google reviews. Friction: no systematic review ask or reminders. Fix [BPA]: review request 24 hours after pickup, thank-you, deferred-work reminders. [MKT]: referral card."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "trigger",
+      "to": "search",
+      "label": "looks for a shop",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2",
+      "from": "search",
+      "to": "evaluate",
+      "label": "shortlists",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e3",
+      "from": "evaluate",
+      "to": "book",
+      "label": "chooses Holm's",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e4",
+      "from": "book",
+      "to": "mobility",
+      "label": "time confirmed",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e5",
+      "from": "mobility",
+      "to": "checkin",
+      "label": "drops off",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e6",
+      "from": "checkin",
+      "to": "inspect",
+      "label": "concern logged",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e7",
+      "from": "inspect",
+      "to": "estimate",
+      "label": "findings",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e8",
+      "from": "estimate",
+      "to": "approve",
+      "label": "sends estimate",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e9",
+      "from": "approve",
+      "to": "repair",
+      "label": "approves lines",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e10",
+      "from": "repair",
+      "to": "qc",
+      "label": "work done",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e11",
+      "from": "qc",
+      "to": "ready",
+      "label": "passes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e12",
+      "from": "ready",
+      "to": "pickup",
+      "label": "'ready' + invoice",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e13",
+      "from": "pickup",
+      "to": "followup",
+      "label": "vehicle back",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e14",
+      "from": "followup",
+      "to": "trigger",
+      "label": "next service",
+      "variant": "dashed",
+      "role": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Hypotheses to check",
+      "items": [
+        "Built from the public website and reviews only",
+        "The shop's internal process was not observed"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Tags in each step's detail",
+      "items": [
+        "[BPA] business-process automation",
+        "[MKT] marketing"
+      ]
+    }
+  ]
+}

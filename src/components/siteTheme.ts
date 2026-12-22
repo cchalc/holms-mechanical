@@ -70,6 +70,8 @@ ${article} pre { background: ${ink}; color: #ffffff; padding: 1rem; overflow-x: 
 ${article} pre code { background: none; padding: 0; color: inherit; }
 ${article} hr { border: 0; border-top: 2px solid ${rule}; margin: 2rem 0; }
 ${article} img { max-width: 100%; height: auto; }
+/* A diagram (an SVG under /diagrams/, see scripts/diagrams.mjs) sits in the brand frame, edge to edge in the article. */
+${article} img[src*="/diagrams/"] { display: block; width: 100%; box-sizing: border-box; background: #ffffff; border: 2px solid ${ink}; box-shadow: 4px 4px 0 ${navy}; margin: 1.25rem 0 .75rem; }
 
 /* The home page's list of pages, as cards. */
 ${article} .page-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.1rem; }

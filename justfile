@@ -155,7 +155,26 @@ check-lock:
     if [ -n "$bad" ]; then echo "check-lock: non-public hosts in pnpm-lock.yaml: $bad" >&2; exit 1; fi
 
 # The gate: run before every commit and merge (the wt pre-merge hook runs it too)
-check: typecheck lint-oracles test test-scripts test-tear leak-scan check-lock
+check: typecheck lint-oracles test test-scripts test-tear leak-scan check-lock check-diagrams
+
+# === DIAGRAMS (diagrams/*.json authored with Archify; see scripts/diagrams.mjs) ===
+
+# Install the Archify skill this project pins in skills-lock.json (project scope, copied; not committed)
+archify-install:
+    npx -y skills@latest add https://archify.si --skill archify --agent claude-code --copy --yes
+    ARCHIFY_UPDATE_CHECK_DISABLED=1 node .claude/skills/archify/bin/archify.mjs doctor
+
+# Build one diagram: Archify's finalize gates, then public/diagrams/<slug>.html and .svg, and the lock (needs Chrome)
+diagram slug:
+    node scripts/diagrams.mjs build "$1"
+
+# Build every diagram in diagrams/manifest.json
+diagrams:
+    node scripts/diagrams.mjs build
+
+# Offline: every manifest diagram has its source, viewer and SVG, each the build the lock records, with no local path
+check-diagrams:
+    node scripts/diagrams.mjs check
 
 # === DECISIONS PAGE (content/decisions.md from the decision graph) ===
 # The primary worktree holds the freshest graph export, so every worktree reads that one.

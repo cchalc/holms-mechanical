@@ -47,3 +47,8 @@ test-results/
 .deciduous/*
 !.deciduous/config.toml
 !.deciduous/graph.json
+
+# Archify (diagrams/): the skill is 27 MB, so only its skills-lock.json entry is committed and
+# `just archify-install` restores it. Its work folders and receipts stay local.
+.claude/skills/archify/
+.archify/
