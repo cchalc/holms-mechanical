@@ -18,8 +18,8 @@ It holds three kinds of work:
   why.
 
 Each page is a plain text file in the [`content/`](content/) folder, and GitHub shows it formatted.
-The same pages will become a website once it's published
-([#31](https://github.com/cchalc/holms-mechanical/issues/31)).
+The same pages are published as a website at
+[cchalc.github.io/holms-mechanical](https://cchalc.github.io/holms-mechanical/).
 
 ## Start here
 
@@ -57,8 +57,12 @@ If you read only five pages, read these, in this order:
 | [Fleet universe](content/fleet-universe.md) | Businesses within about 25 km of the shop that run vehicles it can service, with the sources behind each fact |
 | [Switch signals](content/switch-signals.md) | What public information can and can't say about nearby fleets that might change provider |
 
-On the website, a **Findings** page (`/findings`) adds a one-screen overview of this research: the
-key numbers and answers, built from the same sources.
+On the website, the [**Findings**](https://cchalc.github.io/holms-mechanical/findings) pages
+present this research interactively, built from the same sources:
+- an overview of the key numbers and answers;
+- *Why Tilbury*: who drives into the area, and which channel plays reach them;
+- the ranked fleet prospects, with their switch signals and an area map;
+- a replay of how the research was done.
 
 ### Marketing
 
@@ -143,7 +147,24 @@ This project is public, so it only ever contains information that's already publ
 publication. Customer details, prices from suppliers, credentials and any sample documents you
 share with us stay out of it. Every change is checked automatically before it's accepted.
 
+## The Project room
+
+The [**Project room**](https://cchalc.github.io/holms-mechanical/project) is the client's view of
+the project, in five screens:
+- an overview;
+- a timeline of what happened;
+- the workstreams;
+- the decisions, with the options we chose and rejected, and why;
+- a **choose** screen.
+
+On the choose screen you mark each proposed marketing and operations initiative *Proceed*, *Not
+now* or *Discuss*, with a note if you like. Your choices stay in your browser. To send them, copy
+the share link or download the sheet. The share link carries every choice and note, so anyone
+with the link can read them: send it only to us. We turn your choices into cards on the Fizzy
+board. Nothing is sent anywhere until you share it.
+
 ## A guided tour
 
 If someone has set the project up on your computer, `scripts/client-tour.sh` opens each of the
-places above in order and explains them in a sentence each.
+places above in order and explains them in a sentence each. `scripts/project-tour.sh` does the same
+for the Project room.

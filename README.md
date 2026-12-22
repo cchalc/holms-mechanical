@@ -87,23 +87,30 @@ Run `just` for the full list. CI runs the same recipes.
 
 ## Architecture
 
-The site is a small Effect UI app with two sources, both read at build time. Every Markdown file in
-`content/` becomes a page with one canonical URL. The research records in `research/<topic>/`
-(JSON and JSONL) are decoded into the findings overview at `/findings`. Pages are rendered on the
-server, then hydrated in the browser.
+The site is an Effect UI app with three sources, all read at build time:
+- Every Markdown file in `content/` becomes a page with one canonical URL.
+- The research records in `research/<topic>/` (JSON and JSONL) are decoded into the findings
+  views under `/findings`.
+- The two data files in `src/project/` feed the Project room at `/project`.
+
+Pages are rendered on the server, then hydrated in the browser. GitHub Pages serves a static build
+of the same pages.
 
 ```mermaid
 flowchart LR
   MD["content/*.md<br/>frontmatter + body"] --> MV["MarkdownVite<br/>(vite.config.ts)<br/>validates PageFrontmatter"]
-  MV --> CS["src/content/Content.ts<br/>import.meta.glob, eager<br/>pages, listed, findEntry"]
-  CS --> APP["src/App.ts<br/>route → page, head, layout"]
+  MV --> CS["src/content/Content.ts<br/>pages, listed, findEntry"]
   RS["research/topic/*.json, *.jsonl"] --> FD["src/domain/Findings.ts<br/>decodeFindings (also run by<br/>vite.config.ts at build start)"]
-  FD --> FS["src/content/Findings.ts<br/>findings, findingsOverview"]
+  FD --> FS["src/content/Findings.ts<br/>overview, why Tilbury,<br/>prospect board, replay"]
+  PJ["src/project/<br/>snapshot.json, initiatives.json"] --> PS["src/content/Project.ts<br/>projectData"]
+  CS --> APP["src/App.ts<br/>route → page, head, layout"]
   FS --> APP
-  R["src/routes.ts<br/>/  ·  /findings  ·  /:slug  ·  /*"] --> APP
-  APP --> SSR["src/entry.server.ts<br/>HtmlServerHttp.layerHttp<br/>status 200 / 404"]
+  PS --> APP
+  R["src/routes.ts<br/>AppRoute"] --> APP
+  APP --> SSR["src/entry.server.ts<br/>HtmlServerHttp.layerHttp<br/>status 200 / 404, prerender list"]
   SSR -->|dev| HSV["HtmlServerVite<br/>(just dev)"]
   SSR -->|prod| SRV["scripts/serve.mjs<br/>dist/ assets + handler"]
+  SSR -->|static| GP["vite build → dist/<br/>GitHub Pages"]
   APP --> CL["src/entry.client.ts<br/>HtmlHydrate + BrowserRouter"]
 ```
 
@@ -113,40 +120,80 @@ flowchart LR
    `PageFrontmatter` in [`src/domain/Page.ts`](src/domain/Page.ts), so a bad page fails the build
    rather than the reader. Directives are rejected (`islands: {}`).
 3. **The content store.** [`src/content/Content.ts`](src/content/Content.ts) loads every page
-   eagerly. It throws on an invalid file name, a reserved slug (`findings`, see `ReservedSlugs` in
-   `src/domain/Page.ts`) or a missing `index.md`. It exposes `pages`, `listed` (the home-page order),
-   `home` and `findEntry(slug)`.
-4. **The findings data.** [`src/content/Findings.ts`](src/content/Findings.ts) reads every
-   `research/<topic>/*.json(l)` file as text and decodes it with
-   [`src/domain/Findings.ts`](src/domain/Findings.ts) into `findings` and the `findingsOverview` that
-   [`FindingsPage`](src/pages/FindingsPage.ts) renders through
-   [`FindingsView`](src/components/FindingsView.ts). `vite.config.ts` runs the same decoder when the
-   build starts, so a record that breaks the data contract fails the build. Topics the contract
-   doesn't name are ignored.
-5. **Routing.** [`src/routes.ts`](src/routes.ts) declares four routes: Home `/`, Findings
-   `/findings`, Page `/:slug`, and NotFound `/*`. Whether a slug names a page is up to the content store: unknown slugs,
-   drafts and `index` all get the not-found page.
-6. **Rendering.** [`src/App.ts`](src/App.ts) picks the page component
-   ([`src/pages/`](src/pages/): Home, Findings, Content, NotFound) inside
-   [`Layout`](src/components/Layout.ts). [`MarkdownBody`](src/components/MarkdownBody.ts) renders
-   the compiled document, demoting level-1 headings to h2 so each page has exactly one h1. Titles
-   follow the pattern "Page · Project notes", and each page declares its canonical URL.
-7. **Serving.** [`src/entry.server.ts`](src/entry.server.ts) wraps the app with
-   `HtmlServerHttp.layerHttp` and sets the HTTP status: 404 for unknown slugs, drafts, `index` and
-   the catch-all, otherwise 200. In development, `HtmlServerVite` renders each request. In
-   production, [`scripts/serve.mjs`](scripts/serve.mjs) serves `/assets/*` from `dist/` with a
-   path-containment check and sends everything else to the server bundle.
-   [`scripts/request-target.mjs`](scripts/request-target.mjs) escapes malformed `%` sequences so
-   they reach the real 404 page.
-8. **Hydration.** [`src/entry.client.ts`](src/entry.client.ts) hydrates `#app` with the same `App`
-   and a `BrowserRouter`. Navigation after that runs in the browser.
+   eagerly. It throws on any of these:
+   - an invalid file name;
+   - a reserved slug (`findings` or `project`; see `ReservedSlugs` in `src/domain/Page.ts`);
+   - a missing `index.md`.
 
-**Effect UI modules in use:** `effect/ui` (Route, Router, Head, UiSchema) and `effect/ui/html` (Html,
-HtmlHead, HtmlHydrate, BrowserRouter, Markdown). The build and server use
-`effect/ui/html/{MarkdownVite, HtmlServerVite, HtmlServerHttp}`, and the tests use
-`effect/ui/testing` and `effect/ui/html/testing`. `effect/ui/kit` isn't used yet. The authoritative
-docs are local, in `node_modules/effect/ai-docs/src/90_ui/*/LLMS.md`. Read them before writing UI
-code; APIs from older Effect or Foldkit examples don't apply.
+   It exposes `pages`, `listed` (the home-page order), `home` and `findEntry(slug)`.
+4. **The findings data.** [`src/content/Findings.ts`](src/content/Findings.ts) reads every file under
+   `research/` as text and decodes it with [`src/domain/Findings.ts`](src/domain/Findings.ts).
+   `vite.config.ts` runs the same decoder when the build starts, so a record that breaks the data
+   contract fails the build. A topic folder the contract doesn't name is left out, but these are
+   refused:
+   - a file directly under `research/`, or nested below a topic folder;
+   - a folder whose name is a near miss of a contract topic and holds contract files.
+
+   From the decoded `findings` it computes what each view reads:
+   - the overview, which [`FindingsView`](src/components/FindingsView.ts) renders;
+   - the Why Tilbury view ([`src/domain/WhyTilbury.ts`](src/domain/WhyTilbury.ts));
+   - the ranked prospect board ([`src/domain/Prospects.ts`](src/domain/Prospects.ts) and
+     [`ProspectScore.ts`](src/domain/ProspectScore.ts));
+   - the method replay ([`src/domain/Replay.ts`](src/domain/Replay.ts)).
+5. **The Project room data.** [`src/content/Project.ts`](src/content/Project.ts) decodes two files
+   with closed schemas from [`src/domain/Project.ts`](src/domain/Project.ts). A private or unknown
+   field fails the load.
+   - `src/project/snapshot.json` is a public-safe projection of the decision graph and GitHub,
+     written by `just project-data`.
+   - `src/project/initiatives.json` is hand-written, and each initiative must cite a routable page.
+6. **Routing.** [`src/routes.ts`](src/routes.ts) declares one `AppRoute` union:
+   - Home `/`;
+   - the findings group: `/findings`, `/findings/why-tilbury`, `/findings/prospects` (its filters and
+     sort are in the query string), `/findings/prospects/:id` and `/findings/method`;
+   - the Project room: `/project` and `/project/:section`, where the section is a closed list
+     (`timeline`, `workstreams`, `decisions` and `choose`);
+   - Page `/:slug`;
+   - NotFound `/*`.
+
+   Whether a slug names a page is up to the content store: unknown slugs, drafts and `index` all
+   get the not-found page. So do unknown prospect ids and unknown room sections.
+7. **Rendering.** [`src/App.ts`](src/App.ts) picks the page component from
+   [`src/pages/`](src/pages/) (Home, Findings, WhyTilbury, FindingsProspects, Method, Project,
+   Content or NotFound) and draws it inside [`Layout`](src/components/Layout.ts).
+   [`MarkdownBody`](src/components/MarkdownBody.ts) renders the compiled document, demoting level-1
+   headings to h2 so each page has exactly one h1. Titles follow the pattern "Page · Project
+   notes", and each page declares its canonical URL. The room's screens are in
+   [`src/components/project/`](src/components/project/), under the `.project` CSS scope. The
+   findings views use the `.findings` scope.
+8. **Serving.** [`src/entry.server.ts`](src/entry.server.ts) wraps the app with
+   `HtmlServerHttp.layerHttp` and sets the HTTP status. It returns 404 for unknown slugs, drafts,
+   `index`, unknown prospect ids and the catch-all, and 200 otherwise.
+   - In development, `HtmlServerVite` renders each request.
+   - In production, [`scripts/serve.mjs`](scripts/serve.mjs) serves `/assets/*` from `dist/` with a
+     path-containment check, and sends everything else to the server bundle.
+     [`scripts/request-target.mjs`](scripts/request-target.mjs) escapes malformed `%` sequences so
+     they reach the real 404 page.
+   - For GitHub Pages, `vite build` renders every path in the `prerender` list to static HTML under
+     `BASE_PATH`, including `404.html`. `scripts/check-pages.mjs` then checks the built links.
+9. **Hydration.** [`src/entry.client.ts`](src/entry.client.ts) hydrates `#app` with the same `App`
+   and a `BrowserRouter`. Navigation after that runs in the browser. The Project room's choose
+   screen is the one stateful screen:
+   - it loads saved choices after hydration;
+   - it keeps them in local storage (`KeyValueStore`) and in the URL hash;
+   - it exports them as JSON or Markdown.
+
+**Effect UI modules in use:**
+- `effect/ui`: Route, Router, Head, UiSchema, Command, Component, Subscription.
+- `effect/ui/html`: Html, HtmlHead, HtmlHydrate, HtmlFiles, HtmlSubscription, BrowserRouter,
+  Markdown.
+- `effect/ui/kit`, in the findings views and the room: Accordion, AlertDialog, Collapsible, Dialog,
+  Field, Meter, NavigationLinks, Progress, `makeRadioGroup`, `makeTabs`, ToastProvider and
+  ToggleGroup.
+- The build and server: `effect/ui/html/{MarkdownVite, HtmlServerVite, HtmlServerHttp}`.
+- The tests: `effect/ui/testing` and `effect/ui/html/testing`.
+
+The authoritative docs are local, in `node_modules/effect/ai-docs/src/90_ui/*/LLMS.md`. Read them
+before writing UI code; APIs from older Effect or Foldkit examples don't apply.
 
 **Stack:** TypeScript (strict, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`), `effect`
 4.2.x with every `@effect/*` package on the same version, Vite 8, Node 22 (`engines >=22.19`),
@@ -270,15 +317,16 @@ content/              Markdown pages, one per file; the file name is the URL slu
   decisions.md        Generated decision log (just decisions); don't edit by hand
 research/             Evidence behind the cited research (sources, claims, records as JSON/JSONL); decoded into /findings
 src/
-  domain/Page.ts      Frontmatter schema, slugs, reserved slugs, tags, drafts, listing order
-  domain/Findings.ts  The research data contract: decodes research/ records into the findings overview
-  content/Content.ts  Loads every content/*.md at build time
-  content/Findings.ts Loads every research/<topic>/*.json(l) at build time
-  routes.ts           The URLs the site answers: /, /findings, /:slug, and the catch-all
+  domain/             Pure schemas and functions: Page (frontmatter, slugs, reserved slugs, listing),
+                      Findings (the research data contract), WhyTilbury, Prospects, ProspectScore,
+                      AreaMap, Replay, Project (the room's snapshot) and ChoiceSheet (the share code)
+  content/            Build-time loaders: Content (content/*.md), Findings (research/), Project (src/project/)
+  project/            The room's data: snapshot.json (just project-data) and initiatives.json
+  routes.ts           AppRoute: /, the /findings group, the /project room, /:slug, and the catch-all
   App.ts              Root component: route, head, layout
-  pages/              Home, findings, content page and not-found page
-  components/         Layout (nav: Home, Findings, every listed page), Markdown body, findings view
-  entry.server.ts     Server rendering and HTTP status (200 or 404)
+  pages/              One component per route: home, findings views, method, Project room, content, not found
+  components/         Layout, Markdown body, the findings views, and project/ (the room's screens and theme)
+  entry.server.ts     Server rendering, HTTP status (200 or 404) and the prerender list for Pages
   entry.client.ts     Hydration in the browser
 scripts/
   onboard.sh          Developer setup wizard
@@ -288,6 +336,10 @@ scripts/
   decisions_page.py   Builds content/decisions.md from the decision graph
   leak-scan.sh        Blocks private content from reaching this public repo
   fizzy_sync.py       One-way mirror from GitHub issues to the Fizzy board
+  project_snapshot.py Writes src/project/snapshot.json from the decision graph and GitHub (just project-data)
+  choices_to_fizzy.py Turns a client's choice sheet into Fizzy cards (just choices-dry / choices-sync)
+  project-tour.sh     The guided tour of the Project room (just project-tour)
+  check-pages.mjs     Checks the static build for Pages: base-path links, canonicals, 404.html, .nojekyll
 test/                 Unit, property, Story/Play, tear model, oracle and research-ledger tests
 bombadil/             Browser properties Bombadil checks while exploring the built site
 .agents/behaviors/    Rules every agent follows (agentbehavior.dev format)
