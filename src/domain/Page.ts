@@ -112,3 +112,10 @@ export const listedPages = (pages: ReadonlyArray<Page>): ReadonlyArray<Page> =>
 
 export const findRoutablePage = (pages: ReadonlyArray<Page>, slug: string): Page | undefined =>
   pages.find((page) => page.slug === slug && isRoutable(page))
+
+// Slugs that name a route of the site, so no content file may take one. The findings overview is
+// /findings, and the Project room is /project. A content file with a reserved name fails the build
+// (src/content/Content.ts).
+export const ReservedSlugs: ReadonlyArray<string> = ["findings", "project"]
+
+export const isReservedSlug = (slug: string): boolean => ReservedSlugs.includes(slug)

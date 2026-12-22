@@ -16,4 +16,27 @@ describe("App", () => {
       assert.strictEqual(s.model.route._tag, "Page")
       assert.deepStrictEqual(s.model.route.params, { slug: "example" })
     }))
+
+  it.effect("moves the model to the prospects list and to a prospect's drawer", () =>
+    Effect.gen(function*() {
+      const s = yield* Story.make(App, { route: AppRoute.Home() })
+      s.send(AppMessage.ChangedRoute({ route: AppRoute.FindingsProspects() }))
+      assert.strictEqual(s.model.route._tag, "FindingsProspects")
+      s.send(AppMessage.ChangedRoute({ route: AppRoute.FindingsProspect({ params: { id: "alpha-hauling" } }) }))
+      assert.strictEqual(s.model.route._tag, "FindingsProspect")
+    }))
+
+  it.effect("moves the model to the findings overview", () =>
+    Effect.gen(function*() {
+      const s = yield* Story.make(App, { route: AppRoute.Home() })
+      s.send(AppMessage.ChangedRoute({ route: AppRoute.Findings() }))
+      assert.strictEqual(s.model.route._tag, "Findings")
+    }))
+
+  it.effect("moves the model to the method page", () =>
+    Effect.gen(function*() {
+      const s = yield* Story.make(App, { route: AppRoute.Home() })
+      s.send(AppMessage.ChangedRoute({ route: AppRoute.Method() }))
+      assert.strictEqual(s.model.route._tag, "Method")
+    }))
 })

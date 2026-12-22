@@ -1,0 +1,18 @@
+{
+  "run_id": "fixture-run",
+  "topic": "fixture",
+  "started_at": "2026-12-19T09:00:00Z",
+  "finished_at": "2026-12-19T09:00:04Z",
+  "steps": [
+    {
+      "step_id": "fetch-fixture-source",
+      "label": "Fetch the example directory",
+      "kind": "fetch",
+      "source_id": "fixture-source-1",
+      "started_at": "2026-12-19T09:00:00Z",
+      "finished_at": "2026-12-19T09:00:04Z",
+      "outcome": "success",
+      "attempts": 1
+    }
+  ]
+}

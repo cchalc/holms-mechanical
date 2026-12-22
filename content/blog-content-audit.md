@@ -2,7 +2,7 @@
 title: "Blog and local SEO audit"
 summary: "What Holm's Mechanical publishes, which searches it is built to win, and the content and technical gaps worth fixing before any marketing push."
 date: 2026-12-19
-tags: [seo, content, blog, holms-mechanical, audit]
+tags: seo, content, blog, holms-mechanical, audit
 draft: false
 ---
 

@@ -1,0 +1,3213 @@
+{
+  "generated_at": "2026-12-20T21:05:30Z",
+  "github": [
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T06:10:41Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "wayfinder:map"
+      ],
+      "merged_at": null,
+      "number": 1,
+      "state": "open",
+      "title": "Automation roadmap: Tier 0 and Tier 1",
+      "workstream": "operations"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T06:10:43Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-human",
+        "wayfinder:grilling"
+      ],
+      "merged_at": null,
+      "number": 2,
+      "state": "open",
+      "title": "Ask the owner the seven roadmap questions",
+      "workstream": "collaboration"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T06:10:44Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-human",
+        "wayfinder:research"
+      ],
+      "merged_at": null,
+      "number": 3,
+      "state": "open",
+      "title": "Tier 0: identify the DMS and plan a scheduled RO export",
+      "workstream": "operations"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T06:10:45Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent",
+        "wayfinder:task"
+      ],
+      "merged_at": null,
+      "number": 4,
+      "state": "open",
+      "title": "Synthetic shop dataset for the prototypes",
+      "workstream": "operations"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T06:10:47Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent",
+        "wayfinder:prototype"
+      ],
+      "merged_at": null,
+      "number": 5,
+      "state": "open",
+      "title": "Prototype: CVSE compliance board",
+      "workstream": "operations"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T06:10:48Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent",
+        "wayfinder:prototype"
+      ],
+      "merged_at": null,
+      "number": 6,
+      "state": "open",
+      "title": "Prototype: due-soon service board",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T06:10:49Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent",
+        "wayfinder:prototype"
+      ],
+      "merged_at": null,
+      "number": 7,
+      "state": "open",
+      "title": "Prototype: declined-work pipeline",
+      "workstream": "operations"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T06:10:51Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent",
+        "wayfinder:prototype"
+      ],
+      "merged_at": null,
+      "number": 8,
+      "state": "open",
+      "title": "Prototype: supplier invoice margin-leakage report",
+      "workstream": "operations"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T06:46:02Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "wayfinder:map"
+      ],
+      "merged_at": null,
+      "number": 9,
+      "state": "open",
+      "title": "Marketing kickstart: 30 days to more booked jobs",
+      "workstream": "marketing"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T06:46:03Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-human",
+        "wayfinder:grilling"
+      ],
+      "merged_at": null,
+      "number": 10,
+      "state": "open",
+      "title": "Owner sign-off: confirm facts and approve launch week",
+      "workstream": "collaboration"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T06:46:05Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-human",
+        "wayfinder:task"
+      ],
+      "merged_at": null,
+      "number": 11,
+      "state": "open",
+      "title": "Week 0 setup: baseline, profiles, Buffer, Kit, Pomelli",
+      "workstream": "marketing"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T06:46:06Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-human",
+        "wayfinder:task"
+      ],
+      "merged_at": null,
+      "number": 12,
+      "state": "open",
+      "title": "Get found: weekly posts and the review request",
+      "workstream": "marketing"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T06:46:08Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-human",
+        "wayfinder:task"
+      ],
+      "merged_at": null,
+      "number": 13,
+      "state": "open",
+      "title": "Show the work: three Reels a week and one explainer",
+      "workstream": "marketing"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T06:46:09Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-human",
+        "wayfinder:task"
+      ],
+      "merged_at": null,
+      "number": 14,
+      "state": "open",
+      "title": "Keep them: counter sign-ups and the Jan 20 email",
+      "workstream": "marketing"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T06:46:11Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-human",
+        "wayfinder:task"
+      ],
+      "merged_at": null,
+      "number": 15,
+      "state": "open",
+      "title": "Day-30 review on 2027-02-03",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T07:21:41Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 22,
+      "state": "open",
+      "title": "Spec: Why Tilbury, walk-in demand and channel plays",
+      "workstream": "research"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T07:21:42Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 23,
+      "state": "open",
+      "title": "Spec: Fleet universe, prospects and fleet competitors",
+      "workstream": "research"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T07:21:44Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 24,
+      "state": "open",
+      "title": "Spec: Switch signals and prospect scoring",
+      "workstream": "research"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T07:21:46Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 25,
+      "state": "open",
+      "title": "Spec: Findings app, interactive results on GitHub Pages",
+      "workstream": "collaboration"
+    },
+    {
+      "closed_at": "2026-12-20T19:55:51Z",
+      "created_at": "2026-12-20T07:24:51Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 26,
+      "state": "closed",
+      "title": "Findings tracer bullet: ledger decode and branded overview",
+      "workstream": "research"
+    },
+    {
+      "closed_at": "2026-12-20T18:59:45Z",
+      "created_at": "2026-12-20T07:24:54Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 27,
+      "state": "closed",
+      "title": "HTML layout mock of the findings views",
+      "workstream": "research"
+    },
+    {
+      "closed_at": "2026-12-20T19:25:50Z",
+      "created_at": "2026-12-20T07:24:56Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 28,
+      "state": "closed",
+      "title": "Why Tilbury research: segments and channel plays",
+      "workstream": "research"
+    },
+    {
+      "closed_at": "2026-12-20T19:30:00Z",
+      "created_at": "2026-12-20T07:25:00Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 29,
+      "state": "closed",
+      "title": "Fleet competitors: who serves fleets around Tilbury",
+      "workstream": "research"
+    },
+    {
+      "closed_at": "2026-12-20T19:14:41Z",
+      "created_at": "2026-12-20T07:25:04Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 30,
+      "state": "closed",
+      "title": "Fleet universe: prospects within reach of the shop",
+      "workstream": "research"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T07:25:07Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 31,
+      "state": "open",
+      "title": "Prerender the site and deploy it to GitHub Pages",
+      "workstream": "collaboration"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T07:25:12Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 32,
+      "state": "open",
+      "title": "Fleet prospects view: ranked table, filters and drawer",
+      "workstream": "research"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T07:25:15Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 33,
+      "state": "open",
+      "title": "How it was found: animated replay of the research run",
+      "workstream": "research"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T07:25:19Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 34,
+      "state": "open",
+      "title": "Why Tilbury view: segment tabs and channel-play matrix",
+      "workstream": "research"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T07:25:22Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 35,
+      "state": "open",
+      "title": "Switch-signal catalogue and detection",
+      "workstream": "research"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T07:25:26Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 36,
+      "state": "open",
+      "title": "Area map of prospects and fleet competitors",
+      "workstream": "research"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T07:25:30Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 37,
+      "state": "open",
+      "title": "Prospect score and ranked list",
+      "workstream": "research"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T07:25:34Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 38,
+      "state": "open",
+      "title": "Real data in every view, deployed and checked",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T07:34:24Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "wayfinder:map"
+      ],
+      "merged_at": null,
+      "number": 40,
+      "state": "open",
+      "title": "Customer acquisition: walk-in drivers and fleet prospects",
+      "workstream": "research"
+    },
+    {
+      "closed_at": "2026-12-20T07:34:40Z",
+      "created_at": "2026-12-20T07:34:25Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "wayfinder:grilling"
+      ],
+      "merged_at": null,
+      "number": 41,
+      "state": "closed",
+      "title": "Targeting rules for the customer-acquisition spike",
+      "workstream": "research"
+    },
+    {
+      "closed_at": "2026-12-20T07:46:42Z",
+      "created_at": "2026-12-20T07:34:26Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "wayfinder:research"
+      ],
+      "merged_at": null,
+      "number": 42,
+      "state": "closed",
+      "title": "Which public sources can feed the fleet universe and switch signals?",
+      "workstream": "research"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T18:38:24Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement"
+      ],
+      "merged_at": null,
+      "number": 45,
+      "state": "open",
+      "title": "Overnight run 2026-12-20: customer acquisition",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T19:20:46Z",
+      "kind": "issue",
+      "labels": [
+        "needs-triage"
+      ],
+      "merged_at": null,
+      "number": 51,
+      "state": "open",
+      "title": "Replace example.md with a test fixture",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:27:34Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "wayfinder:map"
+      ],
+      "merged_at": null,
+      "number": 57,
+      "state": "open",
+      "title": "Project room: client app, story, choices and deck",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": "2026-12-20T20:46:03Z",
+      "created_at": "2026-12-20T20:27:55Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "wayfinder:research"
+      ],
+      "merged_at": null,
+      "number": 58,
+      "state": "closed",
+      "title": "Which Effect UI kit components work with SSR and hydration here?",
+      "workstream": "marketing"
+    },
+    {
+      "closed_at": "2026-12-20T20:35:25Z",
+      "created_at": "2026-12-20T20:27:56Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "wayfinder:research"
+      ],
+      "merged_at": null,
+      "number": 59,
+      "state": "closed",
+      "title": "How does the choices sync create and update Fizzy cards?",
+      "workstream": "collaboration"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:27:57Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "wayfinder:prototype"
+      ],
+      "merged_at": null,
+      "number": 60,
+      "state": "open",
+      "title": "Prototype: Project room design mock",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:27:59Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "wayfinder:task"
+      ],
+      "merged_at": null,
+      "number": 61,
+      "state": "open",
+      "title": "Task: public-safe project data snapshot",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:28:01Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "wayfinder:task"
+      ],
+      "merged_at": null,
+      "number": 62,
+      "state": "open",
+      "title": "Task: initiative catalogue with stable ids",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:28:03Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "wayfinder:grilling"
+      ],
+      "merged_at": null,
+      "number": 63,
+      "state": "open",
+      "title": "What may the client see of the agent process and the unconfirmed facts?",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:28:04Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "wayfinder:grilling"
+      ],
+      "merged_at": null,
+      "number": 64,
+      "state": "open",
+      "title": "What do client choices mean on the Fizzy board?",
+      "workstream": "collaboration"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:28:55Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 65,
+      "state": "open",
+      "title": "Project room data: contract, snapshot, initiatives",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:28:57Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 66,
+      "state": "open",
+      "title": "Project room deck and tour wizard",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:28:58Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 67,
+      "state": "open",
+      "title": "Project room shell: routes, law and story page",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:29:00Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 68,
+      "state": "open",
+      "title": "Project room screens: timeline, workstreams, decisions",
+      "workstream": "collaboration"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:29:02Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 69,
+      "state": "open",
+      "title": "Project room choose screen and Fizzy sync",
+      "workstream": "collaboration"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:29:03Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "ready-for-agent"
+      ],
+      "merged_at": null,
+      "number": 70,
+      "state": "open",
+      "title": "Project room in Bombadil, docs and checkpoint",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:29:12Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement"
+      ],
+      "merged_at": null,
+      "number": 71,
+      "state": "open",
+      "title": "Overnight run 2026-12-20: project room",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T21:00:51Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "needs-triage"
+      ],
+      "merged_at": null,
+      "number": 80,
+      "state": "open",
+      "title": "Oracle: pre-existing gaps in HomePage and isCalendarDate",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T21:00:53Z",
+      "kind": "issue",
+      "labels": [
+        "enhancement",
+        "needs-triage"
+      ],
+      "merged_at": null,
+      "number": 81,
+      "state": "open",
+      "title": "Oracle: decide a client-side law for App wiring",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": "2026-12-20T07:26:33Z",
+      "created_at": "2026-12-20T06:49:08Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": "2026-12-20T07:26:33Z",
+      "number": 16,
+      "state": "merged",
+      "title": "test(domain): oracle for content frontmatter and file names",
+      "workstream": "marketing"
+    },
+    {
+      "closed_at": "2026-12-20T07:23:13Z",
+      "created_at": "2026-12-20T06:49:50Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": "2026-12-20T07:23:13Z",
+      "number": 17,
+      "state": "merged",
+      "title": "fix(domain): list pages in a locale-free order",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": "2026-12-20T07:15:58Z",
+      "created_at": "2026-12-20T06:59:04Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": null,
+      "number": 18,
+      "state": "closed",
+      "title": "chore(deciduous): record oracle and listing work",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": "2026-12-20T07:29:09Z",
+      "created_at": "2026-12-20T07:03:17Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": "2026-12-20T07:29:09Z",
+      "number": 19,
+      "state": "merged",
+      "title": "Add a routes oracle and fix canonical links and malformed escapes",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": "2026-12-20T07:11:34Z",
+      "created_at": "2026-12-20T07:06:48Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": null,
+      "number": 20,
+      "state": "closed",
+      "title": "fix(fizzy): run the webhook tunnel over http2",
+      "workstream": "collaboration"
+    },
+    {
+      "closed_at": "2026-12-20T07:15:34Z",
+      "created_at": "2026-12-20T07:13:10Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": "2026-12-20T07:15:33Z",
+      "number": 21,
+      "state": "merged",
+      "title": "chore(fizzy): remove the webhook back-sync",
+      "workstream": "collaboration"
+    },
+    {
+      "closed_at": "2026-12-20T07:37:47Z",
+      "created_at": "2026-12-20T07:30:34Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": "2026-12-20T07:37:46Z",
+      "number": 39,
+      "state": "merged",
+      "title": "docs(readme): explain research, site and workflow",
+      "workstream": "research"
+    },
+    {
+      "closed_at": "2026-12-20T07:37:53Z",
+      "created_at": "2026-12-20T07:35:52Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": "2026-12-20T07:37:53Z",
+      "number": 43,
+      "state": "merged",
+      "title": "chore(oracles): finish the oracle setup",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": "2026-12-20T18:46:41Z",
+      "created_at": "2026-12-20T18:35:33Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": "2026-12-20T18:46:41Z",
+      "number": 44,
+      "state": "merged",
+      "title": "chore(fizzy): sync cards and flag Fizzy tokens",
+      "workstream": "collaboration"
+    },
+    {
+      "closed_at": "2026-12-20T18:59:24Z",
+      "created_at": "2026-12-20T18:44:53Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": "2026-12-20T18:59:24Z",
+      "number": 46,
+      "state": "merged",
+      "title": "docs(prototype): findings views layout mock",
+      "workstream": "research"
+    },
+    {
+      "closed_at": "2026-12-20T19:14:20Z",
+      "created_at": "2026-12-20T18:51:21Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": "2026-12-20T19:14:20Z",
+      "number": 47,
+      "state": "merged",
+      "title": "docs(research): add the fleet universe",
+      "workstream": "research"
+    },
+    {
+      "closed_at": "2026-12-20T19:25:48Z",
+      "created_at": "2026-12-20T18:52:46Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": "2026-12-20T19:25:48Z",
+      "number": 48,
+      "state": "merged",
+      "title": "docs(research): why Tilbury segments and channel plays",
+      "workstream": "research"
+    },
+    {
+      "closed_at": "2026-12-20T19:29:58Z",
+      "created_at": "2026-12-20T18:54:42Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": "2026-12-20T19:29:58Z",
+      "number": 49,
+      "state": "merged",
+      "title": "docs(research): add fleet competitors",
+      "workstream": "research"
+    },
+    {
+      "closed_at": "2026-12-20T19:13:20Z",
+      "created_at": "2026-12-20T19:11:25Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": "2026-12-20T19:13:20Z",
+      "number": 50,
+      "state": "merged",
+      "title": "docs(checkpoint): hand off to the ui session",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": "2026-12-20T19:55:50Z",
+      "created_at": "2026-12-20T19:20:58Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": "2026-12-20T19:55:50Z",
+      "number": 52,
+      "state": "merged",
+      "title": "feat(findings): decode research and add /findings",
+      "workstream": "research"
+    },
+    {
+      "closed_at": "2026-12-20T19:55:33Z",
+      "created_at": "2026-12-20T19:21:51Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": "2026-12-20T19:55:33Z",
+      "number": 53,
+      "state": "merged",
+      "title": "docs: technical README, client GUIDE, decisions page and wizards",
+      "workstream": "collaboration"
+    },
+    {
+      "closed_at": "2026-12-20T19:55:42Z",
+      "created_at": "2026-12-20T19:48:51Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": "2026-12-20T19:55:42Z",
+      "number": 54,
+      "state": "merged",
+      "title": "Switch-signal catalogue and detection (#35)",
+      "workstream": "research"
+    },
+    {
+      "closed_at": "2026-12-20T20:10:43Z",
+      "created_at": "2026-12-20T20:08:36Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": "2026-12-20T20:10:43Z",
+      "number": 55,
+      "state": "merged",
+      "title": "fix(findings): accept the merged research data (main is red)",
+      "workstream": "research"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:12:32Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": null,
+      "number": 56,
+      "state": "open",
+      "title": "docs(readme): document /findings and research data",
+      "workstream": "research"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:32:47Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": null,
+      "number": 72,
+      "state": "open",
+      "title": "fix(research): apply the switch-signal review",
+      "workstream": "research"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:37:11Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": null,
+      "number": 73,
+      "state": "open",
+      "title": "docs(deck): add project room deck and tour",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:42:37Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": null,
+      "number": 74,
+      "state": "open",
+      "title": "fix(findings): apply the oracle review of #52",
+      "workstream": "research"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:42:58Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": null,
+      "number": 75,
+      "state": "open",
+      "title": "feat(method): replay the research run on /findings/method",
+      "workstream": "research"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:44:21Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": null,
+      "number": 76,
+      "state": "open",
+      "title": "feat(findings): add the fleet prospects page",
+      "workstream": "research"
+    },
+    {
+      "closed_at": "2026-12-20T20:46:55Z",
+      "created_at": "2026-12-20T20:45:05Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": "2026-12-20T20:46:55Z",
+      "number": 77,
+      "state": "merged",
+      "title": "docs(content): drop unsourced prospect negatives",
+      "workstream": "research"
+    },
+    {
+      "closed_at": "2026-12-20T21:05:05Z",
+      "created_at": "2026-12-20T20:45:22Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": "2026-12-20T21:05:05Z",
+      "number": 78,
+      "state": "merged",
+      "title": "docs(prototype): add project room mock",
+      "workstream": "platform"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T20:46:36Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": null,
+      "number": 79,
+      "state": "open",
+      "title": "feat(pages): prerender the site for GitHub Pages",
+      "workstream": "collaboration"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2026-12-20T21:01:32Z",
+      "kind": "pr",
+      "labels": [],
+      "merged_at": null,
+      "number": 82,
+      "state": "open",
+      "title": "feat(project): add project room data",
+      "workstream": "platform"
+    }
+  ],
+  "graph": {
+    "edges": [
+      {
+        "from": "02f77258-bc8d-490b-8a77-20bdab6f4163",
+        "rationale": "Implements the front-doors decision",
+        "to": "101ddf48-4d96-4e68-85af-5999b8ba5c56",
+        "type": "leads_to"
+      },
+      {
+        "from": "02f77258-bc8d-490b-8a77-20bdab6f4163",
+        "rationale": "Keeps the guides current",
+        "to": "1510ddbf-9e82-4c05-b345-b657cee8deba",
+        "type": "leads_to"
+      },
+      {
+        "from": "02f77258-bc8d-490b-8a77-20bdab6f4163",
+        "rationale": "Implements the front-doors decision",
+        "to": "850df7fc-ce46-4e9d-a33a-f6d11320635d",
+        "type": "leads_to"
+      },
+      {
+        "from": "02f77258-bc8d-490b-8a77-20bdab6f4163",
+        "rationale": "Implements the front-doors decision",
+        "to": "87f8cc42-4997-4284-a139-3d1cdefaa8aa",
+        "type": "leads_to"
+      },
+      {
+        "from": "02f77258-bc8d-490b-8a77-20bdab6f4163",
+        "rationale": "Implements the front-doors decision",
+        "to": "bf30f919-8999-4805-9705-a6382bd3922b",
+        "type": "leads_to"
+      },
+      {
+        "from": "02f77258-bc8d-490b-8a77-20bdab6f4163",
+        "rationale": "Verification",
+        "to": "c0bcac55-f640-495f-a805-d8fbce219f44",
+        "type": "leads_to"
+      },
+      {
+        "from": "04ac3d8d-7f3f-4efa-bda9-29e61d734e8f",
+        "rationale": "follows",
+        "to": "96c91d06-6f28-42d5-b76a-bfd52f8497b4",
+        "type": "leads_to"
+      },
+      {
+        "from": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+        "rationale": "Re-parented from retitled goal",
+        "to": "29a0af1d-f829-4c01-b0aa-34fe1eb8c05e",
+        "type": "leads_to"
+      },
+      {
+        "from": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+        "rationale": "Re-parented from retitled goal",
+        "to": "43bc38b4-1f68-430a-9575-b23e3b021e73",
+        "type": "leads_to"
+      },
+      {
+        "from": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+        "rationale": "Re-parented from retitled goal",
+        "to": "49af1cae-5ad3-4ccc-abe3-3cea4c90c3b2",
+        "type": "leads_to"
+      },
+      {
+        "from": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+        "rationale": "Re-parented from retitled goal",
+        "to": "6bb4077b-e978-43cf-9cf9-b86d23c32e7b",
+        "type": "leads_to"
+      },
+      {
+        "from": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+        "rationale": "Re-parented from retitled goal",
+        "to": "6ea9af4f-0af6-46a3-97b2-a70a38fb93bb",
+        "type": "leads_to"
+      },
+      {
+        "from": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+        "rationale": "Re-parented from retitled goal",
+        "to": "975610fc-6640-47fe-aab3-f87c7b3a774d",
+        "type": "leads_to"
+      },
+      {
+        "from": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+        "rationale": "Re-parented from retitled goal",
+        "to": "9bf2674d-e59c-48f8-80e6-e182fd54172e",
+        "type": "leads_to"
+      },
+      {
+        "from": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+        "rationale": "Re-parented from retitled goal",
+        "to": "b28e8331-8c44-4ef9-a7e3-99704a967443",
+        "type": "leads_to"
+      },
+      {
+        "from": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+        "rationale": "Re-parented from retitled goal",
+        "to": "e1537465-a0d5-41a5-a5d4-6dfa7ee28768",
+        "type": "leads_to"
+      },
+      {
+        "from": "0fd0539c-7f17-4ef4-b5d3-47b932a691b1",
+        "rationale": "Revisit resolved",
+        "to": "5bafc607-7086-425d-b6d7-6b2a1844dc27",
+        "type": "leads_to"
+      },
+      {
+        "from": "11f867ba-d94f-4216-89f1-deb3dab28510",
+        "rationale": "harness",
+        "to": "a8d7eb1c-1be0-49f4-a99b-ca1e3b5bfda7",
+        "type": "leads_to"
+      },
+      {
+        "from": "1b64cdea-d5f9-456e-87e6-a17c35c4ff59",
+        "rationale": "Mirror step pending",
+        "to": "8e23f614-a9cd-42e5-a1ce-e461a653512d",
+        "type": "leads_to"
+      },
+      {
+        "from": "26c75667-af42-46fd-abb3-6e04f1d04dd4",
+        "rationale": "implementation",
+        "to": "2863dad1-29b6-4224-ab59-ccf371dda9f5",
+        "type": "leads_to"
+      },
+      {
+        "from": "26c75667-af42-46fd-abb3-6e04f1d04dd4",
+        "rationale": "implementation",
+        "to": "30db1f7a-d79a-4293-829a-484d20ebfc63",
+        "type": "leads_to"
+      },
+      {
+        "from": "26c75667-af42-46fd-abb3-6e04f1d04dd4",
+        "rationale": "implementation",
+        "to": "4f439b51-6ff6-40bb-9f12-0cc84fbdab65",
+        "type": "leads_to"
+      },
+      {
+        "from": "26c75667-af42-46fd-abb3-6e04f1d04dd4",
+        "rationale": "implementation",
+        "to": "63ce23d3-1f8f-48c7-877b-8169a0a29b0c",
+        "type": "leads_to"
+      },
+      {
+        "from": "26c75667-af42-46fd-abb3-6e04f1d04dd4",
+        "rationale": "implementation",
+        "to": "8315b684-1fd9-41e9-8850-c5e511c51427",
+        "type": "leads_to"
+      },
+      {
+        "from": "26c75667-af42-46fd-abb3-6e04f1d04dd4",
+        "rationale": "implementation",
+        "to": "d34dc1fb-b7a4-4770-b216-92a46b4cb828",
+        "type": "leads_to"
+      },
+      {
+        "from": "26c75667-af42-46fd-abb3-6e04f1d04dd4",
+        "rationale": "implementation",
+        "to": "f0c2319d-677b-45ff-a69b-98e2308d6ab0",
+        "type": "leads_to"
+      },
+      {
+        "from": "29a0af1d-f829-4c01-b0aa-34fe1eb8c05e",
+        "rationale": "Margin check is direct money recovery",
+        "to": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+        "type": "chosen"
+      },
+      {
+        "from": "2c49336e-b4c3-4ecc-a454-885e7478a14a",
+        "rationale": "result",
+        "to": "75747335-4db6-4870-a6fd-8c2d644a3a2e",
+        "type": "leads_to"
+      },
+      {
+        "from": "2d64ad5d-c729-4990-9b0f-a90f29ec6e13",
+        "rationale": "result",
+        "to": "bab86d81-42ad-4bb1-9710-aa6029f13059",
+        "type": "leads_to"
+      },
+      {
+        "from": "2d64ad5d-c729-4990-9b0f-a90f29ec6e13",
+        "rationale": "merge gotcha",
+        "to": "bc2ab278-8267-418f-bc08-b3d48b7ecb86",
+        "type": "leads_to"
+      },
+      {
+        "from": "2eace5b0-4bad-489c-b157-60a84cc9f38c",
+        "rationale": "harness",
+        "to": "11f867ba-d94f-4216-89f1-deb3dab28510",
+        "type": "leads_to"
+      },
+      {
+        "from": "2eace5b0-4bad-489c-b157-60a84cc9f38c",
+        "rationale": "harness",
+        "to": "3e9f7c7f-72b5-4e6d-81a8-ae6ab0d1c501",
+        "type": "leads_to"
+      },
+      {
+        "from": "2eace5b0-4bad-489c-b157-60a84cc9f38c",
+        "rationale": "harness",
+        "to": "fdb99799-e044-497a-94bc-855c9e1e0a48",
+        "type": "leads_to"
+      },
+      {
+        "from": "30493825-8724-43cf-a60f-c9c4028c21b8",
+        "rationale": "stream 3: track the 30 days",
+        "to": "25c248f5-6088-4c55-8ca6-9b8b77f8fc16",
+        "type": "leads_to"
+      },
+      {
+        "from": "30493825-8724-43cf-a60f-c9c4028c21b8",
+        "rationale": "approach considered",
+        "to": "4a85c370-96a6-4135-a52b-da183fb37589",
+        "type": "leads_to"
+      },
+      {
+        "from": "30493825-8724-43cf-a60f-c9c4028c21b8",
+        "rationale": "approach considered",
+        "to": "613cf011-89bb-470f-9fe0-00d593d0b776",
+        "type": "leads_to"
+      },
+      {
+        "from": "30493825-8724-43cf-a60f-c9c4028c21b8",
+        "rationale": "approach considered",
+        "to": "6c3f723d-74dd-4bc1-8f4a-60b6d96d6477",
+        "type": "leads_to"
+      },
+      {
+        "from": "30493825-8724-43cf-a60f-c9c4028c21b8",
+        "rationale": "approach considered",
+        "to": "74201090-0303-4121-a1e5-25c496a4682e",
+        "type": "leads_to"
+      },
+      {
+        "from": "30493825-8724-43cf-a60f-c9c4028c21b8",
+        "rationale": "shapes the tool roles",
+        "to": "882e929b-d944-4441-85b7-1dcc2dc36432",
+        "type": "leads_to"
+      },
+      {
+        "from": "30493825-8724-43cf-a60f-c9c4028c21b8",
+        "rationale": "approach considered",
+        "to": "f7121e9b-809d-46e3-8795-c50920f9bdc5",
+        "type": "leads_to"
+      },
+      {
+        "from": "30493825-8724-43cf-a60f-c9c4028c21b8",
+        "rationale": "owner redirect: free five only",
+        "to": "f7256375-311d-4e3c-a07d-30503b6ef065",
+        "type": "leads_to"
+      },
+      {
+        "from": "30db1f7a-d79a-4293-829a-484d20ebfc63",
+        "rationale": "final result",
+        "to": "176e6c4a-eba5-4089-af96-97152c672446",
+        "type": "leads_to"
+      },
+      {
+        "from": "30e9a358-44e2-4e9e-85ca-6b4163c40e50",
+        "rationale": "listing",
+        "to": "b9936dde-3ba5-4ff1-8ead-b404acab59c1",
+        "type": "leads_to"
+      },
+      {
+        "from": "332431e6-79cb-4789-a1e3-f2c331c0f5a4",
+        "rationale": "setup",
+        "to": "343da0df-52f6-45e4-ac56-9599b3d92951",
+        "type": "leads_to"
+      },
+      {
+        "from": "332431e6-79cb-4789-a1e3-f2c331c0f5a4",
+        "rationale": "frontmatter",
+        "to": "83b9815a-ac6a-44f1-9261-b3292a2797a4",
+        "type": "leads_to"
+      },
+      {
+        "from": "332431e6-79cb-4789-a1e3-f2c331c0f5a4",
+        "rationale": "routes",
+        "to": "f5923b9a-7616-417f-99f3-dd66b01dfff0",
+        "type": "leads_to"
+      },
+      {
+        "from": "332431e6-79cb-4789-a1e3-f2c331c0f5a4",
+        "rationale": "routes",
+        "to": "fd0d7196-e391-41f8-bea2-2e8c9fcc1240",
+        "type": "leads_to"
+      },
+      {
+        "from": "38d0707c-942e-40f6-8d31-85a2c6ec3cce",
+        "rationale": "Prompted by",
+        "to": "0fd0539c-7f17-4ef4-b5d3-47b932a691b1",
+        "type": "leads_to"
+      },
+      {
+        "from": "38d0707c-942e-40f6-8d31-85a2c6ec3cce",
+        "rationale": "Scope option",
+        "to": "418dcc76-72c1-44c7-b730-3af32d9b5011",
+        "type": "leads_to"
+      },
+      {
+        "from": "38d0707c-942e-40f6-8d31-85a2c6ec3cce",
+        "rationale": "Setup step for the owner",
+        "to": "4b26361a-5e23-448e-b452-2fc9ca86340f",
+        "type": "leads_to"
+      },
+      {
+        "from": "38d0707c-942e-40f6-8d31-85a2c6ec3cce",
+        "rationale": "Hosting option",
+        "to": "9a809a05-ccfe-4d13-aa94-07e0489250bf",
+        "type": "leads_to"
+      },
+      {
+        "from": "38d0707c-942e-40f6-8d31-85a2c6ec3cce",
+        "rationale": "Scope option",
+        "to": "a94c9d99-0264-4d99-9933-5e1bfda927d5",
+        "type": "leads_to"
+      },
+      {
+        "from": "38d0707c-942e-40f6-8d31-85a2c6ec3cce",
+        "rationale": "Hosting option",
+        "to": "ac6cd871-46d8-452e-a467-b3a7c666a141",
+        "type": "leads_to"
+      },
+      {
+        "from": "38d0707c-942e-40f6-8d31-85a2c6ec3cce",
+        "rationale": "Finding before scrapping",
+        "to": "c2a6ab39-1644-4da2-acb1-daee938a7c8e",
+        "type": "leads_to"
+      },
+      {
+        "from": "38d0707c-942e-40f6-8d31-85a2c6ec3cce",
+        "rationale": "Goal dropped",
+        "to": "e27eb94f-c214-4f90-93c3-cf2580005ee7",
+        "type": "leads_to"
+      },
+      {
+        "from": "3e9f7c7f-72b5-4e6d-81a8-ae6ab0d1c501",
+        "rationale": "harness",
+        "to": "dd51e8a1-d01b-401d-91e6-b202c71352ab",
+        "type": "leads_to"
+      },
+      {
+        "from": "3f8b8a94-0549-4d3e-9aaa-e906c30453e4",
+        "rationale": "Verification",
+        "to": "f6de393d-1daa-4d53-a7f1-2ada5bff365b",
+        "type": "leads_to"
+      },
+      {
+        "from": "418dcc76-72c1-44c7-b730-3af32d9b5011",
+        "rationale": "Owner choice",
+        "to": "5bafc607-7086-425d-b6d7-6b2a1844dc27",
+        "type": "chosen"
+      },
+      {
+        "from": "43bc38b4-1f68-430a-9575-b23e3b021e73",
+        "rationale": "Rule-based, data likely exists, recurring revenue",
+        "to": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+        "type": "chosen"
+      },
+      {
+        "from": "48f827fd-d323-405f-ba93-a679440d6391",
+        "rationale": "owner approved /project and its law",
+        "to": "4e181d56-9c48-4712-ab2d-21e2131314cc",
+        "type": "chosen"
+      },
+      {
+        "from": "4a85c370-96a6-4135-a52b-da183fb37589",
+        "rationale": "eight research pages already cover facts, personas and channels",
+        "to": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
+        "type": "chosen"
+      },
+      {
+        "from": "4ae8fa61-f253-4e37-ae23-2d479918ac7c",
+        "rationale": "needs a non-Pages host and a server-side token",
+        "to": "e94d9668-234a-4c28-a2a3-e22f8406abfb",
+        "type": "rejected"
+      },
+      {
+        "from": "4e0d37d5-6fa6-4265-a29e-a61d743daa78",
+        "rationale": "implemented",
+        "to": "04ac3d8d-7f3f-4efa-bda9-29e61d734e8f",
+        "type": "leads_to"
+      },
+      {
+        "from": "4e181d56-9c48-4712-ab2d-21e2131314cc",
+        "rationale": "design mock for the chosen /project app",
+        "to": "6c5d9b4d-8703-47db-bbbd-f17919ba88a5",
+        "type": "leads_to"
+      },
+      {
+        "from": "4e622b05-c6f6-4b5f-a5b1-955c37f0cc52",
+        "rationale": "user chose content/",
+        "to": "26c75667-af42-46fd-abb3-6e04f1d04dd4",
+        "type": "rejected"
+      },
+      {
+        "from": "524118d0-1d3d-48f2-b483-25174cc93248",
+        "rationale": "Fix",
+        "to": "9e7ec178-3e02-4820-864f-e5c7cf291324",
+        "type": "leads_to"
+      },
+      {
+        "from": "585bb28a-f77f-4bed-88d3-dc806d76b48a",
+        "rationale": "Seam agreement",
+        "to": "0568b6e6-9410-46b1-a52d-b876e8ed9a65",
+        "type": "leads_to"
+      },
+      {
+        "from": "5bafc607-7086-425d-b6d7-6b2a1844dc27",
+        "rationale": "Implements the two-way decision",
+        "to": "3f8b8a94-0549-4d3e-9aaa-e906c30453e4",
+        "type": "leads_to"
+      },
+      {
+        "from": "5bafc607-7086-425d-b6d7-6b2a1844dc27",
+        "rationale": "Superseded: local receiver + tunnel was too many moving parts",
+        "to": "e27eb94f-c214-4f90-93c3-cf2580005ee7",
+        "type": "leads_to"
+      },
+      {
+        "from": "5d376cbf-6c63-413d-81de-15a340d1db2d",
+        "rationale": "result",
+        "to": "f2139dd3-52ce-4185-9d10-0d974602d9b2",
+        "type": "leads_to"
+      },
+      {
+        "from": "5ebf635e-71ef-44f2-89fc-b25776c07d89",
+        "rationale": "Overnight run",
+        "to": "0376d87e-be5b-4668-b268-f9f857d06ece",
+        "type": "leads_to"
+      },
+      {
+        "from": "5ebf635e-71ef-44f2-89fc-b25776c07d89",
+        "rationale": "Overnight run",
+        "to": "0389e853-1dfa-44e4-84f0-4623a39aca1f",
+        "type": "leads_to"
+      },
+      {
+        "from": "5ebf635e-71ef-44f2-89fc-b25776c07d89",
+        "rationale": "Overnight run",
+        "to": "228d76d1-6295-41da-b195-b8982fcaf07c",
+        "type": "leads_to"
+      },
+      {
+        "from": "5ebf635e-71ef-44f2-89fc-b25776c07d89",
+        "rationale": "PR #49 review",
+        "to": "3b11afe3-95d4-4362-ad9c-5922a3daeb85",
+        "type": "leads_to"
+      },
+      {
+        "from": "5ebf635e-71ef-44f2-89fc-b25776c07d89",
+        "rationale": "Step 4 wayfinder",
+        "to": "41e64236-5e7b-4d6b-9920-cd42fa37604a",
+        "type": "leads_to"
+      },
+      {
+        "from": "5ebf635e-71ef-44f2-89fc-b25776c07d89",
+        "rationale": "Shapes the scoring in #37",
+        "to": "4a8226ca-7b5a-4049-93b8-01cc7b41288d",
+        "type": "leads_to"
+      },
+      {
+        "from": "5ebf635e-71ef-44f2-89fc-b25776c07d89",
+        "rationale": "Step 2 to-spec",
+        "to": "585bb28a-f77f-4bed-88d3-dc806d76b48a",
+        "type": "leads_to"
+      },
+      {
+        "from": "5ebf635e-71ef-44f2-89fc-b25776c07d89",
+        "rationale": "Overnight run",
+        "to": "68266635-b035-44ee-ac57-5e948b7fa990",
+        "type": "leads_to"
+      },
+      {
+        "from": "5ebf635e-71ef-44f2-89fc-b25776c07d89",
+        "rationale": "PR #54 Must-fix",
+        "to": "73831209-1518-4c3e-8868-e78d4f89870c",
+        "type": "leads_to"
+      },
+      {
+        "from": "5ebf635e-71ef-44f2-89fc-b25776c07d89",
+        "rationale": "Owner approved 2026-12-20",
+        "to": "d0c6a8c1-b8e8-4304-bd01-c48882906655",
+        "type": "leads_to"
+      },
+      {
+        "from": "5ebf635e-71ef-44f2-89fc-b25776c07d89",
+        "rationale": "Step 3 to-tickets",
+        "to": "e6334348-5466-400e-9714-ddcccaeecdf7",
+        "type": "leads_to"
+      },
+      {
+        "from": "5ebf635e-71ef-44f2-89fc-b25776c07d89",
+        "rationale": "PR #54 review",
+        "to": "e95b1f93-a8f7-4002-950b-590f8b8f5f92",
+        "type": "leads_to"
+      },
+      {
+        "from": "613cf011-89bb-470f-9fe0-00d593d0b776",
+        "rationale": "owner said shop details may be public",
+        "to": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
+        "type": "chosen"
+      },
+      {
+        "from": "6402b450-923c-4f05-9731-0837abe4494e",
+        "rationale": "Links break on GitHub until deployed",
+        "to": "02f77258-bc8d-490b-8a77-20bdab6f4163",
+        "type": "rejected"
+      },
+      {
+        "from": "6b001831-1293-4111-b00f-c47d377de220",
+        "rationale": "Owner chose wizards for devs and client",
+        "to": "02f77258-bc8d-490b-8a77-20bdab6f4163",
+        "type": "chosen"
+      },
+      {
+        "from": "6c3f723d-74dd-4bc1-8f4a-60b6d96d6477",
+        "rationale": "owner: no Spyglass, avoid paid for now",
+        "to": "f7256375-311d-4e3c-a07d-30503b6ef065",
+        "type": "rejected"
+      },
+      {
+        "from": "6c5d9b4d-8703-47db-bbbd-f17919ba88a5",
+        "rationale": "result",
+        "to": "8658d7e4-7057-4ac2-bef6-0c3c3e884c73",
+        "type": "leads_to"
+      },
+      {
+        "from": "6ea9af4f-0af6-46a3-97b2-a70a38fb93bb",
+        "rationale": "Likely solved by existing DMS / TireConnect",
+        "to": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+        "type": "rejected"
+      },
+      {
+        "from": "72460c82-79db-438f-8386-9df3e99b5bdb",
+        "rationale": "disable-model-invocation; owner can run it later",
+        "to": "02f77258-bc8d-490b-8a77-20bdab6f4163",
+        "type": "rejected"
+      },
+      {
+        "from": "73dec097-94bf-4d76-87ad-0c0097bcad59",
+        "rationale": "site is an auto shop",
+        "to": "26c75667-af42-46fd-abb3-6e04f1d04dd4",
+        "type": "rejected"
+      },
+      {
+        "from": "74201090-0303-4121-a1e5-25c496a4682e",
+        "rationale": "the site and research answer most intake questions; open ones go to the owner list",
+        "to": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
+        "type": "rejected"
+      },
+      {
+        "from": "776506f6-be8a-4d08-bacf-b30ba7e3eee4",
+        "rationale": "Goes stale",
+        "to": "02f77258-bc8d-490b-8a77-20bdab6f4163",
+        "type": "rejected"
+      },
+      {
+        "from": "799bb3d3-b0cc-4ee3-849c-53a958a9ff7c",
+        "rationale": "implemented",
+        "to": "04ac3d8d-7f3f-4efa-bda9-29e61d734e8f",
+        "type": "leads_to"
+      },
+      {
+        "from": "799bb3d3-b0cc-4ee3-849c-53a958a9ff7c",
+        "rationale": "Owner now wants card status and comments on issues",
+        "to": "0fd0539c-7f17-4ef4-b5d3-47b932a691b1",
+        "type": "leads_to"
+      },
+      {
+        "from": "799bb3d3-b0cc-4ee3-849c-53a958a9ff7c",
+        "rationale": "merged",
+        "to": "96c91d06-6f28-42d5-b76a-bfd52f8497b4",
+        "type": "leads_to"
+      },
+      {
+        "from": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+        "rationale": "spike",
+        "to": "15d4d1c9-48f1-4c74-8a89-51a271c9d43e",
+        "type": "leads_to"
+      },
+      {
+        "from": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+        "rationale": "harness",
+        "to": "2eace5b0-4bad-489c-b157-60a84cc9f38c",
+        "type": "leads_to"
+      },
+      {
+        "from": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+        "rationale": "oracles",
+        "to": "30e9a358-44e2-4e9e-85ca-6b4163c40e50",
+        "type": "leads_to"
+      },
+      {
+        "from": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+        "rationale": "deps",
+        "to": "4e0d37d5-6fa6-4265-a29e-a61d743daa78",
+        "type": "leads_to"
+      },
+      {
+        "from": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+        "rationale": "skill",
+        "to": "595d5fd1-4e69-48e3-afe6-81e785972ab0",
+        "type": "leads_to"
+      },
+      {
+        "from": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+        "rationale": "tracker",
+        "to": "799bb3d3-b0cc-4ee3-849c-53a958a9ff7c",
+        "type": "leads_to"
+      },
+      {
+        "from": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+        "rationale": "option",
+        "to": "a97bfd83-e5ec-4e8b-bc89-1ea831df1869",
+        "type": "leads_to"
+      },
+      {
+        "from": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+        "rationale": "option",
+        "to": "bad905ca-4904-485c-8887-73f05d9b1163",
+        "type": "leads_to"
+      },
+      {
+        "from": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+        "rationale": "vcs",
+        "to": "c2e03ff2-3537-497b-aede-f7d5f4a8927a",
+        "type": "leads_to"
+      },
+      {
+        "from": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+        "rationale": "setup",
+        "to": "f70d725f-ca40-4d4e-8fb9-c0d45501905f",
+        "type": "leads_to"
+      },
+      {
+        "from": "83b9815a-ac6a-44f1-9261-b3292a2797a4",
+        "rationale": "outcome",
+        "to": "a8b4bcfb-4c46-41c5-828e-175fa1f9510d",
+        "type": "leads_to"
+      },
+      {
+        "from": "860a59b0-e113-46e5-8453-e7782b87c701",
+        "rationale": "user chose content/",
+        "to": "26c75667-af42-46fd-abb3-6e04f1d04dd4",
+        "type": "chosen"
+      },
+      {
+        "from": "8d6a3931-c34b-496e-9e45-c4c8b036bdc4",
+        "rationale": "Unblocked the merge gate",
+        "to": "8868abdb-3d21-470a-98c3-839aa04b91a2",
+        "type": "enables"
+      },
+      {
+        "from": "8d6a3931-c34b-496e-9e45-c4c8b036bdc4",
+        "rationale": "Result of writing the pages",
+        "to": "e44e916f-9e0a-4c67-823a-af0b333ea1d2",
+        "type": "leads_to"
+      },
+      {
+        "from": "92a9f75f-d984-4523-8c66-e1209c08f595",
+        "rationale": "owner wants in-app collaboration",
+        "to": "e94d9668-234a-4c28-a2a3-e22f8406abfb",
+        "type": "rejected"
+      },
+      {
+        "from": "94769dac-82c3-444a-aeb1-8ed32388f036",
+        "rationale": "Found while merging all PRs",
+        "to": "524118d0-1d3d-48f2-b483-25174cc93248",
+        "type": "leads_to"
+      },
+      {
+        "from": "94769dac-82c3-444a-aeb1-8ed32388f036",
+        "rationale": "Option",
+        "to": "6402b450-923c-4f05-9731-0837abe4494e",
+        "type": "leads_to"
+      },
+      {
+        "from": "94769dac-82c3-444a-aeb1-8ed32388f036",
+        "rationale": "Option",
+        "to": "6b001831-1293-4111-b00f-c47d377de220",
+        "type": "leads_to"
+      },
+      {
+        "from": "94769dac-82c3-444a-aeb1-8ed32388f036",
+        "rationale": "Option",
+        "to": "72460c82-79db-438f-8386-9df3e99b5bdb",
+        "type": "leads_to"
+      },
+      {
+        "from": "94769dac-82c3-444a-aeb1-8ed32388f036",
+        "rationale": "Option",
+        "to": "776506f6-be8a-4d08-bacf-b30ba7e3eee4",
+        "type": "leads_to"
+      },
+      {
+        "from": "94769dac-82c3-444a-aeb1-8ed32388f036",
+        "rationale": "Option",
+        "to": "95e1e5f2-80b8-49f2-b071-f233dca7bf77",
+        "type": "leads_to"
+      },
+      {
+        "from": "94769dac-82c3-444a-aeb1-8ed32388f036",
+        "rationale": "Option",
+        "to": "bff4b860-7b4e-4a15-9242-ce6dbe14f2f0",
+        "type": "leads_to"
+      },
+      {
+        "from": "95e1e5f2-80b8-49f2-b071-f233dca7bf77",
+        "rationale": "Readable on GitHub before deploy (#31)",
+        "to": "02f77258-bc8d-490b-8a77-20bdab6f4163",
+        "type": "chosen"
+      },
+      {
+        "from": "99a3ffd0-9444-4109-a771-61c6231d8bc7",
+        "rationale": "implemented",
+        "to": "04ac3d8d-7f3f-4efa-bda9-29e61d734e8f",
+        "type": "leads_to"
+      },
+      {
+        "from": "9a809a05-ccfe-4d13-aa94-07e0489250bf",
+        "rationale": "Deferred until payloads are proven",
+        "to": "5bafc607-7086-425d-b6d7-6b2a1844dc27",
+        "type": "rejected"
+      },
+      {
+        "from": "9bcf8c4a-6551-42d0-99d6-1713acb853a4",
+        "rationale": "user confirmed auto repair",
+        "to": "26c75667-af42-46fd-abb3-6e04f1d04dd4",
+        "type": "chosen"
+      },
+      {
+        "from": "9bf2674d-e59c-48f8-80e6-e182fd54172e",
+        "rationale": "Declined work is the top revenue lever",
+        "to": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+        "type": "chosen"
+      },
+      {
+        "from": "9fe7beae-1054-4017-8bdf-930dec5ef20a",
+        "rationale": "Owner chose four",
+        "to": "5ebf635e-71ef-44f2-89fc-b25776c07d89",
+        "type": "rejected"
+      },
+      {
+        "from": "a94c9d99-0264-4d99-9933-5e1bfda927d5",
+        "rationale": "Owner wants comments too",
+        "to": "5bafc607-7086-425d-b6d7-6b2a1844dc27",
+        "type": "rejected"
+      },
+      {
+        "from": "ac6cd871-46d8-452e-a467-b3a7c666a141",
+        "rationale": "Owner choice: try locally first",
+        "to": "5bafc607-7086-425d-b6d7-6b2a1844dc27",
+        "type": "chosen"
+      },
+      {
+        "from": "b1e0ad88-e219-45c9-a647-7d74ced96b9a",
+        "rationale": "Step 0 of the spike",
+        "to": "b25fc88a-78aa-4b52-aee9-1505a34ab97b",
+        "type": "leads_to"
+      },
+      {
+        "from": "b1e0ad88-e219-45c9-a647-7d74ced96b9a",
+        "rationale": "Fizzy sync granted overnight",
+        "to": "b655baea-4a5a-4b5b-83b8-c26bfe0ea7f8",
+        "type": "leads_to"
+      },
+      {
+        "from": "b28e8331-8c44-4ef9-a7e3-99704a967443",
+        "rationale": "Too little data for one shop; partner with telematics vendors later",
+        "to": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+        "type": "rejected"
+      },
+      {
+        "from": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+        "rationale": "Turns the prioritised portfolio into trackable tasks",
+        "to": "1b64cdea-d5f9-456e-87e6-a17c35c4ff59",
+        "type": "leads_to"
+      },
+      {
+        "from": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+        "rationale": "Implements prioritised portfolio",
+        "to": "8d6a3931-c34b-496e-9e45-c4c8b036bdc4",
+        "type": "leads_to"
+      },
+      {
+        "from": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
+        "rationale": "unblocks vendoring the marketing skills",
+        "to": "2c49336e-b4c3-4ecc-a454-885e7478a14a",
+        "type": "leads_to"
+      },
+      {
+        "from": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
+        "rationale": "stream 1: brain",
+        "to": "2d64ad5d-c729-4990-9b0f-a90f29ec6e13",
+        "type": "leads_to"
+      },
+      {
+        "from": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
+        "rationale": "stream 2: strategy pages and drafts",
+        "to": "5d376cbf-6c63-413d-81de-15a340d1db2d",
+        "type": "leads_to"
+      },
+      {
+        "from": "b8dc55ec-c103-481e-b99e-41cad9014fad",
+        "rationale": "result",
+        "to": "afd1eb9d-277c-4ae4-a2d7-70e8332bb794",
+        "type": "leads_to"
+      },
+      {
+        "from": "b9936dde-3ba5-4ff1-8ead-b404acab59c1",
+        "rationale": "outcome",
+        "to": "332431e6-79cb-4789-a1e3-f2c331c0f5a4",
+        "type": "leads_to"
+      },
+      {
+        "from": "bad905ca-4904-485c-8887-73f05d9b1163",
+        "rationale": "chosen",
+        "to": "99a3ffd0-9444-4109-a771-61c6231d8bc7",
+        "type": "leads_to"
+      },
+      {
+        "from": "bff4b860-7b4e-4a15-9242-ce6dbe14f2f0",
+        "rationale": "Stays current as decisions are added",
+        "to": "02f77258-bc8d-490b-8a77-20bdab6f4163",
+        "type": "chosen"
+      },
+      {
+        "from": "c2e03ff2-3537-497b-aede-f7d5f4a8927a",
+        "rationale": "implemented",
+        "to": "04ac3d8d-7f3f-4efa-bda9-29e61d734e8f",
+        "type": "leads_to"
+      },
+      {
+        "from": "c825f96d-f82a-428e-9a3b-4e91a8e5a25c",
+        "rationale": "Workline option",
+        "to": "805007bf-d1b6-41c7-b6d2-e245920a5e6c",
+        "type": "leads_to"
+      },
+      {
+        "from": "c825f96d-f82a-428e-9a3b-4e91a8e5a25c",
+        "rationale": "Workline option",
+        "to": "9fe7beae-1054-4017-8bdf-930dec5ef20a",
+        "type": "leads_to"
+      },
+      {
+        "from": "c825f96d-f82a-428e-9a3b-4e91a8e5a25c",
+        "rationale": "Owner intake answers 2026-12-20",
+        "to": "b1e0ad88-e219-45c9-a647-7d74ced96b9a",
+        "type": "leads_to"
+      },
+      {
+        "from": "c825f96d-f82a-428e-9a3b-4e91a8e5a25c",
+        "rationale": "Workline option",
+        "to": "cb508dbb-69cc-4987-9bb7-22ccfc4e9670",
+        "type": "leads_to"
+      },
+      {
+        "from": "c825f96d-f82a-428e-9a3b-4e91a8e5a25c",
+        "rationale": "Workline option",
+        "to": "e26ebae1-d242-44d4-a416-5c8dd463723f",
+        "type": "leads_to"
+      },
+      {
+        "from": "cb508dbb-69cc-4987-9bb7-22ccfc4e9670",
+        "rationale": "Owner chose four",
+        "to": "5ebf635e-71ef-44f2-89fc-b25776c07d89",
+        "type": "rejected"
+      },
+      {
+        "from": "db8fa59e-3cac-476a-8f29-c0f75ea5dd2d",
+        "rationale": "static Pages hosting, public repo, no secrets in browser; owner picked it",
+        "to": "e94d9668-234a-4c28-a2a3-e22f8406abfb",
+        "type": "chosen"
+      },
+      {
+        "from": "e1537465-a0d5-41a5-a5d4-6dfa7ee28768",
+        "rationale": "Ontology entity-to-table mapping undocumented; maturity unclear",
+        "to": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+        "type": "rejected"
+      },
+      {
+        "from": "e26ebae1-d242-44d4-a416-5c8dd463723f",
+        "rationale": "Owner approved",
+        "to": "5ebf635e-71ef-44f2-89fc-b25776c07d89",
+        "type": "chosen"
+      },
+      {
+        "from": "e27eb94f-c214-4f90-93c3-cf2580005ee7",
+        "rationale": "Implements",
+        "to": "fba7563c-b377-49ac-b446-a90ea57bd9e2",
+        "type": "leads_to"
+      },
+      {
+        "from": "e9900788-e6e6-48fd-ae2e-37c101493c49",
+        "rationale": "route naming",
+        "to": "48f827fd-d323-405f-ba93-a679440d6391",
+        "type": "leads_to"
+      },
+      {
+        "from": "e9900788-e6e6-48fd-ae2e-37c101493c49",
+        "rationale": "client input mechanism",
+        "to": "4ae8fa61-f253-4e37-ae23-2d479918ac7c",
+        "type": "leads_to"
+      },
+      {
+        "from": "e9900788-e6e6-48fd-ae2e-37c101493c49",
+        "rationale": "client input mechanism",
+        "to": "92a9f75f-d984-4523-8c66-e1209c08f595",
+        "type": "leads_to"
+      },
+      {
+        "from": "e9900788-e6e6-48fd-ae2e-37c101493c49",
+        "rationale": "client input mechanism",
+        "to": "db8fa59e-3cac-476a-8f29-c0f75ea5dd2d",
+        "type": "leads_to"
+      },
+      {
+        "from": "e9900788-e6e6-48fd-ae2e-37c101493c49",
+        "rationale": "route naming",
+        "to": "fbf1e7ad-447c-4a66-9d9e-ba397a482fcf",
+        "type": "leads_to"
+      },
+      {
+        "from": "f5923b9a-7616-417f-99f3-dd66b01dfff0",
+        "rationale": "outcome",
+        "to": "fd6ca3eb-46c4-4aec-bdbf-032c1b9a2a9a",
+        "type": "leads_to"
+      },
+      {
+        "from": "f7121e9b-809d-46e3-8795-c50920f9bdc5",
+        "rationale": "owner chose public",
+        "to": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
+        "type": "rejected"
+      },
+      {
+        "from": "f7256375-311d-4e3c-a07d-30503b6ef065",
+        "rationale": "implements free-only decision",
+        "to": "b8dc55ec-c103-481e-b99e-41cad9014fad",
+        "type": "leads_to"
+      },
+      {
+        "from": "fbf1e7ad-447c-4a66-9d9e-ba397a482fcf",
+        "rationale": "owner chose /project",
+        "to": "4e181d56-9c48-4712-ab2d-21e2131314cc",
+        "type": "rejected"
+      },
+      {
+        "from": "fc34f486-dd36-400e-af3e-cfcc2314a159",
+        "rationale": "gaps for next phase",
+        "to": "0172e7ee-2f4f-4e88-93a2-6e85acd8cda7",
+        "type": "leads_to"
+      },
+      {
+        "from": "fc34f486-dd36-400e-af3e-cfcc2314a159",
+        "rationale": "skill substitution",
+        "to": "080798ba-eb93-4a01-961f-2e6fae89dfde",
+        "type": "leads_to"
+      },
+      {
+        "from": "fc34f486-dd36-400e-af3e-cfcc2314a159",
+        "rationale": "option for research goal",
+        "to": "4e622b05-c6f6-4b5f-a5b1-955c37f0cc52",
+        "type": "leads_to"
+      },
+      {
+        "from": "fc34f486-dd36-400e-af3e-cfcc2314a159",
+        "rationale": "option for research goal",
+        "to": "73dec097-94bf-4d76-87ad-0c0097bcad59",
+        "type": "leads_to"
+      },
+      {
+        "from": "fc34f486-dd36-400e-af3e-cfcc2314a159",
+        "rationale": "option for research goal",
+        "to": "860a59b0-e113-46e5-8453-e7782b87c701",
+        "type": "leads_to"
+      },
+      {
+        "from": "fc34f486-dd36-400e-af3e-cfcc2314a159",
+        "rationale": "option for research goal",
+        "to": "9bcf8c4a-6551-42d0-99d6-1713acb853a4",
+        "type": "leads_to"
+      }
+    ],
+    "nodes": [
+      {
+        "created_at": "2026-12-20T05:01:42Z",
+        "id": "7f0330f5-8bda-4f47-bf36-8490e9d34dd5",
+        "status": "active",
+        "title": "Set up project plumbing so content work can start in parallel",
+        "type": "goal",
+        "workstream": "marketing"
+      },
+      {
+        "created_at": "2026-12-20T05:01:42Z",
+        "id": "bad905ca-4904-485c-8887-73f05d9b1163",
+        "status": "completed",
+        "title": "Effect UI (effect/ui in effect 4.2) with Vite SSR + MarkdownVite",
+        "type": "option",
+        "workstream": "platform"
+      },
+      {
+        "commit": "21cb560",
+        "created_at": "2026-12-20T05:01:43Z",
+        "id": "04ac3d8d-7f3f-4efa-bda9-29e61d734e8f",
+        "status": "completed",
+        "title": "Foundation: devenv/direnv, agent guide and behaviors, toolchain and gate, CI and tracker docs",
+        "type": "action",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T05:01:43Z",
+        "id": "4e0d37d5-6fa6-4265-a29e-a61d743daa78",
+        "status": "pending",
+        "title": "Pin all dev deps up front on main so parallel streams never fight over pnpm-lock.yaml",
+        "type": "decision",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T05:01:43Z",
+        "id": "799bb3d3-b0cc-4ee3-849c-53a958a9ff7c",
+        "status": "superseded",
+        "title": "Fizzy: hosted MCP plus one-way mirror that never comments on GitHub (public repo)",
+        "type": "decision",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T05:01:43Z",
+        "id": "99a3ffd0-9444-4109-a771-61c6231d8bc7",
+        "status": "completed",
+        "title": "Use Effect UI; Foldkit is its predecessor and gets only critical fixes",
+        "type": "decision",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T05:01:43Z",
+        "id": "a97bfd83-e5ec-4e8b-bc89-1ea831df1869",
+        "status": "rejected",
+        "title": "Foldkit 0.x",
+        "type": "option",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T05:01:43Z",
+        "id": "c2e03ff2-3537-497b-aede-f7d5f4a8927a",
+        "status": "pending",
+        "title": "jj colocated in primary only; Worktrunk git worktrees per stream (wt has no jj workspace support)",
+        "type": "decision",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T05:02:09Z",
+        "id": "f70d725f-ca40-4d4e-8fb9-c0d45501905f",
+        "status": "pending",
+        "title": "Analytics (Python, uv) deferred; recommend a dedicated repo later",
+        "type": "decision",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T05:12:17Z",
+        "id": "fc34f486-dd36-400e-af3e-cfcc2314a159",
+        "status": "completed",
+        "title": "Market, competitive, journey and social research for Holm's Mechanical",
+        "type": "goal",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T05:12:25Z",
+        "id": "73dec097-94bf-4d76-87ad-0c0097bcad59",
+        "status": "rejected",
+        "title": "Research as plumbing/HVAC (per other session's name)",
+        "type": "option",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T05:12:25Z",
+        "id": "860a59b0-e113-46e5-8453-e7782b87c701",
+        "status": "completed",
+        "title": "Write research to content/ in this public repo",
+        "type": "option",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T05:12:25Z",
+        "id": "9bcf8c4a-6551-42d0-99d6-1713acb853a4",
+        "status": "completed",
+        "title": "Research as auto repair (site is a NAPA AUTOPRO auto shop)",
+        "type": "option",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T05:12:26Z",
+        "id": "4e622b05-c6f6-4b5f-a5b1-955c37f0cc52",
+        "status": "rejected",
+        "title": "Keep research private in ~/Documents",
+        "type": "option",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T05:12:33Z",
+        "id": "26c75667-af42-46fd-abb3-6e04f1d04dd4",
+        "status": "completed",
+        "title": "Auto repair industry; curated pages in content/, ultradeep depth",
+        "type": "decision",
+        "workstream": "marketing"
+      },
+      {
+        "created_at": "2026-12-20T05:12:42Z",
+        "id": "080798ba-eb93-4a01-961f-2e6fae89dfde",
+        "status": "completed",
+        "title": "No 'competitive-analysis' skill in knowledge-work-plugins; used competitive-brief, competitive-intelligence, seo-audit, review-reputation, user-research, research-synthesis",
+        "type": "observation",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T05:13:05Z",
+        "id": "15d4d1c9-48f1-4c74-8a89-51a271c9d43e",
+        "status": "completed",
+        "title": "Smithers spike: CLI rc.23 (rc.28 gone); default flow seat is Claude; needs jj>=0.46; kept in a separate sandbox",
+        "type": "observation",
+        "workstream": "research"
+      },
+      {
+        "commit": "c9fe87f",
+        "created_at": "2026-12-20T05:13:24Z",
+        "id": "2863dad1-29b6-4224-ab59-ccf371dda9f5",
+        "status": "completed",
+        "title": "Added baseline and blog/SEO audit pages",
+        "type": "action",
+        "workstream": "marketing"
+      },
+      {
+        "commit": "0514481",
+        "created_at": "2026-12-20T05:14:42Z",
+        "id": "4f439b51-6ff6-40bb-9f12-0cc84fbdab65",
+        "status": "completed",
+        "title": "Added competitive landscape page",
+        "type": "action",
+        "workstream": "marketing"
+      },
+      {
+        "commit": "00e70ac",
+        "created_at": "2026-12-20T05:15:56Z",
+        "id": "d34dc1fb-b7a4-4770-b216-92a46b4cb828",
+        "status": "completed",
+        "title": "Added voice-of-customer synthesis page",
+        "type": "action",
+        "workstream": "marketing"
+      },
+      {
+        "commit": "e02387b",
+        "created_at": "2026-12-20T05:19:46Z",
+        "id": "96c91d06-6f28-42d5-b76a-bfd52f8497b4",
+        "status": "completed",
+        "title": "Fizzy mirror merged: --no-comment everywhere, map file committed (numbers only), hosted MCP, CLI outside repo",
+        "type": "outcome",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T05:23:48Z",
+        "id": "29a0af1d-f829-4c01-b0aa-34fe1eb8c05e",
+        "status": "completed",
+        "title": "Documents: supplier invoice-to-RO margin check, price alerts, warranty and contract extraction",
+        "type": "option",
+        "workstream": "operations"
+      },
+      {
+        "created_at": "2026-12-20T05:23:48Z",
+        "id": "43bc38b4-1f68-430a-9575-b23e3b021e73",
+        "status": "completed",
+        "title": "Fleet: CVSE compliance calendar + odometer due-soon board + read-only portal",
+        "type": "option",
+        "workstream": "marketing"
+      },
+      {
+        "created_at": "2026-12-20T05:23:49Z",
+        "id": "6ea9af4f-0af6-46a3-97b2-a70a38fb93bb",
+        "status": "rejected",
+        "title": "Custom service reminders and courtesy-car calendar",
+        "type": "option",
+        "workstream": "marketing"
+      },
+      {
+        "created_at": "2026-12-20T05:23:49Z",
+        "id": "9bf2674d-e59c-48f8-80e6-e182fd54172e",
+        "status": "completed",
+        "title": "Shop ops: declined-work pipeline, tire changeover forecast, storage rack tracker",
+        "type": "option",
+        "workstream": "operations"
+      },
+      {
+        "created_at": "2026-12-20T05:23:49Z",
+        "id": "b28e8331-8c44-4ef9-a7e3-99704a967443",
+        "status": "rejected",
+        "title": "Build ML failure prediction without telematics",
+        "type": "option",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T05:23:49Z",
+        "id": "e1537465-a0d5-41a5-a5d4-6dfa7ee28768",
+        "status": "rejected",
+        "title": "Model on Unity Ontology as the system of record",
+        "type": "option",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T05:23:50Z",
+        "id": "6bb4077b-e978-43cf-9cf9-b86d23c32e7b",
+        "status": "completed",
+        "title": "Unity Ontology docs describe a Genie context layer (metric views, domains, certified data); no documented entity/table mapping or GA status",
+        "type": "observation",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T05:23:50Z",
+        "id": "975610fc-6640-47fe-aab3-f87c7b3a774d",
+        "status": "completed",
+        "title": "Booking runs on TireConnect (webhooks, no bulk export); shop management system holding ROs is unknown and gates everything",
+        "type": "observation",
+        "workstream": "operations"
+      },
+      {
+        "created_at": "2026-12-20T05:23:50Z",
+        "id": "b467cea4-a9eb-4ed8-8948-99104d2801a6",
+        "status": "completed",
+        "title": "Prioritise Tier 0 data foundation + Tier 1 (CVSE calendar, due-soon board, declined work, invoice margin check); UC tables + metric views, Ontology layered on top",
+        "type": "decision",
+        "workstream": "marketing"
+      },
+      {
+        "created_at": "2026-12-20T05:23:51Z",
+        "id": "49af1cae-5ad3-4ccc-abe3-3cea4c90c3b2",
+        "status": "completed",
+        "title": "ai_parse_document needs DBR 17.3+ and region/tier checks; ai_query does not accept PDFs; ai_extract v2.1 gives citations and confidence",
+        "type": "observation",
+        "workstream": "operations"
+      },
+      {
+        "commit": "3f4fa9f",
+        "created_at": "2026-12-20T05:28:39Z",
+        "id": "8315b684-1fd9-41e9-8850-c5e511c51427",
+        "status": "completed",
+        "title": "Added ultradeep industry operations report and evidence store",
+        "type": "action",
+        "workstream": "research"
+      },
+      {
+        "commit": "aecf386",
+        "created_at": "2026-12-20T05:30:25Z",
+        "id": "f0c2319d-677b-45ff-a69b-98e2308d6ab0",
+        "status": "completed",
+        "title": "Added customer journey blueprints",
+        "type": "action",
+        "workstream": "marketing"
+      },
+      {
+        "commit": "fdebd3b",
+        "created_at": "2026-12-20T05:32:00Z",
+        "id": "63ce23d3-1f8f-48c7-877b-8169a0a29b0c",
+        "status": "completed",
+        "title": "Added social media audit",
+        "type": "action",
+        "workstream": "marketing"
+      },
+      {
+        "commit": "7095d0d",
+        "created_at": "2026-12-20T05:32:58Z",
+        "id": "30db1f7a-d79a-4293-829a-484d20ebfc63",
+        "status": "completed",
+        "title": "Added research summary and index",
+        "type": "action",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T05:33:05Z",
+        "id": "176e6c4a-eba5-4089-af96-97152c672446",
+        "status": "completed",
+        "title": "Eight research pages and evidence store committed; gate green",
+        "type": "outcome",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T05:33:12Z",
+        "id": "0172e7ee-2f4f-4e88-93a2-6e85acd8cda7",
+        "status": "completed",
+        "title": "Open data gaps: Holm's low-star review text, Meta insights, BC labour-rate and VIO data",
+        "type": "observation",
+        "workstream": "marketing"
+      },
+      {
+        "created_at": "2026-12-20T05:52:54Z",
+        "id": "0ab45a9f-6218-4d2e-9042-f6a7e57bb8ab",
+        "status": "completed",
+        "title": "Break Holm's Mechanical services into prioritised automation use cases (TS prototypes + analytics platform)",
+        "type": "goal",
+        "workstream": "operations"
+      },
+      {
+        "commit": "e381e45",
+        "created_at": "2026-12-20T05:54:22Z",
+        "id": "11f867ba-d94f-4216-89f1-deb3dab28510",
+        "status": "pending",
+        "title": "Load App through Vite SSR under Bun for the tear model test; keep import.meta.glob",
+        "type": "decision",
+        "workstream": "platform"
+      },
+      {
+        "commit": "e381e45",
+        "created_at": "2026-12-20T05:54:22Z",
+        "id": "2eace5b0-4bad-489c-b157-60a84cc9f38c",
+        "status": "pending",
+        "title": "Test harness: tear property, tear model and Bombadil layers",
+        "type": "goal",
+        "workstream": "platform"
+      },
+      {
+        "commit": "e381e45",
+        "created_at": "2026-12-20T05:54:22Z",
+        "id": "3e9f7c7f-72b5-4e6d-81a8-ae6ab0d1c501",
+        "status": "pending",
+        "title": "Drive Bombadil with the pinned npm binary and chrome-headless-shell (CHROME or the puppeteer cache)",
+        "type": "decision",
+        "workstream": "platform"
+      },
+      {
+        "commit": "e381e45",
+        "created_at": "2026-12-20T05:54:22Z",
+        "id": "a8d7eb1c-1be0-49f4-a99b-ca1e3b5bfda7",
+        "status": "completed",
+        "title": "tear plants caught: slug bug shrinks to Z.md; App navigation bug fails at 2 steps; both replay",
+        "type": "outcome",
+        "workstream": "platform"
+      },
+      {
+        "commit": "e381e45",
+        "created_at": "2026-12-20T05:54:22Z",
+        "id": "dd51e8a1-d01b-401d-91e6-b202c71352ab",
+        "status": "completed",
+        "title": "test-ui passes in ~62s; planted second h1 exits 2 as everyPageHasOneH1",
+        "type": "outcome",
+        "workstream": "platform"
+      },
+      {
+        "commit": "e381e45",
+        "created_at": "2026-12-20T05:54:22Z",
+        "id": "fdb99799-e044-497a-94bc-855c9e1e0a48",
+        "status": "rejected",
+        "title": "bombadil-action GitHub action (not verified)",
+        "type": "option",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T05:55:41Z",
+        "id": "8d6a3931-c34b-496e-9e45-c4c8b036bdc4",
+        "status": "completed",
+        "title": "Write automation roadmap content pages, data model and CONTEXT.md glossary",
+        "type": "action",
+        "workstream": "marketing"
+      },
+      {
+        "created_at": "2026-12-20T06:00:12Z",
+        "id": "30493825-8724-43cf-a60f-c9c4028c21b8",
+        "status": "active",
+        "title": "Marketing kickstart: 30 days to more booked jobs for Holm's Mechanical",
+        "type": "goal",
+        "workstream": "marketing"
+      },
+      {
+        "created_at": "2026-12-20T06:00:19Z",
+        "id": "613cf011-89bb-470f-9fe0-00d593d0b776",
+        "status": "completed",
+        "title": "Publish shop facts publicly in content/ (owner said all of it may be public)",
+        "type": "option",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T06:00:20Z",
+        "id": "4a85c370-96a6-4135-a52b-da183fb37589",
+        "status": "completed",
+        "title": "Build on the content/market-research pages instead of a fresh owner intake",
+        "type": "option",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T06:00:20Z",
+        "id": "74201090-0303-4121-a1e5-25c496a4682e",
+        "status": "rejected",
+        "title": "Fresh owner intake questionnaire before any drafts",
+        "type": "option",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T06:00:20Z",
+        "id": "f7121e9b-809d-46e3-8795-c50920f9bdc5",
+        "status": "rejected",
+        "title": "Keep private shop details in a gitignored local brief",
+        "type": "option",
+        "workstream": "operations"
+      },
+      {
+        "created_at": "2026-12-20T06:00:27Z",
+        "id": "b7252f0f-6f9e-402c-8f13-45f6fe598c37",
+        "status": "completed",
+        "title": "Publish public shop facts; build strategy and drafts on the existing market research; four deliverables (pages, issues, skills, first-week drafts)",
+        "type": "decision",
+        "workstream": "collaboration"
+      },
+      {
+        "commit": "f2d2d8d",
+        "created_at": "2026-12-20T06:00:35Z",
+        "id": "8868abdb-3d21-470a-98c3-839aa04b91a2",
+        "status": "completed",
+        "title": "Relax content-store test to an open page set so content streams can merge",
+        "type": "action",
+        "workstream": "marketing"
+      },
+      {
+        "commit": "8ba6a05",
+        "created_at": "2026-12-20T06:00:35Z",
+        "id": "e44e916f-9e0a-4c67-823a-af0b333ea1d2",
+        "status": "completed",
+        "title": "Roadmap, use-case, data-model and owner-question pages render; just check green",
+        "type": "outcome",
+        "workstream": "collaboration"
+      },
+      {
+        "commit": "b3300ee",
+        "created_at": "2026-12-20T06:05:48Z",
+        "id": "2c49336e-b4c3-4ecc-a454-885e7478a14a",
+        "status": "completed",
+        "title": "Fix leak-scan sk- pattern to match only at a token start (false positive in vendored marketing skill)",
+        "type": "action",
+        "workstream": "marketing"
+      },
+      {
+        "created_at": "2026-12-20T06:05:48Z",
+        "id": "75747335-4db6-4870-a6fd-8c2d644a3a2e",
+        "status": "completed",
+        "title": "leak-scan tests pass; just check clean; merged to main",
+        "type": "outcome",
+        "workstream": "platform"
+      },
+      {
+        "commit": "26e8ed5",
+        "created_at": "2026-12-20T06:08:58Z",
+        "id": "2d64ad5d-c729-4990-9b0f-a90f29ec6e13",
+        "status": "completed",
+        "title": "Vendor 12 marketingskills skills and write .agents/product-marketing.md brain context",
+        "type": "action",
+        "workstream": "marketing"
+      },
+      {
+        "created_at": "2026-12-20T06:08:58Z",
+        "id": "bab86d81-42ad-4bb1-9710-aa6029f13059",
+        "status": "completed",
+        "title": "Skills pinned at 90606af, reviewed (Markdown + eval JSON only); brain doc v1 merged with [confirm] flags",
+        "type": "outcome",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T06:08:59Z",
+        "id": "bc2ab278-8267-418f-bc08-b3d48b7ecb86",
+        "status": "completed",
+        "title": "wt merge squash fails the commit-msg hook (generated 'Changes to N files' header); use --no-squash for multi-commit streams",
+        "type": "observation",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T06:11:52Z",
+        "id": "1b64cdea-d5f9-456e-87e6-a17c35c4ff59",
+        "status": "completed",
+        "title": "Open GitHub issues #1-#8: roadmap map, owner questions, Tier 0 DMS research, synthetic dataset, four Tier 1 prototypes",
+        "type": "action",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T06:11:53Z",
+        "id": "8e23f614-a9cd-42e5-a1ce-e461a653512d",
+        "status": "completed",
+        "title": "Fizzy mirror blocked: owner token not yet in .env.local; dry run shows 8 cards ready",
+        "type": "observation",
+        "workstream": "collaboration"
+      },
+      {
+        "commit": "d1f4af7",
+        "created_at": "2026-12-20T06:16:32Z",
+        "id": "5d376cbf-6c63-413d-81de-15a340d1db2d",
+        "status": "completed",
+        "title": "Add marketing plan, brand brief, tools, January calendar and first-week drafts pages",
+        "type": "action",
+        "workstream": "marketing"
+      },
+      {
+        "created_at": "2026-12-20T06:16:32Z",
+        "id": "882e929b-d944-4441-85b7-1dcc2dc36432",
+        "status": "completed",
+        "title": "Tool check: Tesseract is desktop-only; Kit free plan has no automations; Buffer free = 3 channels x 10 queued posts; Pomelli free and available in Canada",
+        "type": "observation",
+        "workstream": "marketing"
+      },
+      {
+        "created_at": "2026-12-20T06:16:32Z",
+        "id": "f2139dd3-52ce-4185-9d10-0d974602d9b2",
+        "status": "completed",
+        "title": "Five pages merged; just check green; Bombadil 1-minute run clean; all 12 internal links resolve",
+        "type": "outcome",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T06:20:33Z",
+        "id": "595d5fd1-4e69-48e3-afe6-81e785972ab0",
+        "status": "completed",
+        "title": "side-project skill v0.1.0 in the public skills repo, draft PR stacked on bootstrap-project",
+        "type": "outcome",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T06:37:49Z",
+        "id": "0fd0539c-7f17-4ef4-b5d3-47b932a691b1",
+        "status": "completed",
+        "title": "Reopen 'Fizzy one-way mirror that never comments on GitHub'",
+        "type": "revisit",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T06:37:49Z",
+        "id": "38d0707c-942e-40f6-8d31-85a2c6ec3cce",
+        "status": "abandoned",
+        "title": "Sync Fizzy card status and comments back to GitHub issues via webhook",
+        "type": "goal",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T06:37:50Z",
+        "id": "418dcc76-72c1-44c7-b730-3af32d9b5011",
+        "status": "completed",
+        "title": "Status + comments, ids and URLs stripped, no names",
+        "type": "option",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T06:37:50Z",
+        "id": "5bafc607-7086-425d-b6d7-6b2a1844dc27",
+        "status": "superseded",
+        "title": "Two-way: status + comments via a local stdlib receiver behind a tunnel; writes through gh",
+        "type": "decision",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T06:37:50Z",
+        "id": "9a809a05-ccfe-4d13-aa94-07e0489250bf",
+        "status": "rejected",
+        "title": "Cloudflare Worker receiver",
+        "type": "option",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T06:37:50Z",
+        "id": "a94c9d99-0264-4d99-9933-5e1bfda927d5",
+        "status": "rejected",
+        "title": "Status only (close/reopen/labels)",
+        "type": "option",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T06:37:50Z",
+        "id": "ac6cd871-46d8-452e-a467-b3a7c666a141",
+        "status": "completed",
+        "title": "Local receiver behind a tunnel, gh CLI for GitHub writes",
+        "type": "option",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T06:40:39Z",
+        "id": "6c3f723d-74dd-4bc1-8f4a-60b6d96d6477",
+        "status": "rejected",
+        "title": "Paid phase 2 after day 30 (Spyglass, Playad, Frase)",
+        "type": "option",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T06:40:39Z",
+        "id": "f7256375-311d-4e3c-a07d-30503b6ef065",
+        "status": "completed",
+        "title": "Free tools only for now: drop Spyglass and the paid phase 2 (Playad, Frase); no paid tiers or credits",
+        "type": "decision",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T06:42:45Z",
+        "id": "afd1eb9d-277c-4ae4-a2d7-70e8332bb794",
+        "status": "completed",
+        "title": "Free-only pages merged; just check green",
+        "type": "outcome",
+        "workstream": "platform"
+      },
+      {
+        "commit": "a06e61b",
+        "created_at": "2026-12-20T06:42:45Z",
+        "id": "b8dc55ec-c103-481e-b99e-41cad9014fad",
+        "status": "completed",
+        "title": "Rework tools page, plan, calendar and context for free tools only",
+        "type": "action",
+        "workstream": "marketing"
+      },
+      {
+        "commit": "44b6ed9",
+        "created_at": "2026-12-20T06:44:50Z",
+        "id": "3f8b8a94-0549-4d3e-9aaa-e906c30453e4",
+        "status": "completed",
+        "title": "Build Fizzy webhook receiver (HMAC, dedupe, status+comment sync via gh), recipes, tunnel, docs",
+        "type": "action",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T06:44:50Z",
+        "id": "4b26361a-5e23-448e-b452-2fc9ca86340f",
+        "status": "completed",
+        "title": "Fizzy webhook URL is immutable; current webhook points at the issues page and must be recreated with the tunnel URL",
+        "type": "observation",
+        "workstream": "collaboration"
+      },
+      {
+        "commit": "91fb521",
+        "created_at": "2026-12-20T06:44:50Z",
+        "id": "f6de393d-1daa-4d53-a7f1-2ada5bff365b",
+        "status": "completed",
+        "title": "30 offline tests pass; signed dry-run delivery mapped card 66 to issue 4; forged signature got 401",
+        "type": "outcome",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T06:46:58Z",
+        "id": "25c248f5-6088-4c55-8ca6-9b8b77f8fc16",
+        "status": "completed",
+        "title": "Create GitHub map #9 and child issues #10-#15 (sub-issues, blocking edges)",
+        "type": "action",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T06:53:13Z",
+        "id": "30e9a358-44e2-4e9e-85ca-6b4163c40e50",
+        "status": "pending",
+        "title": "Oracles: three spots in parallel (routes, listing, frontmatter), decisions delegated to the agents",
+        "type": "goal",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T06:53:13Z",
+        "id": "332431e6-79cb-4789-a1e3-f2c331c0f5a4",
+        "status": "completed",
+        "title": "Listing oracle: localeCompare disagreed across locales on 15% of title pairs; fixed; 16/165 red to 165/165 green; 9 gaps to 0 (PR #17)",
+        "type": "outcome",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T06:53:13Z",
+        "id": "b9936dde-3ba5-4ff1-8ead-b404acab59c1",
+        "status": "pending",
+        "title": "Listing order is total and locale-free: date desc, undated after, then ASCII-folded title, raw title, slug (code units)",
+        "type": "decision",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T07:07:42Z",
+        "id": "83b9815a-ac6a-44f1-9261-b3292a2797a4",
+        "status": "pending",
+        "title": "Frontmatter: real calendar dates; title/summary trimmed and non-blank; tags deduped (first kept, case-sensitive); one [ ] pair accepted as list form",
+        "type": "decision",
+        "workstream": "marketing"
+      },
+      {
+        "created_at": "2026-12-20T07:07:43Z",
+        "id": "a8b4bcfb-4c46-41c5-828e-175fa1f9510d",
+        "status": "completed",
+        "title": "Frontmatter oracle: 48/157 red on main, all fixed; 15 gaps to 1 (suspected gap-check bug, logged); content files unchanged (PR #16)",
+        "type": "outcome",
+        "workstream": "marketing"
+      },
+      {
+        "created_at": "2026-12-20T07:10:15Z",
+        "id": "c825f96d-f82a-428e-9a3b-4e91a8e5a25c",
+        "status": "pending",
+        "title": "Customer acquisition spike: why-Tilbury demand and fleet switch prospects",
+        "type": "goal",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T07:10:22Z",
+        "id": "b1e0ad88-e219-45c9-a647-7d74ced96b9a",
+        "status": "pending",
+        "title": "Public data, public-web sources, paid channels evaluated but flagged, GitHub Pages prerendered deploy",
+        "type": "decision",
+        "workstream": "collaboration"
+      },
+      {
+        "commit": "b68bd74",
+        "created_at": "2026-12-20T07:12:33Z",
+        "id": "b25fc88a-78aa-4b52-aee9-1505a34ab97b",
+        "status": "completed",
+        "title": "Added content/brand-profile.md and cross-links",
+        "type": "action",
+        "workstream": "marketing"
+      },
+      {
+        "created_at": "2026-12-20T07:12:40Z",
+        "id": "c2a6ab39-1644-4da2-acb1-daee938a7c8e",
+        "status": "completed",
+        "title": "Quick tunnel never connected over QUIC on this network (error 1033); HTTP/2 worked",
+        "type": "observation",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T07:12:40Z",
+        "id": "e27eb94f-c214-4f90-93c3-cf2580005ee7",
+        "status": "completed",
+        "title": "Scrap the Fizzy webhook: GitHub canonical, fizzy-sync mirrors issues to cards, Fizzy MCP/CLI for card reads and updates",
+        "type": "decision",
+        "workstream": "collaboration"
+      },
+      {
+        "commit": "1a05a65",
+        "created_at": "2026-12-20T07:12:40Z",
+        "id": "fba7563c-b377-49ac-b446-a90ea57bd9e2",
+        "status": "completed",
+        "title": "Remove webhook back-sync: delete Fizzy webhook, close PR #20, revert receiver/recipes/docs",
+        "type": "action",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T07:15:34Z",
+        "id": "805007bf-d1b6-41c7-b6d2-e245920a5e6c",
+        "status": "completed",
+        "title": "Triaged #1-#15: enhancement labels, fleet questions on #2, fleet-offer notes on #4/#5",
+        "type": "action",
+        "workstream": "operations"
+      },
+      {
+        "created_at": "2026-12-20T07:15:34Z",
+        "id": "9fe7beae-1054-4017-8bdf-930dec5ef20a",
+        "status": "rejected",
+        "title": "Merge fleet universe and switch signals into one spec",
+        "type": "option",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T07:15:34Z",
+        "id": "e26ebae1-d242-44d4-a416-5c8dd463723f",
+        "status": "completed",
+        "title": "Four workstreams A-D, one spec each",
+        "type": "option",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T07:15:35Z",
+        "id": "5ebf635e-71ef-44f2-89fc-b25776c07d89",
+        "status": "pending",
+        "title": "Four specs: A why Tilbury, B fleet universe, C switch signals, D client app",
+        "type": "decision",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T07:15:35Z",
+        "id": "cb508dbb-69cc-4987-9bb7-22ccfc4e9670",
+        "status": "rejected",
+        "title": "Split walk-in demand by segment",
+        "type": "option",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T07:19:29Z",
+        "id": "f5923b9a-7616-417f-99f3-dd66b01dfff0",
+        "status": "pending",
+        "title": "Routes: one canonical URL per page (/<slug>, home /), case-sensitive slugs, malformed percent escapes render the 404 page",
+        "type": "decision",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T07:19:29Z",
+        "id": "fd6ca3eb-46c4-4aec-bdbf-032c1b9a2a9a",
+        "status": "completed",
+        "title": "Routes oracle: no page had a canonical link; malformed escapes got a bare 404; both fixed; 41/169 red to green; 73 gaps to 29 open with reasons (PR #19)",
+        "type": "outcome",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T07:22:12Z",
+        "id": "0568b6e6-9410-46b1-a52d-b876e8ed9a65",
+        "status": "completed",
+        "title": "Test seams: Findings module for data and scoring, App seam for the UI (owner confirmed)",
+        "type": "observation",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T07:22:12Z",
+        "id": "585bb28a-f77f-4bed-88d3-dc806d76b48a",
+        "status": "completed",
+        "title": "Published specs #22 Why Tilbury, #23 Fleet universe, #24 Switch signals, #25 Findings app",
+        "type": "action",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T07:26:09Z",
+        "id": "e6334348-5466-400e-9714-ddcccaeecdf7",
+        "status": "completed",
+        "title": "Published 13 tracer-bullet tickets #26-#38 as sub-issues of specs #22-#25 with native blockers",
+        "type": "action",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T07:27:15Z",
+        "id": "fd0d7196-e391-41f8-bea2-2e8c9fcc1240",
+        "status": "pending",
+        "title": "Not-found page stays minimal: \"Page not found\" and a link home (owner, 2026-12-20)",
+        "type": "decision",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T07:35:22Z",
+        "id": "41e64236-5e7b-4d6b-9920-cd42fa37604a",
+        "status": "completed",
+        "title": "Charted wayfinder map #40 with targeting-rules #41 (closed) and sources research #42",
+        "type": "action",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T07:39:49Z",
+        "id": "343da0df-52f6-45e4-ac56-9599b3d92951",
+        "status": "completed",
+        "title": "Oracle setup merged: lint in just check, just oracles over every owned file (31 known gaps), agent rules in AGENTS.md; README rewritten (PRs #39, #43)",
+        "type": "outcome",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T18:30:59Z",
+        "id": "d0c6a8c1-b8e8-4304-bd01-c48882906655",
+        "status": "pending",
+        "title": "Amend routes oracle laws for /findings: 200 routes, reserved slug, one nav link, base-path-aware links, 404.html on Pages",
+        "type": "decision",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T18:46:43Z",
+        "id": "b655baea-4a5a-4b5b-83b8-c26bfe0ea7f8",
+        "status": "completed",
+        "title": "Merged PR #44: Fizzy cards for #9-#40 and fizzy_pat_ leak-scan pattern",
+        "type": "action",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T18:52:13Z",
+        "id": "4a8226ca-7b5a-4049-93b8-01cc7b41288d",
+        "status": "completed",
+        "title": "Fleet universe skews to trucking (36 of 53, FMCSA); fit score must weigh vehicle types Holm's serves",
+        "type": "observation",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T18:59:45Z",
+        "id": "0376d87e-be5b-4668-b268-f9f857d06ece",
+        "status": "completed",
+        "title": "Merged PR #46: HTML layout mock of the findings views (#27)",
+        "type": "action",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T19:07:00Z",
+        "id": "94769dac-82c3-444a-aeb1-8ed32388f036",
+        "status": "completed",
+        "title": "Front doors: technical README + client GUIDE, generated decisions page, onboarding wizards",
+        "type": "goal",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T19:07:00Z",
+        "id": "95e1e5f2-80b8-49f2-b071-f233dca7bf77",
+        "status": "completed",
+        "title": "Client guide: root GUIDE.md (GitHub links) + rewritten site home",
+        "type": "option",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T19:07:01Z",
+        "id": "6402b450-923c-4f05-9731-0837abe4494e",
+        "status": "rejected",
+        "title": "Client guide: site page only",
+        "type": "option",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T19:07:01Z",
+        "id": "6b001831-1293-4111-b00f-c47d377de220",
+        "status": "completed",
+        "title": "Onboarding: wizard scripts for devs and a client tour",
+        "type": "option",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T19:07:01Z",
+        "id": "776506f6-be8a-4d08-bacf-b30ba7e3eee4",
+        "status": "rejected",
+        "title": "Decisions: hand-written summary",
+        "type": "option",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T19:07:01Z",
+        "id": "bff4b860-7b4e-4a15-9242-ce6dbe14f2f0",
+        "status": "completed",
+        "title": "Decisions: generated page from graph.json",
+        "type": "option",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T19:07:02Z",
+        "id": "72460c82-79db-438f-8386-9df3e99b5bdb",
+        "status": "rejected",
+        "title": "Onboarding: teach lesson workspace (user-invoked only)",
+        "type": "option",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T19:07:03Z",
+        "id": "02f77258-bc8d-490b-8a77-20bdab6f4163",
+        "status": "completed",
+        "title": "GUIDE.md + site home; generated decisions page; dev wizard + client tour; teach left to the owner",
+        "type": "decision",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T19:12:42Z",
+        "id": "3b11afe3-95d4-4362-ad9c-5922a3daeb85",
+        "status": "pending",
+        "title": "Newton for-sale listing stays status open and becomes a being-sold switch signal; New Westminster shops out of fleet-competitor scope",
+        "type": "decision",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T19:14:42Z",
+        "id": "0389e853-1dfa-44e4-84f0-4623a39aca1f",
+        "status": "completed",
+        "title": "Merged PR #47: fleet universe, 53 prospects (#30)",
+        "type": "action",
+        "workstream": "research"
+      },
+      {
+        "commit": "9378f4c",
+        "created_at": "2026-12-20T19:20:43Z",
+        "id": "101ddf48-4d96-4e68-85af-5999b8ba5c56",
+        "status": "completed",
+        "title": "Rewrite README as the technical guide: setup, recipes, architecture, page contract, testing, workflow",
+        "type": "action",
+        "workstream": "platform"
+      },
+      {
+        "commit": "fb8d53c",
+        "created_at": "2026-12-20T19:20:43Z",
+        "id": "850df7fc-ce46-4e9d-a33a-f6d11320635d",
+        "status": "completed",
+        "title": "Generate content/decisions.md from the decision graph (script, tests, just decisions)",
+        "type": "action",
+        "workstream": "collaboration"
+      },
+      {
+        "commit": "9579dac",
+        "created_at": "2026-12-20T19:20:44Z",
+        "id": "87f8cc42-4997-4284-a139-3d1cdefaa8aa",
+        "status": "completed",
+        "title": "Add GUIDE.md for the client and rewrite the site home page as its landing page",
+        "type": "action",
+        "workstream": "platform"
+      },
+      {
+        "commit": "e4488ea",
+        "created_at": "2026-12-20T19:20:44Z",
+        "id": "bf30f919-8999-4805-9705-a6382bd3922b",
+        "status": "completed",
+        "title": "Add onboarding wizards: scripts/onboard.sh (developers) and scripts/client-tour.sh (clients)",
+        "type": "action",
+        "workstream": "platform"
+      },
+      {
+        "commit": "69068d3",
+        "created_at": "2026-12-20T19:20:45Z",
+        "id": "c0bcac55-f640-495f-a805-d8fbce219f44",
+        "status": "completed",
+        "title": "Gate green (702 vitest, 27 script tests); Bombadil passes; all 23 home links 200; /decisions renders with one h1",
+        "type": "outcome",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T19:26:02Z",
+        "id": "68266635-b035-44ee-ac57-5e948b7fa990",
+        "status": "completed",
+        "title": "Merged PR #48: Why Tilbury segments and channel plays (#28)",
+        "type": "action",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T19:30:16Z",
+        "id": "228d76d1-6295-41da-b195-b8982fcaf07c",
+        "status": "completed",
+        "title": "Merged PR #49: fleet competitors, 33 shops (#29)",
+        "type": "action",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T20:05:20Z",
+        "id": "e95b1f93-a8f7-4002-950b-590f8b8f5f92",
+        "status": "pending",
+        "title": "Posted in-house mechanic roles are context, not switch signals; RED-first via strict expected-failure so every commit passes just check",
+        "type": "decision",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T20:14:38Z",
+        "id": "524118d0-1d3d-48f2-b483-25174cc93248",
+        "status": "completed",
+        "title": "Merging #52 after #49 and #54 turned main red: the new findings decoder rejected their research data at build start",
+        "type": "observation",
+        "workstream": "research"
+      },
+      {
+        "commit": "a563bf8",
+        "created_at": "2026-12-20T20:14:38Z",
+        "id": "9e7ec178-3e02-4820-864f-e5c7cf291324",
+        "status": "completed",
+        "title": "Repair main: Findings contract accepts run and catalogue notes, snake_case signal types, explained empty sources, identical shared records (PR #55)",
+        "type": "action",
+        "workstream": "research"
+      },
+      {
+        "commit": "950ba52",
+        "created_at": "2026-12-20T20:14:39Z",
+        "id": "1510ddbf-9e82-4c05-b345-b657cee8deba",
+        "status": "active",
+        "title": "Document /findings and research data in README, AGENTS.md and GUIDE.md (PR #56)",
+        "type": "action",
+        "workstream": "research"
+      },
+      {
+        "created_at": "2026-12-20T20:26:54Z",
+        "id": "e9900788-e6e6-48fd-ae2e-37c101493c49",
+        "status": "active",
+        "title": "Project room: client-facing app with story, choices, deck and wizard",
+        "type": "goal",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T20:27:06Z",
+        "id": "4ae8fa61-f253-4e37-ae23-2d479918ac7c",
+        "status": "rejected",
+        "title": "Client input via a server endpoint that writes Fizzy cards",
+        "type": "option",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T20:27:06Z",
+        "id": "db8fa59e-3cac-476a-8f29-c0f75ea5dd2d",
+        "status": "completed",
+        "title": "Client input via a shareable browser choice sheet, synced to Fizzy by an agent script",
+        "type": "option",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T20:27:07Z",
+        "id": "92a9f75f-d984-4523-8c66-e1209c08f595",
+        "status": "rejected",
+        "title": "Read-only app; collect choices in meetings",
+        "type": "option",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T20:27:07Z",
+        "id": "e94d9668-234a-4c28-a2a3-e22f8406abfb",
+        "status": "completed",
+        "title": "Choose the shareable choice sheet for client input",
+        "type": "decision",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T20:27:08Z",
+        "id": "48f827fd-d323-405f-ba93-a679440d6391",
+        "status": "completed",
+        "title": "Route group /project (Project room)",
+        "type": "option",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T20:27:08Z",
+        "id": "fbf1e7ad-447c-4a66-9d9e-ba397a482fcf",
+        "status": "rejected",
+        "title": "Route group /studio or /story",
+        "type": "option",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T20:27:09Z",
+        "id": "4e181d56-9c48-4712-ab2d-21e2131314cc",
+        "status": "completed",
+        "title": "Serve the client app at /project with an owner-approved routes law",
+        "type": "decision",
+        "workstream": "collaboration"
+      },
+      {
+        "created_at": "2026-12-20T20:47:08Z",
+        "id": "73831209-1518-4c3e-8868-e78d4f89870c",
+        "status": "completed",
+        "title": "Merged hotfix PR #77: removed unsourced negative claims about two named prospects",
+        "type": "action",
+        "workstream": "research"
+      },
+      {
+        "commit": "60cc316",
+        "created_at": "2026-12-20T21:05:30Z",
+        "id": "6c5d9b4d-8703-47db-bbbd-f17919ba88a5",
+        "status": "completed",
+        "title": "Project room design mock merged (PR #78)",
+        "type": "action",
+        "workstream": "platform"
+      },
+      {
+        "created_at": "2026-12-20T21:05:30Z",
+        "id": "8658d7e4-7057-4ac2-bef6-0c3c3e884c73",
+        "status": "completed",
+        "title": "Mock merged: five screens in brand, review fixes for share-link persistence",
+        "type": "outcome",
+        "workstream": "marketing"
+      }
+    ]
+  },
+  "source": {
+    "github": "GitHub issues and pull requests",
+    "graph": "decision graph (working copy)"
+  },
+  "version": 1
+}

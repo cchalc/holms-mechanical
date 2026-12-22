@@ -1,0 +1,4 @@
+{"source_id": "ps-directory", "canonical_locator": "https://example.com/fleet-directory", "title": "Example fleet directory", "source_type": "listing", "publisher": "Example Directory", "accessed_at": "2026-12-19"}
+{"source_id": "ps-news", "canonical_locator": "https://example.com/fleet-news", "title": "Example fleet news", "source_type": "web", "publisher": "Example News", "accessed_at": "2026-12-19"}
+{"source_id": "ps-permits", "canonical_locator": "https://example.com/permit-register", "title": "Example permit register", "source_type": "dataset", "accessed_at": "2026-12-19"}
+{"source_id": "ps-reviews", "canonical_locator": "https://example.com/shop-reviews", "title": "Example shop reviews", "source_type": "listing", "accessed_at": "2026-12-19"}

@@ -1,0 +1,222 @@
+[
+  {
+    "prospect_id": "fp-denver-transport",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-denver-transport-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  },
+  {
+    "prospect_id": "fp-sop-logistics",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-sop-logistics-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  },
+  {
+    "prospect_id": "fp-rev-courier-services",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-rev-courier-services-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  },
+  {
+    "prospect_id": "fp-western-pacific-transport",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-western-pacific-transport-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  },
+  {
+    "prospect_id": "fp-trans-logic-freight-systems",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-trans-logic-freight-systems-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  },
+  {
+    "prospect_id": "fp-ready-to-haul-transportation",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-ready-to-haul-transportation-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  },
+  {
+    "prospect_id": "fp-hustle-delivery",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-hustle-delivery-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  },
+  {
+    "prospect_id": "fp-supersonic-transport",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-supersonic-transport-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  },
+  {
+    "prospect_id": "fp-ancor-transport",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-ancor-transport-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  },
+  {
+    "prospect_id": "fp-supreme-chain-logistics",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-supreme-chain-logistics-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  },
+  {
+    "prospect_id": "fp-hilltop-towing",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-hilltop-towing-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  },
+  {
+    "prospect_id": "fp-asap-towing",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-asap-towing-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  },
+  {
+    "prospect_id": "fp-a-hook-n-go-towing",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-a-hook-n-go-towing-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  },
+  {
+    "prospect_id": "fp-harry-towing",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-harry-towing-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  },
+  {
+    "prospect_id": "fp-lenmark-truckline",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-lenmark-truckline-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  },
+  {
+    "prospect_id": "fp-natt-enterprises",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-natt-enterprises-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  },
+  {
+    "prospect_id": "fp-herc-rentals",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-herc-rentals-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  },
+  {
+    "prospect_id": "fp-arsh-gill-trucking",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-arsh-gill-trucking-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  },
+  {
+    "prospect_id": "fp-wagon-transport",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-wagon-transport-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  },
+  {
+    "prospect_id": "fp-atlantic-truck-lines",
+    "competitor_id": "fc-newton-truck-trailer-listing",
+    "kind": "nearby_fleet",
+    "basis": "proximity",
+    "confidence": "low",
+    "claim_ids": [
+      "claim-prox-atlantic-truck-lines-newton",
+      "claim-newton-truck-trailer-listing-location"
+    ]
+  }
+]

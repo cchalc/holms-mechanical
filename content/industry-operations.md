@@ -2,7 +2,7 @@
 title: "How independent auto repair and tire shops operate in Canada and the Lower Mainland"
 summary: "An ultradeep, cited research report on the market, operating model, labour, technology, trust, demand generation and BC-specific rules that shape an independent shop like Holm's Mechanical."
 date: 2026-12-19
-tags: [deep-research, industry, operations, canada, british-columbia, auto-repair]
+tags: deep-research, industry, operations, canada, british-columbia, auto-repair
 draft: false
 ---
 

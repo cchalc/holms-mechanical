@@ -18,13 +18,15 @@ from pathlib import Path
 SCRIPT = Path(__file__).resolve().parent / "leak-scan.sh"
 
 
-def run_scan(content: str) -> subprocess.CompletedProcess[str]:
+def run_scan(content: str, files: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         subprocess.run(["git", "init", "-q", str(root)], check=True)
         (root / "scripts").mkdir()
         shutil.copy(SCRIPT, root / "scripts" / "leak-scan.sh")
         (root / "page.md").write_text(content + "\n")
+        for name, text in (files or {}).items():
+            (root / name).write_text(text + "\n")
         env = {k: v for k, v in os.environ.items() if k != "HM_LEAK_TERMS_REQUIRED"}
         return subprocess.run(
             ["bash", str(root / "scripts" / "leak-scan.sh")],
@@ -32,6 +34,19 @@ def run_scan(content: str) -> subprocess.CompletedProcess[str]:
             text=True,
             env=env,
         )
+
+
+class FizzyTokenPattern(unittest.TestCase):
+    def test_flags_a_fizzy_personal_access_token(self) -> None:
+        token = "fizzy" + "_pat_" + "A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8S9t0"
+        result = run_scan(f"FIZZY_API_TOKEN={token}")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("possible credential", result.stdout)
+
+    def test_flags_a_fizzy_token_with_dashes_or_underscores(self) -> None:
+        token = "fizzy" + "_pat_" + "Ab3-de_fghijklmnopqrstuvwxyz0123"
+        result = run_scan(f"FIZZY_API_TOKEN={token}")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
 
 
 class SkKeyPattern(unittest.TestCase):
@@ -60,3 +75,35 @@ class SkKeyPattern(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# A private term that is also a substring of a public npm scope. Built at runtime so this file
+# never contains it.
+TERM = "isa" + "ac"
+SCOPE = "@" + TERM + "s/"
+
+
+def terms(lock: str | None = None) -> dict[str, str]:
+    """The private term list (gitignored, as in the real repo) and an optional lockfile."""
+    files = {".gitignore": ".leak-terms.local", ".leak-terms.local": TERM}
+    if lock is not None:
+        files["pnpm-lock.yaml"] = lock
+    return files
+
+
+class PublicLockScopes(unittest.TestCase):
+    def test_skips_the_scope_in_the_lockfile(self) -> None:
+        lock = f"  '{SCOPE}nonrecursive-glob-match@1.1.0': {{}}"
+        result = run_scan("ok", terms(lock=lock))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_still_flags_the_term_elsewhere_in_the_lockfile(self) -> None:
+        lock = f"  '@acme/{TERM}-tools@1.0.0': {{}}"
+        result = run_scan("ok", terms(lock=lock))
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("pnpm-lock.yaml:1:", result.stdout)
+
+    def test_still_flags_the_scope_outside_the_lockfile(self) -> None:
+        result = run_scan(f"see {SCOPE}glob", terms())
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("page.md:1:", result.stdout)
