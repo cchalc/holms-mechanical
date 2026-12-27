@@ -16,7 +16,7 @@ visit shares, then covers seven typical services. For each step it marks where H
 where the friction is, and which **[BPA]** (business-process automation) or **[MKT]**
 (marketing) change would help.
 
-Diagrams use Mermaid so the visualization app can render them. The "Holm's today" notes come from
+Each flow has a diagram, with a link to an interactive version. The "Holm's today" notes come from
 the public website and reviews only. The shop's internal process was not observed, so treat them
 as hypotheses to check with the team.
 
@@ -52,26 +52,9 @@ winter tires or chains on designated highways from October 1 to April 30. 65% of
 winter tires (see the [industry report](industry-operations)). Holm's stores tires free for
 customers who spend at least $500 a year.
 
-```mermaid
-sequenceDiagram
-  autonumber
-  participant C as Customer
-  participant S as Booking system
-  participant A as Service advisor
-  participant T as Technician
-  Note over S: Early Sept / early Mar: storage list drives invitations
-  S->>C: "Your winter set is ready - pick a changeover slot" (SMS/email)
-  C->>S: Picks slot + loaner/valet/key-drop
-  S->>A: Day sheet with storage location & tire set ID
-  C->>A: Drops off (or valet pickup)
-  A->>T: RO: swap + tread/age check + TPMS
-  T->>S: DVI: tread depth photos, sidewall, TPMS status
-  S->>C: Report: "Fronts at 4 mm - replace before next winter (later)"
-  C->>S: Approves swap (+ optional balance/alignment)
-  T->>T: Swap, torque, balance; off-season set bagged & tagged
-  S->>C: Ready + invoice + text-to-pay; next swap date set
-  S->>C: (24 h) review ask; (5 months) next-season invitation
-```
+![The tire changeover as a sequence between the customer, the booking system, the service advisor and the technician: the storage invitation, booking, drop-off, inspection report, approval and swap, payment, and the review ask and next-season invitation](/diagrams/customer-journey-tire-changeover.svg)
+
+[Open the interactive diagram](/diagrams/customer-journey-tire-changeover.html): select a step to trace its path, or open its explanation.
 
 | Step | Pain point today | Hook |
 | :--- | :--- | :--- |
@@ -90,23 +73,9 @@ tire replacement quotes accepted within 60 days.
 **Why it matters.** It is the classic "I don't know what's wrong" visit. Trust and communication
 decide the outcome, and the diagnostic fee is a common source of friction.
 
-```mermaid
-flowchart TD
-  A[Light comes on] --> B{Flashing or<br/>drives badly?}
-  B -- yes --> C[Call / tow: same-day triage]
-  B -- no --> D[Search 'check engine light Delta']
-  D --> E[Book diagnostic slot<br/>+ loaner/valet]
-  C --> F[Check-in: symptoms questionnaire]
-  E --> F
-  F --> G[Scan + pinpoint tests<br/>diagnostic time authorized up front]
-  G --> H[DVI: codes explained in plain language,<br/>photos/video of the fault]
-  H --> I[Estimate: urgent / soon / later]
-  I --> J{Approve?}
-  J -- yes --> K[Repair → QC → clear codes → road test]
-  J -- partial --> L[Deferred items saved + reminder]
-  J -- no --> M[Pay diagnostic fee only]
-  K --> N[Ready text + pay] --> O[Follow-up: 'Light still off?' at 7 days]
-```
+![The check-engine light flow: a flashing light or bad driving goes to same-day triage, otherwise the customer searches and books; then check-in, scan, plain-language DVI and estimate, and an approval that leads to repair and a 7-day follow-up, deferred items with a reminder, or the diagnostic fee only](/diagrams/customer-journey-check-engine.svg)
+
+[Open the interactive diagram](/diagrams/customer-journey-check-engine.html): select a step to trace its path, or open its explanation.
 
 | Step | Pain point | Hook |
 | :--- | :--- | :--- |
@@ -142,17 +111,9 @@ deferred item turns into a planned visit instead of a lost one. The 36-month/60,
 driveline warranty applies only if the vehicle is enrolled under 60,000 km and within 48 months
 of manufacture, and then maintained "regularly and continuously" at a NAPA AUTOPRO shop.
 
-```mermaid
-flowchart LR
-  A[New-ish vehicle<br/>< 48 mo, < 60,000 km] --> B[First service at Holm's]
-  B --> C[Enroll in 10/400 + set schedule]
-  C --> D[Reminder 2 weeks before due<br/>time OR km]
-  D --> E[Self-book slot]
-  E --> F[Service + DVI + warranty log]
-  F --> D
-  F --> G[Deferred items → planned visits]
-  C -.missed interval.-> H[Warning: coverage at risk]
-```
+![The maintenance loop: an eligible vehicle's first service and 10/400 enrolment, then a reminder, self-booking and service with the warranty log, repeating each interval, with deferred items becoming planned visits and a missed interval putting coverage at risk](/diagrams/customer-journey-maintenance-warranty.svg)
+
+[Open the interactive diagram](/diagrams/customer-journey-maintenance-warranty.html): select a step to trace its path, or open its explanation.
 
 | Step | Pain point | Hook |
 | :--- | :--- | :--- |
@@ -194,22 +155,9 @@ a regular customer.
 inspected every 6 or 12 months, depending on type and weight, by CVSE-authorized inspectors at
 Designated Inspection Facilities. Truck-trailer combinations mix annual and semi-annual cycles.
 
-```mermaid
-sequenceDiagram
-  autonumber
-  participant F as Fleet manager
-  participant S as Shop system
-  participant A as Fleet advisor
-  participant T as Authorized inspector
-  S->>S: Each unit has decal expiry + interval (6/12 mo)
-  S->>F: 30 days before expiry: "3 units due in March - slots held"
-  F->>S: Confirms slots (or auto-confirm under contract)
-  A->>T: Units checked in (valet/yard pickup)
-  T->>S: CVIP checklist + photos; defects flagged
-  S->>F: Defects with price, pre-approved under $X auto-proceed
-  T->>T: Repairs, re-inspection, decal
-  S->>F: Monthly consolidated invoice + CSV/fleet-system export
-```
+![The CVSE inspection as a sequence between the fleet manager, the shop system, the fleet advisor and the authorized inspector: slots held 30 days before decal expiry, confirmation, check-in, the CVIP checklist, priced defects with work under the pre-approval limit, and a monthly invoice](/diagrams/customer-journey-cvse-inspection.svg)
+
+[Open the interactive diagram](/diagrams/customer-journey-cvse-inspection.html): select a step to trace its path, or open its explanation.
 
 | Step | Pain point | Hook |
 | :--- | :--- | :--- |

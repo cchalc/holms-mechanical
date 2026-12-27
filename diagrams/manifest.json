@@ -5,5 +5,33 @@
     "title": "The generic service journey",
     "summary": "Every service visit in 14 steps and five phases, from the trigger to the follow-up that starts the next visit.",
     "page": "customer-journey"
+  },
+  {
+    "slug": "customer-journey-tire-changeover",
+    "type": "sequence",
+    "title": "Seasonal tire changeover",
+    "summary": "The storage invitation, booking, inspection, swap and follow-up of a twice-yearly tire changeover.",
+    "page": "customer-journey"
+  },
+  {
+    "slug": "customer-journey-check-engine",
+    "type": "workflow",
+    "title": "Check-engine light diagnosis",
+    "summary": "From the light coming on through triage, diagnosis, the estimate and the three approval outcomes.",
+    "page": "customer-journey"
+  },
+  {
+    "slug": "customer-journey-maintenance-warranty",
+    "type": "workflow",
+    "title": "Scheduled maintenance and the 10/400 warranty",
+    "summary": "Enrolment, the reminder and service loop that keeps coverage, and the missed interval that puts it at risk.",
+    "page": "customer-journey"
+  },
+  {
+    "slug": "customer-journey-cvse-inspection",
+    "type": "sequence",
+    "title": "CVSE commercial vehicle inspection",
+    "summary": "How the shop books a fleet's inspections ahead of decal expiry, inspects, repairs under pre-approval and bills monthly.",
+    "page": "customer-journey"
   }
 ]

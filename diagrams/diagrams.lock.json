@@ -1,7 +1,27 @@
 {
+  "customer-journey-check-engine": {
+    "source": "686ca3e8f88528c07b72221e63ea371300e5ab9b1e6996e8fe1bda35b87000dc",
+    "html": "dd60c022cb1707f493cffa007c8c2fb9823d77cc2721ff4c82a512fa4c38ebaf",
+    "svg": "2ce3c40cc5d178f3ac2a34c1fabdfc80564e7d41ec90262714915bbfdcccef9c"
+  },
+  "customer-journey-cvse-inspection": {
+    "source": "f0f8666cdc2b393457e8af9aa6954c4584aa28e1bf584a3ccbfac3f5713427b0",
+    "html": "ea105e6e1fb936f4f629356f7cf374050c644ba7cbe44b46e466a52e590c1c89",
+    "svg": "e1a65409a1991ce65807812d0118acc41b30cf4cb02629842e7dcbbf3a8865fa"
+  },
   "customer-journey-generic": {
     "source": "9cee5c8e75b5b9e7ccec3f3b0c30c61479d0dfe53f6986ebb71728d5ffa5eb87",
     "html": "86e6370bed634e3af23e7842a36ff65edf4dad42733d7a07fada25fbb07174c6",
     "svg": "c0adba57a242f0814ae579bf938ac3f598f7dab7b80ef42c3995f1463ef06603"
+  },
+  "customer-journey-maintenance-warranty": {
+    "source": "2f52636cc0eeb34e7f27bf23bb34dba07b3040cf57f1c6f36b62b0ac0eff1157",
+    "html": "37d03ca5f099d7cbee2b14df2fff2cee47148a0554055673fd2d1dc3bb67a582",
+    "svg": "34105b0c80debd7b6cc19718f4dbc1ec55632c0cfd2b2392d53dd2ff79306cd9"
+  },
+  "customer-journey-tire-changeover": {
+    "source": "b66e53c9d3ae841e363d754575ffe6178d45e8b9a5038d766b608b9374bcc23e",
+    "html": "95e8b2bfd722993b7f0b86a8a0d667d44d112d4aeda68bb4ba9044a0cb8708ab",
+    "svg": "348b63c8561950ffc05cd2e54eb5312483e1cf3684927cc8854c4082c59090f6"
   }
 }
