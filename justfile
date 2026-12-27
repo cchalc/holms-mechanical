@@ -159,9 +159,13 @@ check: typecheck lint-oracles test test-scripts test-tear leak-scan check-lock c
 
 # === DIAGRAMS (diagrams/*.json authored with Archify; see scripts/diagrams.mjs) ===
 
-# Install the Archify skill this project pins in skills-lock.json (project scope, copied; not committed)
+# Install the Archify skill this project pins in skills-lock.json (project scope, copied; not committed). The skills
+# CLI is pinned too. `add` rewrites the lock when the site serves a different Archify, so a changed lock fails here,
+# and `skills check` must report the installed copy unmodified against the lock's hash.
 archify-install:
-    npx -y skills@latest add https://archify.si --skill archify --agent claude-code --copy --yes
+    npx -y skills@1.12.2 add https://archify.si --skill archify --agent claude-code --copy --yes
+    @git diff --quiet -- skills-lock.json || { echo "archify-install: archify.si serves a different Archify than skills-lock.json pins. Review git diff skills-lock.json, then commit it in a dependency stream or run git checkout skills-lock.json" >&2; exit 1; }
+    @npx -y skills@1.12.2 check archify --json 2>/dev/null | node -e 'const t = require("fs").readFileSync(0, "utf8"); const [s] = JSON.parse(t.slice(t.indexOf("["))); const pin = require("./skills-lock.json").skills.archify.computedHash; if (s?.status !== "up_to_date" || s.hash !== pin) { console.error(`archify-install: installed Archify is ${s?.status ?? "missing"}, not the pinned ${pin}`); process.exit(1) }'
     ARCHIFY_UPDATE_CHECK_DISABLED=1 node .claude/skills/archify/bin/archify.mjs doctor
 
 # Build one diagram: Archify's finalize gates, then public/diagrams/<slug>.html and .svg, and the lock (needs Chrome)

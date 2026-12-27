@@ -16,7 +16,7 @@ visit shares, then covers seven typical services. For each step it marks where H
 where the friction is, and which **[BPA]** (business-process automation) or **[MKT]**
 (marketing) change would help.
 
-The generic journey and four of the services have a diagram, each with a link to an interactive version. The "Holm's today" notes come from
+The generic journey and four of the services have a diagram, each opening an interactive version when selected. The "Holm's today" notes come from
 the public website and reviews only. The shop's internal process was not observed, so treat them
 as hypotheses to check with the team.
 
@@ -24,7 +24,7 @@ as hypotheses to check with the team.
 
 Every service visit passes through the same 14 steps. They are grouped into five phases.
 
-![The generic journey: 14 steps in five phases, from the trigger through diagnosis, approval and repair to the follow-up that starts the next visit](/diagrams/customer-journey-generic.svg)
+[![The generic journey: 14 steps in five phases, from the trigger through diagnosis, approval and repair to the follow-up that starts the next visit](/diagrams/customer-journey-generic.svg)](/diagrams/customer-journey-generic.html)
 
 [Open the interactive diagram](/diagrams/customer-journey-generic.html): select a step to trace its path, or open its explanation.
 
@@ -52,7 +52,7 @@ winter tires or chains on designated highways from October 1 to April 30. 65% of
 winter tires (see the [industry report](industry-operations)). Holm's stores tires free for
 customers who spend at least $500 a year.
 
-![The tire changeover as a sequence between the customer, the booking system, the service advisor and the technician: the storage invitation, booking, drop-off, inspection report, approval and swap, payment, and the review ask and next-season invitation](/diagrams/customer-journey-tire-changeover.svg)
+[![The tire changeover as a sequence between the customer, the booking system, the service advisor and the technician: the storage invitation, booking, drop-off, inspection report, approval and swap, payment, and the review ask and next-season invitation](/diagrams/customer-journey-tire-changeover.svg)](/diagrams/customer-journey-tire-changeover.html)
 
 [Open the interactive diagram](/diagrams/customer-journey-tire-changeover.html): select a step to trace its path, or open its explanation.
 
@@ -73,7 +73,7 @@ tire replacement quotes accepted within 60 days.
 **Why it matters.** It is the classic "I don't know what's wrong" visit. Trust and communication
 decide the outcome, and the diagnostic fee is a common source of friction.
 
-![The check-engine light flow: a flashing light or bad driving goes to same-day triage, otherwise the customer searches and books; then check-in, scan, plain-language DVI and estimate, and an approval that leads to repair and a 7-day follow-up, deferred items with a reminder, or the diagnostic fee only](/diagrams/customer-journey-check-engine.svg)
+[![The check-engine light flow: a flashing light or bad driving goes to same-day triage, otherwise the customer searches and books; then check-in, scan, plain-language DVI and estimate, and an approval that leads to repair and a 7-day follow-up, deferred items with a reminder, or the diagnostic fee only](/diagrams/customer-journey-check-engine.svg)](/diagrams/customer-journey-check-engine.html)
 
 [Open the interactive diagram](/diagrams/customer-journey-check-engine.html): select a step to trace its path, or open its explanation.
 
@@ -111,7 +111,7 @@ deferred item turns into a planned visit instead of a lost one. The 36-month/60,
 driveline warranty applies only if the vehicle is enrolled under 60,000 km and within 48 months
 of manufacture, and then maintained "regularly and continuously" at a NAPA AUTOPRO shop.
 
-![The maintenance loop: an eligible vehicle's first service and 10/400 enrolment, then a reminder, self-booking and service with the warranty log, repeating each interval, with deferred items becoming planned visits and a missed interval putting coverage at risk](/diagrams/customer-journey-maintenance-warranty.svg)
+[![The maintenance loop: an eligible vehicle's first service and 10/400 enrolment, then a reminder, self-booking and service with the warranty log, repeating each interval, with deferred items becoming planned visits and a missed interval putting coverage at risk](/diagrams/customer-journey-maintenance-warranty.svg)](/diagrams/customer-journey-maintenance-warranty.html)
 
 [Open the interactive diagram](/diagrams/customer-journey-maintenance-warranty.html): select a step to trace its path, or open its explanation.
 
@@ -155,7 +155,7 @@ a regular customer.
 inspected every 6 or 12 months, depending on type and weight, by CVSE-authorized inspectors at
 Designated Inspection Facilities. Truck-trailer combinations mix annual and semi-annual cycles.
 
-![The CVSE inspection as a sequence between the fleet manager, the shop system, the fleet advisor and the authorized inspector: slots held 30 days before decal expiry, confirmation, check-in, the CVIP checklist, priced defects with work under the pre-approval limit, and a monthly invoice](/diagrams/customer-journey-cvse-inspection.svg)
+[![The CVSE inspection as a sequence between the fleet manager, the shop system, the fleet advisor and the authorized inspector: slots held 30 days before decal expiry, confirmation, check-in, the CVIP checklist, priced defects with work under the pre-approval limit, and a monthly invoice](/diagrams/customer-journey-cvse-inspection.svg)](/diagrams/customer-journey-cvse-inspection.html)
 
 [Open the interactive diagram](/diagrams/customer-journey-cvse-inspection.html): select a step to trace its path, or open its explanation.
 
