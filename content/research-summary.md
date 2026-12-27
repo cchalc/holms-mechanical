@@ -26,6 +26,7 @@ marketing.
 | [Voice of the customer](user-research-synthesis) | What do drivers value and fear? Personas and a research plan |
 | [Blog and SEO audit](blog-content-audit) | Where is the marketing effort going, and what's missing or risky? |
 | [Social media audit](social-media-audit) | How is Holm's doing on social, and which platforms should it use? |
+| [Review: customers and location](acquisition-review) | How will Holm's get customers, what does the Tilbury site cost it, and what must be verified first? |
 
 ## The picture in eight points
 
