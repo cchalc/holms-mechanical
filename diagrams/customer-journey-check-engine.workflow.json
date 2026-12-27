@@ -294,8 +294,8 @@
       "from": "approve",
       "to": "feeonly",
       "label": "no",
-      "variant": "security",
-      "role": "error"
+      "variant": "dashed",
+      "role": "branch"
     },
     {
       "id": "e-done",

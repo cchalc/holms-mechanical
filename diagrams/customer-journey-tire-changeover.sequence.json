@@ -31,7 +31,7 @@
       "label": "Customer",
       "icon": "person",
       "sublabel": "storage customer",
-      "explanation": "Trigger. Pain point: customers wait for the first cold snap, then everyone calls at once. Hook [BPA]: invite storage customers to pre-book in early September and early March, then open the leftover slots to the public. Upsell (honest): a \"Plan your next tires\" note sent months ahead, with rebate timing [MKT]."
+      "explanation": "Trigger. Pain point: customers wait for the first cold snap, then everyone calls at once. Hook [BPA]: invite storage customers to pre-book in early September and early March, then open the leftover slots to the public. Upsell (honest). Pain point: a replacement sold in a panic on the day. Hook [MKT]: a \"Plan your next tires\" note sent months ahead, with rebate timing. Non-swappers. 35% of BC drivers don't run winter tires. Hook [MKT]: an all-weather tire conversion campaign for the coast."
     },
     {
       "id": "booking",
@@ -46,7 +46,8 @@
       "type": "backend",
       "label": "Service advisor",
       "icon": "briefcase",
-      "sublabel": "front counter"
+      "sublabel": "front counter",
+      "explanation": "Gets a day sheet with each customer's storage location and tire set ID, takes the drop-off (or valet pickup), and writes the repair order: swap, tread and age check, TPMS."
     },
     {
       "id": "tech",

@@ -16,7 +16,7 @@ visit shares, then covers seven typical services. For each step it marks where H
 where the friction is, and which **[BPA]** (business-process automation) or **[MKT]**
 (marketing) change would help.
 
-Each flow has a diagram, with a link to an interactive version. The "Holm's today" notes come from
+The generic journey and four of the services have a diagram, each with a link to an interactive version. The "Holm's today" notes come from
 the public website and reviews only. The shop's internal process was not observed, so treat them
 as hypotheses to check with the team.
 

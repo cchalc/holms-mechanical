@@ -33,8 +33,25 @@ export const entriesIn = (root) => {
 const sourceOf = (entry) => join("diagrams", `${entry.slug}.${entry.type}.json`)
 const servedOf = (entry) => ({ html: join("public", "diagrams", `${entry.slug}.html`), svg: join("public", "diagrams", `${entry.slug}.svg`) })
 
-// A local absolute path in a served file would publish a machine's layout (and usually a user name).
-const LOCAL_PATH = /(?:\/Users\/|\/home\/|[A-Za-z]:\\Users\\)[^\s"'<>]+/
+// A local absolute path in a served file would publish a machine's layout (and usually a user name): home folders,
+// root's home, the temp folders Archify and Chrome work in (macOS /var/folders and its /private alias, /tmp), and any
+// file:// URL.
+const LOCAL_PATH = /(?:file:\/\/|\/Users\/|\/home\/|\/root\/|\/private\/var\/|\/var\/folders\/|\/tmp\/|[A-Za-z]:\\Users\\)[^\s"'<>]+/
+
+// The lock, or {} when there is none yet. A malformed lock (a bad merge of this generated file) is reported by name.
+const readLock = (lockPath) => {
+  if (!existsSync(lockPath)) return {}
+  try {
+    return JSON.parse(readFileSync(lockPath, "utf8"))
+  } catch (error) {
+    throw new Error(`diagrams/diagrams.lock.json: ${error.message} (rebuild with just diagrams)`)
+  }
+}
+
+const writeLock = (lockPath, lock) => {
+  const sorted = Object.fromEntries(Object.keys(lock).sort().map((slug) => [slug, lock[slug]]))
+  writeFileSync(lockPath, `${JSON.stringify(sorted, null, 2)}\n`)
+}
 
 // The problems with the diagrams under `root`, as messages. None means they pass.
 export const problemsIn = (root) => {
@@ -46,7 +63,12 @@ export const problemsIn = (root) => {
     return [`diagrams/manifest.json: ${error.message}`]
   }
   const lockPath = join(root, "diagrams", "diagrams.lock.json")
-  const lock = existsSync(lockPath) ? JSON.parse(readFileSync(lockPath, "utf8")) : {}
+  let lock
+  try {
+    lock = readLock(lockPath)
+  } catch (error) {
+    return [error.message]
+  }
   const slugs = new Set()
   const expected = new Set(["diagrams/manifest.json", "diagrams/diagrams.lock.json"])
   for (const entry of entries) {
@@ -109,7 +131,7 @@ const build = (root, slugs) => {
   if (!existsSync(join(archify(root), "archify.mjs"))) throw new Error("Archify is not installed: run just archify-install")
   const env = { ...process.env, ARCHIFY_UPDATE_CHECK_DISABLED: "1", ARCHIFY_UPDATE_NOTICE_DISABLED: "1" }
   const lockPath = join(root, "diagrams", "diagrams.lock.json")
-  const lock = existsSync(lockPath) ? JSON.parse(readFileSync(lockPath, "utf8")) : {}
+  const lock = readLock(lockPath)
   mkdirSync(join(root, "public", "diagrams"), { recursive: true })
   for (const entry of chosen) {
     const work = join(root, ".archify", entry.slug)
@@ -131,10 +153,10 @@ const build = (root, slugs) => {
     copyFileSync(html, join(root, served.html))
     copyFileSync(svg, join(root, served.svg))
     lock[entry.slug] = { source: sha256(join(root, sourceOf(entry))), html: sha256(join(root, served.html)), svg: sha256(join(root, served.svg)) }
+    // Locked as soon as its files are served, so a later entry's failure leaves no served file the lock disowns.
+    writeLock(lockPath, lock)
     console.log(`diagrams: built ${entry.slug}`)
   }
-  const sorted = Object.fromEntries(Object.keys(lock).sort().map((slug) => [slug, lock[slug]]))
-  writeFileSync(lockPath, `${JSON.stringify(sorted, null, 2)}\n`)
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
