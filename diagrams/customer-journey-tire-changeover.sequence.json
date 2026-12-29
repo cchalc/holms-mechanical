@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Seasonal tire changeover, with storage",
+    "locale": "en",
+    "output": "public/diagrams/customer-journey-tire-changeover.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "default": {
+          "label": "Message"
+        },
+        "emphasis": {
+          "label": "Customer decides"
+        },
+        "dashed": {
+          "label": "Automatic follow-up"
+        },
+        "return": {
+          "label": "Report back"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "customer",
+      "type": "external",
+      "label": "Customer",
+      "icon": "person",
+      "sublabel": "storage customer",
+      "explanation": "Trigger. Pain point: customers wait for the first cold snap, then everyone calls at once. Hook [BPA]: invite storage customers to pre-book in early September and early March, then open the leftover slots to the public. Upsell (honest). Pain point: a replacement sold in a panic on the day. Hook [MKT]: a \"Plan your next tires\" note sent months ahead, with rebate timing. Non-swappers. 35% of BC drivers don't run winter tires. Hook [MKT]: an all-weather tire conversion campaign for the coast."
+    },
+    {
+      "id": "booking",
+      "type": "frontend",
+      "label": "Booking system",
+      "icon": "calendar",
+      "sublabel": "slots and messages",
+      "explanation": "Pain point: the request form needs a callback during the rush. Hook [BPA]: self-serve slots of fixed length, with a capacity cap per hour. Storage: the $500/year rule isn't visible at booking, so [BPA] show storage eligibility in the booking flow and offer paid storage to everyone else."
+    },
+    {
+      "id": "advisor",
+      "type": "backend",
+      "label": "Service advisor",
+      "icon": "briefcase",
+      "sublabel": "front counter",
+      "explanation": "Gets a day sheet with each customer's storage location and tire set ID, takes the drop-off (or valet pickup), and writes the repair order: swap, tread and age check, TPMS."
+    },
+    {
+      "id": "tech",
+      "type": "backend",
+      "label": "Technician",
+      "icon": "tool",
+      "sublabel": "in the bay",
+      "explanation": "Pain point: tread findings get lost. Hook [BPA]: record tread depth on each tire set, and forecast replacements for next season."
+    }
+  ],
+  "segments": [
+    {
+      "from": 165,
+      "to": 300,
+      "label": "Invite and book"
+    },
+    {
+      "from": 310,
+      "to": 420,
+      "label": "Drop-off and inspection"
+    },
+    {
+      "from": 430,
+      "to": 530,
+      "label": "Approve and swap"
+    },
+    {
+      "from": 540,
+      "to": 670,
+      "label": "Pay and follow up"
+    }
+  ],
+  "messages": [
+    {
+      "id": "invite",
+      "from": "booking",
+      "to": "customer",
+      "y": 190,
+      "label": "winter set ready: pick a slot",
+      "note": "Early Sept and early Mar: the storage list drives the invitations"
+    },
+    {
+      "id": "pick",
+      "from": "customer",
+      "to": "booking",
+      "y": 250,
+      "label": "picks slot + loaner/valet/key drop",
+      "variant": "emphasis"
+    },
+    {
+      "id": "daysheet",
+      "from": "booking",
+      "to": "advisor",
+      "y": 285,
+      "label": "day sheet: storage spot + set ID"
+    },
+    {
+      "id": "dropoff",
+      "from": "customer",
+      "to": "advisor",
+      "y": 330,
+      "label": "drops off (or valet pickup)"
+    },
+    {
+      "id": "ro",
+      "from": "advisor",
+      "to": "tech",
+      "y": 365,
+      "label": "RO: swap + tread/age + TPMS"
+    },
+    {
+      "id": "dvi",
+      "from": "tech",
+      "to": "booking",
+      "y": 400,
+      "label": "DVI: tread photos, sidewall, TPMS",
+      "variant": "return"
+    },
+    {
+      "id": "report",
+      "from": "booking",
+      "to": "customer",
+      "y": 450,
+      "label": "report: fronts at 4 mm, replace later"
+    },
+    {
+      "id": "approve",
+      "from": "customer",
+      "to": "booking",
+      "y": 485,
+      "label": "approves swap (+ balance/alignment)",
+      "variant": "emphasis",
+      "note": "Technician: swap, torque, balance; off-season set bagged and tagged"
+    },
+    {
+      "id": "ready",
+      "from": "booking",
+      "to": "customer",
+      "y": 565,
+      "label": "ready + invoice + text-to-pay",
+      "note": "Next swap date set"
+    },
+    {
+      "id": "review",
+      "from": "booking",
+      "to": "customer",
+      "y": 620,
+      "label": "24 h later: review ask",
+      "variant": "dashed"
+    },
+    {
+      "id": "next",
+      "from": "booking",
+      "to": "customer",
+      "y": 650,
+      "label": "5 months later: next-season invite",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Hypotheses to check",
+      "items": [
+        "Built from the public website and reviews only",
+        "The shop's internal process was not observed"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Storage and the law",
+      "items": [
+        "Free storage for customers who spend at least $500 a year",
+        "Winter tires or chains on designated BC highways from October 1 to April 30"
+      ]
+    }
+  ]
+}

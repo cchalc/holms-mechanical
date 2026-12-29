@@ -1,0 +1,333 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Check-engine light diagnosis",
+    "locale": "en",
+    "output": "public/diagrams/customer-journey-check-engine.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Customer does"
+        },
+        "backend": {
+          "label": "Holm's does"
+        },
+        "messagebus": {
+          "label": "Saved for later"
+        },
+        "security": {
+          "label": "Declined"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "lanes": [
+    {
+      "id": "before",
+      "label": "Before the visit"
+    },
+    {
+      "id": "arrival",
+      "label": "Arrival"
+    },
+    {
+      "id": "diagnose",
+      "label": "Diagnosis"
+    },
+    {
+      "id": "decide",
+      "label": "Decision & work"
+    },
+    {
+      "id": "notnow",
+      "label": "Partial or declined",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "light",
+    "severe",
+    "search",
+    "book",
+    "checkin",
+    "scan",
+    "dvi",
+    "estimate",
+    "approve",
+    "repair",
+    "ready",
+    "followup"
+  ],
+  "nodes": [
+    {
+      "id": "light",
+      "lane": "before",
+      "type": "external",
+      "label": "Light comes on",
+      "icon": "bell",
+      "col": 0
+    },
+    {
+      "id": "severe",
+      "lane": "before",
+      "type": "external",
+      "label": "Flashing or drives badly?",
+      "icon": "decision",
+      "col": 1
+    },
+    {
+      "id": "search",
+      "lane": "before",
+      "type": "external",
+      "label": "Searches online",
+      "sublabel": "'check engine light Delta'",
+      "icon": "search",
+      "explanation": "Evaluate. Pain point: \"How much will diagnosis cost?\" Hook [MKT]: publish the diagnostic fee and what it includes, and whether it is credited if the repair is approved.",
+      "col": 2
+    },
+    {
+      "id": "book",
+      "lane": "before",
+      "type": "external",
+      "label": "Books diagnostic slot",
+      "sublabel": "+ loaner or valet",
+      "icon": "calendar",
+      "col": 3
+    },
+    {
+      "id": "triage",
+      "lane": "arrival",
+      "type": "backend",
+      "label": "Call or tow",
+      "sublabel": "same-day triage",
+      "icon": "clock",
+      "col": 1
+    },
+    {
+      "id": "checkin",
+      "lane": "arrival",
+      "type": "backend",
+      "label": "Check-in",
+      "sublabel": "symptoms questionnaire",
+      "icon": "doc",
+      "explanation": "Pain point: the concern is vague (\"it feels weird\"). Hook [BPA]: a pre-visit symptom form: when, how often, which lights, a photo of the dash.",
+      "col": 2
+    },
+    {
+      "id": "scan",
+      "lane": "diagnose",
+      "type": "backend",
+      "label": "Scan + pinpoint tests",
+      "sublabel": "time authorized up front",
+      "icon": "tool",
+      "explanation": "Pain point: open-ended time used up without the customer agreeing. Hook [BPA]: authorize the first diagnostic block at booking, with an automatic text before extending it.",
+      "col": 0
+    },
+    {
+      "id": "dvi",
+      "lane": "diagnose",
+      "type": "backend",
+      "label": "DVI",
+      "sublabel": "codes in plain language, photos",
+      "icon": "eye",
+      "explanation": "Pain point: codes mean nothing to customers. Hook [BPA]: plain-language explanations of codes in the DVI, with photos or video of the fault. [MKT]: the \"What your check-engine light means\" post, which exists already and is worth keeping.",
+      "col": 1
+    },
+    {
+      "id": "estimate",
+      "lane": "diagnose",
+      "type": "backend",
+      "label": "Estimate",
+      "sublabel": "urgent / soon / later",
+      "icon": "doc",
+      "col": 2
+    },
+    {
+      "id": "approve",
+      "lane": "decide",
+      "type": "external",
+      "label": "Approves?",
+      "icon": "decision",
+      "col": 0
+    },
+    {
+      "id": "repair",
+      "lane": "decide",
+      "type": "backend",
+      "label": "Repair, QC, road test",
+      "sublabel": "codes cleared",
+      "icon": "tool",
+      "col": 1
+    },
+    {
+      "id": "ready",
+      "lane": "decide",
+      "type": "backend",
+      "label": "Ready text + pay",
+      "icon": "mobile",
+      "col": 2
+    },
+    {
+      "id": "followup",
+      "lane": "decide",
+      "type": "backend",
+      "label": "7-day follow-up",
+      "sublabel": "'Light still off?'",
+      "icon": "mail",
+      "explanation": "Pain point: unsure the fix worked. Hook [BPA]: a 7-day check-in text, and comebacks tracked.",
+      "col": 3
+    },
+    {
+      "id": "deferred",
+      "lane": "notnow",
+      "type": "messagebus",
+      "label": "Deferred items saved",
+      "sublabel": "+ reminder",
+      "icon": "bookmark",
+      "col": 0
+    },
+    {
+      "id": "feeonly",
+      "lane": "notnow",
+      "type": "security",
+      "label": "Pays diagnostic fee only",
+      "icon": "stop",
+      "col": 1
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-notice",
+      "from": "light",
+      "to": "severe",
+      "label": "checks how it drives",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-no",
+      "from": "severe",
+      "to": "search",
+      "label": "no",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-yes",
+      "from": "severe",
+      "to": "triage",
+      "label": "yes",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "e-triaged",
+      "from": "triage",
+      "to": "checkin",
+      "label": "brought in",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "e-find",
+      "from": "search",
+      "to": "book",
+      "label": "chooses Holm's",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-arrive",
+      "from": "book",
+      "to": "checkin",
+      "label": "arrives",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-logged",
+      "from": "checkin",
+      "to": "scan",
+      "label": "symptoms logged",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-found",
+      "from": "scan",
+      "to": "dvi",
+      "label": "fault found",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-explain",
+      "from": "dvi",
+      "to": "estimate",
+      "label": "explained",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-send",
+      "from": "estimate",
+      "to": "approve",
+      "label": "sends estimate",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-approve",
+      "from": "approve",
+      "to": "repair",
+      "label": "yes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-partial",
+      "from": "approve",
+      "to": "deferred",
+      "label": "partial",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "e-decline",
+      "from": "approve",
+      "to": "feeonly",
+      "label": "no",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "e-done",
+      "from": "repair",
+      "to": "ready",
+      "label": "passes QC",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-paid",
+      "from": "ready",
+      "to": "followup",
+      "label": "paid",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Hypotheses to check",
+      "items": [
+        "Built from the public website and reviews only",
+        "The shop's internal process was not observed"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Tags in each step's detail",
+      "items": [
+        "[BPA] business-process automation",
+        "[MKT] marketing"
+      ]
+    }
+  ]
+}

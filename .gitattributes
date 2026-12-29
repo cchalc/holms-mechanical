@@ -1,1 +1,6 @@
 .deciduous/graph.json merge=deciduous linguist-generated=true
+# Archify's generated viewer and its SVG export (scripts/diagrams.mjs): built output, so whitespace inside them is
+# Archify's, not ours. The leak scan still reads them.
+public/diagrams/*.html -whitespace linguist-generated=true
+public/diagrams/*.svg -whitespace linguist-generated=true
+diagrams/diagrams.lock.json linguist-generated=true

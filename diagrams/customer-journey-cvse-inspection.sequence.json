@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "CVSE commercial vehicle inspection, recurring",
+    "locale": "en",
+    "output": "public/diagrams/customer-journey-cvse-inspection.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "default": {
+          "label": "Message"
+        },
+        "emphasis": {
+          "label": "Fleet decides"
+        },
+        "return": {
+          "label": "Report back"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "fleet",
+      "type": "external",
+      "label": "Fleet manager",
+      "icon": "person",
+      "sublabel": "the customer",
+      "explanation": "Approval. Pain point: every defect needs a phone call. Hook [BPA]: contracted pre-approval limits, with automatic notice above the limit. Admin: separate invoices per unit today, so [BPA] a monthly consolidated invoice and an export in the fleet's own format."
+    },
+    {
+      "id": "shop",
+      "type": "frontend",
+      "label": "Shop system",
+      "icon": "calendar",
+      "sublabel": "inspection calendar",
+      "explanation": "Pain point: fleets track decal expiry in spreadsheets, and units lapse. Hook [BPA]: the shop holds the inspection calendar per unit and books ahead of expiry."
+    },
+    {
+      "id": "advisor",
+      "type": "backend",
+      "label": "Fleet advisor",
+      "icon": "briefcase",
+      "sublabel": "named contact",
+      "explanation": "Pain point: units are off the road during inspection. Hook [BPA]: book in quiet hours, with yard pickup by valet."
+    },
+    {
+      "id": "inspector",
+      "type": "backend",
+      "label": "Authorized inspector",
+      "icon": "security",
+      "sublabel": "CVSE-authorized, at a DIF"
+    }
+  ],
+  "segments": [
+    {
+      "from": 165,
+      "to": 290,
+      "label": "Book ahead of expiry"
+    },
+    {
+      "from": 300,
+      "to": 455,
+      "label": "Inspect and repair"
+    },
+    {
+      "from": 470,
+      "to": 530,
+      "label": "Bill"
+    }
+  ],
+  "messages": [
+    {
+      "id": "due",
+      "from": "shop",
+      "to": "fleet",
+      "y": 190,
+      "label": "30 days out: 3 units due, slots held",
+      "note": "Each unit carries its decal expiry and its 6- or 12-month interval"
+    },
+    {
+      "id": "confirm",
+      "from": "fleet",
+      "to": "shop",
+      "y": 250,
+      "label": "confirms the slots",
+      "variant": "emphasis",
+      "note": "Or auto-confirm under contract"
+    },
+    {
+      "id": "checkin",
+      "from": "advisor",
+      "to": "inspector",
+      "y": 325,
+      "label": "units checked in (valet/yard pickup)"
+    },
+    {
+      "id": "checklist",
+      "from": "inspector",
+      "to": "shop",
+      "y": 360,
+      "label": "CVIP checklist + photos, defects",
+      "variant": "return"
+    },
+    {
+      "id": "defects",
+      "from": "shop",
+      "to": "fleet",
+      "y": 395,
+      "label": "defects with price",
+      "note": "Under the pre-approval limit, work goes ahead: repairs, re-inspection, decal"
+    },
+    {
+      "id": "invoice",
+      "from": "shop",
+      "to": "fleet",
+      "y": 500,
+      "label": "monthly invoice + CSV/fleet export"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Hypotheses to check",
+      "items": [
+        "Built from the public website and reviews only",
+        "The shop's internal process was not observed"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "The program",
+      "items": [
+        "Inspected every 6 or 12 months, by type and weight",
+        "Truck-trailer combinations mix annual and semi-annual cycles"
+      ]
+    }
+  ]
+}

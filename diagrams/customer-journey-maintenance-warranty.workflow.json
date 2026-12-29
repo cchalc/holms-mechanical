@@ -1,0 +1,200 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Scheduled maintenance and the NAPA 10/400 warranty",
+    "locale": "en",
+    "output": "public/diagrams/customer-journey-maintenance-warranty.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Customer does"
+        },
+        "backend": {
+          "label": "Holm's does"
+        },
+        "messagebus": {
+          "label": "Reminder"
+        },
+        "security": {
+          "label": "Coverage at risk"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "lanes": [
+    {
+      "id": "customer",
+      "label": "Customer"
+    },
+    {
+      "id": "shop",
+      "label": "Holm's"
+    },
+    {
+      "id": "risk",
+      "label": "Warranty risk",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "eligible",
+    "first",
+    "enrol",
+    "remind",
+    "selfbook",
+    "service"
+  ],
+  "nodes": [
+    {
+      "id": "eligible",
+      "lane": "customer",
+      "type": "external",
+      "label": "New-ish vehicle",
+      "sublabel": "< 48 months, < 60,000 km",
+      "icon": "star",
+      "explanation": "Awareness. Pain point: customers don't know the 10/400 warranty exists. Hook [MKT]: a \"Protect your warranty\" page and a booking-flow banner for eligible vehicles."
+    },
+    {
+      "id": "first",
+      "lane": "shop",
+      "type": "backend",
+      "label": "First service at Holm's",
+      "icon": "tool"
+    },
+    {
+      "id": "enrol",
+      "lane": "shop",
+      "type": "backend",
+      "label": "Enrol in 10/400",
+      "sublabel": "+ set the schedule",
+      "icon": "edit",
+      "explanation": "Enrolment. Pain point: the eligibility rules are complex. Hook [BPA]: check eligibility automatically from VIN, year and km at check-in."
+    },
+    {
+      "id": "remind",
+      "lane": "shop",
+      "type": "messagebus",
+      "label": "Reminder",
+      "sublabel": "2 weeks before due: time or km",
+      "icon": "bell",
+      "explanation": "Continuity. Pain point: a missed service can void coverage. Hook [BPA]: reminders by time and mileage, with an escalation before a lapse."
+    },
+    {
+      "id": "selfbook",
+      "lane": "customer",
+      "type": "external",
+      "label": "Self-books a slot",
+      "icon": "calendar"
+    },
+    {
+      "id": "service",
+      "lane": "shop",
+      "type": "backend",
+      "label": "Service + DVI",
+      "sublabel": "+ warranty log",
+      "icon": "doc",
+      "explanation": "Proof. Pain point: warranty claims need a service history. Hook [BPA]: keep the full service log and share it with the customer."
+    },
+    {
+      "id": "deferred",
+      "lane": "shop",
+      "type": "backend",
+      "label": "Deferred items",
+      "sublabel": "become planned visits",
+      "icon": "bookmark"
+    },
+    {
+      "id": "atrisk",
+      "lane": "risk",
+      "type": "security",
+      "label": "Warning: coverage at risk",
+      "icon": "failure"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-first",
+      "from": "eligible",
+      "to": "first",
+      "label": "first visit",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-enrol",
+      "from": "first",
+      "to": "enrol",
+      "label": "eligible",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-schedule",
+      "from": "enrol",
+      "to": "remind",
+      "label": "schedule set",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-due",
+      "from": "remind",
+      "to": "selfbook",
+      "label": "service due",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-arrive",
+      "from": "selfbook",
+      "to": "service",
+      "label": "arrives",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-next",
+      "from": "service",
+      "to": "remind",
+      "label": "next interval",
+      "variant": "dashed",
+      "role": "return"
+    },
+    {
+      "id": "e-later",
+      "from": "service",
+      "to": "deferred",
+      "label": "work for later",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "e-missed",
+      "from": "remind",
+      "to": "atrisk",
+      "label": "service missed",
+      "variant": "security",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Warranty terms",
+      "items": [
+        "10 years or 400,000 km, engine and driveline",
+        "Enrol under 60,000 km, within 48 months of manufacture",
+        "Maintained regularly and continuously at a NAPA AUTOPRO shop"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Hypotheses to check",
+      "items": [
+        "Built from the public website and reviews only",
+        "The shop's internal process was not observed"
+      ]
+    }
+  ]
+}

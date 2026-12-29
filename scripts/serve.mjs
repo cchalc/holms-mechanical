@@ -42,8 +42,10 @@ const renderPage = (request) =>
     return HttpServerResponse.fromWeb(response)
   })
 
+// /diagrams/* is the diagrams' viewers and SVGs (scripts/diagrams.mjs): static files Vite copies from public/.
 const Routes = Layer.mergeAll(
   HttpRouter.add("GET", "/assets/*", serveAsset),
+  HttpRouter.add("GET", "/diagrams/*", serveAsset),
   HttpRouter.add("*", "/*", renderPage)
 )
 
